@@ -1,0 +1,148 @@
+{
+  "source_PR": "https://github.com/vllm-project/vllm-omni/pull/11259",
+  "source_head": "639e8f632fbc84f132d02e24ff8d50ed50959374",
+  "preview_limit_bytes": 10000000,
+  "artifacts": {
+    "PR11259-evidence.zip": {
+      "bytes": 1451535,
+      "sha256": "cdc2eab5a6a28dd511863bfeea0efd7c1d44f88968c9e7d00632e91ae5515ae2",
+      "members": 395,
+      "video_member_count": 0
+    },
+    "PR11259-tensors-01.zip": {
+      "bytes": 66521077,
+      "sha256": "3cae80b383635ee18664fd9b28d8fdbf7d0cabc76e5bd025e334c70b8e7ac561",
+      "members": 28,
+      "video_member_count": 0
+    },
+    "PR11259-tensors-02.zip": {
+      "bytes": 49055758,
+      "sha256": "cf2155bf2d0bf5e64a4edfad29717450856c2b4a85e08f0550ad3ec2bae7bdfd",
+      "members": 10,
+      "video_member_count": 0
+    },
+    "README.md": {
+      "bytes": 6064,
+      "sha256": "6b84f6000efd16d7a7d85b8dae2ad88b50787bdea3099ab0561a86ef909d0c14"
+    },
+    "inputs/namespace-parity-reference.mp4": {
+      "bytes": 8008473,
+      "sha256": "db6618d50aba672a5fcd84a12f339513320f45c28d7eb156d5acdf870048ee5d",
+      "video": {
+        "width": 480,
+        "height": 864,
+        "r_frame_rate": "24/1",
+        "nb_frames": "294",
+        "duration": "12.250000",
+        "codec_name": "h264"
+      }
+    },
+    "inputs/reference-input.mp4": {
+      "bytes": 7595631,
+      "sha256": "643433b39abffd6374839484b80a9548eadcda25d1ef6697d4af0f04b5dcb98c",
+      "video": {
+        "width": 720,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "nb_frames": "294",
+        "duration": "12.250000",
+        "codec_name": "h264"
+      }
+    },
+    "originals/dit1-main.mp4": {
+      "bytes": 17071993,
+      "sha256": "3ab6de70dc60e3830be446137cb68b8ff12588db3838a21b30a8ff36a0a62127",
+      "video": {
+        "width": 736,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "nb_frames": "294",
+        "duration": "12.250000",
+        "codec_name": "h264"
+      }
+    },
+    "originals/dit1-pr-288-16.mp4": {
+      "bytes": 17045289,
+      "sha256": "935f2c81f20dace1db8814f01d4472ddaa007c5bd3eeed4a324fb340d81fdd0f",
+      "video": {
+        "width": 736,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "nb_frames": "294",
+        "duration": "12.250000",
+        "codec_name": "h264"
+      }
+    },
+    "originals/ref2va-main-256-64.mp4": {
+      "bytes": 14420519,
+      "sha256": "67fb3d43b237aeb60d36246dbc1bd7679cf6def2bef1e095db99cfdd066110f7",
+      "video": {
+        "width": 736,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "nb_frames": "294",
+        "duration": "12.250000",
+        "codec_name": "h264"
+      }
+    },
+    "originals/ref2va-pr-288-16.mp4": {
+      "bytes": 14508042,
+      "sha256": "2ca9b0b8bf8c979770c3eb97d3c04125e4530b6d18def2165295ba988beec699",
+      "video": {
+        "width": 736,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "nb_frames": "294",
+        "duration": "12.250000",
+        "codec_name": "h264"
+      }
+    },
+    "ref2va-contact-sheet.jpg": {
+      "bytes": 51716,
+      "sha256": "111438236a086f02b8a02eb74b3686679ff4dc4122c64d50ba000fc6dbc17db7"
+    },
+    "ref2va-main-256-64-preview.mp4": {
+      "bytes": 1696305,
+      "sha256": "9b6b95ce4f359742ce0ae46557f77b906bc8a0a0fe5f68f5f9b8b95a31191aa6",
+      "video": {
+        "width": 736,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "nb_frames": "294",
+        "duration": "12.250000",
+        "codec_name": "h264"
+      }
+    },
+    "ref2va-pr-288-16-preview.mp4": {
+      "bytes": 1706630,
+      "sha256": "dbe9804f31c570363fb4fe71f5bb8526f21b268b08e5d5742ed03d436de4b2e1",
+      "video": {
+        "width": 736,
+        "height": 1280,
+        "r_frame_rate": "24/1",
+        "nb_frames": "294",
+        "duration": "12.250000",
+        "codec_name": "h264"
+      }
+    },
+    "ref2va-side-by-side-preview.mp4": {
+      "bytes": 715510,
+      "sha256": "4dcadf75854245da46e160eab3cb473af1a2efae9f23464dc03637740629d6c8",
+      "video": {
+        "width": 736,
+        "height": 640,
+        "r_frame_rate": "24/1",
+        "nb_frames": "294",
+        "duration": "12.250000",
+        "codec_name": "h264"
+      }
+    }
+  },
+  "quality_metrics_on_originals": {
+    "PSNR_dB": "40.439381",
+    "SSIM": 0.984474,
+    "frames": 294,
+    "format": "decoded native YUV, all planes, audio excluded"
+  },
+  "video_archives": "All MP4s stored outside ZIPs; preview encodings are for viewing only."
+}
