@@ -1,0 +1,9 @@
+{
+  "pr": 10252,
+  "published_code_sha": "1b57535c8d8ed1af1a3e9619af9778056c292941",
+  "measured_code_sha": "229bb2905c224e3b0a1cc11962b54349c7203810",
+  "baseline_sha": "dda822f4a7e1839b34abc09a2cbb4dbee07ee7eb",
+  "local_review_diff_sha256": "a49f5975531ba636a9b05af8b42c85a00af4a86b768d8940b1ebffd60b6aabd5",
+  "release_tag": "pr10252-fia-034-20261128",
+  "source_runtime_changed": false
+}
