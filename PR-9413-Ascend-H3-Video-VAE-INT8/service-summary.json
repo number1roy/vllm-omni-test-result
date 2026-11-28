@@ -1,0 +1,3478 @@
+{
+  "scope": "two-step T2VA, synchronized video_vae.decode_latent maximum across eight ranks; no HTTP/e2e speed claim",
+  "request": {
+    "prompt": "Two red balloons float up past a brick building at dawn.",
+    "width": 736,
+    "height": 1280,
+    "fps": 24,
+    "num_inference_steps": 2,
+    "flow_shift": 12.0,
+    "seed": 42,
+    "extra_params": "{\"task\": \"t2va\", \"duration\": 12.25, \"aspect_ratio\": \"9:16\", \"audio_flow_shift\": 3.0, \"preencode_mp4\": false, \"video_codec_options\": {\"preset\": \"ultrafast\", \"threads\": \"4\"}}"
+  },
+  "arms": {
+    "w1-main-a1": {
+      "requests": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 99.178888,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a1/request-00.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-80644f7b0c13ed7f",
+          "per_rank_vae": {
+            "6": {
+              "seconds": 7.821139,
+              "line_number": 705,
+              "line": "(DiffusionWorker_SP6 pid=3188538) INFO 11-28 12:22:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.821139s"
+            },
+            "7": {
+              "seconds": 7.813458,
+              "line_number": 706,
+              "line": "(DiffusionWorker_SP7 pid=3188539) INFO 11-28 12:22:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.813458s"
+            },
+            "3": {
+              "seconds": 7.708262,
+              "line_number": 707,
+              "line": "(DiffusionWorker_SP3 pid=3188535) INFO 11-28 12:22:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.708262s"
+            },
+            "2": {
+              "seconds": 7.740138,
+              "line_number": 708,
+              "line": "(DiffusionWorker_SP2 pid=3188534) INFO 11-28 12:22:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.740138s"
+            },
+            "1": {
+              "seconds": 7.736343,
+              "line_number": 709,
+              "line": "(DiffusionWorker_SP1 pid=3188533) INFO 11-28 12:22:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.736343s"
+            },
+            "5": {
+              "seconds": 7.806325,
+              "line_number": 710,
+              "line": "(DiffusionWorker_SP5 pid=3188537) INFO 11-28 12:22:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.806325s"
+            },
+            "4": {
+              "seconds": 7.822696,
+              "line_number": 711,
+              "line": "(DiffusionWorker_SP4 pid=3188536) INFO 11-28 12:22:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.822696s"
+            },
+            "0": {
+              "seconds": 7.710578,
+              "line_number": 712,
+              "line": "(DiffusionWorker_SP0 pid=3188532) INFO 11-28 12:22:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.710578s"
+            }
+          },
+          "vae_decode_s": 7.822696,
+          "header_vae_decode_s": 7.710577588528395
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 42.04871,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a1/request-01.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-9c676a9fb9562a62",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 7.348663,
+              "line_number": 872,
+              "line": "(DiffusionWorker_SP7 pid=3188539) INFO 11-28 12:23:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.348663s"
+            },
+            "6": {
+              "seconds": 7.351014,
+              "line_number": 873,
+              "line": "(DiffusionWorker_SP6 pid=3188538) INFO 11-28 12:23:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.351014s"
+            },
+            "4": {
+              "seconds": 7.444382,
+              "line_number": 874,
+              "line": "(DiffusionWorker_SP4 pid=3188536) INFO 11-28 12:23:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.444382s"
+            },
+            "2": {
+              "seconds": 7.488551,
+              "line_number": 875,
+              "line": "(DiffusionWorker_SP2 pid=3188534) INFO 11-28 12:23:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.488551s"
+            },
+            "1": {
+              "seconds": 7.534045,
+              "line_number": 876,
+              "line": "(DiffusionWorker_SP1 pid=3188533) INFO 11-28 12:23:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.534045s"
+            },
+            "5": {
+              "seconds": 7.552667,
+              "line_number": 877,
+              "line": "(DiffusionWorker_SP5 pid=3188537) INFO 11-28 12:23:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.552667s"
+            },
+            "0": {
+              "seconds": 7.41748,
+              "line_number": 878,
+              "line": "(DiffusionWorker_SP0 pid=3188532) INFO 11-28 12:23:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.417480s"
+            },
+            "3": {
+              "seconds": 7.534768,
+              "line_number": 879,
+              "line": "(DiffusionWorker_SP3 pid=3188535) INFO 11-28 12:23:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.534768s"
+            }
+          },
+          "vae_decode_s": 7.552667,
+          "header_vae_decode_s": 7.417480310425162
+        },
+        {
+          "index": 2,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.479889,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a1/request-02.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-bd547ab542665495",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 7.203222,
+              "line_number": 941,
+              "line": "(DiffusionWorker_SP2 pid=3188534) INFO 11-28 12:24:24 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.203222s"
+            },
+            "6": {
+              "seconds": 7.337486,
+              "line_number": 942,
+              "line": "(DiffusionWorker_SP6 pid=3188538) INFO 11-28 12:24:24 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.337486s"
+            },
+            "4": {
+              "seconds": 7.336205,
+              "line_number": 943,
+              "line": "(DiffusionWorker_SP4 pid=3188536) INFO 11-28 12:24:24 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.336205s"
+            },
+            "7": {
+              "seconds": 7.328825,
+              "line_number": 944,
+              "line": "(DiffusionWorker_SP7 pid=3188539) INFO 11-28 12:24:24 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.328825s"
+            },
+            "1": {
+              "seconds": 7.202881,
+              "line_number": 945,
+              "line": "(DiffusionWorker_SP1 pid=3188533) INFO 11-28 12:24:24 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.202881s"
+            },
+            "3": {
+              "seconds": 7.225581,
+              "line_number": 946,
+              "line": "(DiffusionWorker_SP3 pid=3188535) INFO 11-28 12:24:24 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.225581s"
+            },
+            "5": {
+              "seconds": 7.311661,
+              "line_number": 947,
+              "line": "(DiffusionWorker_SP5 pid=3188537) INFO 11-28 12:24:24 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.311661s"
+            },
+            "0": {
+              "seconds": 7.218389,
+              "line_number": 948,
+              "line": "(DiffusionWorker_SP0 pid=3188532) INFO 11-28 12:24:24 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.218389s"
+            }
+          },
+          "vae_decode_s": 7.337486,
+          "header_vae_decode_s": 7.218388669192791
+        },
+        {
+          "index": 3,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.148619,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a1/request-03.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-8a84a8a2051c4c38",
+          "per_rank_vae": {
+            "5": {
+              "seconds": 7.310179,
+              "line_number": 1010,
+              "line": "(DiffusionWorker_SP5 pid=3188537) INFO 11-28 12:25:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.310179s"
+            },
+            "6": {
+              "seconds": 7.316788,
+              "line_number": 1011,
+              "line": "(DiffusionWorker_SP6 pid=3188538) INFO 11-28 12:25:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.316788s"
+            },
+            "2": {
+              "seconds": 7.204863,
+              "line_number": 1012,
+              "line": "(DiffusionWorker_SP2 pid=3188534) INFO 11-28 12:25:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.204863s"
+            },
+            "1": {
+              "seconds": 7.224514,
+              "line_number": 1013,
+              "line": "(DiffusionWorker_SP1 pid=3188533) INFO 11-28 12:25:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.224514s"
+            },
+            "4": {
+              "seconds": 7.315987,
+              "line_number": 1014,
+              "line": "(DiffusionWorker_SP4 pid=3188536) INFO 11-28 12:25:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.315987s"
+            },
+            "7": {
+              "seconds": 7.305845,
+              "line_number": 1015,
+              "line": "(DiffusionWorker_SP7 pid=3188539) INFO 11-28 12:25:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.305845s"
+            },
+            "0": {
+              "seconds": 7.217611,
+              "line_number": 1016,
+              "line": "(DiffusionWorker_SP0 pid=3188532) INFO 11-28 12:25:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.217611s"
+            },
+            "3": {
+              "seconds": 7.229679,
+              "line_number": 1017,
+              "line": "(DiffusionWorker_SP3 pid=3188535) INFO 11-28 12:25:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.229679s"
+            }
+          },
+          "vae_decode_s": 7.316788,
+          "header_vae_decode_s": 7.217611446976662
+        },
+        {
+          "index": 4,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.481472,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a1/request-04.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-a59efe1ff41cb21e",
+          "per_rank_vae": {
+            "6": {
+              "seconds": 7.288546,
+              "line_number": 1079,
+              "line": "(DiffusionWorker_SP6 pid=3188538) INFO 11-28 12:25:47 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.288546s"
+            },
+            "4": {
+              "seconds": 7.290298,
+              "line_number": 1080,
+              "line": "(DiffusionWorker_SP4 pid=3188536) INFO 11-28 12:25:47 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.290298s"
+            },
+            "1": {
+              "seconds": 7.192616,
+              "line_number": 1081,
+              "line": "(DiffusionWorker_SP1 pid=3188533) INFO 11-28 12:25:47 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.192616s"
+            },
+            "2": {
+              "seconds": 7.197705,
+              "line_number": 1082,
+              "line": "(DiffusionWorker_SP2 pid=3188534) INFO 11-28 12:25:47 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.197705s"
+            },
+            "5": {
+              "seconds": 7.286922,
+              "line_number": 1083,
+              "line": "(DiffusionWorker_SP5 pid=3188537) INFO 11-28 12:25:47 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.286922s"
+            },
+            "0": {
+              "seconds": 7.18716,
+              "line_number": 1084,
+              "line": "(DiffusionWorker_SP0 pid=3188532) INFO 11-28 12:25:47 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.187160s"
+            },
+            "7": {
+              "seconds": 7.277276,
+              "line_number": 1085,
+              "line": "(DiffusionWorker_SP7 pid=3188539) INFO 11-28 12:25:47 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.277276s"
+            },
+            "3": {
+              "seconds": 7.196205,
+              "line_number": 1086,
+              "line": "(DiffusionWorker_SP3 pid=3188535) INFO 11-28 12:25:47 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.196205s"
+            }
+          },
+          "vae_decode_s": 7.290298,
+          "header_vae_decode_s": 7.187160329893231
+        },
+        {
+          "index": 5,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.66442,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a1/request-05.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-95f02b9e5f7c7cf6",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 7.213674,
+              "line_number": 1148,
+              "line": "(DiffusionWorker_SP2 pid=3188534) INFO 11-28 12:26:29 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.213674s"
+            },
+            "0": {
+              "seconds": 7.19988,
+              "line_number": 1149,
+              "line": "(DiffusionWorker_SP0 pid=3188532) INFO 11-28 12:26:29 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.199880s"
+            },
+            "6": {
+              "seconds": 7.286306,
+              "line_number": 1150,
+              "line": "(DiffusionWorker_SP6 pid=3188538) INFO 11-28 12:26:29 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.286306s"
+            },
+            "4": {
+              "seconds": 7.281066,
+              "line_number": 1151,
+              "line": "(DiffusionWorker_SP4 pid=3188536) INFO 11-28 12:26:29 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.281066s"
+            },
+            "5": {
+              "seconds": 7.303781,
+              "line_number": 1152,
+              "line": "(DiffusionWorker_SP5 pid=3188537) INFO 11-28 12:26:29 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.303781s"
+            },
+            "7": {
+              "seconds": 7.269605,
+              "line_number": 1153,
+              "line": "(DiffusionWorker_SP7 pid=3188539) INFO 11-28 12:26:29 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.269605s"
+            },
+            "3": {
+              "seconds": 7.212666,
+              "line_number": 1154,
+              "line": "(DiffusionWorker_SP3 pid=3188535) INFO 11-28 12:26:29 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.212666s"
+            },
+            "1": {
+              "seconds": 7.205612,
+              "line_number": 1155,
+              "line": "(DiffusionWorker_SP1 pid=3188533) INFO 11-28 12:26:29 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.205612s"
+            }
+          },
+          "vae_decode_s": 7.303781,
+          "header_vae_decode_s": 7.199880260974169
+        },
+        {
+          "index": 6,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 42.839651,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a1/request-06.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-b3637c9fc8aa6d9d",
+          "per_rank_vae": {
+            "4": {
+              "seconds": 7.313219,
+              "line_number": 1217,
+              "line": "(DiffusionWorker_SP4 pid=3188536) INFO 11-28 12:27:11 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.313219s"
+            },
+            "1": {
+              "seconds": 7.19684,
+              "line_number": 1218,
+              "line": "(DiffusionWorker_SP1 pid=3188533) INFO 11-28 12:27:11 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.196840s"
+            },
+            "5": {
+              "seconds": 7.308801,
+              "line_number": 1219,
+              "line": "(DiffusionWorker_SP5 pid=3188537) INFO 11-28 12:27:11 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.308801s"
+            },
+            "2": {
+              "seconds": 7.194653,
+              "line_number": 1220,
+              "line": "(DiffusionWorker_SP2 pid=3188534) INFO 11-28 12:27:11 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.194653s"
+            },
+            "7": {
+              "seconds": 7.300801,
+              "line_number": 1221,
+              "line": "(DiffusionWorker_SP7 pid=3188539) INFO 11-28 12:27:11 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.300801s"
+            },
+            "0": {
+              "seconds": 7.208063,
+              "line_number": 1222,
+              "line": "(DiffusionWorker_SP0 pid=3188532) INFO 11-28 12:27:11 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.208063s"
+            },
+            "6": {
+              "seconds": 7.309272,
+              "line_number": 1223,
+              "line": "(DiffusionWorker_SP6 pid=3188538) INFO 11-28 12:27:11 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.309272s"
+            },
+            "3": {
+              "seconds": 7.219734,
+              "line_number": 1224,
+              "line": "(DiffusionWorker_SP3 pid=3188535) INFO 11-28 12:27:11 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.219734s"
+            }
+          },
+          "vae_decode_s": 7.313219,
+          "header_vae_decode_s": 7.208062689751387
+        }
+      ],
+      "int8_installed_ranks": [],
+      "vae_decode": {
+        "mean_s": 7.3123144,
+        "sd_s": 0.017406763263168805,
+        "p50_s": 7.313219,
+        "min_s": 7.290298,
+        "max_s": 7.337486,
+        "samples_s": [
+          7.337486,
+          7.316788,
+          7.290298,
+          7.303781,
+          7.313219
+        ]
+      }
+    },
+    "w1-pr-off": {
+      "requests": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 98.954919,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-pr-off/request-00.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-be40541ceb02aec8",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 7.842665,
+              "line_number": 707,
+              "line": "(DiffusionWorker_SP2 pid=3326920) INFO 11-28 12:31:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.842665s"
+            },
+            "5": {
+              "seconds": 7.833003,
+              "line_number": 708,
+              "line": "(DiffusionWorker_SP5 pid=3326923) INFO 11-28 12:31:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.833003s"
+            },
+            "6": {
+              "seconds": 7.837189,
+              "line_number": 709,
+              "line": "(DiffusionWorker_SP6 pid=3326924) INFO 11-28 12:31:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.837189s"
+            },
+            "1": {
+              "seconds": 7.834528,
+              "line_number": 710,
+              "line": "(DiffusionWorker_SP1 pid=3326919) INFO 11-28 12:31:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.834528s"
+            },
+            "0": {
+              "seconds": 7.796756,
+              "line_number": 711,
+              "line": "(DiffusionWorker_SP0 pid=3326918) INFO 11-28 12:31:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.796756s"
+            },
+            "7": {
+              "seconds": 7.827866,
+              "line_number": 712,
+              "line": "(DiffusionWorker_SP7 pid=3326925) INFO 11-28 12:31:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.827866s"
+            },
+            "4": {
+              "seconds": 7.838636,
+              "line_number": 713,
+              "line": "(DiffusionWorker_SP4 pid=3326922) INFO 11-28 12:31:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.838636s"
+            },
+            "3": {
+              "seconds": 7.84884,
+              "line_number": 714,
+              "line": "(DiffusionWorker_SP3 pid=3326921) INFO 11-28 12:31:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.848840s"
+            }
+          },
+          "vae_decode_s": 7.84884,
+          "header_vae_decode_s": 7.796756258234382
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 41.79328,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-pr-off/request-01.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-9873e9c8d7a90251",
+          "per_rank_vae": {
+            "1": {
+              "seconds": 7.39206,
+              "line_number": 874,
+              "line": "(DiffusionWorker_SP1 pid=3326919) INFO 11-28 12:32:45 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.392060s"
+            },
+            "3": {
+              "seconds": 7.404718,
+              "line_number": 875,
+              "line": "(DiffusionWorker_SP3 pid=3326921) INFO 11-28 12:32:45 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.404718s"
+            },
+            "6": {
+              "seconds": 7.412496,
+              "line_number": 876,
+              "line": "(DiffusionWorker_SP6 pid=3326924) INFO 11-28 12:32:45 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.412496s"
+            },
+            "2": {
+              "seconds": 7.378076,
+              "line_number": 877,
+              "line": "(DiffusionWorker_SP2 pid=3326920) INFO 11-28 12:32:45 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.378076s"
+            },
+            "0": {
+              "seconds": 7.398236,
+              "line_number": 878,
+              "line": "(DiffusionWorker_SP0 pid=3326918) INFO 11-28 12:32:45 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.398236s"
+            },
+            "7": {
+              "seconds": 7.409861,
+              "line_number": 879,
+              "line": "(DiffusionWorker_SP7 pid=3326925) INFO 11-28 12:32:45 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.409861s"
+            },
+            "5": {
+              "seconds": 7.38097,
+              "line_number": 880,
+              "line": "(DiffusionWorker_SP5 pid=3326923) INFO 11-28 12:32:45 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.380970s"
+            },
+            "4": {
+              "seconds": 7.417232,
+              "line_number": 881,
+              "line": "(DiffusionWorker_SP4 pid=3326922) INFO 11-28 12:32:45 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.417232s"
+            }
+          },
+          "vae_decode_s": 7.417232,
+          "header_vae_decode_s": 7.39823605120182
+        },
+        {
+          "index": 2,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.641407,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-pr-off/request-02.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-ab3455771a727cd1",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 7.185434,
+              "line_number": 943,
+              "line": "(DiffusionWorker_SP0 pid=3326918) INFO 11-28 12:33:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.185434s"
+            },
+            "5": {
+              "seconds": 7.195682,
+              "line_number": 944,
+              "line": "(DiffusionWorker_SP5 pid=3326923) INFO 11-28 12:33:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.195682s"
+            },
+            "7": {
+              "seconds": 7.197771,
+              "line_number": 945,
+              "line": "(DiffusionWorker_SP7 pid=3326925) INFO 11-28 12:33:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.197771s"
+            },
+            "1": {
+              "seconds": 7.202217,
+              "line_number": 946,
+              "line": "(DiffusionWorker_SP1 pid=3326919) INFO 11-28 12:33:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.202217s"
+            },
+            "6": {
+              "seconds": 7.20756,
+              "line_number": 947,
+              "line": "(DiffusionWorker_SP6 pid=3326924) INFO 11-28 12:33:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.207560s"
+            },
+            "4": {
+              "seconds": 7.206795,
+              "line_number": 948,
+              "line": "(DiffusionWorker_SP4 pid=3326922) INFO 11-28 12:33:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.206795s"
+            },
+            "2": {
+              "seconds": 7.207529,
+              "line_number": 949,
+              "line": "(DiffusionWorker_SP2 pid=3326920) INFO 11-28 12:33:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.207529s"
+            },
+            "3": {
+              "seconds": 7.19877,
+              "line_number": 950,
+              "line": "(DiffusionWorker_SP3 pid=3326921) INFO 11-28 12:33:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.198770s"
+            }
+          },
+          "vae_decode_s": 7.20756,
+          "header_vae_decode_s": 7.1854342594742775
+        },
+        {
+          "index": 3,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.90293,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-pr-off/request-03.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-a86c91be99beaf48",
+          "per_rank_vae": {
+            "6": {
+              "seconds": 7.215286,
+              "line_number": 1012,
+              "line": "(DiffusionWorker_SP6 pid=3326924) INFO 11-28 12:34:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.215286s"
+            },
+            "5": {
+              "seconds": 7.207301,
+              "line_number": 1013,
+              "line": "(DiffusionWorker_SP5 pid=3326923) INFO 11-28 12:34:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.207301s"
+            },
+            "7": {
+              "seconds": 7.219106,
+              "line_number": 1014,
+              "line": "(DiffusionWorker_SP7 pid=3326925) INFO 11-28 12:34:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.219106s"
+            },
+            "0": {
+              "seconds": 7.204389,
+              "line_number": 1015,
+              "line": "(DiffusionWorker_SP0 pid=3326918) INFO 11-28 12:34:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.204389s"
+            },
+            "4": {
+              "seconds": 7.202917,
+              "line_number": 1016,
+              "line": "(DiffusionWorker_SP4 pid=3326922) INFO 11-28 12:34:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.202917s"
+            },
+            "1": {
+              "seconds": 7.215396,
+              "line_number": 1017,
+              "line": "(DiffusionWorker_SP1 pid=3326919) INFO 11-28 12:34:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.215396s"
+            },
+            "2": {
+              "seconds": 7.24135,
+              "line_number": 1018,
+              "line": "(DiffusionWorker_SP2 pid=3326920) INFO 11-28 12:34:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.241350s"
+            },
+            "3": {
+              "seconds": 7.234556,
+              "line_number": 1019,
+              "line": "(DiffusionWorker_SP3 pid=3326921) INFO 11-28 12:34:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.234556s"
+            }
+          },
+          "vae_decode_s": 7.24135,
+          "header_vae_decode_s": 7.204389365389943
+        },
+        {
+          "index": 4,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.712668,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-pr-off/request-04.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-83f251970c49dd53",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 7.181893,
+              "line_number": 1081,
+              "line": "(DiffusionWorker_SP0 pid=3326918) INFO 11-28 12:34:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.181893s"
+            },
+            "5": {
+              "seconds": 7.189785,
+              "line_number": 1082,
+              "line": "(DiffusionWorker_SP5 pid=3326923) INFO 11-28 12:34:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.189785s"
+            },
+            "2": {
+              "seconds": 7.191161,
+              "line_number": 1083,
+              "line": "(DiffusionWorker_SP2 pid=3326920) INFO 11-28 12:34:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.191161s"
+            },
+            "7": {
+              "seconds": 7.181371,
+              "line_number": 1084,
+              "line": "(DiffusionWorker_SP7 pid=3326925) INFO 11-28 12:34:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.181371s"
+            },
+            "4": {
+              "seconds": 7.191058,
+              "line_number": 1085,
+              "line": "(DiffusionWorker_SP4 pid=3326922) INFO 11-28 12:34:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.191058s"
+            },
+            "1": {
+              "seconds": 7.179699,
+              "line_number": 1086,
+              "line": "(DiffusionWorker_SP1 pid=3326919) INFO 11-28 12:34:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.179699s"
+            },
+            "6": {
+              "seconds": 7.190044,
+              "line_number": 1087,
+              "line": "(DiffusionWorker_SP6 pid=3326924) INFO 11-28 12:34:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.190044s"
+            },
+            "3": {
+              "seconds": 7.192412,
+              "line_number": 1088,
+              "line": "(DiffusionWorker_SP3 pid=3326921) INFO 11-28 12:34:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.192412s"
+            }
+          },
+          "vae_decode_s": 7.192412,
+          "header_vae_decode_s": 7.1818927228450775
+        },
+        {
+          "index": 5,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.989924,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-pr-off/request-05.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-a82846e6d9c95a54",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 7.198614,
+              "line_number": 1150,
+              "line": "(DiffusionWorker_SP0 pid=3326918) INFO 11-28 12:35:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.198614s"
+            },
+            "5": {
+              "seconds": 7.203983,
+              "line_number": 1151,
+              "line": "(DiffusionWorker_SP5 pid=3326923) INFO 11-28 12:35:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.203983s"
+            },
+            "3": {
+              "seconds": 7.198421,
+              "line_number": 1152,
+              "line": "(DiffusionWorker_SP3 pid=3326921) INFO 11-28 12:35:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.198421s"
+            },
+            "4": {
+              "seconds": 7.208773,
+              "line_number": 1153,
+              "line": "(DiffusionWorker_SP4 pid=3326922) INFO 11-28 12:35:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.208773s"
+            },
+            "1": {
+              "seconds": 7.202637,
+              "line_number": 1154,
+              "line": "(DiffusionWorker_SP1 pid=3326919) INFO 11-28 12:35:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.202637s"
+            },
+            "2": {
+              "seconds": 7.225894,
+              "line_number": 1155,
+              "line": "(DiffusionWorker_SP2 pid=3326920) INFO 11-28 12:35:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.225894s"
+            },
+            "6": {
+              "seconds": 7.206671,
+              "line_number": 1156,
+              "line": "(DiffusionWorker_SP6 pid=3326924) INFO 11-28 12:35:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.206671s"
+            },
+            "7": {
+              "seconds": 7.22077,
+              "line_number": 1157,
+              "line": "(DiffusionWorker_SP7 pid=3326925) INFO 11-28 12:35:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.220770s"
+            }
+          },
+          "vae_decode_s": 7.225894,
+          "header_vae_decode_s": 7.198613505810499
+        },
+        {
+          "index": 6,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 42.045141,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-pr-off/request-06.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-baeffa6064600c9f",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 7.250063,
+              "line_number": 1219,
+              "line": "(DiffusionWorker_SP2 pid=3326920) INFO 11-28 12:36:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.250063s"
+            },
+            "5": {
+              "seconds": 7.24772,
+              "line_number": 1220,
+              "line": "(DiffusionWorker_SP5 pid=3326923) INFO 11-28 12:36:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.247720s"
+            },
+            "1": {
+              "seconds": 7.249065,
+              "line_number": 1221,
+              "line": "(DiffusionWorker_SP1 pid=3326919) INFO 11-28 12:36:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.249065s"
+            },
+            "6": {
+              "seconds": 7.240913,
+              "line_number": 1222,
+              "line": "(DiffusionWorker_SP6 pid=3326924) INFO 11-28 12:36:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.240913s"
+            },
+            "0": {
+              "seconds": 7.199938,
+              "line_number": 1223,
+              "line": "(DiffusionWorker_SP0 pid=3326918) INFO 11-28 12:36:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.199938s"
+            },
+            "7": {
+              "seconds": 7.233279,
+              "line_number": 1224,
+              "line": "(DiffusionWorker_SP7 pid=3326925) INFO 11-28 12:36:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.233279s"
+            },
+            "4": {
+              "seconds": 7.254424,
+              "line_number": 1225,
+              "line": "(DiffusionWorker_SP4 pid=3326922) INFO 11-28 12:36:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.254424s"
+            },
+            "3": {
+              "seconds": 7.253104,
+              "line_number": 1226,
+              "line": "(DiffusionWorker_SP3 pid=3326921) INFO 11-28 12:36:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.253104s"
+            }
+          },
+          "vae_decode_s": 7.254424,
+          "header_vae_decode_s": 7.199937727302313
+        }
+      ],
+      "int8_installed_ranks": [],
+      "vae_decode": {
+        "mean_s": 7.224328,
+        "sd_s": 0.024988832185598445,
+        "p50_s": 7.225894,
+        "min_s": 7.192412,
+        "max_s": 7.254424,
+        "samples_s": [
+          7.20756,
+          7.24135,
+          7.192412,
+          7.225894,
+          7.254424
+        ]
+      }
+    },
+    "w1-pr-on": {
+      "requests": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 96.023629,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w1-pr-on/request-00.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-abe909437bb692cd",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 7.395252,
+              "line_number": 715,
+              "line": "(DiffusionWorker_SP7 pid=3462097) INFO 11-28 12:40:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.395252s"
+            },
+            "5": {
+              "seconds": 7.404797,
+              "line_number": 716,
+              "line": "(DiffusionWorker_SP5 pid=3462095) INFO 11-28 12:40:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.404797s"
+            },
+            "3": {
+              "seconds": 7.393288,
+              "line_number": 717,
+              "line": "(DiffusionWorker_SP3 pid=3462093) INFO 11-28 12:40:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.393288s"
+            },
+            "0": {
+              "seconds": 7.35885,
+              "line_number": 718,
+              "line": "(DiffusionWorker_SP0 pid=3462090) INFO 11-28 12:40:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.358850s"
+            },
+            "1": {
+              "seconds": 7.402138,
+              "line_number": 719,
+              "line": "(DiffusionWorker_SP1 pid=3462091) INFO 11-28 12:40:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.402138s"
+            },
+            "4": {
+              "seconds": 7.402271,
+              "line_number": 720,
+              "line": "(DiffusionWorker_SP4 pid=3462094) INFO 11-28 12:40:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.402271s"
+            },
+            "6": {
+              "seconds": 7.405578,
+              "line_number": 721,
+              "line": "(DiffusionWorker_SP6 pid=3462096) INFO 11-28 12:40:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.405578s"
+            },
+            "2": {
+              "seconds": 7.400746,
+              "line_number": 722,
+              "line": "(DiffusionWorker_SP2 pid=3462092) INFO 11-28 12:40:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.400746s"
+            }
+          },
+          "vae_decode_s": 7.405578,
+          "header_vae_decode_s": 7.358850447461009
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 39.860337,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w1-pr-on/request-01.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-aa45e03166a35c18",
+          "per_rank_vae": {
+            "4": {
+              "seconds": 6.999117,
+              "line_number": 882,
+              "line": "(DiffusionWorker_SP4 pid=3462094) INFO 11-28 12:41:50 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.999117s"
+            },
+            "1": {
+              "seconds": 7.028053,
+              "line_number": 883,
+              "line": "(DiffusionWorker_SP1 pid=3462091) INFO 11-28 12:41:50 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.028053s"
+            },
+            "0": {
+              "seconds": 7.019788,
+              "line_number": 884,
+              "line": "(DiffusionWorker_SP0 pid=3462090) INFO 11-28 12:41:50 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.019788s"
+            },
+            "5": {
+              "seconds": 7.029224,
+              "line_number": 885,
+              "line": "(DiffusionWorker_SP5 pid=3462095) INFO 11-28 12:41:50 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.029224s"
+            },
+            "3": {
+              "seconds": 7.008903,
+              "line_number": 886,
+              "line": "(DiffusionWorker_SP3 pid=3462093) INFO 11-28 12:41:50 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.008903s"
+            },
+            "7": {
+              "seconds": 7.020872,
+              "line_number": 887,
+              "line": "(DiffusionWorker_SP7 pid=3462097) INFO 11-28 12:41:50 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.020872s"
+            },
+            "2": {
+              "seconds": 7.030107,
+              "line_number": 888,
+              "line": "(DiffusionWorker_SP2 pid=3462092) INFO 11-28 12:41:50 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.030107s"
+            },
+            "6": {
+              "seconds": 7.029281,
+              "line_number": 889,
+              "line": "(DiffusionWorker_SP6 pid=3462096) INFO 11-28 12:41:50 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.029281s"
+            }
+          },
+          "vae_decode_s": 7.030107,
+          "header_vae_decode_s": 7.019787533208728
+        },
+        {
+          "index": 2,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 40.124222,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w1-pr-on/request-02.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-be1e7830ab2c4a04",
+          "per_rank_vae": {
+            "5": {
+              "seconds": 6.933974,
+              "line_number": 951,
+              "line": "(DiffusionWorker_SP5 pid=3462095) INFO 11-28 12:42:30 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.933974s"
+            },
+            "4": {
+              "seconds": 6.934815,
+              "line_number": 952,
+              "line": "(DiffusionWorker_SP4 pid=3462094) INFO 11-28 12:42:30 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.934815s"
+            },
+            "7": {
+              "seconds": 6.924987,
+              "line_number": 953,
+              "line": "(DiffusionWorker_SP7 pid=3462097) INFO 11-28 12:42:30 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.924987s"
+            },
+            "3": {
+              "seconds": 6.934314,
+              "line_number": 954,
+              "line": "(DiffusionWorker_SP3 pid=3462093) INFO 11-28 12:42:30 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.934314s"
+            },
+            "1": {
+              "seconds": 6.933281,
+              "line_number": 955,
+              "line": "(DiffusionWorker_SP1 pid=3462091) INFO 11-28 12:42:30 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.933281s"
+            },
+            "0": {
+              "seconds": 6.925602,
+              "line_number": 956,
+              "line": "(DiffusionWorker_SP0 pid=3462090) INFO 11-28 12:42:30 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.925602s"
+            },
+            "6": {
+              "seconds": 6.929514,
+              "line_number": 957,
+              "line": "(DiffusionWorker_SP6 pid=3462096) INFO 11-28 12:42:30 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.929514s"
+            },
+            "2": {
+              "seconds": 6.930747,
+              "line_number": 958,
+              "line": "(DiffusionWorker_SP2 pid=3462092) INFO 11-28 12:42:30 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.930747s"
+            }
+          },
+          "vae_decode_s": 6.934815,
+          "header_vae_decode_s": 6.925601698458195
+        },
+        {
+          "index": 3,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 40.192387,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w1-pr-on/request-03.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-9a21434dda2e54ee",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 6.924061,
+              "line_number": 1020,
+              "line": "(DiffusionWorker_SP2 pid=3462092) INFO 11-28 12:43:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.924061s"
+            },
+            "7": {
+              "seconds": 6.917171,
+              "line_number": 1021,
+              "line": "(DiffusionWorker_SP7 pid=3462097) INFO 11-28 12:43:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.917171s"
+            },
+            "6": {
+              "seconds": 6.923921,
+              "line_number": 1022,
+              "line": "(DiffusionWorker_SP6 pid=3462096) INFO 11-28 12:43:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.923921s"
+            },
+            "0": {
+              "seconds": 6.918257,
+              "line_number": 1023,
+              "line": "(DiffusionWorker_SP0 pid=3462090) INFO 11-28 12:43:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.918257s"
+            },
+            "1": {
+              "seconds": 6.925389,
+              "line_number": 1024,
+              "line": "(DiffusionWorker_SP1 pid=3462091) INFO 11-28 12:43:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.925389s"
+            },
+            "5": {
+              "seconds": 6.924347,
+              "line_number": 1025,
+              "line": "(DiffusionWorker_SP5 pid=3462095) INFO 11-28 12:43:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.924347s"
+            },
+            "3": {
+              "seconds": 6.925295,
+              "line_number": 1026,
+              "line": "(DiffusionWorker_SP3 pid=3462093) INFO 11-28 12:43:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.925295s"
+            },
+            "4": {
+              "seconds": 6.924469,
+              "line_number": 1027,
+              "line": "(DiffusionWorker_SP4 pid=3462094) INFO 11-28 12:43:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.924469s"
+            }
+          },
+          "vae_decode_s": 6.925389,
+          "header_vae_decode_s": 6.918257191777229
+        },
+        {
+          "index": 4,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 40.823576,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w1-pr-on/request-04.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-be445f2c1527a103",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 6.921268,
+              "line_number": 1089,
+              "line": "(DiffusionWorker_SP7 pid=3462097) INFO 11-28 12:43:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.921268s"
+            },
+            "5": {
+              "seconds": 6.930674,
+              "line_number": 1090,
+              "line": "(DiffusionWorker_SP5 pid=3462095) INFO 11-28 12:43:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.930674s"
+            },
+            "6": {
+              "seconds": 6.931441,
+              "line_number": 1091,
+              "line": "(DiffusionWorker_SP6 pid=3462096) INFO 11-28 12:43:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.931441s"
+            },
+            "0": {
+              "seconds": 6.91987,
+              "line_number": 1092,
+              "line": "(DiffusionWorker_SP0 pid=3462090) INFO 11-28 12:43:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.919870s"
+            },
+            "3": {
+              "seconds": 6.931067,
+              "line_number": 1093,
+              "line": "(DiffusionWorker_SP3 pid=3462093) INFO 11-28 12:43:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.931067s"
+            },
+            "4": {
+              "seconds": 6.931023,
+              "line_number": 1094,
+              "line": "(DiffusionWorker_SP4 pid=3462094) INFO 11-28 12:43:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.931023s"
+            },
+            "1": {
+              "seconds": 6.928955,
+              "line_number": 1095,
+              "line": "(DiffusionWorker_SP1 pid=3462091) INFO 11-28 12:43:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.928955s"
+            },
+            "2": {
+              "seconds": 6.932325,
+              "line_number": 1096,
+              "line": "(DiffusionWorker_SP2 pid=3462092) INFO 11-28 12:43:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.932325s"
+            }
+          },
+          "vae_decode_s": 6.932325,
+          "header_vae_decode_s": 6.919870100915432
+        },
+        {
+          "index": 5,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 40.380544,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w1-pr-on/request-05.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-a4521ebf0a7e75e9",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 6.909609,
+              "line_number": 1158,
+              "line": "(DiffusionWorker_SP7 pid=3462097) INFO 11-28 12:44:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.909609s"
+            },
+            "5": {
+              "seconds": 6.876061,
+              "line_number": 1159,
+              "line": "(DiffusionWorker_SP5 pid=3462095) INFO 11-28 12:44:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.876061s"
+            },
+            "3": {
+              "seconds": 6.918739,
+              "line_number": 1160,
+              "line": "(DiffusionWorker_SP3 pid=3462093) INFO 11-28 12:44:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.918739s"
+            },
+            "6": {
+              "seconds": 6.910877,
+              "line_number": 1161,
+              "line": "(DiffusionWorker_SP6 pid=3462096) INFO 11-28 12:44:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.910877s"
+            },
+            "4": {
+              "seconds": 6.917412,
+              "line_number": 1162,
+              "line": "(DiffusionWorker_SP4 pid=3462094) INFO 11-28 12:44:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.917412s"
+            },
+            "2": {
+              "seconds": 6.907146,
+              "line_number": 1163,
+              "line": "(DiffusionWorker_SP2 pid=3462092) INFO 11-28 12:44:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.907146s"
+            },
+            "1": {
+              "seconds": 6.904477,
+              "line_number": 1164,
+              "line": "(DiffusionWorker_SP1 pid=3462091) INFO 11-28 12:44:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.904477s"
+            },
+            "0": {
+              "seconds": 6.908496,
+              "line_number": 1165,
+              "line": "(DiffusionWorker_SP0 pid=3462090) INFO 11-28 12:44:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.908496s"
+            }
+          },
+          "vae_decode_s": 6.918739,
+          "header_vae_decode_s": 6.908496398478746
+        },
+        {
+          "index": 6,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 40.578206,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w1-pr-on/request-06.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-b51515510db2895f",
+          "per_rank_vae": {
+            "5": {
+              "seconds": 6.925921,
+              "line_number": 1227,
+              "line": "(DiffusionWorker_SP5 pid=3462095) INFO 11-28 12:45:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.925921s"
+            },
+            "3": {
+              "seconds": 6.919902,
+              "line_number": 1228,
+              "line": "(DiffusionWorker_SP3 pid=3462093) INFO 11-28 12:45:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.919902s"
+            },
+            "7": {
+              "seconds": 6.919126,
+              "line_number": 1229,
+              "line": "(DiffusionWorker_SP7 pid=3462097) INFO 11-28 12:45:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.919126s"
+            },
+            "1": {
+              "seconds": 6.926558,
+              "line_number": 1230,
+              "line": "(DiffusionWorker_SP1 pid=3462091) INFO 11-28 12:45:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.926558s"
+            },
+            "6": {
+              "seconds": 6.92868,
+              "line_number": 1231,
+              "line": "(DiffusionWorker_SP6 pid=3462096) INFO 11-28 12:45:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.928680s"
+            },
+            "2": {
+              "seconds": 6.907139,
+              "line_number": 1232,
+              "line": "(DiffusionWorker_SP2 pid=3462092) INFO 11-28 12:45:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.907139s"
+            },
+            "0": {
+              "seconds": 6.919278,
+              "line_number": 1233,
+              "line": "(DiffusionWorker_SP0 pid=3462090) INFO 11-28 12:45:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.919278s"
+            },
+            "4": {
+              "seconds": 6.928489,
+              "line_number": 1234,
+              "line": "(DiffusionWorker_SP4 pid=3462094) INFO 11-28 12:45:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.928489s"
+            }
+          },
+          "vae_decode_s": 6.92868,
+          "header_vae_decode_s": 6.919277535751462
+        }
+      ],
+      "int8_installed_ranks": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "vae_decode": {
+        "mean_s": 6.9279896,
+        "sd_s": 0.006288782696197936,
+        "p50_s": 6.92868,
+        "min_s": 6.918739,
+        "max_s": 6.934815,
+        "samples_s": [
+          6.934815,
+          6.925389,
+          6.932325,
+          6.918739,
+          6.92868
+        ]
+      }
+    },
+    "w1-main-a2": {
+      "requests": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 98.313038,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a2/request-00.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-8a22ec4240b70bb6",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 7.774417,
+              "line_number": 707,
+              "line": "(DiffusionWorker_SP2 pid=3530578) INFO 11-28 12:49:03 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.774417s"
+            },
+            "7": {
+              "seconds": 7.688486,
+              "line_number": 708,
+              "line": "(DiffusionWorker_SP7 pid=3530583) INFO 11-28 12:49:03 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.688486s"
+            },
+            "6": {
+              "seconds": 7.69943,
+              "line_number": 709,
+              "line": "(DiffusionWorker_SP6 pid=3530582) INFO 11-28 12:49:03 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.699430s"
+            },
+            "5": {
+              "seconds": 7.69742,
+              "line_number": 710,
+              "line": "(DiffusionWorker_SP5 pid=3530581) INFO 11-28 12:49:03 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.697420s"
+            },
+            "0": {
+              "seconds": 7.744065,
+              "line_number": 711,
+              "line": "(DiffusionWorker_SP0 pid=3530576) INFO 11-28 12:49:03 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.744065s"
+            },
+            "4": {
+              "seconds": 7.688163,
+              "line_number": 712,
+              "line": "(DiffusionWorker_SP4 pid=3530580) INFO 11-28 12:49:03 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.688163s"
+            },
+            "1": {
+              "seconds": 7.7752,
+              "line_number": 713,
+              "line": "(DiffusionWorker_SP1 pid=3530577) INFO 11-28 12:49:03 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.775200s"
+            },
+            "3": {
+              "seconds": 7.779641,
+              "line_number": 714,
+              "line": "(DiffusionWorker_SP3 pid=3530579) INFO 11-28 12:49:03 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.779641s"
+            }
+          },
+          "vae_decode_s": 7.779641,
+          "header_vae_decode_s": 7.744065035134554
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 41.25146,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a2/request-01.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-b2562380f931f0ff",
+          "per_rank_vae": {
+            "1": {
+              "seconds": 7.413684,
+              "line_number": 874,
+              "line": "(DiffusionWorker_SP1 pid=3530577) INFO 11-28 12:50:37 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.413684s"
+            },
+            "5": {
+              "seconds": 7.334057,
+              "line_number": 875,
+              "line": "(DiffusionWorker_SP5 pid=3530581) INFO 11-28 12:50:37 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.334057s"
+            },
+            "4": {
+              "seconds": 7.321944,
+              "line_number": 876,
+              "line": "(DiffusionWorker_SP4 pid=3530580) INFO 11-28 12:50:37 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.321944s"
+            },
+            "2": {
+              "seconds": 7.413666,
+              "line_number": 877,
+              "line": "(DiffusionWorker_SP2 pid=3530578) INFO 11-28 12:50:37 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.413666s"
+            },
+            "3": {
+              "seconds": 7.418934,
+              "line_number": 878,
+              "line": "(DiffusionWorker_SP3 pid=3530579) INFO 11-28 12:50:37 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.418934s"
+            },
+            "6": {
+              "seconds": 7.332461,
+              "line_number": 879,
+              "line": "(DiffusionWorker_SP6 pid=3530582) INFO 11-28 12:50:37 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.332461s"
+            },
+            "0": {
+              "seconds": 7.404246,
+              "line_number": 880,
+              "line": "(DiffusionWorker_SP0 pid=3530576) INFO 11-28 12:50:37 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.404246s"
+            },
+            "7": {
+              "seconds": 7.325199,
+              "line_number": 881,
+              "line": "(DiffusionWorker_SP7 pid=3530583) INFO 11-28 12:50:37 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.325199s"
+            }
+          },
+          "vae_decode_s": 7.418934,
+          "header_vae_decode_s": 7.40424632653594
+        },
+        {
+          "index": 2,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.092913,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a2/request-02.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-9a3369cbaeceedc4",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 7.163915,
+              "line_number": 943,
+              "line": "(DiffusionWorker_SP7 pid=3530583) INFO 11-28 12:51:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.163915s"
+            },
+            "6": {
+              "seconds": 7.152218,
+              "line_number": 944,
+              "line": "(DiffusionWorker_SP6 pid=3530582) INFO 11-28 12:51:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.152218s"
+            },
+            "0": {
+              "seconds": 7.201876,
+              "line_number": 945,
+              "line": "(DiffusionWorker_SP0 pid=3530576) INFO 11-28 12:51:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.201876s"
+            },
+            "5": {
+              "seconds": 7.201819,
+              "line_number": 946,
+              "line": "(DiffusionWorker_SP5 pid=3530581) INFO 11-28 12:51:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.201819s"
+            },
+            "2": {
+              "seconds": 7.265013,
+              "line_number": 947,
+              "line": "(DiffusionWorker_SP2 pid=3530578) INFO 11-28 12:51:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.265013s"
+            },
+            "4": {
+              "seconds": 7.181437,
+              "line_number": 948,
+              "line": "(DiffusionWorker_SP4 pid=3530580) INFO 11-28 12:51:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.181437s"
+            },
+            "1": {
+              "seconds": 7.258551,
+              "line_number": 949,
+              "line": "(DiffusionWorker_SP1 pid=3530577) INFO 11-28 12:51:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.258551s"
+            },
+            "3": {
+              "seconds": 7.264541,
+              "line_number": 950,
+              "line": "(DiffusionWorker_SP3 pid=3530579) INFO 11-28 12:51:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.264541s"
+            }
+          },
+          "vae_decode_s": 7.265013,
+          "header_vae_decode_s": 7.20187628082931
+        },
+        {
+          "index": 3,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.544307,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a2/request-03.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-a115e3167547717c",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 7.252321,
+              "line_number": 1012,
+              "line": "(DiffusionWorker_SP2 pid=3530578) INFO 11-28 12:51:59 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.252321s"
+            },
+            "6": {
+              "seconds": 7.187613,
+              "line_number": 1013,
+              "line": "(DiffusionWorker_SP6 pid=3530582) INFO 11-28 12:51:59 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.187613s"
+            },
+            "4": {
+              "seconds": 7.189314,
+              "line_number": 1014,
+              "line": "(DiffusionWorker_SP4 pid=3530580) INFO 11-28 12:51:59 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.189314s"
+            },
+            "3": {
+              "seconds": 7.233052,
+              "line_number": 1015,
+              "line": "(DiffusionWorker_SP3 pid=3530579) INFO 11-28 12:51:59 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.233052s"
+            },
+            "7": {
+              "seconds": 7.178193,
+              "line_number": 1016,
+              "line": "(DiffusionWorker_SP7 pid=3530583) INFO 11-28 12:51:59 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.178193s"
+            },
+            "5": {
+              "seconds": 7.188173,
+              "line_number": 1017,
+              "line": "(DiffusionWorker_SP5 pid=3530581) INFO 11-28 12:51:59 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.188173s"
+            },
+            "0": {
+              "seconds": 7.242879,
+              "line_number": 1018,
+              "line": "(DiffusionWorker_SP0 pid=3530576) INFO 11-28 12:51:59 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.242879s"
+            },
+            "1": {
+              "seconds": 7.241829,
+              "line_number": 1019,
+              "line": "(DiffusionWorker_SP1 pid=3530577) INFO 11-28 12:51:59 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.241829s"
+            }
+          },
+          "vae_decode_s": 7.252321,
+          "header_vae_decode_s": 7.24287947639823
+        },
+        {
+          "index": 4,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.877539,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a2/request-04.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-b7e86ad685515102",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 7.172112,
+              "line_number": 1081,
+              "line": "(DiffusionWorker_SP7 pid=3530583) INFO 11-28 12:52:41 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.172112s"
+            },
+            "5": {
+              "seconds": 7.174244,
+              "line_number": 1082,
+              "line": "(DiffusionWorker_SP5 pid=3530581) INFO 11-28 12:52:41 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.174244s"
+            },
+            "6": {
+              "seconds": 7.175524,
+              "line_number": 1083,
+              "line": "(DiffusionWorker_SP6 pid=3530582) INFO 11-28 12:52:41 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.175524s"
+            },
+            "4": {
+              "seconds": 7.183562,
+              "line_number": 1084,
+              "line": "(DiffusionWorker_SP4 pid=3530580) INFO 11-28 12:52:41 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.183562s"
+            },
+            "3": {
+              "seconds": 7.251526,
+              "line_number": 1085,
+              "line": "(DiffusionWorker_SP3 pid=3530579) INFO 11-28 12:52:41 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.251526s"
+            },
+            "0": {
+              "seconds": 7.22594,
+              "line_number": 1086,
+              "line": "(DiffusionWorker_SP0 pid=3530576) INFO 11-28 12:52:41 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.225940s"
+            },
+            "1": {
+              "seconds": 7.310271,
+              "line_number": 1087,
+              "line": "(DiffusionWorker_SP1 pid=3530577) INFO 11-28 12:52:41 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.310271s"
+            },
+            "2": {
+              "seconds": 7.258222,
+              "line_number": 1088,
+              "line": "(DiffusionWorker_SP2 pid=3530578) INFO 11-28 12:52:41 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.258222s"
+            }
+          },
+          "vae_decode_s": 7.310271,
+          "header_vae_decode_s": 7.2259398102760315
+        },
+        {
+          "index": 5,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.798164,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a2/request-05.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-a95e1340e50c252d",
+          "per_rank_vae": {
+            "4": {
+              "seconds": 7.153109,
+              "line_number": 1150,
+              "line": "(DiffusionWorker_SP4 pid=3530580) INFO 11-28 12:53:23 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.153109s"
+            },
+            "7": {
+              "seconds": 7.098423,
+              "line_number": 1151,
+              "line": "(DiffusionWorker_SP7 pid=3530583) INFO 11-28 12:53:23 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.098423s"
+            },
+            "2": {
+              "seconds": 7.220512,
+              "line_number": 1152,
+              "line": "(DiffusionWorker_SP2 pid=3530578) INFO 11-28 12:53:23 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.220512s"
+            },
+            "6": {
+              "seconds": 7.149968,
+              "line_number": 1153,
+              "line": "(DiffusionWorker_SP6 pid=3530582) INFO 11-28 12:53:23 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.149968s"
+            },
+            "1": {
+              "seconds": 7.207724,
+              "line_number": 1154,
+              "line": "(DiffusionWorker_SP1 pid=3530577) INFO 11-28 12:53:23 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.207724s"
+            },
+            "5": {
+              "seconds": 7.152057,
+              "line_number": 1155,
+              "line": "(DiffusionWorker_SP5 pid=3530581) INFO 11-28 12:53:23 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.152057s"
+            },
+            "0": {
+              "seconds": 7.205366,
+              "line_number": 1156,
+              "line": "(DiffusionWorker_SP0 pid=3530576) INFO 11-28 12:53:23 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.205366s"
+            },
+            "3": {
+              "seconds": 7.198749,
+              "line_number": 1157,
+              "line": "(DiffusionWorker_SP3 pid=3530579) INFO 11-28 12:53:23 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.198749s"
+            }
+          },
+          "vae_decode_s": 7.220512,
+          "header_vae_decode_s": 7.205366067588329
+        },
+        {
+          "index": 6,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.789879,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w1-main-a2/request-06.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-85546f982e0d1752",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 7.157532,
+              "line_number": 1219,
+              "line": "(DiffusionWorker_SP7 pid=3530583) INFO 11-28 12:54:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.157532s"
+            },
+            "6": {
+              "seconds": 7.165992,
+              "line_number": 1220,
+              "line": "(DiffusionWorker_SP6 pid=3530582) INFO 11-28 12:54:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.165992s"
+            },
+            "2": {
+              "seconds": 7.192039,
+              "line_number": 1221,
+              "line": "(DiffusionWorker_SP2 pid=3530578) INFO 11-28 12:54:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.192039s"
+            },
+            "0": {
+              "seconds": 7.215666,
+              "line_number": 1222,
+              "line": "(DiffusionWorker_SP0 pid=3530576) INFO 11-28 12:54:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.215666s"
+            },
+            "4": {
+              "seconds": 7.168938,
+              "line_number": 1223,
+              "line": "(DiffusionWorker_SP4 pid=3530580) INFO 11-28 12:54:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.168938s"
+            },
+            "1": {
+              "seconds": 7.210996,
+              "line_number": 1224,
+              "line": "(DiffusionWorker_SP1 pid=3530577) INFO 11-28 12:54:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.210996s"
+            },
+            "3": {
+              "seconds": 7.221726,
+              "line_number": 1225,
+              "line": "(DiffusionWorker_SP3 pid=3530579) INFO 11-28 12:54:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.221726s"
+            },
+            "5": {
+              "seconds": 7.167559,
+              "line_number": 1226,
+              "line": "(DiffusionWorker_SP5 pid=3530581) INFO 11-28 12:54:05 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.167559s"
+            }
+          },
+          "vae_decode_s": 7.221726,
+          "header_vae_decode_s": 7.2156662940979
+        }
+      ],
+      "int8_installed_ranks": [],
+      "vae_decode": {
+        "mean_s": 7.2539686,
+        "sd_s": 0.03692418902697789,
+        "p50_s": 7.252321,
+        "min_s": 7.220512,
+        "max_s": 7.310271,
+        "samples_s": [
+          7.265013,
+          7.252321,
+          7.310271,
+          7.220512,
+          7.221726
+        ]
+      }
+    },
+    "w2-main-a1": {
+      "requests": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 98.289499,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a1/request-00.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-b434dfeee3889803",
+          "per_rank_vae": {
+            "6": {
+              "seconds": 7.75496,
+              "line_number": 705,
+              "line": "(DiffusionWorker_SP6 pid=3665789) INFO 11-28 12:57:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.754960s"
+            },
+            "0": {
+              "seconds": 7.739003,
+              "line_number": 706,
+              "line": "(DiffusionWorker_SP0 pid=3665783) INFO 11-28 12:57:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.739003s"
+            },
+            "5": {
+              "seconds": 7.768473,
+              "line_number": 707,
+              "line": "(DiffusionWorker_SP5 pid=3665788) INFO 11-28 12:57:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.768473s"
+            },
+            "3": {
+              "seconds": 7.770254,
+              "line_number": 708,
+              "line": "(DiffusionWorker_SP3 pid=3665786) INFO 11-28 12:57:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.770254s"
+            },
+            "7": {
+              "seconds": 7.743207,
+              "line_number": 709,
+              "line": "(DiffusionWorker_SP7 pid=3665790) INFO 11-28 12:57:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.743207s"
+            },
+            "1": {
+              "seconds": 7.761338,
+              "line_number": 710,
+              "line": "(DiffusionWorker_SP1 pid=3665784) INFO 11-28 12:57:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.761338s"
+            },
+            "2": {
+              "seconds": 7.772797,
+              "line_number": 711,
+              "line": "(DiffusionWorker_SP2 pid=3665785) INFO 11-28 12:57:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.772797s"
+            },
+            "4": {
+              "seconds": 7.736359,
+              "line_number": 712,
+              "line": "(DiffusionWorker_SP4 pid=3665787) INFO 11-28 12:57:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.736359s"
+            }
+          },
+          "vae_decode_s": 7.772797,
+          "header_vae_decode_s": 7.739003008231521
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 41.524566,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a1/request-01.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-9394c136179b490c",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 7.40802,
+              "line_number": 872,
+              "line": "(DiffusionWorker_SP0 pid=3665783) INFO 11-28 12:59:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.408020s"
+            },
+            "5": {
+              "seconds": 7.43392,
+              "line_number": 873,
+              "line": "(DiffusionWorker_SP5 pid=3665788) INFO 11-28 12:59:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.433920s"
+            },
+            "3": {
+              "seconds": 7.43496,
+              "line_number": 874,
+              "line": "(DiffusionWorker_SP3 pid=3665786) INFO 11-28 12:59:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.434960s"
+            },
+            "4": {
+              "seconds": 7.388636,
+              "line_number": 875,
+              "line": "(DiffusionWorker_SP4 pid=3665787) INFO 11-28 12:59:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.388636s"
+            },
+            "7": {
+              "seconds": 7.371657,
+              "line_number": 876,
+              "line": "(DiffusionWorker_SP7 pid=3665790) INFO 11-28 12:59:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.371657s"
+            },
+            "6": {
+              "seconds": 7.403003,
+              "line_number": 877,
+              "line": "(DiffusionWorker_SP6 pid=3665789) INFO 11-28 12:59:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.403003s"
+            },
+            "1": {
+              "seconds": 7.430533,
+              "line_number": 878,
+              "line": "(DiffusionWorker_SP1 pid=3665784) INFO 11-28 12:59:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.430533s"
+            },
+            "2": {
+              "seconds": 7.429674,
+              "line_number": 879,
+              "line": "(DiffusionWorker_SP2 pid=3665785) INFO 11-28 12:59:32 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.429674s"
+            }
+          },
+          "vae_decode_s": 7.43496,
+          "header_vae_decode_s": 7.408019803464413
+        },
+        {
+          "index": 2,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 42.623655,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a1/request-02.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-b6d55bb9eaadd022",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 7.207324,
+              "line_number": 941,
+              "line": "(DiffusionWorker_SP0 pid=3665783) INFO 11-28 13:00:14 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.207324s"
+            },
+            "3": {
+              "seconds": 7.197014,
+              "line_number": 942,
+              "line": "(DiffusionWorker_SP3 pid=3665786) INFO 11-28 13:00:14 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.197014s"
+            },
+            "6": {
+              "seconds": 7.193706,
+              "line_number": 943,
+              "line": "(DiffusionWorker_SP6 pid=3665789) INFO 11-28 13:00:14 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.193706s"
+            },
+            "7": {
+              "seconds": 7.170898,
+              "line_number": 944,
+              "line": "(DiffusionWorker_SP7 pid=3665790) INFO 11-28 13:00:14 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.170898s"
+            },
+            "5": {
+              "seconds": 7.216725,
+              "line_number": 945,
+              "line": "(DiffusionWorker_SP5 pid=3665788) INFO 11-28 13:00:14 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.216725s"
+            },
+            "1": {
+              "seconds": 7.212826,
+              "line_number": 946,
+              "line": "(DiffusionWorker_SP1 pid=3665784) INFO 11-28 13:00:14 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.212826s"
+            },
+            "4": {
+              "seconds": 7.19009,
+              "line_number": 947,
+              "line": "(DiffusionWorker_SP4 pid=3665787) INFO 11-28 13:00:14 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.190090s"
+            },
+            "2": {
+              "seconds": 7.184062,
+              "line_number": 948,
+              "line": "(DiffusionWorker_SP2 pid=3665785) INFO 11-28 13:00:14 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.184062s"
+            }
+          },
+          "vae_decode_s": 7.216725,
+          "header_vae_decode_s": 7.207323571667075
+        },
+        {
+          "index": 3,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.983899,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a1/request-03.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-a0d5ee02ec23fe67",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 7.234937,
+              "line_number": 1010,
+              "line": "(DiffusionWorker_SP2 pid=3665785) INFO 11-28 13:00:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.234937s"
+            },
+            "0": {
+              "seconds": 7.204142,
+              "line_number": 1011,
+              "line": "(DiffusionWorker_SP0 pid=3665783) INFO 11-28 13:00:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.204142s"
+            },
+            "7": {
+              "seconds": 7.212255,
+              "line_number": 1012,
+              "line": "(DiffusionWorker_SP7 pid=3665790) INFO 11-28 13:00:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.212255s"
+            },
+            "6": {
+              "seconds": 7.224373,
+              "line_number": 1013,
+              "line": "(DiffusionWorker_SP6 pid=3665789) INFO 11-28 13:00:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.224373s"
+            },
+            "3": {
+              "seconds": 7.235441,
+              "line_number": 1014,
+              "line": "(DiffusionWorker_SP3 pid=3665786) INFO 11-28 13:00:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.235441s"
+            },
+            "1": {
+              "seconds": 7.233613,
+              "line_number": 1015,
+              "line": "(DiffusionWorker_SP1 pid=3665784) INFO 11-28 13:00:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.233613s"
+            },
+            "5": {
+              "seconds": 7.236994,
+              "line_number": 1016,
+              "line": "(DiffusionWorker_SP5 pid=3665788) INFO 11-28 13:00:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.236994s"
+            },
+            "4": {
+              "seconds": 7.222769,
+              "line_number": 1017,
+              "line": "(DiffusionWorker_SP4 pid=3665787) INFO 11-28 13:00:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.222769s"
+            }
+          },
+          "vae_decode_s": 7.236994,
+          "header_vae_decode_s": 7.2041420098394156
+        },
+        {
+          "index": 4,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.900331,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a1/request-04.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-887e59d5793d6486",
+          "per_rank_vae": {
+            "6": {
+              "seconds": 7.186436,
+              "line_number": 1079,
+              "line": "(DiffusionWorker_SP6 pid=3665789) INFO 11-28 13:01:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.186436s"
+            },
+            "1": {
+              "seconds": 7.209089,
+              "line_number": 1080,
+              "line": "(DiffusionWorker_SP1 pid=3665784) INFO 11-28 13:01:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.209089s"
+            },
+            "2": {
+              "seconds": 7.190912,
+              "line_number": 1081,
+              "line": "(DiffusionWorker_SP2 pid=3665785) INFO 11-28 13:01:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.190912s"
+            },
+            "0": {
+              "seconds": 7.205393,
+              "line_number": 1082,
+              "line": "(DiffusionWorker_SP0 pid=3665783) INFO 11-28 13:01:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.205393s"
+            },
+            "4": {
+              "seconds": 7.186353,
+              "line_number": 1083,
+              "line": "(DiffusionWorker_SP4 pid=3665787) INFO 11-28 13:01:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.186353s"
+            },
+            "7": {
+              "seconds": 7.156995,
+              "line_number": 1084,
+              "line": "(DiffusionWorker_SP7 pid=3665790) INFO 11-28 13:01:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.156995s"
+            },
+            "3": {
+              "seconds": 7.185888,
+              "line_number": 1085,
+              "line": "(DiffusionWorker_SP3 pid=3665786) INFO 11-28 13:01:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.185888s"
+            },
+            "5": {
+              "seconds": 7.214034,
+              "line_number": 1086,
+              "line": "(DiffusionWorker_SP5 pid=3665788) INFO 11-28 13:01:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.214034s"
+            }
+          },
+          "vae_decode_s": 7.214034,
+          "header_vae_decode_s": 7.205393044278026
+        },
+        {
+          "index": 5,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.896521,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a1/request-05.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-a2282eed8e1d97b2",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 7.227508,
+              "line_number": 1148,
+              "line": "(DiffusionWorker_SP2 pid=3665785) INFO 11-28 13:02:20 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.227508s"
+            },
+            "0": {
+              "seconds": 7.20746,
+              "line_number": 1149,
+              "line": "(DiffusionWorker_SP0 pid=3665783) INFO 11-28 13:02:20 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.207460s"
+            },
+            "6": {
+              "seconds": 7.207708,
+              "line_number": 1150,
+              "line": "(DiffusionWorker_SP6 pid=3665789) INFO 11-28 13:02:20 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.207708s"
+            },
+            "1": {
+              "seconds": 7.193436,
+              "line_number": 1151,
+              "line": "(DiffusionWorker_SP1 pid=3665784) INFO 11-28 13:02:20 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.193436s"
+            },
+            "7": {
+              "seconds": 7.196728,
+              "line_number": 1152,
+              "line": "(DiffusionWorker_SP7 pid=3665790) INFO 11-28 13:02:20 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.196728s"
+            },
+            "5": {
+              "seconds": 7.211759,
+              "line_number": 1153,
+              "line": "(DiffusionWorker_SP5 pid=3665788) INFO 11-28 13:02:20 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.211759s"
+            },
+            "4": {
+              "seconds": 7.201658,
+              "line_number": 1154,
+              "line": "(DiffusionWorker_SP4 pid=3665787) INFO 11-28 13:02:20 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.201658s"
+            },
+            "3": {
+              "seconds": 7.216222,
+              "line_number": 1155,
+              "line": "(DiffusionWorker_SP3 pid=3665786) INFO 11-28 13:02:20 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.216222s"
+            }
+          },
+          "vae_decode_s": 7.227508,
+          "header_vae_decode_s": 7.207459922879934
+        },
+        {
+          "index": 6,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 42.004499,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a1/request-06.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-8a59878f66be852a",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 7.210703,
+              "line_number": 1217,
+              "line": "(DiffusionWorker_SP2 pid=3665785) INFO 11-28 13:03:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.210703s"
+            },
+            "6": {
+              "seconds": 7.196446,
+              "line_number": 1218,
+              "line": "(DiffusionWorker_SP6 pid=3665789) INFO 11-28 13:03:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.196446s"
+            },
+            "1": {
+              "seconds": 7.205737,
+              "line_number": 1219,
+              "line": "(DiffusionWorker_SP1 pid=3665784) INFO 11-28 13:03:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.205737s"
+            },
+            "0": {
+              "seconds": 7.201226,
+              "line_number": 1220,
+              "line": "(DiffusionWorker_SP0 pid=3665783) INFO 11-28 13:03:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.201226s"
+            },
+            "4": {
+              "seconds": 7.195252,
+              "line_number": 1221,
+              "line": "(DiffusionWorker_SP4 pid=3665787) INFO 11-28 13:03:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.195252s"
+            },
+            "5": {
+              "seconds": 7.215725,
+              "line_number": 1222,
+              "line": "(DiffusionWorker_SP5 pid=3665788) INFO 11-28 13:03:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.215725s"
+            },
+            "7": {
+              "seconds": 7.158686,
+              "line_number": 1223,
+              "line": "(DiffusionWorker_SP7 pid=3665790) INFO 11-28 13:03:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.158686s"
+            },
+            "3": {
+              "seconds": 7.207131,
+              "line_number": 1224,
+              "line": "(DiffusionWorker_SP3 pid=3665786) INFO 11-28 13:03:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.207131s"
+            }
+          },
+          "vae_decode_s": 7.215725,
+          "header_vae_decode_s": 7.201225811615586
+        }
+      ],
+      "int8_installed_ranks": [],
+      "vae_decode": {
+        "mean_s": 7.2221972,
+        "sd_s": 0.009818631101126159,
+        "p50_s": 7.216725,
+        "min_s": 7.214034,
+        "max_s": 7.236994,
+        "samples_s": [
+          7.216725,
+          7.236994,
+          7.214034,
+          7.227508,
+          7.215725
+        ]
+      }
+    },
+    "w2-pr-off": {
+      "requests": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 98.515032,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-pr-off/request-00.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-bed87118a0245855",
+          "per_rank_vae": {
+            "6": {
+              "seconds": 7.777103,
+              "line_number": 707,
+              "line": "(DiffusionWorker_SP6 pid=3807724) INFO 11-28 13:15:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.777103s"
+            },
+            "7": {
+              "seconds": 7.760003,
+              "line_number": 708,
+              "line": "(DiffusionWorker_SP7 pid=3807725) INFO 11-28 13:15:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.760003s"
+            },
+            "3": {
+              "seconds": 7.745342,
+              "line_number": 709,
+              "line": "(DiffusionWorker_SP3 pid=3807721) INFO 11-28 13:15:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.745342s"
+            },
+            "1": {
+              "seconds": 7.745551,
+              "line_number": 710,
+              "line": "(DiffusionWorker_SP1 pid=3807686) INFO 11-28 13:15:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.745551s"
+            },
+            "2": {
+              "seconds": 7.752712,
+              "line_number": 711,
+              "line": "(DiffusionWorker_SP2 pid=3807720) INFO 11-28 13:15:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.752712s"
+            },
+            "0": {
+              "seconds": 7.71199,
+              "line_number": 712,
+              "line": "(DiffusionWorker_SP0 pid=3807685) INFO 11-28 13:15:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.711990s"
+            },
+            "4": {
+              "seconds": 7.748283,
+              "line_number": 713,
+              "line": "(DiffusionWorker_SP4 pid=3807722) INFO 11-28 13:15:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.748283s"
+            },
+            "5": {
+              "seconds": 7.773147,
+              "line_number": 714,
+              "line": "(DiffusionWorker_SP5 pid=3807723) INFO 11-28 13:15:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.773147s"
+            }
+          },
+          "vae_decode_s": 7.777103,
+          "header_vae_decode_s": 7.711989598348737
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 41.463382,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-pr-off/request-01.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-a1504cfe56c61492",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 7.397976,
+              "line_number": 874,
+              "line": "(DiffusionWorker_SP0 pid=3807685) INFO 11-28 13:17:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.397976s"
+            },
+            "4": {
+              "seconds": 7.438539,
+              "line_number": 875,
+              "line": "(DiffusionWorker_SP4 pid=3807722) INFO 11-28 13:17:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.438539s"
+            },
+            "2": {
+              "seconds": 7.407086,
+              "line_number": 876,
+              "line": "(DiffusionWorker_SP2 pid=3807720) INFO 11-28 13:17:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.407086s"
+            },
+            "3": {
+              "seconds": 7.408212,
+              "line_number": 877,
+              "line": "(DiffusionWorker_SP3 pid=3807721) INFO 11-28 13:17:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.408212s"
+            },
+            "5": {
+              "seconds": 7.43887,
+              "line_number": 878,
+              "line": "(DiffusionWorker_SP5 pid=3807723) INFO 11-28 13:17:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.438870s"
+            },
+            "7": {
+              "seconds": 7.412403,
+              "line_number": 879,
+              "line": "(DiffusionWorker_SP7 pid=3807725) INFO 11-28 13:17:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.412403s"
+            },
+            "6": {
+              "seconds": 7.437916,
+              "line_number": 880,
+              "line": "(DiffusionWorker_SP6 pid=3807724) INFO 11-28 13:17:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.437916s"
+            },
+            "1": {
+              "seconds": 7.392584,
+              "line_number": 881,
+              "line": "(DiffusionWorker_SP1 pid=3807686) INFO 11-28 13:17:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.392584s"
+            }
+          },
+          "vae_decode_s": 7.43887,
+          "header_vae_decode_s": 7.397976338863373
+        },
+        {
+          "index": 2,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.500762,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-pr-off/request-02.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-8bc23309b23f0843",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 7.217492,
+              "line_number": 943,
+              "line": "(DiffusionWorker_SP0 pid=3807685) INFO 11-28 13:18:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.217492s"
+            },
+            "4": {
+              "seconds": 7.248921,
+              "line_number": 944,
+              "line": "(DiffusionWorker_SP4 pid=3807722) INFO 11-28 13:18:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.248921s"
+            },
+            "3": {
+              "seconds": 7.18612,
+              "line_number": 945,
+              "line": "(DiffusionWorker_SP3 pid=3807721) INFO 11-28 13:18:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.186120s"
+            },
+            "5": {
+              "seconds": 7.253411,
+              "line_number": 946,
+              "line": "(DiffusionWorker_SP5 pid=3807723) INFO 11-28 13:18:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.253411s"
+            },
+            "6": {
+              "seconds": 7.251277,
+              "line_number": 947,
+              "line": "(DiffusionWorker_SP6 pid=3807724) INFO 11-28 13:18:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.251277s"
+            },
+            "2": {
+              "seconds": 7.222737,
+              "line_number": 948,
+              "line": "(DiffusionWorker_SP2 pid=3807720) INFO 11-28 13:18:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.222737s"
+            },
+            "1": {
+              "seconds": 7.222444,
+              "line_number": 949,
+              "line": "(DiffusionWorker_SP1 pid=3807686) INFO 11-28 13:18:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.222444s"
+            },
+            "7": {
+              "seconds": 7.245828,
+              "line_number": 950,
+              "line": "(DiffusionWorker_SP7 pid=3807725) INFO 11-28 13:18:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.245828s"
+            }
+          },
+          "vae_decode_s": 7.253411,
+          "header_vae_decode_s": 7.217492474243045
+        },
+        {
+          "index": 3,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.659315,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-pr-off/request-03.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-87d17d7131d66fae",
+          "per_rank_vae": {
+            "5": {
+              "seconds": 7.25664,
+              "line_number": 1012,
+              "line": "(DiffusionWorker_SP5 pid=3807723) INFO 11-28 13:18:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.256640s"
+            },
+            "0": {
+              "seconds": 7.209701,
+              "line_number": 1013,
+              "line": "(DiffusionWorker_SP0 pid=3807685) INFO 11-28 13:18:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.209701s"
+            },
+            "6": {
+              "seconds": 7.262416,
+              "line_number": 1014,
+              "line": "(DiffusionWorker_SP6 pid=3807724) INFO 11-28 13:18:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.262416s"
+            },
+            "7": {
+              "seconds": 7.251894,
+              "line_number": 1015,
+              "line": "(DiffusionWorker_SP7 pid=3807725) INFO 11-28 13:18:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.251894s"
+            },
+            "3": {
+              "seconds": 7.22056,
+              "line_number": 1016,
+              "line": "(DiffusionWorker_SP3 pid=3807721) INFO 11-28 13:18:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.220560s"
+            },
+            "2": {
+              "seconds": 7.2001,
+              "line_number": 1017,
+              "line": "(DiffusionWorker_SP2 pid=3807720) INFO 11-28 13:18:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.200100s"
+            },
+            "1": {
+              "seconds": 7.212594,
+              "line_number": 1018,
+              "line": "(DiffusionWorker_SP1 pid=3807686) INFO 11-28 13:18:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.212594s"
+            },
+            "4": {
+              "seconds": 7.254511,
+              "line_number": 1019,
+              "line": "(DiffusionWorker_SP4 pid=3807722) INFO 11-28 13:18:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.254511s"
+            }
+          },
+          "vae_decode_s": 7.262416,
+          "header_vae_decode_s": 7.209700684994459
+        },
+        {
+          "index": 4,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.804697,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-pr-off/request-04.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-94f902d6c51edbe0",
+          "per_rank_vae": {
+            "6": {
+              "seconds": 7.269623,
+              "line_number": 1081,
+              "line": "(DiffusionWorker_SP6 pid=3807724) INFO 11-28 13:19:31 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.269623s"
+            },
+            "7": {
+              "seconds": 7.259652,
+              "line_number": 1082,
+              "line": "(DiffusionWorker_SP7 pid=3807725) INFO 11-28 13:19:31 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.259652s"
+            },
+            "2": {
+              "seconds": 7.231566,
+              "line_number": 1083,
+              "line": "(DiffusionWorker_SP2 pid=3807720) INFO 11-28 13:19:31 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.231566s"
+            },
+            "5": {
+              "seconds": 7.269777,
+              "line_number": 1084,
+              "line": "(DiffusionWorker_SP5 pid=3807723) INFO 11-28 13:19:31 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.269777s"
+            },
+            "3": {
+              "seconds": 7.205495,
+              "line_number": 1085,
+              "line": "(DiffusionWorker_SP3 pid=3807721) INFO 11-28 13:19:31 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.205495s"
+            },
+            "0": {
+              "seconds": 7.232,
+              "line_number": 1086,
+              "line": "(DiffusionWorker_SP0 pid=3807685) INFO 11-28 13:19:31 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.232000s"
+            },
+            "1": {
+              "seconds": 7.193521,
+              "line_number": 1087,
+              "line": "(DiffusionWorker_SP1 pid=3807686) INFO 11-28 13:19:31 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.193521s"
+            },
+            "4": {
+              "seconds": 7.269405,
+              "line_number": 1088,
+              "line": "(DiffusionWorker_SP4 pid=3807722) INFO 11-28 13:19:31 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.269405s"
+            }
+          },
+          "vae_decode_s": 7.269777,
+          "header_vae_decode_s": 7.231999622657895
+        },
+        {
+          "index": 5,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 42.071591,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-pr-off/request-05.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-be068be274dfe1a6",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 7.283531,
+              "line_number": 1150,
+              "line": "(DiffusionWorker_SP7 pid=3807725) INFO 11-28 13:20:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.283531s"
+            },
+            "0": {
+              "seconds": 7.215414,
+              "line_number": 1151,
+              "line": "(DiffusionWorker_SP0 pid=3807685) INFO 11-28 13:20:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.215414s"
+            },
+            "5": {
+              "seconds": 7.323948,
+              "line_number": 1152,
+              "line": "(DiffusionWorker_SP5 pid=3807723) INFO 11-28 13:20:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.323948s"
+            },
+            "6": {
+              "seconds": 7.324681,
+              "line_number": 1153,
+              "line": "(DiffusionWorker_SP6 pid=3807724) INFO 11-28 13:20:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.324681s"
+            },
+            "2": {
+              "seconds": 7.20426,
+              "line_number": 1154,
+              "line": "(DiffusionWorker_SP2 pid=3807720) INFO 11-28 13:20:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.204260s"
+            },
+            "3": {
+              "seconds": 7.19798,
+              "line_number": 1155,
+              "line": "(DiffusionWorker_SP3 pid=3807721) INFO 11-28 13:20:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.197980s"
+            },
+            "1": {
+              "seconds": 7.220207,
+              "line_number": 1156,
+              "line": "(DiffusionWorker_SP1 pid=3807686) INFO 11-28 13:20:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.220207s"
+            },
+            "4": {
+              "seconds": 7.317587,
+              "line_number": 1157,
+              "line": "(DiffusionWorker_SP4 pid=3807722) INFO 11-28 13:20:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.317587s"
+            }
+          },
+          "vae_decode_s": 7.324681,
+          "header_vae_decode_s": 7.215413615107536
+        },
+        {
+          "index": 6,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 42.115662,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-pr-off/request-06.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-9bbb14ae4cd0aa26",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 7.219234,
+              "line_number": 1219,
+              "line": "(DiffusionWorker_SP7 pid=3807725) INFO 11-28 13:20:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.219234s"
+            },
+            "6": {
+              "seconds": 7.226791,
+              "line_number": 1220,
+              "line": "(DiffusionWorker_SP6 pid=3807724) INFO 11-28 13:20:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.226791s"
+            },
+            "5": {
+              "seconds": 7.220534,
+              "line_number": 1221,
+              "line": "(DiffusionWorker_SP5 pid=3807723) INFO 11-28 13:20:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.220534s"
+            },
+            "2": {
+              "seconds": 7.198325,
+              "line_number": 1222,
+              "line": "(DiffusionWorker_SP2 pid=3807720) INFO 11-28 13:20:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.198325s"
+            },
+            "3": {
+              "seconds": 7.195587,
+              "line_number": 1223,
+              "line": "(DiffusionWorker_SP3 pid=3807721) INFO 11-28 13:20:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.195587s"
+            },
+            "4": {
+              "seconds": 7.215818,
+              "line_number": 1224,
+              "line": "(DiffusionWorker_SP4 pid=3807722) INFO 11-28 13:20:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.215818s"
+            },
+            "0": {
+              "seconds": 7.187744,
+              "line_number": 1225,
+              "line": "(DiffusionWorker_SP0 pid=3807685) INFO 11-28 13:20:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.187744s"
+            },
+            "1": {
+              "seconds": 7.195003,
+              "line_number": 1226,
+              "line": "(DiffusionWorker_SP1 pid=3807686) INFO 11-28 13:20:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.195003s"
+            }
+          },
+          "vae_decode_s": 7.226791,
+          "header_vae_decode_s": 7.18774351850152
+        }
+      ],
+      "int8_installed_ranks": [],
+      "vae_decode": {
+        "mean_s": 7.2674152,
+        "sd_s": 0.03590398721869193,
+        "p50_s": 7.262416,
+        "min_s": 7.226791,
+        "max_s": 7.324681,
+        "samples_s": [
+          7.253411,
+          7.262416,
+          7.269777,
+          7.324681,
+          7.226791
+        ]
+      }
+    },
+    "w2-pr-on": {
+      "requests": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 96.151072,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w2-pr-on/request-00.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-b68877a8549418c4",
+          "per_rank_vae": {
+            "4": {
+              "seconds": 7.419384,
+              "line_number": 713,
+              "line": "(DiffusionWorker_SP4 pid=3736141) INFO 11-28 13:07:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.419384s"
+            },
+            "3": {
+              "seconds": 7.416279,
+              "line_number": 714,
+              "line": "(DiffusionWorker_SP3 pid=3736140) INFO 11-28 13:07:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.416279s"
+            },
+            "0": {
+              "seconds": 7.379678,
+              "line_number": 715,
+              "line": "(DiffusionWorker_SP0 pid=3736137) INFO 11-28 13:07:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.379678s"
+            },
+            "2": {
+              "seconds": 7.409978,
+              "line_number": 716,
+              "line": "(DiffusionWorker_SP2 pid=3736139) INFO 11-28 13:07:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.409978s"
+            },
+            "1": {
+              "seconds": 7.408367,
+              "line_number": 717,
+              "line": "(DiffusionWorker_SP1 pid=3736138) INFO 11-28 13:07:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.408367s"
+            },
+            "5": {
+              "seconds": 7.419398,
+              "line_number": 718,
+              "line": "(DiffusionWorker_SP5 pid=3736142) INFO 11-28 13:07:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.419398s"
+            },
+            "6": {
+              "seconds": 7.420885,
+              "line_number": 719,
+              "line": "(DiffusionWorker_SP6 pid=3736143) INFO 11-28 13:07:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.420885s"
+            },
+            "7": {
+              "seconds": 7.409311,
+              "line_number": 720,
+              "line": "(DiffusionWorker_SP7 pid=3736144) INFO 11-28 13:07:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.409311s"
+            }
+          },
+          "vae_decode_s": 7.420885,
+          "header_vae_decode_s": 7.379677655175328
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 39.833757,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w2-pr-on/request-01.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-9ff44193056f0282",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 7.005474,
+              "line_number": 880,
+              "line": "(DiffusionWorker_SP0 pid=3736137) INFO 11-28 13:08:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.005474s"
+            },
+            "4": {
+              "seconds": 7.016083,
+              "line_number": 881,
+              "line": "(DiffusionWorker_SP4 pid=3736141) INFO 11-28 13:08:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.016083s"
+            },
+            "6": {
+              "seconds": 7.018475,
+              "line_number": 882,
+              "line": "(DiffusionWorker_SP6 pid=3736143) INFO 11-28 13:08:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.018475s"
+            },
+            "5": {
+              "seconds": 7.017094,
+              "line_number": 883,
+              "line": "(DiffusionWorker_SP5 pid=3736142) INFO 11-28 13:08:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.017094s"
+            },
+            "1": {
+              "seconds": 7.012641,
+              "line_number": 884,
+              "line": "(DiffusionWorker_SP1 pid=3736138) INFO 11-28 13:08:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.012641s"
+            },
+            "7": {
+              "seconds": 7.007404,
+              "line_number": 885,
+              "line": "(DiffusionWorker_SP7 pid=3736144) INFO 11-28 13:08:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.007404s"
+            },
+            "3": {
+              "seconds": 7.012427,
+              "line_number": 886,
+              "line": "(DiffusionWorker_SP3 pid=3736140) INFO 11-28 13:08:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.012427s"
+            },
+            "2": {
+              "seconds": 6.98223,
+              "line_number": 887,
+              "line": "(DiffusionWorker_SP2 pid=3736139) INFO 11-28 13:08:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.982230s"
+            }
+          },
+          "vae_decode_s": 7.018475,
+          "header_vae_decode_s": 7.00547437556088
+        },
+        {
+          "index": 2,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 40.420984,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w2-pr-on/request-02.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-a50dacbca0bfb6d7",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 6.913991,
+              "line_number": 949,
+              "line": "(DiffusionWorker_SP0 pid=3736137) INFO 11-28 13:09:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.913991s"
+            },
+            "6": {
+              "seconds": 6.926712,
+              "line_number": 950,
+              "line": "(DiffusionWorker_SP6 pid=3736143) INFO 11-28 13:09:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.926712s"
+            },
+            "2": {
+              "seconds": 6.923662,
+              "line_number": 951,
+              "line": "(DiffusionWorker_SP2 pid=3736139) INFO 11-28 13:09:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.923662s"
+            },
+            "7": {
+              "seconds": 6.901705,
+              "line_number": 952,
+              "line": "(DiffusionWorker_SP7 pid=3736144) INFO 11-28 13:09:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.901705s"
+            },
+            "1": {
+              "seconds": 6.921611,
+              "line_number": 953,
+              "line": "(DiffusionWorker_SP1 pid=3736138) INFO 11-28 13:09:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.921611s"
+            },
+            "3": {
+              "seconds": 6.92393,
+              "line_number": 954,
+              "line": "(DiffusionWorker_SP3 pid=3736140) INFO 11-28 13:09:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.923930s"
+            },
+            "5": {
+              "seconds": 6.927101,
+              "line_number": 955,
+              "line": "(DiffusionWorker_SP5 pid=3736142) INFO 11-28 13:09:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.927101s"
+            },
+            "4": {
+              "seconds": 6.926967,
+              "line_number": 956,
+              "line": "(DiffusionWorker_SP4 pid=3736141) INFO 11-28 13:09:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.926967s"
+            }
+          },
+          "vae_decode_s": 6.927101,
+          "header_vae_decode_s": 6.913990635424852
+        },
+        {
+          "index": 3,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 40.57593,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w2-pr-on/request-03.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-a886e0940cdc2f35",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 6.951296,
+              "line_number": 1018,
+              "line": "(DiffusionWorker_SP0 pid=3736137) INFO 11-28 13:09:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.951296s"
+            },
+            "2": {
+              "seconds": 6.970812,
+              "line_number": 1019,
+              "line": "(DiffusionWorker_SP2 pid=3736139) INFO 11-28 13:09:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.970812s"
+            },
+            "7": {
+              "seconds": 6.96388,
+              "line_number": 1020,
+              "line": "(DiffusionWorker_SP7 pid=3736144) INFO 11-28 13:09:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.963880s"
+            },
+            "6": {
+              "seconds": 6.97384,
+              "line_number": 1021,
+              "line": "(DiffusionWorker_SP6 pid=3736143) INFO 11-28 13:09:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.973840s"
+            },
+            "1": {
+              "seconds": 6.965783,
+              "line_number": 1022,
+              "line": "(DiffusionWorker_SP1 pid=3736138) INFO 11-28 13:09:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.965783s"
+            },
+            "5": {
+              "seconds": 6.974449,
+              "line_number": 1023,
+              "line": "(DiffusionWorker_SP5 pid=3736142) INFO 11-28 13:09:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.974449s"
+            },
+            "4": {
+              "seconds": 6.971017,
+              "line_number": 1024,
+              "line": "(DiffusionWorker_SP4 pid=3736141) INFO 11-28 13:09:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.971017s"
+            },
+            "3": {
+              "seconds": 6.958913,
+              "line_number": 1025,
+              "line": "(DiffusionWorker_SP3 pid=3736140) INFO 11-28 13:09:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.958913s"
+            }
+          },
+          "vae_decode_s": 6.974449,
+          "header_vae_decode_s": 6.951296463608742
+        },
+        {
+          "index": 4,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 40.285292,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w2-pr-on/request-04.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-a8f1d1123c2f49c1",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 6.924503,
+              "line_number": 1087,
+              "line": "(DiffusionWorker_SP0 pid=3736137) INFO 11-28 13:10:36 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.924503s"
+            },
+            "2": {
+              "seconds": 6.932565,
+              "line_number": 1088,
+              "line": "(DiffusionWorker_SP2 pid=3736139) INFO 11-28 13:10:36 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.932565s"
+            },
+            "3": {
+              "seconds": 6.934207,
+              "line_number": 1089,
+              "line": "(DiffusionWorker_SP3 pid=3736140) INFO 11-28 13:10:36 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.934207s"
+            },
+            "1": {
+              "seconds": 6.932781,
+              "line_number": 1090,
+              "line": "(DiffusionWorker_SP1 pid=3736138) INFO 11-28 13:10:36 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.932781s"
+            },
+            "7": {
+              "seconds": 6.933751,
+              "line_number": 1091,
+              "line": "(DiffusionWorker_SP7 pid=3736144) INFO 11-28 13:10:36 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.933751s"
+            },
+            "4": {
+              "seconds": 6.944886,
+              "line_number": 1092,
+              "line": "(DiffusionWorker_SP4 pid=3736141) INFO 11-28 13:10:36 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.944886s"
+            },
+            "5": {
+              "seconds": 6.944582,
+              "line_number": 1093,
+              "line": "(DiffusionWorker_SP5 pid=3736142) INFO 11-28 13:10:36 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.944582s"
+            },
+            "6": {
+              "seconds": 6.945031,
+              "line_number": 1094,
+              "line": "(DiffusionWorker_SP6 pid=3736143) INFO 11-28 13:10:36 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.945031s"
+            }
+          },
+          "vae_decode_s": 6.945031,
+          "header_vae_decode_s": 6.924503479152918
+        },
+        {
+          "index": 5,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.269708,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w2-pr-on/request-05.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-a6604fbfe8bb1664",
+          "per_rank_vae": {
+            "0": {
+              "seconds": 6.901177,
+              "line_number": 1156,
+              "line": "(DiffusionWorker_SP0 pid=3736137) INFO 11-28 13:11:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.901177s"
+            },
+            "6": {
+              "seconds": 6.914235,
+              "line_number": 1157,
+              "line": "(DiffusionWorker_SP6 pid=3736143) INFO 11-28 13:11:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.914235s"
+            },
+            "2": {
+              "seconds": 6.908583,
+              "line_number": 1158,
+              "line": "(DiffusionWorker_SP2 pid=3736139) INFO 11-28 13:11:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.908583s"
+            },
+            "7": {
+              "seconds": 6.903835,
+              "line_number": 1159,
+              "line": "(DiffusionWorker_SP7 pid=3736144) INFO 11-28 13:11:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.903835s"
+            },
+            "5": {
+              "seconds": 6.914957,
+              "line_number": 1160,
+              "line": "(DiffusionWorker_SP5 pid=3736142) INFO 11-28 13:11:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.914957s"
+            },
+            "3": {
+              "seconds": 6.909142,
+              "line_number": 1161,
+              "line": "(DiffusionWorker_SP3 pid=3736140) INFO 11-28 13:11:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.909142s"
+            },
+            "1": {
+              "seconds": 6.902912,
+              "line_number": 1162,
+              "line": "(DiffusionWorker_SP1 pid=3736138) INFO 11-28 13:11:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.902912s"
+            },
+            "4": {
+              "seconds": 6.916054,
+              "line_number": 1163,
+              "line": "(DiffusionWorker_SP4 pid=3736141) INFO 11-28 13:11:17 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.916054s"
+            }
+          },
+          "vae_decode_s": 6.916054,
+          "header_vae_decode_s": 6.901176504790783
+        },
+        {
+          "index": 6,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 40.361535,
+          "bytes": 21135581,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "762a99dd15958c40c8c780b4305c0c6d300859f50f4fa94aadc08af710e2c0ea",
+          "artifact": "service/w2-pr-on/request-06.mp4",
+          "md5": "a9d389416ef138afce08f54bc22a71c9",
+          "request_id": "video_sync-8864714af86d08b9",
+          "per_rank_vae": {
+            "6": {
+              "seconds": 6.91396,
+              "line_number": 1225,
+              "line": "(DiffusionWorker_SP6 pid=3736143) INFO 11-28 13:11:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.913960s"
+            },
+            "7": {
+              "seconds": 6.916307,
+              "line_number": 1226,
+              "line": "(DiffusionWorker_SP7 pid=3736144) INFO 11-28 13:11:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.916307s"
+            },
+            "4": {
+              "seconds": 6.925278,
+              "line_number": 1227,
+              "line": "(DiffusionWorker_SP4 pid=3736141) INFO 11-28 13:11:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.925278s"
+            },
+            "0": {
+              "seconds": 6.904047,
+              "line_number": 1228,
+              "line": "(DiffusionWorker_SP0 pid=3736137) INFO 11-28 13:11:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.904047s"
+            },
+            "2": {
+              "seconds": 6.920528,
+              "line_number": 1229,
+              "line": "(DiffusionWorker_SP2 pid=3736139) INFO 11-28 13:11:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.920528s"
+            },
+            "5": {
+              "seconds": 6.873214,
+              "line_number": 1230,
+              "line": "(DiffusionWorker_SP5 pid=3736142) INFO 11-28 13:11:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.873214s"
+            },
+            "3": {
+              "seconds": 6.915024,
+              "line_number": 1231,
+              "line": "(DiffusionWorker_SP3 pid=3736140) INFO 11-28 13:11:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.915024s"
+            },
+            "1": {
+              "seconds": 6.899488,
+              "line_number": 1232,
+              "line": "(DiffusionWorker_SP1 pid=3736138) INFO 11-28 13:11:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 6.899488s"
+            }
+          },
+          "vae_decode_s": 6.925278,
+          "header_vae_decode_s": 6.904046908020973
+        }
+      ],
+      "int8_installed_ranks": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "vae_decode": {
+        "mean_s": 6.9375826,
+        "sd_s": 0.023126596427057743,
+        "p50_s": 6.927101,
+        "min_s": 6.916054,
+        "max_s": 6.974449,
+        "samples_s": [
+          6.927101,
+          6.974449,
+          6.945031,
+          6.916054,
+          6.925278
+        ]
+      }
+    },
+    "w2-main-a2": {
+      "requests": [
+        {
+          "index": 0,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 103.101194,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a2/request-00.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-ad6bfdfdeb681e42",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 7.719078,
+              "line_number": 705,
+              "line": "(DiffusionWorker_SP7 pid=3941631) INFO 11-28 13:24:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.719078s"
+            },
+            "6": {
+              "seconds": 7.684018,
+              "line_number": 706,
+              "line": "(DiffusionWorker_SP6 pid=3941630) INFO 11-28 13:24:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.684018s"
+            },
+            "1": {
+              "seconds": 7.771074,
+              "line_number": 707,
+              "line": "(DiffusionWorker_SP1 pid=3941625) INFO 11-28 13:24:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.771074s"
+            },
+            "2": {
+              "seconds": 7.784571,
+              "line_number": 708,
+              "line": "(DiffusionWorker_SP2 pid=3941626) INFO 11-28 13:24:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.784571s"
+            },
+            "5": {
+              "seconds": 7.687936,
+              "line_number": 709,
+              "line": "(DiffusionWorker_SP5 pid=3941629) INFO 11-28 13:24:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.687936s"
+            },
+            "4": {
+              "seconds": 7.712772,
+              "line_number": 710,
+              "line": "(DiffusionWorker_SP4 pid=3941628) INFO 11-28 13:24:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.712772s"
+            },
+            "0": {
+              "seconds": 7.70862,
+              "line_number": 711,
+              "line": "(DiffusionWorker_SP0 pid=3941624) INFO 11-28 13:24:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.708620s"
+            },
+            "3": {
+              "seconds": 7.768122,
+              "line_number": 712,
+              "line": "(DiffusionWorker_SP3 pid=3941627) INFO 11-28 13:24:49 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.768122s"
+            }
+          },
+          "vae_decode_s": 7.784571,
+          "header_vae_decode_s": 7.708619628101587
+        },
+        {
+          "index": 1,
+          "kind": "warmup",
+          "status": 200,
+          "wall_s": 41.490939,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a2/request-01.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-91272a686dc0a91b",
+          "per_rank_vae": {
+            "1": {
+              "seconds": 7.390528,
+              "line_number": 872,
+              "line": "(DiffusionWorker_SP1 pid=3941625) INFO 11-28 13:26:28 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.390528s"
+            },
+            "4": {
+              "seconds": 7.313934,
+              "line_number": 873,
+              "line": "(DiffusionWorker_SP4 pid=3941628) INFO 11-28 13:26:28 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.313934s"
+            },
+            "0": {
+              "seconds": 7.384365,
+              "line_number": 874,
+              "line": "(DiffusionWorker_SP0 pid=3941624) INFO 11-28 13:26:28 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.384365s"
+            },
+            "3": {
+              "seconds": 7.394824,
+              "line_number": 875,
+              "line": "(DiffusionWorker_SP3 pid=3941627) INFO 11-28 13:26:28 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.394824s"
+            },
+            "2": {
+              "seconds": 7.389791,
+              "line_number": 876,
+              "line": "(DiffusionWorker_SP2 pid=3941626) INFO 11-28 13:26:28 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.389791s"
+            },
+            "7": {
+              "seconds": 7.306101,
+              "line_number": 877,
+              "line": "(DiffusionWorker_SP7 pid=3941631) INFO 11-28 13:26:28 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.306101s"
+            },
+            "5": {
+              "seconds": 7.313661,
+              "line_number": 878,
+              "line": "(DiffusionWorker_SP5 pid=3941629) INFO 11-28 13:26:28 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.313661s"
+            },
+            "6": {
+              "seconds": 7.322738,
+              "line_number": 879,
+              "line": "(DiffusionWorker_SP6 pid=3941630) INFO 11-28 13:26:28 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.322738s"
+            }
+          },
+          "vae_decode_s": 7.394824,
+          "header_vae_decode_s": 7.384364666417241
+        },
+        {
+          "index": 2,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.306514,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a2/request-02.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-9e5a9879182bbcd4",
+          "per_rank_vae": {
+            "6": {
+              "seconds": 7.116683,
+              "line_number": 941,
+              "line": "(DiffusionWorker_SP6 pid=3941630) INFO 11-28 13:27:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.116683s"
+            },
+            "7": {
+              "seconds": 7.113695,
+              "line_number": 942,
+              "line": "(DiffusionWorker_SP7 pid=3941631) INFO 11-28 13:27:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.113695s"
+            },
+            "2": {
+              "seconds": 7.194157,
+              "line_number": 943,
+              "line": "(DiffusionWorker_SP2 pid=3941626) INFO 11-28 13:27:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.194157s"
+            },
+            "0": {
+              "seconds": 7.182352,
+              "line_number": 944,
+              "line": "(DiffusionWorker_SP0 pid=3941624) INFO 11-28 13:27:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.182352s"
+            },
+            "1": {
+              "seconds": 7.191745,
+              "line_number": 945,
+              "line": "(DiffusionWorker_SP1 pid=3941625) INFO 11-28 13:27:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.191745s"
+            },
+            "5": {
+              "seconds": 7.120481,
+              "line_number": 946,
+              "line": "(DiffusionWorker_SP5 pid=3941629) INFO 11-28 13:27:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.120481s"
+            },
+            "4": {
+              "seconds": 7.12067,
+              "line_number": 947,
+              "line": "(DiffusionWorker_SP4 pid=3941628) INFO 11-28 13:27:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.120670s"
+            },
+            "3": {
+              "seconds": 7.19364,
+              "line_number": 948,
+              "line": "(DiffusionWorker_SP3 pid=3941627) INFO 11-28 13:27:09 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.193640s"
+            }
+          },
+          "vae_decode_s": 7.194157,
+          "header_vae_decode_s": 7.182352062314749
+        },
+        {
+          "index": 3,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.716462,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a2/request-03.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-97382ed5b739d180",
+          "per_rank_vae": {
+            "2": {
+              "seconds": 7.22268,
+              "line_number": 1010,
+              "line": "(DiffusionWorker_SP2 pid=3941626) INFO 11-28 13:27:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.222680s"
+            },
+            "0": {
+              "seconds": 7.201968,
+              "line_number": 1011,
+              "line": "(DiffusionWorker_SP0 pid=3941624) INFO 11-28 13:27:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.201968s"
+            },
+            "7": {
+              "seconds": 7.169275,
+              "line_number": 1012,
+              "line": "(DiffusionWorker_SP7 pid=3941631) INFO 11-28 13:27:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.169275s"
+            },
+            "6": {
+              "seconds": 7.178905,
+              "line_number": 1013,
+              "line": "(DiffusionWorker_SP6 pid=3941630) INFO 11-28 13:27:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.178905s"
+            },
+            "1": {
+              "seconds": 7.242554,
+              "line_number": 1014,
+              "line": "(DiffusionWorker_SP1 pid=3941625) INFO 11-28 13:27:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.242554s"
+            },
+            "5": {
+              "seconds": 7.178832,
+              "line_number": 1015,
+              "line": "(DiffusionWorker_SP5 pid=3941629) INFO 11-28 13:27:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.178832s"
+            },
+            "4": {
+              "seconds": 7.157922,
+              "line_number": 1016,
+              "line": "(DiffusionWorker_SP4 pid=3941628) INFO 11-28 13:27:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.157922s"
+            },
+            "3": {
+              "seconds": 7.242632,
+              "line_number": 1017,
+              "line": "(DiffusionWorker_SP3 pid=3941627) INFO 11-28 13:27:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.242632s"
+            }
+          },
+          "vae_decode_s": 7.242632,
+          "header_vae_decode_s": 7.201968243345618
+        },
+        {
+          "index": 4,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 41.833215,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a2/request-04.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-a65948671e73d67c",
+          "per_rank_vae": {
+            "5": {
+              "seconds": 7.123791,
+              "line_number": 1079,
+              "line": "(DiffusionWorker_SP5 pid=3941629) INFO 11-28 13:28:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.123791s"
+            },
+            "7": {
+              "seconds": 7.120668,
+              "line_number": 1080,
+              "line": "(DiffusionWorker_SP7 pid=3941631) INFO 11-28 13:28:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.120668s"
+            },
+            "1": {
+              "seconds": 7.19075,
+              "line_number": 1081,
+              "line": "(DiffusionWorker_SP1 pid=3941625) INFO 11-28 13:28:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.190750s"
+            },
+            "4": {
+              "seconds": 7.130697,
+              "line_number": 1082,
+              "line": "(DiffusionWorker_SP4 pid=3941628) INFO 11-28 13:28:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.130697s"
+            },
+            "6": {
+              "seconds": 7.12943,
+              "line_number": 1083,
+              "line": "(DiffusionWorker_SP6 pid=3941630) INFO 11-28 13:28:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.129430s"
+            },
+            "2": {
+              "seconds": 7.192557,
+              "line_number": 1084,
+              "line": "(DiffusionWorker_SP2 pid=3941626) INFO 11-28 13:28:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.192557s"
+            },
+            "0": {
+              "seconds": 7.185358,
+              "line_number": 1085,
+              "line": "(DiffusionWorker_SP0 pid=3941624) INFO 11-28 13:28:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.185358s"
+            },
+            "3": {
+              "seconds": 7.191878,
+              "line_number": 1086,
+              "line": "(DiffusionWorker_SP3 pid=3941627) INFO 11-28 13:28:33 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.191878s"
+            }
+          },
+          "vae_decode_s": 7.192557,
+          "header_vae_decode_s": 7.185357604175806
+        },
+        {
+          "index": 5,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 42.240961,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a2/request-05.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-96f3d8143f9c83a7",
+          "per_rank_vae": {
+            "1": {
+              "seconds": 7.22358,
+              "line_number": 1148,
+              "line": "(DiffusionWorker_SP1 pid=3941625) INFO 11-28 13:29:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.223580s"
+            },
+            "5": {
+              "seconds": 7.137408,
+              "line_number": 1149,
+              "line": "(DiffusionWorker_SP5 pid=3941629) INFO 11-28 13:29:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.137408s"
+            },
+            "6": {
+              "seconds": 7.126674,
+              "line_number": 1150,
+              "line": "(DiffusionWorker_SP6 pid=3941630) INFO 11-28 13:29:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.126674s"
+            },
+            "3": {
+              "seconds": 7.226842,
+              "line_number": 1151,
+              "line": "(DiffusionWorker_SP3 pid=3941627) INFO 11-28 13:29:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.226842s"
+            },
+            "4": {
+              "seconds": 7.128869,
+              "line_number": 1152,
+              "line": "(DiffusionWorker_SP4 pid=3941628) INFO 11-28 13:29:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.128869s"
+            },
+            "7": {
+              "seconds": 7.114605,
+              "line_number": 1153,
+              "line": "(DiffusionWorker_SP7 pid=3941631) INFO 11-28 13:29:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.114605s"
+            },
+            "0": {
+              "seconds": 7.210508,
+              "line_number": 1154,
+              "line": "(DiffusionWorker_SP0 pid=3941624) INFO 11-28 13:29:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.210508s"
+            },
+            "2": {
+              "seconds": 7.217036,
+              "line_number": 1155,
+              "line": "(DiffusionWorker_SP2 pid=3941626) INFO 11-28 13:29:15 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.217036s"
+            }
+          },
+          "vae_decode_s": 7.226842,
+          "header_vae_decode_s": 7.210507731884718
+        },
+        {
+          "index": 6,
+          "kind": "formal",
+          "status": 200,
+          "wall_s": 42.546008,
+          "bytes": 21189925,
+          "curl_rc": 0,
+          "stderr": "",
+          "sha256": "7e863e99bff90cfd879b2fb6b0f1635d8215ea0c56dc26cab6e44d1b68f9d55b",
+          "artifact": "service/w2-main-a2/request-06.mp4",
+          "md5": "fd93fac3da7340f9052ce78bb658634f",
+          "request_id": "video_sync-bdea94243e032a1b",
+          "per_rank_vae": {
+            "7": {
+              "seconds": 7.106064,
+              "line_number": 1217,
+              "line": "(DiffusionWorker_SP7 pid=3941631) INFO 11-28 13:29:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.106064s"
+            },
+            "4": {
+              "seconds": 7.118853,
+              "line_number": 1218,
+              "line": "(DiffusionWorker_SP4 pid=3941628) INFO 11-28 13:29:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.118853s"
+            },
+            "6": {
+              "seconds": 7.117234,
+              "line_number": 1219,
+              "line": "(DiffusionWorker_SP6 pid=3941630) INFO 11-28 13:29:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.117234s"
+            },
+            "1": {
+              "seconds": 7.198303,
+              "line_number": 1220,
+              "line": "(DiffusionWorker_SP1 pid=3941625) INFO 11-28 13:29:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.198303s"
+            },
+            "3": {
+              "seconds": 7.200205,
+              "line_number": 1221,
+              "line": "(DiffusionWorker_SP3 pid=3941627) INFO 11-28 13:29:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.200205s"
+            },
+            "5": {
+              "seconds": 7.116907,
+              "line_number": 1222,
+              "line": "(DiffusionWorker_SP5 pid=3941629) INFO 11-28 13:29:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.116907s"
+            },
+            "2": {
+              "seconds": 7.200266,
+              "line_number": 1223,
+              "line": "(DiffusionWorker_SP2 pid=3941626) INFO 11-28 13:29:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.200266s"
+            },
+            "0": {
+              "seconds": 7.191595,
+              "line_number": 1224,
+              "line": "(DiffusionWorker_SP0 pid=3941624) INFO 11-28 13:29:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 7.191595s"
+            }
+          },
+          "vae_decode_s": 7.200266,
+          "header_vae_decode_s": 7.191595397889614
+        }
+      ],
+      "int8_installed_ranks": [],
+      "vae_decode": {
+        "mean_s": 7.2112908000000004,
+        "sd_s": 0.022305712378223055,
+        "p50_s": 7.200266,
+        "min_s": 7.192557,
+        "max_s": 7.242632,
+        "samples_s": [
+          7.194157,
+          7.242632,
+          7.192557,
+          7.226842,
+          7.200266
+        ]
+      }
+    }
+  },
+  "windows": {
+    "w1": {
+      "main_a1_mean_s": 7.3123144,
+      "main_a2_mean_s": 7.2539686,
+      "main_drift_s": 0.05834579999999967,
+      "comparisons": {
+        "main_vs_on": {
+          "baseline_s": 7.2831415,
+          "candidate_s": 6.9279896,
+          "saved_s": 0.3551519000000001,
+          "speedup": 1.0512633419657558,
+          "reduction_pct": 4.876355896696501,
+          "floor_s": 0.072831415,
+          "threshold_s": 0.21849424499999998,
+          "robust_positive": true
+        },
+        "off_vs_on": {
+          "baseline_s": 7.224328,
+          "candidate_s": 6.9279896,
+          "saved_s": 0.2963383999999998,
+          "speedup": 1.0427740826862673,
+          "reduction_pct": 4.101951074203716,
+          "floor_s": 0.072831415,
+          "threshold_s": 0.21849424499999998,
+          "robust_positive": true
+        },
+        "main_vs_off": {
+          "baseline_s": 7.2831415,
+          "candidate_s": 7.224328,
+          "saved_s": 0.058813500000000296,
+          "speedup": 1.0081410340172816,
+          "reduction_pct": 0.8075292784027372,
+          "floor_s": 0.072831415,
+          "threshold_s": 0.21849424499999998,
+          "robust_positive": false
+        },
+        "uncorrected_main_a1_vs_on": {
+          "baseline_s": 7.3123144,
+          "candidate_s": 6.9279896,
+          "saved_s": 0.3843247999999999,
+          "speedup": 1.0554742172245755,
+          "reduction_pct": 5.255857160627556,
+          "floor_s": 0.072831415,
+          "threshold_s": 0.21849424499999998,
+          "robust_positive": true
+        }
+      },
+      "no_detectable_off_regression": true
+    },
+    "w2": {
+      "main_a1_mean_s": 7.2221972,
+      "main_a2_mean_s": 7.2112908000000004,
+      "main_drift_s": 0.01090639999999965,
+      "comparisons": {
+        "main_vs_on": {
+          "baseline_s": 7.216744,
+          "candidate_s": 6.9375826,
+          "saved_s": 0.27916140000000045,
+          "speedup": 1.040239001983198,
+          "reduction_pct": 3.8682458460491387,
+          "floor_s": 0.07216744,
+          "threshold_s": 0.21650232,
+          "robust_positive": true
+        },
+        "off_vs_on": {
+          "baseline_s": 7.2674152,
+          "candidate_s": 6.9375826,
+          "saved_s": 0.3298326000000005,
+          "speedup": 1.0475428717778439,
+          "reduction_pct": 4.538513225445003,
+          "floor_s": 0.07216744,
+          "threshold_s": 0.21650232,
+          "robust_positive": true
+        },
+        "main_vs_off": {
+          "baseline_s": 7.216744,
+          "candidate_s": 7.2674152,
+          "saved_s": -0.05067120000000003,
+          "speedup": 0.9930276173019535,
+          "reduction_pct": -0.7021338154713542,
+          "floor_s": 0.07216744,
+          "threshold_s": 0.21650232,
+          "robust_positive": false
+        },
+        "uncorrected_main_a1_vs_on": {
+          "baseline_s": 7.2221972,
+          "candidate_s": 6.9375826,
+          "saved_s": 0.2846146000000003,
+          "speedup": 1.0410250394712417,
+          "reduction_pct": 3.940831191925918,
+          "floor_s": 0.07216744,
+          "threshold_s": 0.21650232,
+          "robust_positive": true
+        }
+      },
+      "no_detectable_off_regression": true
+    }
+  },
+  "stable_vae_decode_acceleration": true,
+  "formal_requests": 40,
+  "total_http_200": 56
+}
