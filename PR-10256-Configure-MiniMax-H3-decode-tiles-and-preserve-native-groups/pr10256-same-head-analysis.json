@@ -1,0 +1,285 @@
+{
+  "head": "a9b8738a6f80f33faf135cc25b1e2ea4e757cfe7",
+  "metric": "resident complete video_vae.decode_latent, synchronized max rank, no diagnostic calls",
+  "arms": {
+    "native-default": {
+      "times_s": [
+        3.646521806716919,
+        3.647334098815918,
+        3.6475601196289062
+      ],
+      "mean_s": 3.6471386750539145,
+      "sample_sd_s": 0.0005460460244948343,
+      "range_s": 0.0010383129119873047,
+      "peak_allocated_bytes": 16150945792,
+      "peak_allocated_GiB": 15.041740417480469,
+      "peak_reserved_bytes": 16888365056,
+      "peak_reserved_GiB": 15.728515625,
+      "network_calls_by_rank": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "tile_samples_by_rank": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        17
+      ],
+      "network_seconds_by_rank": [
+        3.4682747162878513,
+        3.4620813634246588,
+        3.4810147248208523,
+        3.4723640102893114,
+        3.478108610957861,
+        3.4791511707007885,
+        3.460627881810069,
+        1.951847828924656
+      ],
+      "diagnostic_stage_s": 3.655557010322809,
+      "network_calls_total": 136,
+      "tile_samples_total": 255,
+      "max_rank_network_s": 3.4810147248208523,
+      "max_rank_network_over_stage": 0.9522528892288993,
+      "w1_ndims": {
+        "3": 4896
+      },
+      "float_chunks": 18,
+      "float_stream_sha256": "1ead4ab3ab0954646e7858bc1dd5202bdcd8cd5fa23a27439fe86e3b1882066c",
+      "rgb_sha256": "fc01e1cf49cb1cf3893904d6513296bfe6f682e8ea52561f9d478a6a46199aed",
+      "same_config_FP32_repeat_equal": true,
+      "input_sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf"
+    },
+    "cross-default": {
+      "times_s": [
+        3.459152936935425,
+        3.457526683807373,
+        3.458162546157837
+      ],
+      "mean_s": 3.4582807223002114,
+      "sample_sd_s": 0.0008195419510888086,
+      "range_s": 0.0016262531280517578,
+      "peak_allocated_bytes": 17309518336,
+      "peak_allocated_GiB": 16.120745182037354,
+      "peak_reserved_bytes": 17899192320,
+      "peak_reserved_GiB": 16.669921875,
+      "network_calls_by_rank": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "tile_samples_by_rank": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        31
+      ],
+      "network_seconds_by_rank": [
+        3.2905740924179554,
+        3.2878960855305195,
+        3.2932305075228214,
+        3.2812657728791237,
+        3.3050339985638857,
+        3.2759965676814318,
+        3.283037943765521,
+        3.185071377083659
+      ],
+      "diagnostic_stage_s": 3.4607781376689672,
+      "network_calls_total": 64,
+      "tile_samples_total": 255,
+      "max_rank_network_s": 3.3050339985638857,
+      "max_rank_network_over_stage": 0.954997363913659,
+      "w1_ndims": {
+        "3": 2304
+      },
+      "float_chunks": 18,
+      "float_stream_sha256": "1ead4ab3ab0954646e7858bc1dd5202bdcd8cd5fa23a27439fe86e3b1882066c",
+      "rgb_sha256": "fc01e1cf49cb1cf3893904d6513296bfe6f682e8ea52561f9d478a6a46199aed",
+      "same_config_FP32_repeat_equal": true,
+      "input_sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf"
+    },
+    "native-geometry": {
+      "times_s": [
+        2.0643887519836426,
+        2.0630390644073486,
+        2.0647082328796387
+      ],
+      "mean_s": 2.0640453497568765,
+      "sample_sd_s": 0.0008859879594174097,
+      "range_s": 0.001669168472290039,
+      "peak_allocated_bytes": 15923172864,
+      "peak_allocated_GiB": 14.829610347747803,
+      "peak_reserved_bytes": 16385048576,
+      "peak_reserved_GiB": 15.259765625,
+      "network_calls_by_rank": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "tile_samples_by_rank": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "network_seconds_by_rank": [
+        1.9424053933471441,
+        1.9443029034882784,
+        1.951393410563469,
+        1.9528467301279306,
+        1.9486601240932941,
+        1.9516873806715012,
+        1.9453502222895622,
+        1.9517392311245203
+      ],
+      "diagnostic_stage_s": 2.068737991154194,
+      "network_calls_total": 136,
+      "tile_samples_total": 136,
+      "max_rank_network_s": 1.9528467301279306,
+      "max_rank_network_over_stage": 0.9439797299020912,
+      "w1_ndims": {
+        "3": 4896
+      },
+      "float_chunks": 18,
+      "float_stream_sha256": "f79dadce18cb642c93ac864d1dcfa712d67da6458daa0d8d9f40b9d4b3ee0cee",
+      "rgb_sha256": "6ed4bbdb9dfa2db19aab7c8018730b82d7ffb74c59612548af9e4678d3e39112",
+      "same_config_FP32_repeat_equal": true,
+      "input_sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf"
+    },
+    "cross-geometry": {
+      "times_s": [
+        1.868944764137268,
+        1.8701318502426147,
+        1.8697181940078735
+      ],
+      "mean_s": 1.8695982694625854,
+      "sample_sd_s": 0.0006025610158305154,
+      "range_s": 0.0011870861053466797,
+      "peak_allocated_bytes": 16957194752,
+      "peak_allocated_GiB": 15.79261827468872,
+      "peak_reserved_bytes": 17500733440,
+      "peak_reserved_GiB": 16.298828125,
+      "network_calls_by_rank": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "tile_samples_by_rank": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        17
+      ],
+      "network_seconds_by_rank": [
+        1.7628847900778055,
+        1.7597131375223398,
+        1.7684957459568977,
+        1.7615626007318497,
+        1.7736236155033112,
+        1.762284480035305,
+        1.7641219440847635,
+        1.773510169237852
+      ],
+      "diagnostic_stage_s": 1.8716002367436886,
+      "network_calls_total": 40,
+      "tile_samples_total": 136,
+      "max_rank_network_s": 1.7736236155033112,
+      "max_rank_network_over_stage": 0.9476508822146537,
+      "w1_ndims": {
+        "3": 1440
+      },
+      "float_chunks": 18,
+      "float_stream_sha256": "f79dadce18cb642c93ac864d1dcfa712d67da6458daa0d8d9f40b9d4b3ee0cee",
+      "rgb_sha256": "6ed4bbdb9dfa2db19aab7c8018730b82d7ffb74c59612548af9e4678d3e39112",
+      "same_config_FP32_repeat_equal": true,
+      "input_sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf"
+    }
+  },
+  "comparisons": {
+    "native-default__cross-default": {
+      "kind": "scheduler ablation; observed this window; no stability claim",
+      "float_chunks_equal": true,
+      "float_stream_equal": true,
+      "raw_method_output_equal": true,
+      "RGB_equal": true,
+      "tile_input_output_multisets_equal": true,
+      "matched_tile_samples": 255,
+      "saved_s": 0.1888579527537031,
+      "speedup": 1.0546103592851443,
+      "latency_reduction_pct": 5.178249844061966,
+      "allocated_increase_bytes": 1158572544,
+      "reserved_increase_bytes": 1010827264
+    },
+    "native-geometry__cross-geometry": {
+      "kind": "scheduler ablation; observed this window; no stability claim",
+      "float_chunks_equal": true,
+      "float_stream_equal": true,
+      "raw_method_output_equal": true,
+      "RGB_equal": true,
+      "tile_input_output_multisets_equal": true,
+      "matched_tile_samples": 136,
+      "saved_s": 0.19444708029429103,
+      "speedup": 1.1040047391305003,
+      "latency_reduction_pct": 9.42067868408002,
+      "allocated_increase_bytes": 1034021888,
+      "reserved_increase_bytes": 1115684864
+    },
+    "native-default__native-geometry": {
+      "kind": "geometry ablation",
+      "saved_s": 1.583093325297038,
+      "speedup": 1.766985728042996,
+      "latency_reduction_pct": 43.406447254809564,
+      "tile_sample_reduction_pct": 46.666666666666664,
+      "RGB_equal": false
+    },
+    "cross-default__cross-geometry": {
+      "kind": "geometry ablation",
+      "saved_s": 1.588682452837626,
+      "speedup": 1.8497453590895179,
+      "latency_reduction_pct": 45.9385047197945,
+      "tile_sample_reduction_pct": 46.666666666666664,
+      "RGB_equal": false
+    }
+  },
+  "window": {
+    "start": "2026-11-28T22:41:02.871502+08:00",
+    "end": "2026-11-28T22:48:45.960727+08:00"
+  },
+  "all_launchers_exit_zero": true
+}

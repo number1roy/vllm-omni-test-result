@@ -1,0 +1,43 @@
+{
+  "head": "a9b8738a6f80f33faf135cc25b1e2ea4e757cfe7",
+  "merge_base": "3f1d928f0fca2466fcf45ebe234fcb526787d21b",
+  "scope": "complete 13-file PR with current same-head four-arm evidence",
+  "weights": {
+    "scope": 15,
+    "correctness": 25,
+    "validation": 20,
+    "claim_evidence": 30,
+    "simplicity": 10
+  },
+  "initial_corrected_ratings": {
+    "scope": 3,
+    "correctness": 2,
+    "validation": 2,
+    "claim_evidence": 2,
+    "simplicity": 0
+  },
+  "initial_corrected_score": 65,
+  "initial_corrected_code_score": 64,
+  "previous_reported_initial_scores_superseded": {
+    "full": 72,
+    "code": 74,
+    "reason": "Missed mandatory simplicity=0 for added/rewritten explanatory comments."
+  },
+  "final_ratings": {
+    "scope": 3,
+    "correctness": 2,
+    "validation": 3,
+    "claim_evidence": 3,
+    "simplicity": 0
+  },
+  "final_score": 82,
+  "final_code_only_score": 74,
+  "comment_policy_count": 23,
+  "all_32_rank_results_complete": true,
+  "all_4_owned_launchers_released": true,
+  "code_gate_over_80_passed": false,
+  "final_combined_over_80_passed": true,
+  "overall_code_change_protocol_gate": "not met; required comment-policy correction remains outside this experiment-only scope",
+  "source_changed_in_this_task": false,
+  "existing_tests_changed_in_this_task": false
+}

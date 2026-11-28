@@ -1,0 +1,36 @@
+{
+  "same-head-native-default-preview.mp4": {
+    "bytes": 1318913,
+    "sha256": "96a80851eabf73051304ee472f6ab4957290324cc2139e9b0139f871faee8d70",
+    "origin_preview": "main-256-64-preview.mp4",
+    "width": 864,
+    "height": 480,
+    "fps": 24,
+    "frames": 294,
+    "duration_s": 12.25,
+    "lossy": true,
+    "used_for_precision_metrics": false,
+    "new_RGB_equals_previous_lossless_master": true,
+    "covers_arms": [
+      "native-default",
+      "cross-default"
+    ]
+  },
+  "same-head-native-geometry-preview.mp4": {
+    "bytes": 1328052,
+    "sha256": "afa7f75788ff3b3689e40f693de2941eef104f355d5ea06283838deffdb73ff4",
+    "origin_preview": "pr-256-16-preview.mp4",
+    "width": 864,
+    "height": 480,
+    "fps": 24,
+    "frames": 294,
+    "duration_s": 12.25,
+    "lossy": true,
+    "used_for_precision_metrics": false,
+    "new_RGB_equals_previous_lossless_master": true,
+    "covers_arms": [
+      "native-geometry",
+      "cross-geometry"
+    ]
+  }
+}
