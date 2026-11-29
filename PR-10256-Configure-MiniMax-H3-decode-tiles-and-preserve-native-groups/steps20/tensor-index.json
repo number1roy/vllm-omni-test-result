@@ -1,0 +1,22 @@
+{
+  "decode/inputs/latents.pt": {
+    "canonical": "tensors/ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549.pt",
+    "sha256": "ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549",
+    "bytes": 13657629
+  },
+  "failed-attempts/20261128-initial-service/service/twenty-step-main/warmup-latents.pt": {
+    "canonical": "tensors/ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549.pt",
+    "sha256": "ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549",
+    "bytes": 13657629
+  },
+  "generation/service/twenty-step-main/warmup-latents.pt": {
+    "canonical": "tensors/ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549.pt",
+    "sha256": "ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549",
+    "bytes": 13657629
+  },
+  "generation/service/twenty-step-pr/warmup-latents.pt": {
+    "canonical": "tensors/ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549.pt",
+    "sha256": "ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549",
+    "bytes": 13657629
+  }
+}

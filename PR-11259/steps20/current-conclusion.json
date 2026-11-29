@@ -1,0 +1,11 @@
+{
+  "stable_service_encode_acceleration": true,
+  "baseline_s": 15.637838,
+  "candidate_s": 10.039363,
+  "speedup": 1.557652412807466,
+  "floor_s": 0.15637838,
+  "quality": {
+    "psnr": 41.192882,
+    "ssim": 0.984547
+  }
+}

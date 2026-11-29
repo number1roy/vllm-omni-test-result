@@ -1,0 +1,42 @@
+{
+  "service/w1-main-a1/fixed-latents.pt": {
+    "canonical": "tensors/40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09.pt",
+    "sha256": "40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09",
+    "bytes": 30862741
+  },
+  "service/w1-main-a2/fixed-latents.pt": {
+    "canonical": "tensors/40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09.pt",
+    "sha256": "40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09",
+    "bytes": 30862741
+  },
+  "service/w1-pr-off/fixed-latents.pt": {
+    "canonical": "tensors/40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09.pt",
+    "sha256": "40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09",
+    "bytes": 30862741
+  },
+  "service/w1-pr-on/fixed-latents.pt": {
+    "canonical": "tensors/40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09.pt",
+    "sha256": "40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09",
+    "bytes": 30862741
+  },
+  "service/w2-main-a1/fixed-latents.pt": {
+    "canonical": "tensors/40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09.pt",
+    "sha256": "40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09",
+    "bytes": 30862741
+  },
+  "service/w2-main-a2/fixed-latents.pt": {
+    "canonical": "tensors/40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09.pt",
+    "sha256": "40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09",
+    "bytes": 30862741
+  },
+  "service/w2-pr-off/fixed-latents.pt": {
+    "canonical": "tensors/40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09.pt",
+    "sha256": "40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09",
+    "bytes": 30862741
+  },
+  "service/w2-pr-on/fixed-latents.pt": {
+    "canonical": "tensors/40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09.pt",
+    "sha256": "40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09",
+    "bytes": 30862741
+  }
+}

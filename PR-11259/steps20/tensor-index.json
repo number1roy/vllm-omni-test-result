@@ -1,0 +1,482 @@
+{
+  "encoder/main-a1/480p-2s-r0-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a1/480p-2s-r1-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a1/480p-2s-r2-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a1/480p-2s-r3-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a1/480p-2s-r4-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a1/480p-2s-r5-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a1/480p-2s-r6-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a1/480p-2s-r7-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a1/768p-5s-r0-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a1/768p-5s-r1-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a1/768p-5s-r2-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a1/768p-5s-r3-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a1/768p-5s-r4-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a1/768p-5s-r5-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a1/768p-5s-r6-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a1/768p-5s-r7-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a1/original-r0-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a1/original-r1-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a1/original-r2-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a1/original-r3-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a1/original-r4-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a1/original-r5-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a1/original-r6-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a1/original-r7-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a2/480p-2s-r0-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a2/480p-2s-r1-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a2/480p-2s-r2-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a2/480p-2s-r3-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a2/480p-2s-r4-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a2/480p-2s-r5-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a2/480p-2s-r6-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a2/480p-2s-r7-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/main-a2/768p-5s-r0-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a2/768p-5s-r1-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a2/768p-5s-r2-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a2/768p-5s-r3-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a2/768p-5s-r4-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a2/768p-5s-r5-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a2/768p-5s-r6-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a2/768p-5s-r7-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/main-a2/original-r0-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a2/original-r1-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a2/original-r2-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a2/original-r3-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a2/original-r4-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a2/original-r5-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a2/original-r6-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/main-a2/original-r7-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/pr-256/480p-2s-r0-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/pr-256/480p-2s-r1-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/pr-256/480p-2s-r2-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/pr-256/480p-2s-r3-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/pr-256/480p-2s-r4-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/pr-256/480p-2s-r5-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/pr-256/480p-2s-r6-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/pr-256/480p-2s-r7-conditioning.npy": {
+    "canonical": "tensors/7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc.npy",
+    "sha256": "7c013e86127a673f4e0e1712eeebd719f2873937c2306618361e749b1ec159dc",
+    "bytes": 1866368
+  },
+  "encoder/pr-256/768p-5s-r0-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/pr-256/768p-5s-r1-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/pr-256/768p-5s-r2-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/pr-256/768p-5s-r3-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/pr-256/768p-5s-r4-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/pr-256/768p-5s-r5-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/pr-256/768p-5s-r6-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/pr-256/768p-5s-r7-conditioning.npy": {
+    "canonical": "tensors/e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218.npy",
+    "sha256": "e84474b8663b4db27d5c60198d863cbaf03f815ba500c37ead1a59b574848218",
+    "bytes": 12681344
+  },
+  "encoder/pr-256/original-r0-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/pr-256/original-r1-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/pr-256/original-r2-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/pr-256/original-r3-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/pr-256/original-r4-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/pr-256/original-r5-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/pr-256/original-r6-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/pr-256/original-r7-conditioning.npy": {
+    "canonical": "tensors/5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c.npy",
+    "sha256": "5d552933070ca5daabec0de96bbbb76f3bf0fed49b51d1ccabadb0e8c093b04c",
+    "bytes": 29399168
+  },
+  "encoder/pr-288/480p-2s-r0-conditioning.npy": {
+    "canonical": "tensors/8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130.npy",
+    "sha256": "8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130",
+    "bytes": 1866368
+  },
+  "encoder/pr-288/480p-2s-r1-conditioning.npy": {
+    "canonical": "tensors/8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130.npy",
+    "sha256": "8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130",
+    "bytes": 1866368
+  },
+  "encoder/pr-288/480p-2s-r2-conditioning.npy": {
+    "canonical": "tensors/8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130.npy",
+    "sha256": "8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130",
+    "bytes": 1866368
+  },
+  "encoder/pr-288/480p-2s-r3-conditioning.npy": {
+    "canonical": "tensors/8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130.npy",
+    "sha256": "8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130",
+    "bytes": 1866368
+  },
+  "encoder/pr-288/480p-2s-r4-conditioning.npy": {
+    "canonical": "tensors/8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130.npy",
+    "sha256": "8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130",
+    "bytes": 1866368
+  },
+  "encoder/pr-288/480p-2s-r5-conditioning.npy": {
+    "canonical": "tensors/8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130.npy",
+    "sha256": "8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130",
+    "bytes": 1866368
+  },
+  "encoder/pr-288/480p-2s-r6-conditioning.npy": {
+    "canonical": "tensors/8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130.npy",
+    "sha256": "8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130",
+    "bytes": 1866368
+  },
+  "encoder/pr-288/480p-2s-r7-conditioning.npy": {
+    "canonical": "tensors/8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130.npy",
+    "sha256": "8f0279686b3caaabb3d12e78e964b5fffb848d7d64aad8a5640a779850158130",
+    "bytes": 1866368
+  },
+  "encoder/pr-288/768p-5s-r0-conditioning.npy": {
+    "canonical": "tensors/499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607.npy",
+    "sha256": "499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607",
+    "bytes": 12681344
+  },
+  "encoder/pr-288/768p-5s-r1-conditioning.npy": {
+    "canonical": "tensors/499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607.npy",
+    "sha256": "499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607",
+    "bytes": 12681344
+  },
+  "encoder/pr-288/768p-5s-r2-conditioning.npy": {
+    "canonical": "tensors/499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607.npy",
+    "sha256": "499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607",
+    "bytes": 12681344
+  },
+  "encoder/pr-288/768p-5s-r3-conditioning.npy": {
+    "canonical": "tensors/499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607.npy",
+    "sha256": "499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607",
+    "bytes": 12681344
+  },
+  "encoder/pr-288/768p-5s-r4-conditioning.npy": {
+    "canonical": "tensors/499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607.npy",
+    "sha256": "499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607",
+    "bytes": 12681344
+  },
+  "encoder/pr-288/768p-5s-r5-conditioning.npy": {
+    "canonical": "tensors/499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607.npy",
+    "sha256": "499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607",
+    "bytes": 12681344
+  },
+  "encoder/pr-288/768p-5s-r6-conditioning.npy": {
+    "canonical": "tensors/499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607.npy",
+    "sha256": "499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607",
+    "bytes": 12681344
+  },
+  "encoder/pr-288/768p-5s-r7-conditioning.npy": {
+    "canonical": "tensors/499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607.npy",
+    "sha256": "499a5e23113494038838103feac2198cda05c6719e518f7d3984ac78b3609607",
+    "bytes": 12681344
+  },
+  "encoder/pr-288/original-r0-conditioning.npy": {
+    "canonical": "tensors/fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158.npy",
+    "sha256": "fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158",
+    "bytes": 29399168
+  },
+  "encoder/pr-288/original-r1-conditioning.npy": {
+    "canonical": "tensors/fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158.npy",
+    "sha256": "fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158",
+    "bytes": 29399168
+  },
+  "encoder/pr-288/original-r2-conditioning.npy": {
+    "canonical": "tensors/fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158.npy",
+    "sha256": "fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158",
+    "bytes": 29399168
+  },
+  "encoder/pr-288/original-r3-conditioning.npy": {
+    "canonical": "tensors/fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158.npy",
+    "sha256": "fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158",
+    "bytes": 29399168
+  },
+  "encoder/pr-288/original-r4-conditioning.npy": {
+    "canonical": "tensors/fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158.npy",
+    "sha256": "fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158",
+    "bytes": 29399168
+  },
+  "encoder/pr-288/original-r5-conditioning.npy": {
+    "canonical": "tensors/fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158.npy",
+    "sha256": "fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158",
+    "bytes": 29399168
+  },
+  "encoder/pr-288/original-r6-conditioning.npy": {
+    "canonical": "tensors/fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158.npy",
+    "sha256": "fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158",
+    "bytes": 29399168
+  },
+  "encoder/pr-288/original-r7-conditioning.npy": {
+    "canonical": "tensors/fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158.npy",
+    "sha256": "fb7d4f3052efa46e24321751b2a6ffd6ccfaa08bfe514efa14e44551836ef158",
+    "bytes": 29399168
+  }
+}

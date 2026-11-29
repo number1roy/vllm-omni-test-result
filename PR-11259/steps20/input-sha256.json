@@ -1,0 +1,22 @@
+{
+  "reference.mp4": {
+    "bytes": 7595631,
+    "sha256": "643433b39abffd6374839484b80a9548eadcda25d1ef6697d4af0f04b5dcb98c"
+  },
+  "original.npy": {
+    "bytes": 794787968,
+    "sha256": "bb72ee0022d95609fc5b267d5b845226517f305116c904947a2558667c2c551a"
+  },
+  "768p-5s.npy": {
+    "bytes": 380436608,
+    "sha256": "317f427340121190f3586e518efeb7ce63a777cf328a56d41c2623db96ac021a"
+  },
+  "480p-2s.npy": {
+    "bytes": 59719808,
+    "sha256": "3c6dd0fe7d11ecd8ae54016bdadb447d37e25c707926293faad3153b8120311c"
+  },
+  "prompt": {
+    "bytes": 79,
+    "sha256": "5d6e498982776dd65ea3a0c88f2759cd2ec3cdbf2187a52cd359d23b0299525f"
+  }
+}

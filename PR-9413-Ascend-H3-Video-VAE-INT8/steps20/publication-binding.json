@@ -1,0 +1,36 @@
+{
+  "published_head": "10bd61c809487e8fc4269ee0cb6467c2241ced8b",
+  "binding_scope": "Seven changed files match current published commit byte for byte; isolated baseline and profiler source as in source-manifest.json",
+  "tree": "4df18cda5fe043e1d546f0db0b7f432070ecd7a5",
+  "modules": {
+    "docs/user_guide/quantization/int8.md": {
+      "sha256": "65b5430ce1ddc3f439c711074c3e5e18aaa066ce2bc3d77bb80ecba9bca6ff66",
+      "matches_published": true
+    },
+    "vllm_omni/diffusion/model_loader/diffusers_loader.py": {
+      "sha256": "954676390a5222a154fc19dee79fc5b35f82da545198c611db7fa0799ded37a7",
+      "matches_published": true
+    },
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": {
+      "sha256": "da9fbca5f7bdf48b45048293709cffdcabcb9ba82c4e1a501c77b9947b92b4ce",
+      "matches_published": true
+    },
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": {
+      "sha256": "3fe852cb7fb016c8c6392c68184b791f7a43ba565a76942f65db01d2ef70f848",
+      "matches_published": true
+    },
+    "vllm_omni/diffusion/models/minimax_h3/vae.py": {
+      "sha256": "120a39ef235fffc443d64af24cb82ebb8c0149ec95f0e9f776a17736814a3627",
+      "matches_published": true
+    },
+    "vllm_omni/diffusion/models/minimax_h3/vae_int8.py": {
+      "sha256": "ef3ecb986a6109755744b541a1082e570e2ed13d2a3c32f17b22731e551f05b1",
+      "matches_published": true
+    },
+    "tests/diffusion/models/minimax_h3/test_online_int8_loading_contract.py": {
+      "sha256": "47512abd33a7f20343d09613a2571fe1495823905adbf4c7b0eb08ee865515c8",
+      "matches_published": true
+    }
+  },
+  "steps": 20
+}

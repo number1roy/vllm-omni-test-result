@@ -1,0 +1,29 @@
+{
+  "published_head": "639e8f632fbc84f132d02e24ff8d50ed50959374",
+  "baseline": "0480acbacd55ce1659ee3b024608acf9663810e6",
+  "binding_scope": "Five changed production modules; original baseline/runtime outside these modules and shared encoder profiler retained. Not a full latest-head end-to-end claim.",
+  "production_modules": {
+    "vllm_omni/diffusion/models/minimax_h3/vae.py": {
+      "sha256": "56d6618a63671f7bf328f55fe7186ed2bb6c7bbc81b41ecc92b48f857adcf2ae",
+      "matches_published": true
+    },
+    "vllm_omni/diffusion/models/minimax_h3/vae_encode_tiling.py": {
+      "sha256": "348ba35477265824ca14cb55e3efc67551dddbb526cc76c56d3fb724442e373b",
+      "matches_published": true
+    },
+    "vllm_omni/diffusion/models/minimax_h3/vae_temporal.py": {
+      "sha256": "2d6a66623c72ad31f2737b8f37ed4885aff8178a4c65ebab0cfe321fcec70d1d",
+      "matches_published": true
+    },
+    "vllm_omni/model_executor/models/minimax_h3/encoder_processing.py": {
+      "sha256": "b4900a56c8d65a57ef0e44bc63c9060990547983dc92797aa09f0e6e47c708c9",
+      "matches_published": true
+    },
+    "vllm_omni/model_executor/models/minimax_h3/reference_video.py": {
+      "sha256": "7b6b63c6df3c66a888406da7fbeca5e1e5c0174966c1c4c994da1c8448ce33bb",
+      "matches_published": true
+    }
+  },
+  "namespace_check": "nested video_vae_encode config read from current published code",
+  "steps": 20
+}

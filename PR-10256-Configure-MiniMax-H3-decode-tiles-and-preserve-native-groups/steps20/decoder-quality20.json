@@ -1,0 +1,21 @@
+{
+  "steps": 20,
+  "classification": "lossy geometry",
+  "metric_scope": "All 294 native decoded RGB frames; lossless masters verified against raw RGB; previews excluded",
+  "values": {
+    "psnr": 48.05387,
+    "ssim": 0.995148
+  },
+  "masters": {
+    "main": {
+      "raw_rgb_sha256": "fc01e1cf49cb1cf3893904d6513296bfe6f682e8ea52561f9d478a6a46199aed",
+      "master_sha256": "184074ed2d7a8fd33880d56393688696d3f5dd6b73abeef2381321ffb76a563b",
+      "bytes": 97067325
+    },
+    "pr": {
+      "raw_rgb_sha256": "6ed4bbdb9dfa2db19aab7c8018730b82d7ffb74c59612548af9e4678d3e39112",
+      "master_sha256": "f2a2fa94cd43cdf965532ec74fb3ac6017d0bebaa455fb7b0245aa40486cc32c",
+      "bytes": 97088046
+    }
+  }
+}

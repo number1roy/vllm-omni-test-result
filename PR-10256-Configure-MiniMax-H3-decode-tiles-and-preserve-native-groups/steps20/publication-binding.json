@@ -1,0 +1,28 @@
+{
+  "published_head": "a9b8738a6f80f33faf135cc25b1e2ea4e757cfe7",
+  "binding_scope": "Four changed production modules plus existing config test match rebased publication; service generation snapshot is separately instrumented and retains its original isolated base",
+  "modules": {
+    "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py": {
+      "sha256": "e6d0a8fe439db3afb390ef992dd6bf78b239cfa82e06aaf0c8aa14c7dcc2b2aa",
+      "matches_published": true
+    },
+    "vllm_omni/diffusion/models/minimax_h3/vae.py": {
+      "sha256": "4a19886a13f62e4a66907085255f11aae258e4889a3aa2eca3fe2bc5d7f535b5",
+      "matches_published": true
+    },
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": {
+      "sha256": "0b2bd1f51a7641f185992fbad0ac5cb6aaac311c20036dd5aceeea7372e2e5e2",
+      "matches_published": true
+    },
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": {
+      "sha256": "ec3ad5d1b45174e6beb3badf55ac54a38f1f7e21c54450824749cd7ac51f523f",
+      "matches_published": true
+    },
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_tile_config.py": {
+      "sha256": "b132f4e5986b4cd27a215be78a7364f9ecdc12db1bacd87907b1c06352a42f44",
+      "matches_published": true
+    }
+  },
+  "steps": 20,
+  "prior_publication_proof": "/opt/tiger/liangbowen/session/2026-11-28-pr10256-publish/npu-source-parity.json"
+}

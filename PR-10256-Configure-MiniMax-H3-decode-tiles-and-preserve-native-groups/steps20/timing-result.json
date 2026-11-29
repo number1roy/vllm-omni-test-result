@@ -1,0 +1,32 @@
+{
+  "main_s": [
+    3.650899887084961,
+    3.6493961811065674,
+    3.6511964797973633
+  ],
+  "candidate_s": [
+    2.065882444381714,
+    2.065180778503418,
+    2.0663681030273438
+  ],
+  "main_mean_s": 3.6504975159962973,
+  "candidate_mean_s": 2.065810441970825,
+  "main_stdev_s": 0.0009652438623294567,
+  "candidate_stdev_s": 0.0005969280875107416,
+  "floor_s": 0.0018002986907958984,
+  "saved_s": 1.5846870740254722,
+  "speedup": 1.7671018801287732,
+  "reduction_pct": 43.41016716437836,
+  "stable": true,
+  "drift_checks": {
+    "main": {
+      "reference_max_relative_drift": 0.0069551226783599596,
+      "monotonic_drift_over_one_percent": false
+    },
+    "pr": {
+      "reference_max_relative_drift": 0.0029935553835986894,
+      "monotonic_drift_over_one_percent": false
+    }
+  },
+  "aba_needed": false
+}

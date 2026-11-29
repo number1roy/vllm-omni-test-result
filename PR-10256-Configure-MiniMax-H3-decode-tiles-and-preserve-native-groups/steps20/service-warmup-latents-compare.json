@@ -1,0 +1,50 @@
+{
+  "main": {
+    "video": {
+      "shape": [
+        1,
+        24,
+        87,
+        30,
+        54
+      ],
+      "dtype": "torch.float32",
+      "sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf"
+    },
+    "audio": {
+      "shape": [
+        2,
+        32,
+        490
+      ],
+      "dtype": "torch.float32",
+      "sha256": "b25e7c2f580c954904c22b0bd4b138cc4162c1086b29e67682a15d5f25c70f77"
+    }
+  },
+  "pr": {
+    "video": {
+      "shape": [
+        1,
+        24,
+        87,
+        30,
+        54
+      ],
+      "dtype": "torch.float32",
+      "sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf"
+    },
+    "audio": {
+      "shape": [
+        2,
+        32,
+        490
+      ],
+      "dtype": "torch.float32",
+      "sha256": "b25e7c2f580c954904c22b0bd4b138cc4162c1086b29e67682a15d5f25c70f77"
+    }
+  },
+  "same_inputs": {
+    "video": true,
+    "audio": true
+  }
+}

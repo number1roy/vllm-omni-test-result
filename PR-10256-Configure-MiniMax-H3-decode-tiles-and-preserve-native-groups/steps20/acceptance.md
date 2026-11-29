@@ -1,0 +1,3 @@
+# PR10256 fresh20-step source latent and decoder rerun
+
+Generate fresh20-step T2VA main/pr outputs with the existing seed1101, prompt, 864x480,24fps,294frames/12.25s, no quantization configuration, sameTORCH_SDPA/eager/USP8/layerwise offload. Original service protocol: one warmup+one formal per arm (exploratory). Freeze the new main warmup latent, then rerun resident native Video VAE decoder main256/64 vsPR256/16 with one warmup+three formal calls and the existing reference GEMM/drift and >3x spread gate, A/B/A extension if necessary. These fixed-latent timings are separate from the complete service decode timings. Recompute lossless RGB PSNR/SSIM, produce <10MB previews, separate originals and video-free ZIP. No old latent or old video is reused as new20-step evidence.

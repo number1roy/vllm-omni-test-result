@@ -1,0 +1,10 @@
+{
+  "crc_and_manifest": "pass",
+  "video_files": 0,
+  "archives": [
+    "pr11259-step20-evidence.zip",
+    "pr11259-step20-tensors-01.zip",
+    "pr11259-step20-tensors-02.zip"
+  ],
+  "tensor_index": "experimental latents/conditioning only; no model weights; paths resolve through tensor-index.json"
+}
