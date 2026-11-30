@@ -47,7 +47,7 @@ The first baseline attempt completed video decoding but failed during audio ACL 
 
 ## CPU regression and CI
 
-91 affected contract tests, 90 loader tests and 494 broader H3 tests passed; two inherited cases were skipped, and four unrelated external-HF cases were deselected. An additional offline run passed all 17 model-path/config cases. CodeQL, Analyze, pre-commit, Python 3.11/3.12 wheel builds and DCO passed on the PR head.
+91 affected contract tests, 90 loader tests and 494 broader H3 tests passed; two inherited cases were skipped, and four unrelated external-HF cases were deselected. An additional offline run passed all 17 model-path/config cases. CodeQL, Analyze, pre-commit, Python3.11/3.12 wheel builds and DCO passed specifically on `853d07f22f1a8269addfef4b36eb249f151cf82c`; these results are not attributed to the final outgoing head. Current-candidate remote CI is unavailable before push. Local diff-scoped hooks were run; mypy remains failed at unchanged loader lines844/845, reproduced on main lines813/814, while all other applicable hooks passed.
 
 The complete current-head T2VA HTTP functional check is recorded separately under http-smoke. Its one cold request per arm is a functional/media population, not a warmed performance benchmark; component replay counts above remain unchanged.
 
@@ -57,9 +57,9 @@ Run `run_windows.py` with the pinned source paths in sources.json and the verifi
 
 The three component previews are below 10,000,000 bytes and preserve 720x1280 / 294 frames / 24 fps with stereo 32000 Hz audio. Preview re-encoding is excluded from PSNR/SSIM.
 
-## Final candidate after latest-main update
+## Checkpoint after the documentation-only main update
 
-Outgoing candidate: `2bec2fffbf4bf2268eaab625d02338b0228b10f3`; latest target and merge base: `3a8a9ea9047387977385ec8c3121b00776f156cd`. The second rebase adds the upstream independent AI pre-review policy. It changes no production, tests, dependencies or deployment settings. The candidate additionally removes one redundant Markdown blank line required by markdownlint. All PR Python file blobs are identical to the successfully tested `853d07f` snapshot. See `final-source-equivalence.json` and `active-path-equivalence.json`; measurement source pins above are retained.
+Candidate at that checkpoint: `2bec2fffbf4bf2268eaab625d02338b0228b10f3`; target and merge base at that checkpoint: `3a8a9ea9047387977385ec8c3121b00776f156cd`. The second rebase adds the upstream independent AI pre-review policy. It changes no production, tests, dependencies or deployment settings. The candidate additionally removes one redundant Markdown blank line required by markdownlint. All PR Python file blobs are identical to the successfully tested `853d07f` snapshot. See `final-source-equivalence.json` and `active-path-equivalence.json`; measurement source pins above are retained.
 
 At `853d07f`, a shared active-override selector fixes disabled `video_vae.decoder: null` routes while preserving the original strict INT8 resolver. Two new cases fail at `25218f1` and pass at `853d07f`; existing PR-only test files are byte-identical to the pre-rebase revision. Final regression records contain 93 affected and 584 broader/loader passes, 2 inherited skips, and 4 external-HF deselections. An additional offline subset passed19 cases and overlaps the other suites. The second rebase was checked by62 focused passing cases; no test or assertion was changed.
 
@@ -90,3 +90,11 @@ python3 quality.py
 ```
 
 Update the frozen source paths in `sources.json` and provide the runtime referenced in `nightly_env.sh`. Run only after acquiring the documented eight card leases and confirming they are idle. `run_windows.py` manages the leases for the resident replay; use `http-smoke/run_final.py` as the lease-owning template for HTTP requests. Existing result directories must be moved or a fresh experiment directory used before reproduction.
+
+## Final outgoing revision and latest target
+
+Final outgoing candidate: `976bf00e89506ad31843d19aabfbc00724242406`; target/merge base: `11d47672099eb09c1625a2c6f981aebd24947906`. This last rebase adds upstream CUDA host-pinning defaults and an opt-in ffmpeg encoder. All14 PR file blobs are unchanged from reviewed2bec2ff; all12 PR Python blobs match the final853d07f HTTP snapshot. The baseline and candidate VideoVAE implementations used by the resident benchmark are unchanged. CUDA host allocator setup is guarded by `is_cuda()` and is inactive on the tested AscendNPU. The new encoder defaults to `pyav`; the experiment never selects `ffmpeg`. These guards/defaults are checked at the final source; blanket equivalence of all upstream runtime files is not claimed.
+
+Final committed-source checks:490 PR/media/video-API tests passed. The adjacent DLO group has3 passing guard cases and8 failed CUDA allocator-choice cases because the NPU torch build lacks `_accelerator_getAllocatorSettings`. The failures occur identically on main11d4767 and remain failures, with no skipped or edited tests. Local hooks retain the two inherited mypy errors described above.
+
+Native latency measurements remain pinned to main8656334/PR25218f1; full20-step HTTP outputs remain pinned to main8656334/PR25218f1 and final853d07f. Their source records are preserved. The VAE-only performance claim carries to the outgoing source through identical decoder/INT8 compute code; loading/offload and encoding remain excluded. Latest-target NPU/default-PyAV compatibility has source and CPU-regression evidence, rather than a newly run full HTTP request on976bf00/11d4767. BF16, A5MXFP8, CUDA execution, additional scenes/shapes and maintainer CI admission remain outside the verified runtime scope.

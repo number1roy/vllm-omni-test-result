@@ -1,6 +1,6 @@
 {
-  "outgoing_head": "2bec2fffbf4bf2268eaab625d02338b0228b10f3",
-  "target_main": "3a8a9ea9047387977385ec8c3121b00776f156cd",
+  "outgoing_head": "976bf00e89506ad31843d19aabfbc00724242406",
+  "target_main": "11d47672099eb09c1625a2c6f981aebd24947906",
   "previous_final_http_head": "853d07f22f1a8269addfef4b36eb249f151cf82c",
   "native_measurement_head": "25218f1bff7c47c09048c97d7ae1a5d536d9f845",
   "native_baseline": "8656334235dcd1c034dc61443fbcf6e3c4550ce3",
@@ -56,5 +56,11 @@
   },
   "upstream_delta": "3a8a9ea adds only contribution-policy documentation; all production, tests, dependencies, deploy settings and experiment code unchanged. The final candidate adds only removal of a redundant Markdown blank line.",
   "native_to_final_equivalence": "active-path-equivalence.json records identical VAE module and INT8 compute/install/validation ASTs between 25218f1 and853d07f. Final853d07f HTTP ON matches previous ON pixels exactly.",
-  "latest_local_tests": "62 passed at46087d3; candidate2bec2ff differs only by one Markdown blank line. Broader677 and offline19 pass records remain pinned853d07f; offline cases overlap and are not added to a unique-case total."
+  "latest_local_tests": "62 passed at46087d3; candidate2bec2ff differs only by one Markdown blank line. Broader677 and offline19 pass records remain pinned853d07f; offline cases overlap and are not added to a unique-case total.",
+  "final_target_rebase_record": "final-target-rebase.json",
+  "upstream_delta_after_3a8": {
+    "cuda_allocator": "inactive on NPU;3guardcases pass;8CUDA-onlyAPIcases fail identically onmain/candidate",
+    "encoder": "newopt-inffmpeg,defaultpyavpreserved;490PR/media/APItestspass"
+  },
+  "equivalence_scope": "VAEdecoderandINT8computeblobsidentical;conditionalNPU/PyAVrouteequivalenceisverifiedbysourceandregression.Noall-runtime-fileidentityclaim."
 }
