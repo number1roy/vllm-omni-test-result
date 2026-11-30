@@ -1,6 +1,6 @@
 {
-  "outgoing_head": "976bf00e89506ad31843d19aabfbc00724242406",
-  "target_main": "11d47672099eb09c1625a2c6f981aebd24947906",
+  "outgoing_head": "a4c0761184b8b6b19fa24b15337909105b539be9",
+  "target_main": "2031fa4e4d3e522935fd663a699b65fc2390f9f3",
   "previous_final_http_head": "853d07f22f1a8269addfef4b36eb249f151cf82c",
   "native_measurement_head": "25218f1bff7c47c09048c97d7ae1a5d536d9f845",
   "native_baseline": "8656334235dcd1c034dc61443fbcf6e3c4550ce3",
@@ -62,5 +62,7 @@
     "cuda_allocator": "inactive on NPU;3guardcases pass;8CUDA-onlyAPIcases fail identically onmain/candidate",
     "encoder": "newopt-inffmpeg,defaultpyavpreserved;490PR/media/APItestspass"
   },
-  "equivalence_scope": "VAEdecoderandINT8computeblobsidentical;conditionalNPU/PyAVrouteequivalenceisverifiedbysourceandregression.Noall-runtime-fileidentityclaim."
+  "equivalence_scope": "VAEdecoderandINT8computeblobsidentical;conditionalNPU/PyAVrouteequivalenceisverifiedbysourceandregression.Noall-runtime-fileidentityclaim.",
+  "published_submission_record": "submission-rebase.json",
+  "last_delta": "Only unrelated OmniVoice expansion test changed; no production, dependencies, H3 tests, media tests or hooks changed"
 }

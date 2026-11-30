@@ -69,8 +69,8 @@ This population runs real DiT denoising at **20 steps** with the requested promp
 
 | Comparison | PSNR(dB) | SSIM | Minimum frame SSIM | Zero-based frame |
 | --- | ---: | ---: | ---: | ---: |
-| Current main vs final PR ON | 39.193475 | 0.963656 | 0.955367 | 120 |
-| Current main vs PR OFF | inf | 1.000000 | 1.000000 | 0 |
+| HTTP main8656334 vs PR853d07f ON | 39.193475 | 0.963656 | 0.955367 | 120 |
+| HTTP main8656334 vs PR25218f1 OFF | inf | 1.000000 | 1.000000 | 0 |
 | PR25218f1 ON vs final853d07f ON | inf | 1.000000 | 1.000000 | 0 |
 
 These are RGB full-frame aligned metrics on the original HTTP MP4s after the identical crop, before preview encoding. INT8 is lossy; single-scene PSNR/SSIM are fidelity evidence, not a universal perceptual acceptance threshold. No full-service/E2E speed or full-service memory claim is made.
@@ -91,10 +91,16 @@ python3 quality.py
 
 Update the frozen source paths in `sources.json` and provide the runtime referenced in `nightly_env.sh`. Run only after acquiring the documented eight card leases and confirming they are idle. `run_windows.py` manages the leases for the resident replay; use `http-smoke/run_final.py` as the lease-owning template for HTTP requests. Existing result directories must be moved or a fresh experiment directory used before reproduction.
 
-## Final outgoing revision and latest target
+## Checkpoint at main 11d4767
 
-Final outgoing candidate: `976bf00e89506ad31843d19aabfbc00724242406`; target/merge base: `11d47672099eb09c1625a2c6f981aebd24947906`. This last rebase adds upstream CUDA host-pinning defaults and an opt-in ffmpeg encoder. All14 PR file blobs are unchanged from reviewed2bec2ff; all12 PR Python blobs match the final853d07f HTTP snapshot. The baseline and candidate VideoVAE implementations used by the resident benchmark are unchanged. CUDA host allocator setup is guarded by `is_cuda()` and is inactive on the tested AscendNPU. The new encoder defaults to `pyav`; the experiment never selects `ffmpeg`. These guards/defaults are checked at the final source; blanket equivalence of all upstream runtime files is not claimed.
+Candidate at that checkpoint: `976bf00e89506ad31843d19aabfbc00724242406`; target/merge base: `11d47672099eb09c1625a2c6f981aebd24947906`. This last rebase adds upstream CUDA host-pinning defaults and an opt-in ffmpeg encoder. All14 PR file blobs are unchanged from reviewed2bec2ff; all12 PR Python blobs match the final853d07f HTTP snapshot. The baseline and candidate VideoVAE implementations used by the resident benchmark are unchanged. CUDA host allocator setup is guarded by `is_cuda()` and is inactive on the tested AscendNPU. The new encoder defaults to `pyav`; the experiment never selects `ffmpeg`. These guards/defaults are checked at the final source; blanket equivalence of all upstream runtime files is not claimed.
 
 Final committed-source checks:490 PR/media/video-API tests passed. The adjacent DLO group has3 passing guard cases and8 failed CUDA allocator-choice cases because the NPU torch build lacks `_accelerator_getAllocatorSettings`. The failures occur identically on main11d4767 and remain failures, with no skipped or edited tests. Local hooks retain the two inherited mypy errors described above.
 
 Native latency measurements remain pinned to main8656334/PR25218f1; full20-step HTTP outputs remain pinned to main8656334/PR25218f1 and final853d07f. Their source records are preserved. The VAE-only performance claim carries to the outgoing source through identical decoder/INT8 compute code; loading/offload and encoding remain excluded. Latest-target NPU/default-PyAV compatibility has source and CPU-regression evidence, rather than a newly run full HTTP request on976bf00/11d4767. BF16, A5MXFP8, CUDA execution, additional scenes/shapes and maintainer CI admission remain outside the verified runtime scope.
+
+## Published submission revision
+
+Published PR head: `a4c0761184b8b6b19fa24b15337909105b539be9`; target/main and comparison merge base at submission: `2031fa4e4d3e522935fd663a699b65fc2390f9f3`. The last main delta only changes an unrelated OmniVoice expansion test. The complete14-file PR diff and every PR file blob are identical to the reviewed976bf00/main11d4767 checkpoint. All relevant runtime, H3/media-test, dependency and hook files are unchanged by that last target update. `submission-rebase.json` records this proof.
+
+At the published candidate,62 focused tests passed;490 broader PR/media/API passes from976bf00 remain mapped to identical source. The full local hooks ran again and retain only the two inherited mypy errors. The independent final review gives93/100 overall and90/100 code-only, with no introduced blocking source findings. It retains8 upstream CUDA-fixture failures and3guardpasses, reproduced on main, as explicit validation limits. No new NPU/HTTP run at a4c0761/2031fa4 or general lossy-quality acceptance is claimed.
