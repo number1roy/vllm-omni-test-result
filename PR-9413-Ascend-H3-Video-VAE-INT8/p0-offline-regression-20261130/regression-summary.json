@@ -1,0 +1,31 @@
+{
+  "runs": [
+    {
+      "HF_HUB_OFFLINE": 0,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "constructor_cases": [
+        "test_decoder_constructor_routes_vae_quantization_and_legacy_residency[True-legacy-cpu]",
+        "test_decoder_constructor_routes_vae_quantization_and_legacy_residency[True-resident-meta]",
+        "test_decoder_constructor_routes_vae_quantization_and_legacy_residency[True-compact-meta]",
+        "test_decoder_constructor_routes_vae_quantization_and_legacy_residency[False-legacy-meta]"
+      ]
+    },
+    {
+      "HF_HUB_OFFLINE": 1,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "constructor_cases": [
+        "test_decoder_constructor_routes_vae_quantization_and_legacy_residency[True-legacy-cpu]",
+        "test_decoder_constructor_routes_vae_quantization_and_legacy_residency[True-resident-meta]",
+        "test_decoder_constructor_routes_vae_quantization_and_legacy_residency[True-compact-meta]",
+        "test_decoder_constructor_routes_vae_quantization_and_legacy_residency[False-legacy-meta]"
+      ]
+    }
+  ],
+  "collected_ids_match": true
+}

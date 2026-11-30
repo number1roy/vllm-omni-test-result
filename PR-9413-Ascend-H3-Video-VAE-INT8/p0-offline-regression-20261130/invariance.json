@@ -1,0 +1,13 @@
+{
+  "file": "tests/diffusion/models/minimax_h3/test_decoder_model_path.py",
+  "all_original_assertions_preserved": true,
+  "parameterization_preserved": true,
+  "other_functions_preserved": true,
+  "production_files_unchanged": true,
+  "only_fixture_and_model_input_changed": true,
+  "incremental_diff_sha256": "92aff6bee4442236cc89091467cd4c55fc8c54717b23c1818a8321909ad106b1",
+  "changed_test_sha256": "819bdecdb2e5a48ff27b8c117df6dddfe2b2e97f23f7e5ad42fd116d4e43560b",
+  "published_commit": "0ac9694fe2a40bdf2472d5bccc97302409b65fe2",
+  "parent_commit": "f775673cc5969c4beb6606cd994d9d37dff0c019",
+  "published_tree": "558eab0ae3ab21e8d34c90ec006bd0927ce333e0"
+}
