@@ -1,0 +1,452 @@
+{
+  "model": "/opt/tiger/models/minimax-h3-whole/FL2VA",
+  "files": {
+    "model_index.json": {
+      "size": 719,
+      "mtime_ns": 1795779571495937852,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/model_index.json",
+      "sha256": "d1113e0f123c69f79cd0de35ca1771606ebc3ec924270d257b771f96f584aa6b"
+    },
+    "transformer/model-00006-of-00013.safetensors": {
+      "size": 5164578896,
+      "mtime_ns": 1795779643217022421,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00006-of-00013.safetensors"
+    },
+    "transformer/model-00003-of-00013.safetensors": {
+      "size": 5164578872,
+      "mtime_ns": 1795779658730824406,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00003-of-00013.safetensors"
+    },
+    "transformer/model-00012-of-00013.safetensors": {
+      "size": 5164578896,
+      "mtime_ns": 1795779726153961812,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00012-of-00013.safetensors"
+    },
+    "transformer/model-00005-of-00013.safetensors": {
+      "size": 5164578896,
+      "mtime_ns": 1795779682015526579,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00005-of-00013.safetensors"
+    },
+    "transformer/model-00001-of-00013.safetensors": {
+      "size": 5227812968,
+      "mtime_ns": 1795779621659297579,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00001-of-00013.safetensors"
+    },
+    "transformer/model.safetensors.index.json": {
+      "size": 38323,
+      "mtime_ns": 1795779661704786447,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model.safetensors.index.json",
+      "sha256": "fb457a26ffa6294660e249b0ddd03a337f2e5393f770b5c34c8b8f90a29a7efb"
+    },
+    "transformer/model-00009-of-00013.safetensors": {
+      "size": 5164578896,
+      "mtime_ns": 1795779654039884280,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00009-of-00013.safetensors"
+    },
+    "transformer/model-00013-of-00013.safetensors": {
+      "size": 4242305176,
+      "mtime_ns": 1795779620673310164,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00013-of-00013.safetensors"
+    },
+    "transformer/model-00008-of-00013.safetensors": {
+      "size": 5164578896,
+      "mtime_ns": 1795779661267792025,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00008-of-00013.safetensors"
+    },
+    "transformer/model-00004-of-00013.safetensors": {
+      "size": 5164578896,
+      "mtime_ns": 1795779660298804393,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00004-of-00013.safetensors"
+    },
+    "transformer/config.json": {
+      "size": 604,
+      "mtime_ns": 1795779646027986542,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/config.json",
+      "sha256": "f619093a231fcfbcc3d035bec26c50ad864e7331a500d5c519f5045dc1e50458"
+    },
+    "transformer/model-00011-of-00013.safetensors": {
+      "size": 5164578896,
+      "mtime_ns": 1795779654851873916,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00011-of-00013.safetensors"
+    },
+    "transformer/model-00002-of-00013.safetensors": {
+      "size": 5164578856,
+      "mtime_ns": 1795779681619531645,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00002-of-00013.safetensors"
+    },
+    "transformer/model-00007-of-00013.safetensors": {
+      "size": 5164578896,
+      "mtime_ns": 1795779734995848677,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00007-of-00013.safetensors"
+    },
+    "transformer/model-00010-of-00013.safetensors": {
+      "size": 5164578896,
+      "mtime_ns": 1795779647979961628,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/transformer/model-00010-of-00013.safetensors"
+    },
+    "audio_vae/minimax_h3_audio_vae.py": {
+      "size": 3532,
+      "mtime_ns": 1795779571312940188,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/minimax_h3_audio_vae.py",
+      "sha256": "63bc0dab6def69480cfd77ea820f9a9a84fc4bd6e56868e4f45ec1e1e200578f"
+    },
+    "audio_vae/dac_alias_free_filter.py": {
+      "size": 3300,
+      "mtime_ns": 1795779571337939869,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/dac_alias_free_filter.py",
+      "sha256": "a369523cd7f14f4f299d8e2e47f3c473da76ed1910e6e9134fd7a9fce02537e8"
+    },
+    "audio_vae/model.safetensors": {
+      "size": 605429308,
+      "mtime_ns": 1795779582786793739,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/model.safetensors"
+    },
+    "audio_vae/dac_audio_vae.py": {
+      "size": 7266,
+      "mtime_ns": 1795779571362939550,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/dac_audio_vae.py",
+      "sha256": "ec04939602d4710d039e83f558a7572547669652f7fa967e3de0a3b6c48cfd48"
+    },
+    "audio_vae/dac_bigvgan.py": {
+      "size": 7102,
+      "mtime_ns": 1795779571343939792,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/dac_bigvgan.py",
+      "sha256": "f5df4e6f633e74da479549ef7a6d2684964e4b65ac42c6765be42f9c7fcb7bd2"
+    },
+    "audio_vae/dac_activations.py": {
+      "size": 2189,
+      "mtime_ns": 1795779571319940099,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/dac_activations.py",
+      "sha256": "74ca8bb9e8039f1ff362ca4219eee5240a7df9502f3dbdc3161d4e86fbd6dc04"
+    },
+    "audio_vae/config.json": {
+      "size": 1973,
+      "mtime_ns": 1795779571358939601,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/config.json",
+      "sha256": "d8f3bcc62e23c7e9806970fa63cca6139c06faa3797cf9c94034f60db8512771"
+    },
+    "audio_vae/metadata.json": {
+      "size": 440,
+      "mtime_ns": 1795779571296940392,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/metadata.json",
+      "sha256": "755d0529d43b2b5c83590f6f44ca659bc68e6a21b01d5669c93e8b2965749bff"
+    },
+    "audio_vae/dac_alias_free_resample.py": {
+      "size": 1740,
+      "mtime_ns": 1795779571472938146,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/dac_alias_free_resample.py",
+      "sha256": "fe35055893833c563e42adc5e5882cbe7628c82d48d33c300fcf0a9576997910"
+    },
+    "audio_vae/dac_attn_proj.py": {
+      "size": 3317,
+      "mtime_ns": 1795779571352939678,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/dac_attn_proj.py",
+      "sha256": "0e04556fa5fd38d4a71e62fcf4d3242fd9a2464fd72ed62baef2ec0980d910c6"
+    },
+    "audio_vae/dac_alias_free_act.py": {
+      "size": 835,
+      "mtime_ns": 1795779571413938899,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/dac_alias_free_act.py",
+      "sha256": "db8761e66c0eaf9fce2dcccb59162d52b22ca0de9f699cf7d21ec7cd507e86fd"
+    },
+    "audio_vae/dac_utils.py": {
+      "size": 362,
+      "mtime_ns": 1795779571341939818,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/dac_utils.py",
+      "sha256": "74ef0ba2c2a11ca35a7c0cc166fe88e564de01230000a0bcc8429103312ad9f0"
+    },
+    "audio_vae/config.yaml": {
+      "size": 91,
+      "mtime_ns": 1795779571335939895,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/audio_vae/config.yaml"
+    },
+    "video_vae/klvae.py": {
+      "size": 48594,
+      "mtime_ns": 1795779661640787264,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/klvae.py",
+      "sha256": "d05a22b4918ad303f147d6b0d0ae9038bd1af1f810a5553b04f3542ab9bcff96"
+    },
+    "video_vae/normalize.py": {
+      "size": 1200,
+      "mtime_ns": 1795779662810772310,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/normalize.py",
+      "sha256": "8db651acb9eb551c906a2850bbca8e9d851f00d07b30ccf66ceb6057da687a13"
+    },
+    "video_vae/norm.py": {
+      "size": 10686,
+      "mtime_ns": 1795779661628787417,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/norm.py",
+      "sha256": "258b120ca8d9a16366d7b811fe93eebf98fe1564db0995e8b7747229c651919a"
+    },
+    "video_vae/vae_cnn.py": {
+      "size": 8836,
+      "mtime_ns": 1795779662201780102,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/vae_cnn.py",
+      "sha256": "3949b701e6893bd2ea070cd5b18ed8135a7c21d884290df449b1997212d65b11"
+    },
+    "video_vae/conv.py": {
+      "size": 4487,
+      "mtime_ns": 1795779661099794169,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/conv.py",
+      "sha256": "b3adee35f27e5d372543242aa86ce5e0138f13b794b6c81f919001e3e2346723"
+    },
+    "video_vae/base_module.py": {
+      "size": 9520,
+      "mtime_ns": 1795779660864797168,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/base_module.py",
+      "sha256": "0e7ddf5086179a306298693ac461ffcbc27ccb28dbc786b1a05060de7a3357c0"
+    },
+    "video_vae/utils.py": {
+      "size": 764,
+      "mtime_ns": 1795779662069781788,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/utils.py",
+      "sha256": "309e45e9d9e33cd5516a10eac2d207eb9f940079a6d9bbe0ee80aaaf7eb42dcd"
+    },
+    "video_vae/config.json": {
+      "size": 1807,
+      "mtime_ns": 1795779660983795650,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/config.json",
+      "sha256": "3edd2cdd1ebc823c868be55ef917e1b3b8a398fde4d3150dae44a3bf05d9f627"
+    },
+    "video_vae/func.py": {
+      "size": 5840,
+      "mtime_ns": 1795779661250792242,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/func.py",
+      "sha256": "0612c26a65f095699cc7acd51937cd153584fa5a0476956e46a4679aa575c22d"
+    },
+    "video_vae/vae_module.py": {
+      "size": 1884,
+      "mtime_ns": 1795779662262779322,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/vae_module.py",
+      "sha256": "9558fb302e10a619f198e12e04701c68988e897d0b627f958f33d27fd2a30d94"
+    },
+    "video_vae/attention.py": {
+      "size": 5785,
+      "mtime_ns": 1795779660757798534,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/attention.py",
+      "sha256": "c9db8465c57f0bfb40c0194227be6e34b2c1ff7c5b5d63abca9964eed6283767"
+    },
+    "video_vae/minimax_h3_video_vae.py": {
+      "size": 5123,
+      "mtime_ns": 1795779661539788553,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/minimax_h3_video_vae.py",
+      "sha256": "77fdea69a48485b5434f65d08096657b5d78b78b7cdf24e1241038f237720138"
+    },
+    "video_vae/vae_vit.py": {
+      "size": 13490,
+      "mtime_ns": 1795779662678773999,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/vae_vit.py",
+      "sha256": "a372c28441b56ec2dbc6041dbd6ce2766c64c0e61b2c69a16594a97a11da3f58"
+    },
+    "video_vae/flash.py": {
+      "size": 5763,
+      "mtime_ns": 1795779661190793007,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/flash.py",
+      "sha256": "c1918463d303a16f278a670bb4f33d3f8d6f7653b0d473313ff5835699b86d04"
+    },
+    "video_vae/vae_processor.py": {
+      "size": 8369,
+      "mtime_ns": 1795779662619774754,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/vae_processor.py",
+      "sha256": "32870580a1802d9163104a4d68170e35a4772106867181e1bd343dff11f87d2e"
+    },
+    "video_vae/parallel.py": {
+      "size": 12997,
+      "mtime_ns": 1795779661850784583,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/parallel.py",
+      "sha256": "7193522beafd65bc3dbe40b9843e360ab8da3a0bb211e9bfb67bb0d5d0e66919"
+    },
+    "video_vae/source/model.safetensors": {
+      "size": 10415548320,
+      "mtime_ns": 1795779757352562615,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/source/model.safetensors"
+    },
+    "video_vae/source/config.json": {
+      "size": 1164,
+      "mtime_ns": 1795779661827784877,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/source/config.json",
+      "sha256": "66c68f541e6578ce613ce7a0fc985eb59097038829e49f7535e6d08e6d95ab12"
+    },
+    "tokenizer/tokenizer_config.json": {
+      "size": 11003,
+      "mtime_ns": 1795779645350995183,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/tokenizer/tokenizer_config.json",
+      "sha256": "a07e942ac874baa13758de8d1fbdb186683cc03416b5589e1b6671c6b3057c68"
+    },
+    "tokenizer/vocab.json": {
+      "size": 2776833,
+      "mtime_ns": 1795779645703990678,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/tokenizer/vocab.json"
+    },
+    "tokenizer/tokenizer.json": {
+      "size": 7032403,
+      "mtime_ns": 1795779645212996944,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/tokenizer/tokenizer.json"
+    },
+    "tokenizer/merges.txt": {
+      "size": 1671839,
+      "mtime_ns": 1795779642087036844,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/tokenizer/merges.txt"
+    },
+    "text_encoder/model-00013-of-00014.safetensors": {
+      "size": 4875990584,
+      "mtime_ns": 1795779658497827380,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00013-of-00014.safetensors"
+    },
+    "text_encoder/model-00008-of-00014.safetensors": {
+      "size": 4875990584,
+      "mtime_ns": 1795779650137934084,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00008-of-00014.safetensors"
+    },
+    "text_encoder/tokenizer_config.json": {
+      "size": 11003,
+      "mtime_ns": 1795779639306072339,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/tokenizer_config.json",
+      "sha256": "a07e942ac874baa13758de8d1fbdb186683cc03416b5589e1b6671c6b3057c68"
+    },
+    "text_encoder/model-00006-of-00014.safetensors": {
+      "size": 4875990584,
+      "mtime_ns": 1795779673846631102,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00006-of-00014.safetensors"
+    },
+    "text_encoder/vocab.json": {
+      "size": 2776833,
+      "mtime_ns": 1795779639973063826,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/vocab.json"
+    },
+    "text_encoder/model-00012-of-00014.safetensors": {
+      "size": 4875990584,
+      "mtime_ns": 1795779681906527973,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00012-of-00014.safetensors"
+    },
+    "text_encoder/model-00001-of-00014.safetensors": {
+      "size": 4932328944,
+      "mtime_ns": 1795779669072692187,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00001-of-00014.safetensors"
+    },
+    "text_encoder/model.safetensors.index.json": {
+      "size": 97831,
+      "mtime_ns": 1795779638697080112,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model.safetensors.index.json",
+      "sha256": "06c952c569285870b811989b794b9766493e280fb77fbcb957fc4e5fcf25403a"
+    },
+    "text_encoder/model-00003-of-00014.safetensors": {
+      "size": 4875990552,
+      "mtime_ns": 1795779645360995055,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00003-of-00014.safetensors"
+    },
+    "text_encoder/model-00009-of-00014.safetensors": {
+      "size": 4875990584,
+      "mtime_ns": 1795779623091279301,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00009-of-00014.safetensors"
+    },
+    "text_encoder/model-00014-of-00014.safetensors": {
+      "size": 3270697008,
+      "mtime_ns": 1795779645339995324,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00014-of-00014.safetensors"
+    },
+    "text_encoder/config.json": {
+      "size": 1474,
+      "mtime_ns": 1795779571472938146,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/config.json",
+      "sha256": "d2dd0c60d01b9e195d9447c52da61c7302d28828524914c044d9c6e1b81d0427"
+    },
+    "text_encoder/preprocessor_config.json": {
+      "size": 390,
+      "mtime_ns": 1795779638806078721,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/preprocessor_config.json",
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    "text_encoder/tokenizer.json": {
+      "size": 7032403,
+      "mtime_ns": 1795779639149074343,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/tokenizer.json"
+    },
+    "text_encoder/model-00005-of-00014.safetensors": {
+      "size": 4875990584,
+      "mtime_ns": 1795779630773181251,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00005-of-00014.safetensors"
+    },
+    "text_encoder/model-00004-of-00014.safetensors": {
+      "size": 4875990584,
+      "mtime_ns": 1795779658825823193,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00004-of-00014.safetensors"
+    },
+    "text_encoder/model-00010-of-00014.safetensors": {
+      "size": 4875990584,
+      "mtime_ns": 1795779684239498122,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00010-of-00014.safetensors"
+    },
+    "text_encoder/merges.txt": {
+      "size": 1671839,
+      "mtime_ns": 1795779571517937572,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/merges.txt"
+    },
+    "text_encoder/model-00011-of-00014.safetensors": {
+      "size": 4875990584,
+      "mtime_ns": 1795779670113678867,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00011-of-00014.safetensors"
+    },
+    "text_encoder/chat_template.json": {
+      "size": 5499,
+      "mtime_ns": 1795779571501937776,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/chat_template.json",
+      "sha256": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce"
+    },
+    "text_encoder/video_preprocessor_config.json": {
+      "size": 385,
+      "mtime_ns": 1795779639471070233,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/video_preprocessor_config.json",
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    },
+    "text_encoder/model-00007-of-00014.safetensors": {
+      "size": 4875990584,
+      "mtime_ns": 1795779660086807099,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00007-of-00014.safetensors"
+    },
+    "text_encoder/model-00002-of-00014.safetensors": {
+      "size": 4875990528,
+      "mtime_ns": 1795779638603081312,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/text_encoder/model-00002-of-00014.safetensors"
+    },
+    "processor/tokenizer_config.json": {
+      "size": 11003,
+      "mtime_ns": 1795779571402939039,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/processor/tokenizer_config.json",
+      "sha256": "a07e942ac874baa13758de8d1fbdb186683cc03416b5589e1b6671c6b3057c68"
+    },
+    "processor/vocab.json": {
+      "size": 2776833,
+      "mtime_ns": 1795779574559898745,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/processor/vocab.json"
+    },
+    "processor/preprocessor_config.json": {
+      "size": 390,
+      "mtime_ns": 1795779571579936780,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/processor/preprocessor_config.json",
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+    },
+    "processor/tokenizer.json": {
+      "size": 7032403,
+      "mtime_ns": 1795779572468925434,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/processor/tokenizer.json"
+    },
+    "processor/merges.txt": {
+      "size": 1671839,
+      "mtime_ns": 1795779571534937354,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/processor/merges.txt"
+    },
+    "processor/chat_template.json": {
+      "size": 5499,
+      "mtime_ns": 1795779571435938618,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/processor/chat_template.json",
+      "sha256": "5c72a170d2a4a1a3bc5adad2e689ae28138a9700e5b8c96c0266331e86c0acce"
+    },
+    "processor/video_preprocessor_config.json": {
+      "size": 385,
+      "mtime_ns": 1795779571437938593,
+      "realpath": "/opt/tiger/models/minimax-h3-whole/FL2VA/processor/video_preprocessor_config.json",
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "base": "dda822f4a7e1839b34abc09a2cbb4dbee07ee7eb",
+  "head": "532fdb46867e11ae5479a52623f27c3ad148cc55",
+  "candidate_full_diff_sha256": "e32eb647b9162d4273edffe8042120e1f264be55ed9219837659b4c595167ca2",
+  "sources": {
+    "main": "/tmp/pr9413-native.s201el/main",
+    "candidate": "/tmp/pr9413-comment.RmYTHN/candidate"
+  },
+  "prompt_sha256": "ad2af8da559544d60be38557af4956aea4f446d92ae4b36c261accf77317bd4c",
+  "steps": 20,
+  "visible": "0,1,2,3,4,5,6,7",
+  "prior_steps": 2,
+  "other_request_config": "unchanged",
+  "sha256": {
+    "main": {
+      "vllm_omni/diffusion/models/minimax_h3/vae.py": "e73c712ed8b23363e8180fe00679889f164b5fa4a41ffbb52c7e6e859804e3ca",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "33086c29edf462b26e2db99e6e878f984119b88c5c1bd8839f860bdf53ce078d",
+      "vllm_omni/diffusion/profiler/diffusion_pipeline_profiler.py": "9e5a97c0efd0f47d567ab03711e674f016906f122748fec300ea04179d12e07c"
+    },
+    "candidate": {
+      "vllm_omni/diffusion/models/minimax_h3/vae.py": "120a39ef235fffc443d64af24cb82ebb8c0149ec95f0e9f776a17736814a3627",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "da9fbca5f7bdf48b45048293709cffdcabcb9ba82c4e1a501c77b9947b92b4ce",
+      "vllm_omni/diffusion/profiler/diffusion_pipeline_profiler.py": "9e5a97c0efd0f47d567ab03711e674f016906f122748fec300ea04179d12e07c"
+    }
+  },
+  "warmup_requests_per_arm": 2,
+  "formal_requests_per_arm": 5,
+  "previous_protocol": "/opt/tiger/liangbowen/benchmark/pr9413-t2va-step2-warmed-20261128.kf1elmev",
+  "prior_protocol_visible": "8,9,10,11,12,13,14,15",
+  "published_head": "10bd61c809487e8fc4269ee0cb6467c2241ced8b"
+}

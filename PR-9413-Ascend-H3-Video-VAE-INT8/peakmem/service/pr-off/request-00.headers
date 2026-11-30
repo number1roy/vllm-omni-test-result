@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+date: Mon, 30 Nov 2026 08:53:24 GMT
+server: uvicorn
+x-request-id: video_sync-b08f2b49216067ea
+x-model: pr9413-t2va-pr-off
+x-inference-time-s: 348.460
+x-stage-durations: {"MiniMaxH3Pipeline.encode_prompt":2.651804683730006,"MiniMaxH3Pipeline._encode_local_media":0.003499642014503479,"MiniMaxH3Pipeline.diffuse":276.99843298457563,"MiniMaxH3Pipeline.video_vae.decode_latent":7.846359567716718,"MiniMaxH3Pipeline.audio_vae.decode_latent":56.29441401362419,"MiniMaxH3Pipeline.decode":66.19692855514586,"queue_wait_ms":0.6442423909902573,"stage_0_gen_ms":347143.37875135243}
+x-peak-memory-mb: 19354.000
+content-length: 29613418
+content-type: video/mp4
+vary: Origin
+
