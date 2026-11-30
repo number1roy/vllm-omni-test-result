@@ -1,0 +1,4 @@
+interface:
+  display_name: "代码修改协议"
+  short_description: "改代码前确认边界与职责，测试先行、最小改动实施，按阶段工程原则约束，经 NPU 实测与 InferMatrixCopilot 两轮打分闭环"
+  default_prompt: "使用 $code-change-protocol，按边界确认→设计→测试→实现→验证→review 闭环的流程，并遵守各阶段工程原则，完成这次代码修改。"
