@@ -1,0 +1,93 @@
+{
+  "pixels": {
+    "w1-main-a1": {
+      "pixel_sha256": "838d087c1b37d02c4d60fadc892434779a34c96bb54d3c8d016bbf587efce82b",
+      "shape": [
+        1,
+        294,
+        1280,
+        736,
+        3
+      ]
+    },
+    "w1-pr-off": {
+      "pixel_sha256": "838d087c1b37d02c4d60fadc892434779a34c96bb54d3c8d016bbf587efce82b",
+      "shape": [
+        1,
+        294,
+        1280,
+        736,
+        3
+      ]
+    },
+    "w1-pr-on": {
+      "pixel_sha256": "a4c130be7ede321807f5077507ca89f66cce7cd9a9a223b566c11b2f909ad5cc",
+      "shape": [
+        1,
+        294,
+        1280,
+        736,
+        3
+      ]
+    },
+    "w1-main-a2": {
+      "pixel_sha256": "838d087c1b37d02c4d60fadc892434779a34c96bb54d3c8d016bbf587efce82b",
+      "shape": [
+        1,
+        294,
+        1280,
+        736,
+        3
+      ]
+    },
+    "w2-main-a1": {
+      "pixel_sha256": "838d087c1b37d02c4d60fadc892434779a34c96bb54d3c8d016bbf587efce82b",
+      "shape": [
+        1,
+        294,
+        1280,
+        736,
+        3
+      ]
+    },
+    "w2-pr-off": {
+      "pixel_sha256": "838d087c1b37d02c4d60fadc892434779a34c96bb54d3c8d016bbf587efce82b",
+      "shape": [
+        1,
+        294,
+        1280,
+        736,
+        3
+      ]
+    },
+    "w2-pr-on": {
+      "pixel_sha256": "a4c130be7ede321807f5077507ca89f66cce7cd9a9a223b566c11b2f909ad5cc",
+      "shape": [
+        1,
+        294,
+        1280,
+        736,
+        3
+      ]
+    },
+    "w2-main-a2": {
+      "pixel_sha256": "838d087c1b37d02c4d60fadc892434779a34c96bb54d3c8d016bbf587efce82b",
+      "shape": [
+        1,
+        294,
+        1280,
+        736,
+        3
+      ]
+    }
+  },
+  "main_off_repeats_equal": true,
+  "on_repeats_equal": true,
+  "int8_changes_pixels": true,
+  "audio_float_sha256": {
+    "w1-main-a1": "bb0848411ddca11e7b4e24acad06d8100093ad2d06a1829216b5ce3bf43ff893",
+    "w1-pr-off": "bb0848411ddca11e7b4e24acad06d8100093ad2d06a1829216b5ce3bf43ff893",
+    "w1-pr-on": "bb0848411ddca11e7b4e24acad06d8100093ad2d06a1829216b5ce3bf43ff893"
+  },
+  "audio_bitwise_equal": true
+}

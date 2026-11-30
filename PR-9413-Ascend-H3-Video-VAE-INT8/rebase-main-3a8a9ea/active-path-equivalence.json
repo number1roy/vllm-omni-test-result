@@ -1,0 +1,7 @@
+{
+  "measured_head": "25218f1bff7c47c09048c97d7ae1a5d536d9f845",
+  "final_head": "853d07f22f1a8269addfef4b36eb249f151cf82c",
+  "vae_module_byte_identical": true,
+  "int8_compute_and_install_ast_identical": true,
+  "difference": "frontend config selection only; active INT8 and default benchmark inputs retain their prior route"
+}

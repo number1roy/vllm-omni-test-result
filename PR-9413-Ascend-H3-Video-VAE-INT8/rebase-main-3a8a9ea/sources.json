@@ -1,0 +1,7 @@
+{
+  "main_source": "/opt/tiger/liangbowen/session/pr9413-main-rebase-20261130.aeqnhbo4/upstream-archive/vllm-project-vllm-omni-8656334",
+  "main_sha": "8656334235dcd1c034dc61443fbcf6e3c4550ce3",
+  "candidate_source": "/tmp/lbw-omni-pr9413-rebase.Kj4Vyl",
+  "candidate_sha": "25218f1bff7c47c09048c97d7ae1a5d536d9f845",
+  "input_sha256": "40fd908b0db6c0f0bd00cb1bd6d117ef3dda228a22b298ecb9867f3dadfbcd09"
+}

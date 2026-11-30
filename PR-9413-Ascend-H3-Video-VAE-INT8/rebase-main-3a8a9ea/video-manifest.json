@@ -1,0 +1,63 @@
+{
+  "generator_dit_steps": 20,
+  "quality_metrics_use_previews": false,
+  "component_replay_dit_steps": 0,
+  "files": {
+    "deliverable/w1-pr-off-native.mp4": {
+      "bytes": 29608110,
+      "sha256": "06498fc54ad8a997505930b40e604aca8fd8ef8911dd43d60da4146505867386"
+    },
+    "deliverable/w1-main-a1-preview.mp4": {
+      "bytes": 2366081,
+      "sha256": "1a964def9f1406199f74ed1f450ab48157107b05c8629294f60ebe2d3cf8698b"
+    },
+    "deliverable/w1-pr-on-preview.mp4": {
+      "bytes": 2401665,
+      "sha256": "c7ad61756da9d9c3802003d72dfc30cb400cdc5eed856e50ba0a6a670e2f8173"
+    },
+    "deliverable/w1-main-a1-native.mp4": {
+      "bytes": 29608110,
+      "sha256": "06498fc54ad8a997505930b40e604aca8fd8ef8911dd43d60da4146505867386"
+    },
+    "deliverable/w1-pr-off-preview.mp4": {
+      "bytes": 2366081,
+      "sha256": "1a964def9f1406199f74ed1f450ab48157107b05c8629294f60ebe2d3cf8698b"
+    },
+    "deliverable/w1-pr-on-native.mp4": {
+      "bytes": 29734665,
+      "sha256": "de57ca9fd654862ad1fb912e455330b77dc222e8095e756d2b5c2f50b77423e0"
+    },
+    "http-smoke/deliverable/main-20step-preview.mp4": {
+      "bytes": 2358195,
+      "sha256": "819e92ff3bc45b43cd11c5816ca29503f1601487dca34ebe17bc71df64cdf128"
+    },
+    "http-smoke/deliverable/final-pr-on-20step-preview.mp4": {
+      "bytes": 2387004,
+      "sha256": "f87b12ffbac8d9e792dab518094d6ba1f8cfd4df784db3f1becb70bb5b647ad4"
+    },
+    "http-smoke/deliverable/pr-off-20step-preview.mp4": {
+      "bytes": 2358195,
+      "sha256": "819e92ff3bc45b43cd11c5816ca29503f1601487dca34ebe17bc71df64cdf128"
+    },
+    "http-smoke/deliverable/pr-on-20step-preview.mp4": {
+      "bytes": 2387004,
+      "sha256": "f87b12ffbac8d9e792dab518094d6ba1f8cfd4df784db3f1becb70bb5b647ad4"
+    },
+    "http-smoke/service/final-pr-on/request-00.mp4": {
+      "bytes": 29810903,
+      "sha256": "3d3e986982fb1a8b02877fb67bb35f3bda6da9ec087973f156441e098b560de6"
+    },
+    "http-smoke/service/pr-on/request-00.mp4": {
+      "bytes": 29810903,
+      "sha256": "3d3e986982fb1a8b02877fb67bb35f3bda6da9ec087973f156441e098b560de6"
+    },
+    "http-smoke/service/pr-off/request-00.mp4": {
+      "bytes": 29748003,
+      "sha256": "3d92ab73d2567b25804483942d7a6a22f982ffe63fb411ba76bcae8291c2e4f0"
+    },
+    "http-smoke/service/main/request-00.mp4": {
+      "bytes": 29748003,
+      "sha256": "3d92ab73d2567b25804483942d7a6a22f982ffe63fb411ba76bcae8291c2e4f0"
+    }
+  }
+}

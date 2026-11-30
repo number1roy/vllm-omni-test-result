@@ -1,0 +1,62 @@
+[
+  {
+    "name": "component-main-vs-on",
+    "reference": "deliverable/w1-main-a1-native.mp4",
+    "candidate": "deliverable/w1-pr-on-native.mp4",
+    "scope": "294 aligned RGB frames, crop=720:1280:8:0, original MP4s before preview encoding",
+    "psnr_db": 39.096289,
+    "ssim": 0.961818,
+    "min_frame_ssim": 0.953029,
+    "min_frame_index_zero_based": 120
+  },
+  {
+    "name": "component-main-vs-off",
+    "reference": "deliverable/w1-main-a1-native.mp4",
+    "candidate": "deliverable/w1-pr-off-native.mp4",
+    "scope": "294 aligned RGB frames, crop=720:1280:8:0, original MP4s before preview encoding",
+    "psnr_db": "inf",
+    "ssim": 1.0,
+    "min_frame_ssim": 1.0,
+    "min_frame_index_zero_based": 0
+  },
+  {
+    "name": "http-main-vs-on",
+    "reference": "http-smoke/service/main/request-00.mp4",
+    "candidate": "http-smoke/service/pr-on/request-00.mp4",
+    "scope": "294 aligned RGB frames, crop=720:1280:8:0, original MP4s before preview encoding",
+    "psnr_db": 39.193475,
+    "ssim": 0.963656,
+    "min_frame_ssim": 0.955367,
+    "min_frame_index_zero_based": 120
+  },
+  {
+    "name": "http-main-vs-off",
+    "reference": "http-smoke/service/main/request-00.mp4",
+    "candidate": "http-smoke/service/pr-off/request-00.mp4",
+    "scope": "294 aligned RGB frames, crop=720:1280:8:0, original MP4s before preview encoding",
+    "psnr_db": "inf",
+    "ssim": 1.0,
+    "min_frame_ssim": 1.0,
+    "min_frame_index_zero_based": 0
+  },
+  {
+    "name": "http-main-vs-final-on",
+    "reference": "http-smoke/service/main/request-00.mp4",
+    "candidate": "http-smoke/service/final-pr-on/request-00.mp4",
+    "scope": "294 aligned RGB frames, crop=720:1280:8:0, original MP4s before preview encoding",
+    "psnr_db": 39.193475,
+    "ssim": 0.963656,
+    "min_frame_ssim": 0.955367,
+    "min_frame_index_zero_based": 120
+  },
+  {
+    "name": "http-on-vs-final-on",
+    "reference": "http-smoke/service/pr-on/request-00.mp4",
+    "candidate": "http-smoke/service/final-pr-on/request-00.mp4",
+    "scope": "294 aligned RGB frames, crop=720:1280:8:0, original MP4s before preview encoding",
+    "psnr_db": "inf",
+    "ssim": 1.0,
+    "min_frame_ssim": 1.0,
+    "min_frame_index_zero_based": 0
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "arm": "w1-main-a1",
+    "native": "deliverable/w1-main-a1-native.mp4",
+    "preview": "deliverable/w1-main-a1-preview.mp4",
+    "native_bytes": 29608110,
+    "preview_bytes": 2366081
+  },
+  {
+    "arm": "w1-pr-off",
+    "native": "deliverable/w1-pr-off-native.mp4",
+    "preview": "deliverable/w1-pr-off-preview.mp4",
+    "native_bytes": 29608110,
+    "preview_bytes": 2366081
+  },
+  {
+    "arm": "w1-pr-on",
+    "native": "deliverable/w1-pr-on-native.mp4",
+    "preview": "deliverable/w1-pr-on-preview.mp4",
+    "native_bytes": 29734665,
+    "preview_bytes": 2401665
+  }
+]

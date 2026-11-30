@@ -1,0 +1,15 @@
+{
+  "request": {
+    "prompt": "Two red balloons float up past a brick building at dawn.",
+    "width": 736,
+    "height": 1280,
+    "fps": 24,
+    "num_inference_steps": 20,
+    "flow_shift": 12.0,
+    "seed": 42,
+    "extra_params": "{\"task\": \"t2va\", \"duration\": 12.25, \"aspect_ratio\": \"9:16\", \"audio_flow_shift\": 3.0, \"preencode_mp4\": false, \"video_codec_options\": {\"preset\": \"ultrafast\", \"threads\": \"4\"}}"
+  },
+  "captured_latents": "/opt/tiger/liangbowen/benchmark/pr9413-t2va-step20-20261128.mkwj8x3n/service/w1-main-a1/fixed-latents.pt",
+  "generator_base": "dda822f4a7e1839b34abc09a2cbb4dbee07ee7eb",
+  "scope": "VAE-only component replay of captured inputs after the fixed 20-step T2VA request; no DiT or HTTP timing claim"
+}

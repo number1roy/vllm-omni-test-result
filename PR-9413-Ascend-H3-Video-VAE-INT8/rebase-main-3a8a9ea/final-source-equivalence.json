@@ -1,0 +1,60 @@
+{
+  "outgoing_head": "2bec2fffbf4bf2268eaab625d02338b0228b10f3",
+  "target_main": "3a8a9ea9047387977385ec8c3121b00776f156cd",
+  "previous_final_http_head": "853d07f22f1a8269addfef4b36eb249f151cf82c",
+  "native_measurement_head": "25218f1bff7c47c09048c97d7ae1a5d536d9f845",
+  "native_baseline": "8656334235dcd1c034dc61443fbcf6e3c4550ce3",
+  "runtime_blobs": {
+    "tests/diffusion/model_loader/test_diffusers_loader.py": {
+      "measured_final": "5676df76cdcbd47830feb55ce5c4f4ac20b9ae79",
+      "outgoing": "5676df76cdcbd47830feb55ce5c4f4ac20b9ae79"
+    },
+    "tests/diffusion/models/minimax_h3/test_decoder_model_path.py": {
+      "measured_final": "b43521b41859c4bed734565efd861147cc74ee93",
+      "outgoing": "b43521b41859c4bed734565efd861147cc74ee93"
+    },
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_int8_integration.py": {
+      "measured_final": "9b96f8222daa48002a65dbf5fe85f0f75413a498",
+      "outgoing": "9b96f8222daa48002a65dbf5fe85f0f75413a498"
+    },
+    "tests/diffusion/models/minimax_h3/test_online_int8_loading_contract.py": {
+      "measured_final": "0ae8b6b36cbbb7c4590be484e15733c02367cf48",
+      "outgoing": "0ae8b6b36cbbb7c4590be484e15733c02367cf48"
+    },
+    "tests/diffusion/models/minimax_h3/test_vae_disabled_quantization_routes.py": {
+      "measured_final": "91f721a1eed6b4e6caab62bf55b3ebfe8cedaf9d",
+      "outgoing": "91f721a1eed6b4e6caab62bf55b3ebfe8cedaf9d"
+    },
+    "tests/diffusion/models/minimax_h3/test_vae_quantization_dispatch.py": {
+      "measured_final": "5d249287138ed1300df5f758ac0d74e479cfbd51",
+      "outgoing": "5d249287138ed1300df5f758ac0d74e479cfbd51"
+    },
+    "tests/diffusion/quantization/test_minimax_h3_vae_int8.py": {
+      "measured_final": "cfd221d006feb13216d5f70fde8f2d8440b92d4e",
+      "outgoing": "cfd221d006feb13216d5f70fde8f2d8440b92d4e"
+    },
+    "vllm_omni/diffusion/model_loader/diffusers_loader.py": {
+      "measured_final": "bb9c7766aee9aa59136e2587ab46da32e7e6e68f",
+      "outgoing": "bb9c7766aee9aa59136e2587ab46da32e7e6e68f"
+    },
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": {
+      "measured_final": "4527e606e8478783040b2a12142ef28556a5830d",
+      "outgoing": "4527e606e8478783040b2a12142ef28556a5830d"
+    },
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": {
+      "measured_final": "8c36c46180977e5c51cd91462e999f45e2638406",
+      "outgoing": "8c36c46180977e5c51cd91462e999f45e2638406"
+    },
+    "vllm_omni/diffusion/models/minimax_h3/vae.py": {
+      "measured_final": "2035779c4837bdffe82ccb29afebebe87fd4b595",
+      "outgoing": "2035779c4837bdffe82ccb29afebebe87fd4b595"
+    },
+    "vllm_omni/diffusion/models/minimax_h3/vae_int8.py": {
+      "measured_final": "ed240694d5660688f01afd8720c5d09de0eb39ea",
+      "outgoing": "ed240694d5660688f01afd8720c5d09de0eb39ea"
+    }
+  },
+  "upstream_delta": "3a8a9ea adds only contribution-policy documentation; all production, tests, dependencies, deploy settings and experiment code unchanged. The final candidate adds only removal of a redundant Markdown blank line.",
+  "native_to_final_equivalence": "active-path-equivalence.json records identical VAE module and INT8 compute/install/validation ASTs between 25218f1 and853d07f. Final853d07f HTTP ON matches previous ON pixels exactly.",
+  "latest_local_tests": "62 passed at46087d3; candidate2bec2ff differs only by one Markdown blank line. Broader677 and offline19 pass records remain pinned853d07f; offline cases overlap and are not added to a unique-case total."
+}

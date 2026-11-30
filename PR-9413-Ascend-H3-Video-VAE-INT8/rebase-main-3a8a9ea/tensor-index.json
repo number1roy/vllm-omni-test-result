@@ -1,0 +1,22 @@
+{
+  "http-smoke/service/main/fixed-latents.pt": {
+    "canonical": "tensors/f709957726a0a4d6ee1b0bef0383c688b4a56a4278b73af83a0368b2152b55a9.pt",
+    "sha256": "f709957726a0a4d6ee1b0bef0383c688b4a56a4278b73af83a0368b2152b55a9",
+    "bytes": 30862741
+  },
+  "http-smoke/service/pr-off/fixed-latents.pt": {
+    "canonical": "tensors/f709957726a0a4d6ee1b0bef0383c688b4a56a4278b73af83a0368b2152b55a9.pt",
+    "sha256": "f709957726a0a4d6ee1b0bef0383c688b4a56a4278b73af83a0368b2152b55a9",
+    "bytes": 30862741
+  },
+  "http-smoke/service/pr-on/fixed-latents.pt": {
+    "canonical": "tensors/f709957726a0a4d6ee1b0bef0383c688b4a56a4278b73af83a0368b2152b55a9.pt",
+    "sha256": "f709957726a0a4d6ee1b0bef0383c688b4a56a4278b73af83a0368b2152b55a9",
+    "bytes": 30862741
+  },
+  "http-smoke/service/final-pr-on/fixed-latents.pt": {
+    "canonical": "tensors/f709957726a0a4d6ee1b0bef0383c688b4a56a4278b73af83a0368b2152b55a9.pt",
+    "sha256": "f709957726a0a4d6ee1b0bef0383c688b4a56a4278b73af83a0368b2152b55a9",
+    "bytes": 30862741
+  }
+}
