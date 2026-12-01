@@ -1,0 +1,13 @@
+{
+  "measured_head": "b5cc9852776b8019988f0bf9ef672698ff18c1b7",
+  "documentation_head": "56e4440ee4e16b67e2031b4e48936a28e50e6ea4",
+  "changed_files": [
+    "benchmarks/diffusion/minimax_h3_vae_native_groups.md",
+    "recipes/MiniMaxAI/MiniMax-H3-NPU.md"
+  ],
+  "numeric_source_and_tests_unchanged": true,
+  "device_runs": 13,
+  "CPU_experimental_tests": 10,
+  "all14_release_assets_server_digest_verified": true,
+  "all_owned_resources_released": true
+}

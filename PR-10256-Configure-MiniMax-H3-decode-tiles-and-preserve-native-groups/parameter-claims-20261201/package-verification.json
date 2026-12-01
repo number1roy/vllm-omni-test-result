@@ -1,12 +1,13 @@
 {
   "archive": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/public-evidence/pr10256-parameter-claims-evidence.zip",
-  "bytes": 21336174,
-  "sha256": "2e175907314766348061291a1fd2f20d7d6145514541b2223cbee3e2be247e5f",
+  "bytes": 21341749,
+  "sha256": "4e2d32f601023c0ee13e827aa1502d6501c3567cb9a9dc34250621b0e9f3d576",
   "CRC": "pass",
   "all_manifest_SHA256": "pass",
-  "files": 320,
+  "files": 326,
   "complete_latent_copies": 1,
   "videos": 0,
   "decoded_FP32_outputs": 0,
-  "weights": 0
+  "weights": 0,
+  "documentation_head": "56e4440ee4e16b67e2031b4e48936a28e50e6ea4"
 }

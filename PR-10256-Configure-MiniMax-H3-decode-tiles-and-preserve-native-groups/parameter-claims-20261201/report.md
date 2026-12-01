@@ -104,4 +104,4 @@ metadata ZIP 含完整冻结 latent 一份、所有 rank 日志／精度／诊�
 3. 保持默认行为与 opt-in 开关；不写任意 K 无损、更大 K 必然更快或 cross-chunk 稳定加速。
 4. 未来若扩大无损 envelope，再按新 shape／K／topology 补测；当前不作超出本次证据的承诺。
 
-本轮功能 Python 不需要修改，仓库改动仅为 benchmark Markdown 的当前证据与公式。现有产品功能回归记录保留其原来源；本次不把历史测试或远端 CI 冒充新执行。
+本轮功能 Python 不需要修改，仓库改动仅为 benchmark 报告及 NPU recipe Markdown 的当前证据与公式。现有产品功能回归记录保留其原来源；本次不把历史测试或远端 CI 冒充新执行。 文档发布提交为 `56e4440ee4e16b67e2031b4e48936a28e50e6ea4`，本地与远端一致，适用的 pre-commit 文档检查通过。
