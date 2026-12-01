@@ -1,0 +1,114 @@
+{
+  "arms": {
+    "native-default": [
+      [
+        3.647163152694702,
+        3.6501259803771973,
+        3.645552635192871
+      ],
+      {
+        "reference_drift": 0.005908278989145255,
+        "monotonic_drift": false
+      }
+    ],
+    "native-overlap": [
+      [
+        2.072955846786499,
+        2.0741262435913086,
+        2.0734446048736572
+      ],
+      {
+        "reference_drift": 0.013978478113086945,
+        "monotonic_drift": false
+      }
+    ],
+    "native-tile-size": [
+      [
+        3.310774326324463,
+        3.311305284500122,
+        3.310178756713867
+      ],
+      {
+        "reference_drift": 0.004507600661446842,
+        "monotonic_drift": false
+      }
+    ],
+    "batch-2": [
+      [
+        1.8571453094482422,
+        1.8577122688293457,
+        1.8586533069610596
+      ],
+      {
+        "reference_drift": 0.010984791362968704,
+        "monotonic_drift": false
+      }
+    ],
+    "batch-4": [
+      [
+        1.858797311782837,
+        1.860891580581665,
+        1.8592134714126587
+      ],
+      {
+        "reference_drift": 0.014378225348031126,
+        "monotonic_drift": false
+      }
+    ]
+  },
+  "geometry": {
+    "native-overlap": {
+      "main_s": [
+        3.647163152694702,
+        3.6501259803771973,
+        3.645552635192871
+      ],
+      "candidate_s": [
+        2.072955846786499,
+        2.0741262435913086,
+        2.0734446048736572
+      ],
+      "main_mean_s": 3.6476139227549234,
+      "candidate_mean_s": 2.073508898417155,
+      "main_stdev_s": 0.0023197557585107574,
+      "candidate_stdev_s": 0.000587841317856046,
+      "floor_s": 0.004573345184326172,
+      "saved_s": 1.5741050243377686,
+      "speedup": 1.759150358862403,
+      "reduction_pct": 43.15437592005073,
+      "stable": true,
+      "drift": {
+        "reference_drift": 0.013978478113086945,
+        "monotonic_drift": false
+      },
+      "clear_slowdown": false
+    },
+    "native-tile-size": {
+      "main_s": [
+        3.647163152694702,
+        3.6501259803771973,
+        3.645552635192871
+      ],
+      "candidate_s": [
+        3.310774326324463,
+        3.311305284500122,
+        3.310178756713867
+      ],
+      "main_mean_s": 3.6476139227549234,
+      "candidate_mean_s": 3.310752789179484,
+      "main_stdev_s": 0.0023197557585107574,
+      "candidate_stdev_s": 0.0005635726215506405,
+      "floor_s": 0.004573345184326172,
+      "saved_s": 0.33686113357543945,
+      "speedup": 1.1017475948903226,
+      "reduction_pct": 9.23510932651061,
+      "stable": true,
+      "drift": {
+        "reference_drift": 0.004507600661446842,
+        "monotonic_drift": false
+      },
+      "clear_slowdown": false
+    }
+  },
+  "aba_needed": false
+}
