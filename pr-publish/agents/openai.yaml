@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Publish"
+  short_description: "发布简洁英文 PR 正文与版本化证据，保留历史并核验远端与媒体展示"
+  default_prompt: "使用 $pr-publish 准备并按已有授权发布英文 PR 正文与证据，保留历史版本并检查远端结果。"
