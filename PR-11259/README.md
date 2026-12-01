@@ -49,7 +49,6 @@ The full-resolution originals below are the evidence used for the reported metri
 - [One-step service baseline output](originals/dit1-main.mp4)
 - [One-step service candidate output](originals/dit1-pr-288-16.mp4)
 - [Exact user-supplied reference video](inputs/reference-input.mp4)
-- [Reference video for the namespace parity probe](inputs/namespace-parity-reference.mp4)
 
 All repeated outputs within each one-step arm had identical file hashes, so one original per arm represents those responses. One-step outputs are execution/timing evidence only, not visual-quality results.
 

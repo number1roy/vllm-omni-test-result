@@ -22,20 +22,8 @@
       "video_member_count": 0
     },
     "README.md": {
-      "bytes": 6064,
-      "sha256": "6b84f6000efd16d7a7d85b8dae2ad88b50787bdea3099ab0561a86ef909d0c14"
-    },
-    "inputs/namespace-parity-reference.mp4": {
-      "bytes": 8008473,
-      "sha256": "db6618d50aba672a5fcd84a12f339513320f45c28d7eb156d5acdf870048ee5d",
-      "video": {
-        "width": 480,
-        "height": 864,
-        "r_frame_rate": "24/1",
-        "nb_frames": "294",
-        "duration": "12.250000",
-        "codec_name": "h264"
-      }
+      "bytes": 5974,
+      "sha256": "1465e08468b1a1d8a8b30f2ada49748de899361a312916792eb4263399a1abcd"
     },
     "inputs/reference-input.mp4": {
       "bytes": 7595631,
