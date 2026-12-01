@@ -1,5 +1,7 @@
 # #10256 新20步 T2VA 与固定latent Video VAE decode消融
 
+> Current parameter claims and produced-media precision evidence: [complete T2VA20 report](https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/report.md). The historical content below retains its original revision/window; current full-input reruns and replacement status are in the [replacement index](https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/history-replacement-index.json). Older partial/cropped/two-step material is superseded for current media claims.
+
 本轮重新生成20步输入与视频，历史实验保留。视频几何、prompt、seed和原解码计时口径保持一致。
 
 main原生256/64，PR256/16；864×480，294帧，24fps，12.25s，seed1101，TORCH_SDPA，USP8，无量化。

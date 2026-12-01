@@ -1,0 +1,246 @@
+{
+  "canonical": {
+    "35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d": {
+      "archive": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/tensor-archives/fp32-35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d.zip",
+      "bytes": 1150482653,
+      "archive_sha256": "a67a447e9bc5037a56a8c41106166af5c7873ad24ee8a0c8be6765fd6146eba5",
+      "tensor_raw_sha256": "35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d",
+      "source": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/historical-compat/world-1/outputs/default/video-float.pt",
+      "download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-t2va20-parameter-claims-20261201/fp32-35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d.zip"
+    },
+    "f136623ddcd6aa600fcb7032ab049bc2e2bb1b123393f304806e39e8e1525291": {
+      "archive": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/tensor-archives/fp32-f136623ddcd6aa600fcb7032ab049bc2e2bb1b123393f304806e39e8e1525291.zip",
+      "bytes": 1020259672,
+      "archive_sha256": "69aeb8e12448ddc755882f1ea7f8c3ba667cc0ccaa193649ce6fd256a6bfc727",
+      "tensor_raw_sha256": "f136623ddcd6aa600fcb7032ab049bc2e2bb1b123393f304806e39e8e1525291",
+      "source": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/historical-compat/world-1/outputs/geometry-json/video-float.pt",
+      "download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-t2va20-parameter-claims-20261201/fp32-f136623ddcd6aa600fcb7032ab049bc2e2bb1b123393f304806e39e8e1525291.zip"
+    },
+    "5900d2305c479979404d308671f6f1b79c9f847b24bb8b82883ddbbbed3e518b": {
+      "archive": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/tensor-archives/fp32-5900d2305c479979404d308671f6f1b79c9f847b24bb8b82883ddbbbed3e518b.zip",
+      "bytes": 1150480609,
+      "archive_sha256": "e579e37a010705cac8607744de39e4c09bd217bf365fe3f22037659c0d92acbc",
+      "tensor_raw_sha256": "5900d2305c479979404d308671f6f1b79c9f847b24bb8b82883ddbbbed3e518b",
+      "source_file": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/outputs/native-default/video-float.pt",
+      "source_file_sha256": "e3348bb2e49078373df2a1b4f6a7f9cb4df4806a6629604f01d194a63ad387d1",
+      "tensor_shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "tensor_dtype": "torch.float32",
+      "download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-t2va20-parameter-claims-20261201/fp32-5900d2305c479979404d308671f6f1b79c9f847b24bb8b82883ddbbbed3e518b.zip"
+    },
+    "3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e": {
+      "archive": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/tensor-archives/fp32-3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e.zip",
+      "bytes": 906290231,
+      "archive_sha256": "19aab0af8d4f7882393a290fe09bd76ca2c9ee5be8603be805ae393071b04c98",
+      "tensor_raw_sha256": "3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e",
+      "source_file": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/outputs/native-overlap/video-float.pt",
+      "source_file_sha256": "b3cc8d77d7a5753713d4b31418c3959aac8b1c3d0ff10074997897eddf2f5e5f",
+      "tensor_shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "tensor_dtype": "torch.float32",
+      "download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-t2va20-parameter-claims-20261201/fp32-3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e.zip"
+    },
+    "8c4011e7e56f743c2f20e1a83cbf074a20759e222ac9ed2685960809c75ee0f4": {
+      "archive": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/tensor-archives/fp32-8c4011e7e56f743c2f20e1a83cbf074a20759e222ac9ed2685960809c75ee0f4.zip",
+      "bytes": 1183412272,
+      "archive_sha256": "230f0ec6bf0ac71daf06c8eb47253c50f9ec2e059c539f17dfc4e53c2ae4f5b3",
+      "tensor_raw_sha256": "8c4011e7e56f743c2f20e1a83cbf074a20759e222ac9ed2685960809c75ee0f4",
+      "source_file": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/outputs/native-tile-size/video-float.pt",
+      "source_file_sha256": "4f2b33fc5ce2b3f5c4ca0ee975c2408f39767bff0a7152e31c39c02c31cb9aad",
+      "tensor_shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "tensor_dtype": "torch.float32",
+      "download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-t2va20-parameter-claims-20261201/fp32-8c4011e7e56f743c2f20e1a83cbf074a20759e222ac9ed2685960809c75ee0f4.zip"
+    },
+    "8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50": {
+      "archive": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/tensor-archives/fp32-8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50.zip",
+      "bytes": 1150485389,
+      "archive_sha256": "259548d58e016518b24855aa82dc7b7f0ed3fbf9430a381c8999fb7d2a52ef4f",
+      "tensor_raw_sha256": "8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50",
+      "source": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/historical-compat/world-2/outputs/default/video-float.pt",
+      "download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-t2va20-parameter-claims-20261201/fp32-8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50.zip"
+    },
+    "3730155c1e4e0d550cc316798311192e8dc35838ac866050684d78a48afea0c6": {
+      "archive": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/tensor-archives/fp32-3730155c1e4e0d550cc316798311192e8dc35838ac866050684d78a48afea0c6.zip",
+      "bytes": 1020267432,
+      "archive_sha256": "e3b6b85320b79fa84f58d68bb85fd44a9eeaf20f9c9d069c56ddd35e86d11288",
+      "tensor_raw_sha256": "3730155c1e4e0d550cc316798311192e8dc35838ac866050684d78a48afea0c6",
+      "source": "/opt/tiger/liangbowen/benchmark/pr10256-parameter-claims-20261201-6f0eedfb/historical-compat/world-2/outputs/geometry-json/video-float.pt",
+      "download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-t2va20-parameter-claims-20261201/fp32-3730155c1e4e0d550cc316798311192e8dc35838ac866050684d78a48afea0c6.zip"
+    }
+  },
+  "logical_outputs": {
+    "outputs/batch-4/video-float.pt": {
+      "tensor_raw_sha256": "3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e.zip"
+    },
+    "outputs/native-default/video-float.pt": {
+      "tensor_raw_sha256": "5900d2305c479979404d308671f6f1b79c9f847b24bb8b82883ddbbbed3e518b",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-5900d2305c479979404d308671f6f1b79c9f847b24bb8b82883ddbbbed3e518b.zip"
+    },
+    "outputs/native-overlap/video-float.pt": {
+      "tensor_raw_sha256": "3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e.zip"
+    },
+    "outputs/native-tile-size/video-float.pt": {
+      "tensor_raw_sha256": "8c4011e7e56f743c2f20e1a83cbf074a20759e222ac9ed2685960809c75ee0f4",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-8c4011e7e56f743c2f20e1a83cbf074a20759e222ac9ed2685960809c75ee0f4.zip"
+    },
+    "outputs/batch-2/video-float.pt": {
+      "tensor_raw_sha256": "3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e.zip"
+    },
+    "historical-compat/world-2/outputs/equivalent-json/video-float.pt": {
+      "tensor_raw_sha256": "8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50.zip"
+    },
+    "historical-compat/world-2/outputs/default/video-float.pt": {
+      "tensor_raw_sha256": "8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50.zip"
+    },
+    "historical-compat/world-2/outputs/geometry-json/video-float.pt": {
+      "tensor_raw_sha256": "3730155c1e4e0d550cc316798311192e8dc35838ac866050684d78a48afea0c6",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-3730155c1e4e0d550cc316798311192e8dc35838ac866050684d78a48afea0c6.zip"
+    },
+    "historical-compat/world-2/outputs/batch-json/video-float.pt": {
+      "tensor_raw_sha256": "8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50.zip"
+    },
+    "historical-compat/world-1/outputs/equivalent-json/video-float.pt": {
+      "tensor_raw_sha256": "35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d.zip"
+    },
+    "historical-compat/world-1/outputs/default/video-float.pt": {
+      "tensor_raw_sha256": "35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d.zip"
+    },
+    "historical-compat/world-1/outputs/geometry-json/video-float.pt": {
+      "tensor_raw_sha256": "f136623ddcd6aa600fcb7032ab049bc2e2bb1b123393f304806e39e8e1525291",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-f136623ddcd6aa600fcb7032ab049bc2e2bb1b123393f304806e39e8e1525291.zip"
+    },
+    "historical-compat/world-1/outputs/batch-json/video-float.pt": {
+      "tensor_raw_sha256": "35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d",
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "archive": "fp32-35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d.zip"
+    }
+  },
+  "payloads_are_complete_FP32_tensors": true
+}

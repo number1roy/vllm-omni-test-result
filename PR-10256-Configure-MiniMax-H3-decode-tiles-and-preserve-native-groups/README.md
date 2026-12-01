@@ -1,5 +1,7 @@
 # PR #10256 — Configure MiniMax-H3 decode tiles and preserve native groups
 
+> Current parameter claims and produced-media precision evidence: [complete T2VA20 report](https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/report.md). The historical content below retains its original revision/window; current full-input reruns and replacement status are in the [replacement index](https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/history-replacement-index.json). Older partial/cropped/two-step material is superseded for current media claims.
+
 [Source PR](https://github.com/vllm-project/vllm-omni/pull/10256) · code head `a9b8738a6f80f33faf135cc25b1e2ea4e757cfe7` · experiments dated 2026-11-28.
 
 This directory publishes the fixed-latent Video VAE decode stability evidence and related decoder configuration validation. Both stability arms keep cross-chunk scheduling off.

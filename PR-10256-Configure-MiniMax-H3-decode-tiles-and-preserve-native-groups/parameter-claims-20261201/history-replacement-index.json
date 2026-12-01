@@ -1,0 +1,52 @@
+{
+  "PR": 10256,
+  "protocol": {
+    "task": "t2va",
+    "dit_steps": 20,
+    "prompt_file": "/opt/tiger/liangbowen/benchmark/PR#10265-t2va/prompt",
+    "prompt": "Two red balloons float up past a brick building at dawn."
+  },
+  "only_PR10256_changed": true,
+  "no_PR10256_specific_Samoyed_reference_found": true,
+  "history": [
+    {
+      "original": "pr10256-t2va-ab-20261128",
+      "decision": "reuse historical T2VA20 generation and whole input; keep original source/window"
+    },
+    {
+      "original": "pr10256-fixed-latent-stability-20261128",
+      "decision": "T2VA20 whole-input provenance verified; retain as scoped historical performance, do not relabel as b5 rerun"
+    },
+    {
+      "original": "pr10256-same-head-ablation-20261128",
+      "decision": "T2VA20 whole-input provenance verified; current batch-parameter claims replaced by explicit K2/K4 b5 tests"
+    },
+    {
+      "original": "pr10256-step20-rerun-20261128.efshy7qc",
+      "decision": "reuse exact matching prompt/20-step generation, input and historical media at recorded revision"
+    },
+    {
+      "original": "pr10256-decode-tiles-20261127.LoI5IR",
+      "decision": "replace cropped39-frame precision/media by full294-frame P1/P2 reruns",
+      "replacement": "historical-compat",
+      "status": "complete; eight configurations, full294frames, twoFP32repeats"
+    },
+    {
+      "original": "pr6-main-refresh-inference-86563342-20261130 PR10256 portions",
+      "decision": "replace partial FP32/media references with complete T2VA20 parameter results; retain two-step records only as superseded functional smoke, not current media/accuracy evidence"
+    }
+  ],
+  "formula_display": "GitHub math fence; display-math renderer verified",
+  "all_current_media_protocol": "T2VA20 exact required prompt; no crop in current precision inputs",
+  "current_evidence_url": "https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/report.md",
+  "legacy_30case_campaign": {
+    "status": "retained as engineering audit; superseded for current produced-media precision",
+    "modified_inputs": [
+      "periodic extension",
+      "crop",
+      "sample offsets"
+    ],
+    "exact_matrix_rerun": false,
+    "current_replacement": "13 complete-input T2VA20 configurations"
+  }
+}

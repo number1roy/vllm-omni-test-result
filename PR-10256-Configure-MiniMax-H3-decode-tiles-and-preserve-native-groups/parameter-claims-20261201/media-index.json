@@ -1,0 +1,156 @@
+{
+  "native-default": {
+    "preview": {
+      "name": "native-default-preview.mp4",
+      "bytes": 979962,
+      "sha256": "dd0d90b1bfaab6f9c3adfd6442966a1f42628ddc538c7fb8055e96a436fd3e44",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/raw/refs/heads/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/native-default-preview.mp4",
+      "lossy_viewing_copy": true,
+      "metric_input": false,
+      "frames": 294,
+      "width": 864,
+      "height": 480,
+      "fps": 24
+    },
+    "lossless": {
+      "name": "native-default-lossless.mp4",
+      "bytes": 97022894,
+      "sha256": "d539e2762fdcf2f5cfd67e8198b09c4c5a297189a858cb350c31321e2325cee6",
+      "api_id": 816106608,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/native-default-lossless.mp4",
+      "server_digest_match": true
+    }
+  },
+  "native-overlap": {
+    "preview": {
+      "name": "native-overlap-preview.mp4",
+      "bytes": 993456,
+      "sha256": "b70e8cb09ff9f73668d6cd61ed7d777da1c7619f160f31431ca104243f22b7ec",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/raw/refs/heads/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/native-overlap-preview.mp4",
+      "lossy_viewing_copy": true,
+      "metric_input": false,
+      "frames": 294,
+      "width": 864,
+      "height": 480,
+      "fps": 24
+    },
+    "lossless": {
+      "name": "native-overlap-lossless.mp4",
+      "bytes": 97053803,
+      "sha256": "fde986846665927e7730d50cd6411119a6dd0292f137f39d8cfc1af18add9482",
+      "api_id": 816107024,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/native-overlap-lossless.mp4",
+      "server_digest_match": true
+    }
+  },
+  "native-tile-size": {
+    "preview": {
+      "name": "native-tile-size-preview.mp4",
+      "bytes": 1381254,
+      "sha256": "1f60b55558519199a3bfc51715fe4ba01e9c66a5af3f8dc533956cf521b50657",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/raw/refs/heads/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/native-tile-size-preview.mp4",
+      "lossy_viewing_copy": true,
+      "metric_input": false,
+      "frames": 294,
+      "width": 864,
+      "height": 480,
+      "fps": 24
+    },
+    "lossless": {
+      "name": "native-tile-size-lossless.mp4",
+      "bytes": 102279018,
+      "sha256": "312c3cb2172d10ff287ba7c180ef3d22f1063ed0402e8e1dd11158f74420adcb",
+      "api_id": 816106584,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/native-tile-size-lossless.mp4",
+      "server_digest_match": true
+    }
+  },
+  "historical-p1-default": {
+    "preview": {
+      "name": "historical-p1-default-preview.mp4",
+      "bytes": 983550,
+      "sha256": "ddfb21eca8c2c3563bb30bd6e89a5cd2d202a99e6c8a278c1c58876245901e92",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/raw/refs/heads/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/historical-p1-default-preview.mp4",
+      "lossy_viewing_copy": true,
+      "metric_input": false,
+      "frames": 294,
+      "width": 864,
+      "height": 480,
+      "fps": 24
+    },
+    "lossless": {
+      "name": "historical-p1-default-lossless.mp4",
+      "bytes": 97025275,
+      "sha256": "724d8ca4efa1f386ce5038197d6b2fd407d260b88ada09980c5a52a8269ffc01",
+      "api_id": 816143580,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/historical-p1-default-lossless.mp4",
+      "server_digest_match": true
+    }
+  },
+  "historical-p1-geometry-json": {
+    "preview": {
+      "name": "historical-p1-geometry-json-preview.mp4",
+      "bytes": 1040107,
+      "sha256": "9cd4c162a0e90e0157406a6d55f36920835db56545ecb441b0d13658d8bc5c66",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/raw/refs/heads/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/historical-p1-geometry-json-preview.mp4",
+      "lossy_viewing_copy": true,
+      "metric_input": false,
+      "frames": 294,
+      "width": 864,
+      "height": 480,
+      "fps": 24
+    },
+    "lossless": {
+      "name": "historical-p1-geometry-json-lossless.mp4",
+      "bytes": 96550929,
+      "sha256": "ed41e1246c332718cfa553eb412e07c4e89a3140d5cdd023ac10fbdcd964de5e",
+      "api_id": 816143576,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/historical-p1-geometry-json-lossless.mp4",
+      "server_digest_match": true
+    }
+  },
+  "historical-p2-default": {
+    "preview": {
+      "name": "historical-p2-default-preview.mp4",
+      "bytes": 984871,
+      "sha256": "37dfab71f7b3e5ee40164d85d4b2c3b4ef138941250034fdd5ef7423f7d262c0",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/raw/refs/heads/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/historical-p2-default-preview.mp4",
+      "lossy_viewing_copy": true,
+      "metric_input": false,
+      "frames": 294,
+      "width": 864,
+      "height": 480,
+      "fps": 24
+    },
+    "lossless": {
+      "name": "historical-p2-default-lossless.mp4",
+      "bytes": 97023089,
+      "sha256": "f3c2b09d81276314adbdb66d0270753ff45efb62816f1dad23934984efdd847d",
+      "api_id": 816172565,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/historical-p2-default-lossless.mp4",
+      "server_digest_match": true
+    }
+  },
+  "historical-p2-geometry-json": {
+    "preview": {
+      "name": "historical-p2-geometry-json-preview.mp4",
+      "bytes": 1041213,
+      "sha256": "6aca254105e60f4438b98f496f0752939c061981f64cd14a92a6499e34bad5eb",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/raw/refs/heads/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/historical-p2-geometry-json-preview.mp4",
+      "lossy_viewing_copy": true,
+      "metric_input": false,
+      "frames": 294,
+      "width": 864,
+      "height": 480,
+      "fps": 24
+    },
+    "lossless": {
+      "name": "historical-p2-geometry-json-lossless.mp4",
+      "bytes": 96551022,
+      "sha256": "85627a08f6d635cff64d025f438fcc8e06b670cc382d5c8d8b82c2922de210f7",
+      "api_id": 816172569,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/historical-p2-geometry-json-lossless.mp4",
+      "server_digest_match": true
+    }
+  }
+}

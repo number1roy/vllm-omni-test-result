@@ -1,5 +1,7 @@
 # PR #10256 同 head 四臂补测报告
 
+> Current parameter claims and produced-media precision evidence: [complete T2VA20 report](https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/report.md). The historical content below retains its original revision/window; current full-input reruns and replacement status are in the [replacement index](https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/history-replacement-index.json). Older partial/cropped/two-step material is superseded for current media claims.
+
 固定 head：`a9b8738a6f80f33faf135cc25b1e2ea4e757cfe7`；merge-base：`3f1d928f0fca2466fcf45ebe234fcb526787d21b`。本轮验证已发布完整 PR 的 decoder geometry 与 opt-in cross-chunk 调度，产品源码未更改。
 
 ## 实验口径

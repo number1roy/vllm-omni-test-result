@@ -1,0 +1,117 @@
+{
+  "status": "all14verified",
+  "assets": [
+    {
+      "name": "fp32-35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d.zip",
+      "bytes": 1150482653,
+      "sha256": "a67a447e9bc5037a56a8c41106166af5c7873ad24ee8a0c8be6765fd6146eba5",
+      "api_id": 816144124,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/fp32-35b70c30a48aa40132fe1e3854edf66e0f884981993eece531df0964c5939b5d.zip",
+      "server_digest_match": true
+    },
+    {
+      "name": "fp32-3730155c1e4e0d550cc316798311192e8dc35838ac866050684d78a48afea0c6.zip",
+      "bytes": 1020267432,
+      "sha256": "e3b6b85320b79fa84f58d68bb85fd44a9eeaf20f9c9d069c56ddd35e86d11288",
+      "api_id": 816173137,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/fp32-3730155c1e4e0d550cc316798311192e8dc35838ac866050684d78a48afea0c6.zip",
+      "server_digest_match": true
+    },
+    {
+      "name": "fp32-3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e.zip",
+      "bytes": 906290231,
+      "sha256": "19aab0af8d4f7882393a290fe09bd76ca2c9ee5be8603be805ae393071b04c98",
+      "api_id": 816107472,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/fp32-3b34ef26fdb2cfb94ca98c99e3ead5e5860178f8bda10f013b0399470285557e.zip",
+      "server_digest_match": true
+    },
+    {
+      "name": "fp32-5900d2305c479979404d308671f6f1b79c9f847b24bb8b82883ddbbbed3e518b.zip",
+      "bytes": 1150480609,
+      "sha256": "e579e37a010705cac8607744de39e4c09bd217bf365fe3f22037659c0d92acbc",
+      "api_id": 816107063,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/fp32-5900d2305c479979404d308671f6f1b79c9f847b24bb8b82883ddbbbed3e518b.zip",
+      "server_digest_match": true
+    },
+    {
+      "name": "fp32-8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50.zip",
+      "bytes": 1150485389,
+      "sha256": "259548d58e016518b24855aa82dc7b7f0ed3fbf9430a381c8999fb7d2a52ef4f",
+      "api_id": 816173109,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/fp32-8b879b7bc3ca77cea803ce8c23b2fb0e9730e439b073c056dd885efdf8860a50.zip",
+      "server_digest_match": true
+    },
+    {
+      "name": "fp32-8c4011e7e56f743c2f20e1a83cbf074a20759e222ac9ed2685960809c75ee0f4.zip",
+      "bytes": 1183412272,
+      "sha256": "230f0ec6bf0ac71daf06c8eb47253c50f9ec2e059c539f17dfc4e53c2ae4f5b3",
+      "api_id": 816115644,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/fp32-8c4011e7e56f743c2f20e1a83cbf074a20759e222ac9ed2685960809c75ee0f4.zip",
+      "server_digest_match": true
+    },
+    {
+      "name": "fp32-f136623ddcd6aa600fcb7032ab049bc2e2bb1b123393f304806e39e8e1525291.zip",
+      "bytes": 1020259672,
+      "sha256": "69aeb8e12448ddc755882f1ea7f8c3ba667cc0ccaa193649ce6fd256a6bfc727",
+      "api_id": 816144160,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/fp32-f136623ddcd6aa600fcb7032ab049bc2e2bb1b123393f304806e39e8e1525291.zip",
+      "server_digest_match": true
+    },
+    {
+      "name": "historical-p1-default-lossless.mp4",
+      "bytes": 97025275,
+      "sha256": "724d8ca4efa1f386ce5038197d6b2fd407d260b88ada09980c5a52a8269ffc01",
+      "api_id": 816143580,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/historical-p1-default-lossless.mp4",
+      "server_digest_match": true
+    },
+    {
+      "name": "historical-p1-geometry-json-lossless.mp4",
+      "bytes": 96550929,
+      "sha256": "ed41e1246c332718cfa553eb412e07c4e89a3140d5cdd023ac10fbdcd964de5e",
+      "api_id": 816143576,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/historical-p1-geometry-json-lossless.mp4",
+      "server_digest_match": true
+    },
+    {
+      "name": "historical-p2-default-lossless.mp4",
+      "bytes": 97023089,
+      "sha256": "f3c2b09d81276314adbdb66d0270753ff45efb62816f1dad23934984efdd847d",
+      "api_id": 816172565,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/historical-p2-default-lossless.mp4",
+      "server_digest_match": true
+    },
+    {
+      "name": "historical-p2-geometry-json-lossless.mp4",
+      "bytes": 96551022,
+      "sha256": "85627a08f6d635cff64d025f438fcc8e06b670cc382d5c8d8b82c2922de210f7",
+      "api_id": 816172569,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/historical-p2-geometry-json-lossless.mp4",
+      "server_digest_match": true
+    },
+    {
+      "name": "native-default-lossless.mp4",
+      "bytes": 97022894,
+      "sha256": "d539e2762fdcf2f5cfd67e8198b09c4c5a297189a858cb350c31321e2325cee6",
+      "api_id": 816106608,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/native-default-lossless.mp4",
+      "server_digest_match": true
+    },
+    {
+      "name": "native-overlap-lossless.mp4",
+      "bytes": 97053803,
+      "sha256": "fde986846665927e7730d50cd6411119a6dd0292f137f39d8cfc1af18add9482",
+      "api_id": 816107024,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/native-overlap-lossless.mp4",
+      "server_digest_match": true
+    },
+    {
+      "name": "native-tile-size-lossless.mp4",
+      "bytes": 102279018,
+      "sha256": "312c3cb2172d10ff287ba7c180ef3d22f1063ed0402e8e1dd11158f74420adcb",
+      "api_id": 816106584,
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/untagged-0bc9c4469ef55aeb4efa/native-tile-size-lossless.mp4",
+      "server_digest_match": true
+    }
+  ]
+}
