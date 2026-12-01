@@ -1,0 +1,38 @@
+[
+  {
+    "case": "original294",
+    "byte_comparisons": {
+      "moments": true,
+      "sampled_latent": true,
+      "conditioning": true
+    },
+    "changed_value_detected": true
+  },
+  {
+    "case": "normal52",
+    "byte_comparisons": {
+      "moments": true,
+      "sampled_latent": true,
+      "conditioning": true
+    },
+    "changed_value_detected": true
+  },
+  {
+    "case": "short22",
+    "byte_comparisons": {
+      "moments": true,
+      "sampled_latent": true,
+      "conditioning": true
+    },
+    "changed_value_detected": true
+  },
+  {
+    "case": "small22",
+    "byte_comparisons": {
+      "moments": true,
+      "sampled_latent": true,
+      "conditioning": true
+    },
+    "changed_value_detected": true
+  }
+]

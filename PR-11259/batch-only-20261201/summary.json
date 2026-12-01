@@ -1,0 +1,1620 @@
+{
+  "commit": "6160f04039247b1e1ece7631eabf74569024456e",
+  "scope": "Same source/checkpoint/pixels/256/64; batch1 versus4; encode only.",
+  "hardware": "Ascend 910B4-1",
+  "ranks": 4,
+  "runs": [
+    {
+      "root": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3",
+      "cards": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "exit_code": 1,
+      "completed_cases": [
+        "original294",
+        "normal52"
+      ],
+      "rejection": "18 frames below minimum22; 9-frame case not run"
+    },
+    {
+      "root": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/valid-short-cases",
+      "cards": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "exit_code": 0,
+      "completed_cases": [
+        "short22",
+        "small22"
+      ],
+      "rejection": null
+    }
+  ],
+  "cases": [
+    {
+      "name": "original294",
+      "run_root": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3",
+      "run_exit_code": 1,
+      "input_shape": [
+        294,
+        1280,
+        704,
+        3
+      ],
+      "input_sha256": "dae213bd8d934a62beb5242410f1b2061f962925abbbf5aa8c5d8c723d4bddae",
+      "outputs": {
+        "batch1": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/outputs/original294-batch1.pt",
+        "batch4": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/outputs/original294-batch4.pt"
+      },
+      "outputs_relative": {
+        "batch1": "outputs/original294-batch1.pt",
+        "batch4": "outputs/original294-batch4.pt"
+      },
+      "batch_bitwise": true,
+      "rank_bitwise": true,
+      "repeat_bitwise": true,
+      "comparisons": {
+        "moments": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        },
+        "sampled_latent": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        },
+        "conditioning": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        }
+      },
+      "schedules_by_rank": [
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 126
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  294,
+                  1280,
+                  704
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              87,
+              80,
+              44
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 30
+              },
+              {
+                "shape": [
+                  3,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  294,
+                  1280,
+                  704
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              87,
+              80,
+              44
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 126
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  294,
+                  1280,
+                  704
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              87,
+              80,
+              44
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 30
+              },
+              {
+                "shape": [
+                  3,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  294,
+                  1280,
+                  704
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              87,
+              80,
+              44
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 126
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  294,
+                  1280,
+                  704
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              87,
+              80,
+              44
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 30
+              },
+              {
+                "shape": [
+                  3,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  294,
+                  1280,
+                  704
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              87,
+              80,
+              44
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 126
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  294,
+                  1280,
+                  704
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              87,
+              80,
+              44
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 30
+              },
+              {
+                "shape": [
+                  3,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  294,
+                  1280,
+                  704
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              87,
+              80,
+              44
+            ]
+          }
+        }
+      ],
+      "rank_max_seconds": {
+        "A1": [
+          26.531773194670677,
+          26.54632429033518,
+          26.50683864019811
+        ],
+        "B": [
+          24.982916610315442,
+          24.988462114706635,
+          25.01861511915922
+        ],
+        "A2": [
+          26.507730869576335,
+          26.514616459608078,
+          26.503596737980843
+        ]
+      },
+      "block_means_seconds": {
+        "A1": 26.528312041734655,
+        "B": 24.9966646147271,
+        "A2": 26.508648022388417
+      },
+      "peak_allocated_bytes": {
+        "batch1": 7738647552,
+        "batch4": 18534470656
+      },
+      "baseline_drift_percent": -0.07412465337146568,
+      "diagnostic_ratio": 1.0608807391222044
+    },
+    {
+      "name": "normal52",
+      "run_root": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3",
+      "run_exit_code": 1,
+      "input_shape": [
+        52,
+        512,
+        512,
+        3
+      ],
+      "input_sha256": "f68d49724d2b3f460e4951e6dd94e83433057273d20aecea341347682fb2f80e",
+      "outputs": {
+        "batch1": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/outputs/normal52-batch1.pt",
+        "batch4": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/outputs/normal52-batch4.pt"
+      },
+      "outputs_relative": {
+        "batch1": "outputs/normal52-batch1.pt",
+        "batch4": "outputs/normal52-batch4.pt"
+      },
+      "batch_bitwise": true,
+      "rank_bitwise": true,
+      "repeat_bitwise": true,
+      "comparisons": {
+        "moments": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        },
+        "sampled_latent": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        },
+        "conditioning": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        }
+      },
+      "schedules_by_rank": [
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 9
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  39,
+                  512,
+                  512
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              12,
+              32,
+              32
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 1
+              },
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 1
+              },
+              {
+                "shape": [
+                  3,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 1
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  39,
+                  512,
+                  512
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              12,
+              32,
+              32
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 6
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  39,
+                  512,
+                  512
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              12,
+              32,
+              32
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 1
+              },
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 1
+              },
+              {
+                "shape": [
+                  2,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 1
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  39,
+                  512,
+                  512
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              12,
+              32,
+              32
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 6
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  39,
+                  512,
+                  512
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              12,
+              32,
+              32
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 1
+              },
+              {
+                "shape": [
+                  2,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 1
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  39,
+                  512,
+                  512
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              12,
+              32,
+              32
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 6
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  39,
+                  512,
+                  512
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              12,
+              32,
+              32
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 1
+              },
+              {
+                "shape": [
+                  2,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 1
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  39,
+                  512,
+                  512
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              12,
+              32,
+              32
+            ]
+          }
+        }
+      ],
+      "rank_max_seconds": {
+        "A1": [
+          1.8859565388411283,
+          1.887103445827961,
+          1.8864961247891188
+        ],
+        "B": [
+          1.6799154412001371,
+          1.6801649257540703,
+          1.6797631308436394
+        ],
+        "A2": [
+          1.8865137100219727,
+          1.8870719410479069,
+          1.8868474923074245
+        ]
+      },
+      "block_means_seconds": {
+        "A1": 1.886518703152736,
+        "B": 1.6799478325992823,
+        "A2": 1.8868110477924347
+      },
+      "peak_allocated_bytes": {
+        "batch1": 4536249856,
+        "batch4": 15264101376
+      },
+      "baseline_drift_percent": 0.01549651425190035,
+      "diagnostic_ratio": 1.1230496797947958
+    },
+    {
+      "name": "short22",
+      "run_root": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/valid-short-cases",
+      "run_exit_code": 0,
+      "input_shape": [
+        22,
+        864,
+        480,
+        3
+      ],
+      "input_sha256": "88d7c08fbc71db8a12bfe5be7b2d7df2a6045a7e6caca32f56a1d5d022611414",
+      "outputs": {
+        "batch1": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/valid-short-cases/outputs/short22-batch1.pt",
+        "batch4": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/valid-short-cases/outputs/short22-batch4.pt"
+      },
+      "outputs_relative": {
+        "batch1": "valid-short-cases/outputs/short22-batch1.pt",
+        "batch4": "valid-short-cases/outputs/short22-batch4.pt"
+      },
+      "batch_bitwise": true,
+      "rank_bitwise": true,
+      "repeat_bitwise": true,
+      "comparisons": {
+        "moments": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        },
+        "sampled_latent": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        },
+        "conditioning": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        }
+      },
+      "schedules_by_rank": [
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 8
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  864,
+                  480
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              54,
+              30
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  864,
+                  480
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              54,
+              30
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 8
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  864,
+                  480
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              54,
+              30
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  864,
+                  480
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              54,
+              30
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 8
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  864,
+                  480
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              54,
+              30
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  4,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  864,
+                  480
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              54,
+              30
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 6
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  864,
+                  480
+                ],
+                "batch": 1,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              54,
+              30
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  3,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  864,
+                  480
+                ],
+                "batch": 4,
+                "parallel_tiling": true,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              54,
+              30
+            ]
+          }
+        }
+      ],
+      "rank_max_seconds": {
+        "A1": [
+          1.6778252236545086,
+          1.6772396732121706,
+          1.678163381293416
+        ],
+        "B": [
+          1.5734448470175266,
+          1.573352113366127,
+          1.5730610694736242
+        ],
+        "A2": [
+          1.6781664080917835,
+          1.680624594911933,
+          1.677104540169239
+        ]
+      },
+      "block_means_seconds": {
+        "A1": 1.6777427593866985,
+        "B": 1.573286009952426,
+        "A2": 1.6786318477243185
+      },
+      "peak_allocated_bytes": {
+        "batch1": 4513118208,
+        "batch4": 15296168960
+      },
+      "baseline_drift_percent": 0.052993126189671,
+      "diagnostic_ratio": 1.066676556544385
+    },
+    {
+      "name": "small22",
+      "run_root": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/valid-short-cases",
+      "run_exit_code": 0,
+      "input_shape": [
+        22,
+        256,
+        256,
+        3
+      ],
+      "input_sha256": "f2cfe552287957304d680b64fdebe2188d1f9ae3278c7d27dea60203f518e085",
+      "outputs": {
+        "batch1": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/valid-short-cases/outputs/small22-batch1.pt",
+        "batch4": "/opt/tiger/liangbowen/benchmark/pr11259-batch-only-aligned-20261201-93ob2mu3/valid-short-cases/outputs/small22-batch4.pt"
+      },
+      "outputs_relative": {
+        "batch1": "valid-short-cases/outputs/small22-batch1.pt",
+        "batch4": "valid-short-cases/outputs/small22-batch4.pt"
+      },
+      "batch_bitwise": true,
+      "rank_bitwise": true,
+      "repeat_bitwise": true,
+      "comparisons": {
+        "moments": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        },
+        "sampled_latent": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        },
+        "conditioning": {
+          "bitwise": true,
+          "differing_values": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0
+        }
+      },
+      "schedules_by_rank": [
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  256,
+                  256
+                ],
+                "batch": 1,
+                "parallel_tiling": false,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              16,
+              16
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  256,
+                  256
+                ],
+                "batch": 4,
+                "parallel_tiling": false,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  256,
+                  256
+                ],
+                "batch": 1,
+                "parallel_tiling": false,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              16,
+              16
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  256,
+                  256
+                ],
+                "batch": 4,
+                "parallel_tiling": false,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  256,
+                  256
+                ],
+                "batch": 1,
+                "parallel_tiling": false,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              16,
+              16
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  256,
+                  256
+                ],
+                "batch": 4,
+                "parallel_tiling": false,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              16,
+              16
+            ]
+          }
+        },
+        {
+          "batch1": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  256,
+                  256
+                ],
+                "batch": 1,
+                "parallel_tiling": false,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              16,
+              16
+            ]
+          },
+          "batch4": {
+            "forward_shapes": [
+              {
+                "shape": [
+                  1,
+                  3,
+                  17,
+                  256,
+                  256
+                ],
+                "calls": 2
+              }
+            ],
+            "temporal_calls": [
+              {
+                "input_shape": [
+                  1,
+                  3,
+                  22,
+                  256,
+                  256
+                ],
+                "batch": 4,
+                "parallel_tiling": false,
+                "geometry": [
+                  256,
+                  64
+                ]
+              }
+            ],
+            "latent_shape": [
+              7,
+              16,
+              16
+            ]
+          }
+        }
+      ],
+      "rank_max_seconds": {
+        "A1": [
+          0.4176093749701977,
+          0.4177567046135664,
+          0.4172420669347048
+        ],
+        "B": [
+          0.4175131246447563,
+          0.4176489096134901,
+          0.41734232008457184
+        ],
+        "A2": [
+          0.4175967499613762,
+          0.41772110015153885,
+          0.4174759704619646
+        ]
+      },
+      "block_means_seconds": {
+        "A1": 0.41753604883948964,
+        "B": 0.4175014514476061,
+        "A2": 0.41759794019162655
+      },
+      "peak_allocated_bytes": {
+        "batch1": 4347651584,
+        "batch4": 4347651584
+      },
+      "baseline_drift_percent": 0.014822996076380157,
+      "diagnostic_ratio": 1.0001569888385413
+    }
+  ],
+  "all_batch_bitwise": true,
+  "all_rank_bitwise": true,
+  "all_repeat_bitwise": true,
+  "performance_scope": "Per-case same-run timing diagnostics; no stable-speedup or E2E claim."
+}

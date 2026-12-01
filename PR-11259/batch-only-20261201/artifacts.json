@@ -1,0 +1,87 @@
+[
+  {
+    "file": "README.md",
+    "bytes": 7515,
+    "sha256": "a844bbc4329e50cc2a52b01957c5843be751bd3fdb7d951358f7a1f05031e932"
+  },
+  {
+    "file": "batch-only-records.zip",
+    "bytes": 61370,
+    "sha256": "fb9cd41c217d92def7f208829c183fa4c584c3602d8ec702608233c588f5c6d1"
+  },
+  {
+    "file": "geometry-256-64-preview.mp4",
+    "bytes": 1180437,
+    "sha256": "6398a449ace62fb1a5431f5b1bed588dc317ae39420f194ebed966e4b36f36ae"
+  },
+  {
+    "file": "geometry-288-16-preview.mp4",
+    "bytes": 1162067,
+    "sha256": "b6126360de90966e080b0284ed7a99f5e9fe3bdb4cce7cb6540f474973ad2822"
+  },
+  {
+    "file": "geometry-comparison.json",
+    "bytes": 6524,
+    "sha256": "f83b4fb8881bd35e74753e394b5d1ea8ca63320dba1ec7488984309e1969803d"
+  },
+  {
+    "file": "geometry-side-by-side-preview.mp4",
+    "bytes": 164287,
+    "sha256": "329ccccf02306894391d4d8486e7cb255f8571ec7ae674b0a8026bdebf8c49dc"
+  },
+  {
+    "file": "normal52-batch1-tensors.zip",
+    "bytes": 4201602,
+    "sha256": "1b55c7859b8136a0966bb2183736ec61ab074f5745e89028de593b9de5368010"
+  },
+  {
+    "file": "normal52-batch4-tensors.zip",
+    "bytes": 4201602,
+    "sha256": "b61523cffb9f9eb9183f6067cc4e4d7a7145d2e8309280cdd77c89615c00791a"
+  },
+  {
+    "file": "original294-batch1-tensors.zip",
+    "bytes": 104496848,
+    "sha256": "aa737757451aa2c398a32b716933045eeee0937d2a6b0a547cf742b5d7f374ac"
+  },
+  {
+    "file": "original294-batch4-tensors.zip",
+    "bytes": 104496849,
+    "sha256": "b8674b0c768d6d4134b713cad8c0c66b099b4a01ca40d3277b769e5400dc009d"
+  },
+  {
+    "file": "reference-original294.mp4",
+    "bytes": 7595631,
+    "sha256": "643433b39abffd6374839484b80a9548eadcda25d1ef6697d4af0f04b5dcb98c"
+  },
+  {
+    "file": "saved-pair-verification.json",
+    "bytes": 728,
+    "sha256": "5b884920f4da2d9fc3de242a846a2ccf3b476418406560dee8e4289d963eb214"
+  },
+  {
+    "file": "short22-batch1-tensors.zip",
+    "bytes": 3874879,
+    "sha256": "e49d5b0afa4b850aa1f6fed6acab6f580aeba166e94c4a269a641ea2aed1cf9f"
+  },
+  {
+    "file": "short22-batch4-tensors.zip",
+    "bytes": 3874878,
+    "sha256": "0ba8f32669eb1b9dd8f8158fa983d65fcca4c28ae68003ffa700347cb57095ad"
+  },
+  {
+    "file": "small22-batch1-tensors.zip",
+    "bytes": 620088,
+    "sha256": "b716846bc0b39ca113adecfeff47f2636bcf59c7ca8e2910697adc67d61102a1"
+  },
+  {
+    "file": "small22-batch4-tensors.zip",
+    "bytes": 620086,
+    "sha256": "31c1c1928ba888eaab55f2a71cee639a2b929ab64b95da0f1b21ae4937b7de7b"
+  },
+  {
+    "file": "summary.json",
+    "bytes": 37339,
+    "sha256": "3cd1c2a6091a4e1b875a9da5585a9aa0cda595174ec3e539a907d3403c3fe9ae"
+  }
+]

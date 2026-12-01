@@ -1,0 +1,163 @@
+{
+  "scope": "Same source/model/TP2USP4/textSHA/seed/input; onlygeometry256/64vs288/16, two-step workload. Geometry is explicitly experimental; no general acceptance claim.",
+  "reference": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill-native-geometry",
+  "candidate": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill",
+  "comparisons": {
+    "video_decode-0": {
+      "shape": [
+        1,
+        3,
+        107,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "bitwise": false,
+      "differing_values": 109145265,
+      "max_abs": 128.0,
+      "rmse": 11.63223668186545,
+      "psnr_db": 26.817539004228557,
+      "ssim_mean": 0.9268235752469051,
+      "ssim_min": 0.8847484762988019
+    },
+    "video_decode-1": {
+      "shape": [
+        1,
+        3,
+        107,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "bitwise": false,
+      "differing_values": 109145265,
+      "max_abs": 128.0,
+      "rmse": 11.63223668186545,
+      "psnr_db": 26.817539004228557,
+      "ssim_mean": 0.9268235752469051,
+      "ssim_min": 0.8847484762988019
+    },
+    "video_decode-candidate-repeat": {
+      "shape": [
+        1,
+        3,
+        107,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "bitwise": true,
+      "differing_values": 0,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "psnr_db": "inf",
+      "ssim_mean": 1.0,
+      "ssim_min": 1.0
+    },
+    "audio_decode-0": {
+      "shape": [
+        1,
+        2,
+        142400
+      ],
+      "dtype": "torch.float32",
+      "bitwise": false,
+      "differing_values": 284799,
+      "max_abs": 0.09418782219290733,
+      "rmse": 0.015301775192860523,
+      "snr_db": 16.650016562114455,
+      "finite": true
+    },
+    "audio_decode-1": {
+      "shape": [
+        1,
+        2,
+        142400
+      ],
+      "dtype": "torch.float32",
+      "bitwise": false,
+      "differing_values": 284799,
+      "max_abs": 0.09418782219290733,
+      "rmse": 0.015301775192860523,
+      "snr_db": 16.650016562114455,
+      "finite": true
+    },
+    "audio_decode-candidate-repeat": {
+      "shape": [
+        1,
+        2,
+        142400
+      ],
+      "dtype": "torch.float32",
+      "bitwise": true,
+      "differing_values": 0,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "snr_db": "inf",
+      "finite": true
+    }
+  },
+  "files": [
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill-native-geometry/video_decode-0.pt",
+      "bytes": 133126810,
+      "sha256": "09f80e244b55bc9a90aa57133d83673e208896398e4b31ff6255ab754d42598e"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill/video_decode-0.pt",
+      "bytes": 133126810,
+      "sha256": "2204ed6ba90a34317b19465b366e0a97e5d495af5a0cd4b10b19eef8cb2255d7"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill-native-geometry/video_decode-1.pt",
+      "bytes": 133126810,
+      "sha256": "0ac130c767448a2143725dd66c0c2b822340be7c8f6349a059273a3ee72d7956"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill/video_decode-1.pt",
+      "bytes": 133126810,
+      "sha256": "e10d396523840a7009925e745e9a0bd0c4f8fcb1789df9f9ba967380eff21db7"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill-native-geometry/audio_decode-0.pt",
+      "bytes": 1140826,
+      "sha256": "25a70bdfc71431bd604734aa048d858cf1fe3d690e3f03f28f3d1693b8f7b909"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill/audio_decode-0.pt",
+      "bytes": 1140826,
+      "sha256": "f32f4be508c1fd0540c5949beb8d6cb9ae9994933ff89d7d8d56cbef42646a56"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill-native-geometry/audio_decode-1.pt",
+      "bytes": 1140826,
+      "sha256": "aadafa98995cbc446edba835df618bdf9e8152ce934ee4b008c41c8d5c659ae7"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill/audio_decode-1.pt",
+      "bytes": 1140826,
+      "sha256": "85ac946e0982c722ec1292b8e56e321e31caafb07bdbf8033115e97f6f7cb7d5"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill-native-geometry/request-0.mp4",
+      "bytes": 1180437,
+      "sha256": "6398a449ace62fb1a5431f5b1bed588dc317ae39420f194ebed966e4b36f36ae"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill-native-geometry/request-1.mp4",
+      "bytes": 1180437,
+      "sha256": "6398a449ace62fb1a5431f5b1bed588dc317ae39420f194ebed966e4b36f36ae"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill/request-0.mp4",
+      "bytes": 1162067,
+      "sha256": "b6126360de90966e080b0284ed7a99f5e9fe3bdb4cce7cb6540f474973ad2822"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr6-main-refresh-inference-86563342-20261130/service/pr11259-split-aligned107-valid512-scoped-atb-identity-wire-full-prefill/request-1.mp4",
+      "bytes": 1162067,
+      "sha256": "b6126360de90966e080b0284ed7a99f5e9fe3bdb4cce7cb6540f474973ad2822"
+    }
+  ],
+  "acceptance": "Do not recommend288/16asgeneralquality-preserving; defaultnativegeometryandbatch-onlyvalidatedbitwise"
+}
