@@ -1,0 +1,34 @@
+{
+  "snapshot": {
+    "head": "aab0cbda8fafcbe691a7157ca3b17c4da5cdc912",
+    "main": "5e0062b4940959a968c3be67bb6b141579263224",
+    "files": {
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_cross_chunk_tiling.py": "3a661ab1d03e502eba22942adb29a5005d17be0d820507aa6753bd86be1f6187",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_groups.py": "633cfc7c24cd7db890ae54fa495db0ed04aca4dca43c46633d644a9631e14d94",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "fa77e7e564e506d7c6ca8d158923636c52e4296e21fb94336d294413c4048724",
+      "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py": "011863233b8db1fdaf4f042f66bb81082353e563bcd4a403d3cb4055203d715a",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py": "8572dc071ddf57ed1a76f6c883a94dfed615a2e9111903a7c40dc9c8b5a37fdf"
+    },
+    "diff_sha256": "27d5db8b7b863f74712aaf940a8f9c43989592f4fd312fdc60125d902756069c",
+    "status": "functional tests complete; baseline fallback type fixture awaiting authorization"
+  },
+  "scope": "three authorized existing tests; no changes to the fourth baseline fixture",
+  "status": "330 tests pass; inherited mypy fixture approval pending",
+  "files": [
+    {
+      "name": "README.md",
+      "size": 1253,
+      "sha256": "f375badf2b566a262a3200059821f617afadfbe5d3fabf7098130ef2a579d6d6"
+    },
+    {
+      "name": "approved-tests-evidence.zip",
+      "size": 88353,
+      "sha256": "ed8bf1a3d2c8f66cdaed7d7844dc7a600eafdc4dc29c9ae7ddce600c976d6dbd"
+    },
+    {
+      "name": "report.md",
+      "size": 2200,
+      "sha256": "c1f6b56aa1246150c3433c80b8aa03c802bd5d0486bed37569aaac7c011f97e3"
+    }
+  ]
+}
