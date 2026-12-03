@@ -1,0 +1,51 @@
+{
+  "current_candidate": {
+    "head": "1ec5e0d7ca45ff684f3c0d0cd1fb3702b2b57e9c",
+    "repair_diff_sha256": "3df769d5f8d73bccc5ffb2507e560b9c0aae7535dba42d4c52da3cae0d895e3f",
+    "new_test_sha256": "805fb75ec241d1cc17f67a2aa4b404e99d6c544ba753c75b2c281568c4a2008e",
+    "files": [
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py",
+      "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py"
+    ]
+  },
+  "acceptance": "final gate withheld pending explicit protected-test update permission",
+  "raw_asset_verification": [
+    {
+      "id": 826625440,
+      "name": "pr10256-T86-pad1-raw-float.zip",
+      "size": 894441309,
+      "digest": "sha256:a7b78b8b8126dce470c01f925da70334fbbb46030c8021a5e21101fc940b256f",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-review-repair-20261203-3df769d5/pr10256-T86-pad1-raw-float.zip"
+    },
+    {
+      "id": 826625447,
+      "name": "pr10256-T87-raw-float.zip",
+      "size": 906291671,
+      "digest": "sha256:193c38b8b455d47ae99e930de0c704531d937da39e03136e641be650182bacf2",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-review-repair-20261203-3df769d5/pr10256-T87-raw-float.zip"
+    }
+  ],
+  "files": [
+    {
+      "name": "pr10256-repair-T87-preview.mp4",
+      "size": 544669,
+      "sha256": "b2d97a3ae6094b3e19eb98efd2dcb3e1117e033fd2d3963b00aa5775ef6563e5"
+    },
+    {
+      "name": "pr10256-review-repair-core-evidence.zip",
+      "size": 85020492,
+      "sha256": "7589dad4a03864ef2aa699a5a51287f5976f579c72dad0a5979ecf33e1f776b2"
+    },
+    {
+      "name": "preview-first-frame.png",
+      "size": 414314,
+      "sha256": "0735aa3e97a33d5d688efaa94c319313968dc888be3c58d6636de1fe15b0be79"
+    },
+    {
+      "name": "report.md",
+      "size": 5038,
+      "sha256": "7f723c91aed6502b5493b1f332d198053a362de4565818b80d9cbc482e0f605e"
+    }
+  ]
+}
