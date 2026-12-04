@@ -1,0 +1,77 @@
+{
+  "mode": "local_branch",
+  "target_sha": "b78f2a1ae915c373ac44c0417bb32cf6e32f300f",
+  "comparison_merge_base_sha": "10554d6285e270ada19e17712db25cb0d8ac6fd8",
+  "head_sha": "8697677bc0b1d40767d563c98a90784754a6e58a",
+  "overall": 93,
+  "code_only": 90,
+  "dimensions": [
+    {
+      "dimension": "Scope and intent",
+      "weight": 15,
+      "rating": 3
+    },
+    {
+      "dimension": "Correctness and safety",
+      "weight": 25,
+      "rating": 3
+    },
+    {
+      "dimension": "Validation",
+      "weight": 20,
+      "rating": 2
+    },
+    {
+      "dimension": "Claim evidence",
+      "weight": 30,
+      "rating": 3
+    },
+    {
+      "dimension": "Simplicity",
+      "weight": 10,
+      "rating": 3
+    }
+  ],
+  "code_only_definition": "Exclude Claim evidence and renormalize the other four weights; this is a requested workspace score, not a separate definition in the pinned rubric.",
+  "hard_zero_conditions": {
+    "required_local_artifact_missing_or_inaccessible": false,
+    "added_explanatory_code_comment": false
+  },
+  "blockers": [],
+  "findings": [],
+  "independent_non_implementing_reviewer": true,
+  "independent_model_pytest_rerun": false,
+  "independent_checks_executed": [
+    "CPU-only benchmark metadata loop during round 2",
+    "ZIP CRC and 67-member SHA/content reconciliation",
+    "Entire candidate-source archive Git-blob/mode reconciliation",
+    "Raw-row statistics and five ABBA blocks per grid",
+    "Six complete CPU FFmpeg decodes",
+    "Six FFprobe frame-count/FPS/duration/resolution checks",
+    "First/middle/final frame inspection of three unique videos",
+    "Latent video-storage digest checked without unpickling",
+    "Final source/artifact fingerprints"
+  ],
+  "author_evidence_used": [
+    "101 current new CPU cases pass; same old failed/error/skip statuses as comparison base",
+    "Nine current static checks pass",
+    "Two complete validated warmup launches and current formal NPU launch succeed and drain",
+    "Rank-0 uint8 and FP32 tensor-byte hashes"
+  ],
+  "current_npu_job": "npuq-5edbfe5328264bfd98ee5d3f32e79af1",
+  "current_results_sha256": "2e3a1c4ab00cabe9678b47bafcf22d8d4b4c587a36c3672e0e0bfdf94b443af6",
+  "zip_sha256": "209f7c60fbadce1cf69c2fe2f5c066ab7e04d01f0a4b224ac858b9a7241d1218",
+  "zip_bytes": 80146423,
+  "zip_members": 67,
+  "publication_verified": false,
+  "review_scope": "Pinned local code and complete local artifacts. Public download access, exact asset hashes, playback and final PR rendering require a separate publication follow-up.",
+  "remaining_action": "Publish the exact reviewed assets, replace the score placeholder with these scores, then verify public access and rendering without material technical changes.",
+  "material_gaps": [
+    "Regular pipeline VAE-factory constructor lacks a unit test",
+    "No independent model-pytest rerun by this reviewer",
+    "Unclaimed CUDA, multi-node, XPU persistent gather, replacement decoder and legacy temporal combinations remain unverified",
+    "No end-to-end generation latency measurement or claim",
+    "typos not locally run",
+    "Optional Direct rule-usage recording was rejected before execution; 48 rules remain unassessed in that trace"
+  ]
+}

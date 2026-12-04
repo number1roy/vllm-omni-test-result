@@ -1,0 +1,11 @@
+{
+  "number": 11690,
+  "url": "https://github.com/vllm-project/vllm-omni/pull/11690",
+  "head": "8697677bc0b1d40767d563c98a90784754a6e58a",
+  "base": "b78f2a1ae915c373ac44c0417bb32cf6e32f300f",
+  "draft": true,
+  "body_exact_after_lf_normalization": true,
+  "body_sha256": "563187d8ad26964007737efc153be8caff7ed86741de2ee1bd940fbbc49caaa8",
+  "mergeable": "MERGEABLE",
+  "merge_state": "BLOCKED"
+}

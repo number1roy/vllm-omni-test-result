@@ -1,0 +1,25 @@
+{
+  "url": "https://github.com/vllm-project/vllm-omni/pull/11690",
+  "status": 200,
+  "public_reader": true,
+  "head": "8697677bc0b1d40767d563c98a90784754a6e58a",
+  "text_checks": {
+    "Contributor intent": true,
+    "video_vae_stitch_tiles": true,
+    "101 new CPU cases": true,
+    "8697677bc0b1d40767d563c98a90784754a6e58a": true,
+    "No end-to-end speedup": true
+  },
+  "rendered_links": {
+    "REPORT-v2.md": true,
+    "h3-vae-stitch-8697677b-evidence-v2.zip": true,
+    "tile256-overlap64-off.mp4": true,
+    "tile256-overlap64-on.mp4": true,
+    "tile256-overlap16-off.mp4": true,
+    "tile256-overlap16-on.mp4": true,
+    "tile192-overlap64-off.mp4": true,
+    "tile192-overlap64-on.mp4": true
+  },
+  "browser_media_receipt": "public-browser-assets-v2.json",
+  "math_images": "No formulas or inline images in the PR body"
+}

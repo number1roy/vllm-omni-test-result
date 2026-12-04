@@ -1,0 +1,103 @@
+{
+  "release_url": "https://github.com/number1roy/vllm-omni-test-result/releases/tag/h3-vae-stitch-20261204-8697677b-v2",
+  "public_reader": true,
+  "status": 200,
+  "browser": "159.0.8154.6",
+  "rendered_asset_links": {
+    "REPORT-v2.md": true,
+    "h3-vae-stitch-8697677b-evidence-v2.zip": true,
+    "tile256-overlap64-off.mp4": true,
+    "tile256-overlap64-on.mp4": true,
+    "tile256-overlap16-off.mp4": true,
+    "tile256-overlap16-on.mp4": true,
+    "tile192-overlap64-off.mp4": true,
+    "tile192-overlap64-on.mp4": true
+  },
+  "media": [
+    {
+      "asset": "tile256-overlap64-off.mp4",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile256-overlap64-off.mp4",
+      "playback_verified": true,
+      "state": {
+        "currentTime": 0.5073,
+        "duration": 12.25,
+        "width": 864,
+        "height": 480,
+        "paused": false,
+        "readyState": 3,
+        "error": null
+      }
+    },
+    {
+      "asset": "tile256-overlap64-on.mp4",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile256-overlap64-on.mp4",
+      "playback_verified": true,
+      "state": {
+        "currentTime": 0.5017,
+        "duration": 12.25,
+        "width": 864,
+        "height": 480,
+        "paused": false,
+        "readyState": 3,
+        "error": null
+      }
+    },
+    {
+      "asset": "tile256-overlap16-off.mp4",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile256-overlap16-off.mp4",
+      "playback_verified": true,
+      "state": {
+        "currentTime": 0.5024,
+        "duration": 12.25,
+        "width": 864,
+        "height": 480,
+        "paused": false,
+        "readyState": 3,
+        "error": null
+      }
+    },
+    {
+      "asset": "tile256-overlap16-on.mp4",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile256-overlap16-on.mp4",
+      "playback_verified": true,
+      "state": {
+        "currentTime": 0.5021,
+        "duration": 12.25,
+        "width": 864,
+        "height": 480,
+        "paused": false,
+        "readyState": 3,
+        "error": null
+      }
+    },
+    {
+      "asset": "tile192-overlap64-off.mp4",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile192-overlap64-off.mp4",
+      "playback_verified": true,
+      "state": {
+        "currentTime": 0.5034,
+        "duration": 12.25,
+        "width": 864,
+        "height": 480,
+        "paused": false,
+        "readyState": 3,
+        "error": null
+      }
+    },
+    {
+      "asset": "tile192-overlap64-on.mp4",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile192-overlap64-on.mp4",
+      "playback_verified": true,
+      "state": {
+        "currentTime": 0.515,
+        "duration": 12.25,
+        "width": 864,
+        "height": 480,
+        "paused": false,
+        "readyState": 3,
+        "error": null
+      }
+    }
+  ],
+  "method": "HTML5 playback of the actual public release MP4 assets; no GitHub inline-player claim"
+}

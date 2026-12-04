@@ -1,0 +1,8 @@
+{
+  "stage": "/opt/tiger/liangbowen/benchmark/h3-vae-stitch-pr-20261204/evidence-final-v2-8697677b",
+  "zip": "/opt/tiger/liangbowen/benchmark/h3-vae-stitch-pr-20261204/h3-vae-stitch-8697677b-evidence-v2.zip",
+  "bytes": 80146423,
+  "sha256": "209f7c60fbadce1cf69c2fe2f5c066ab7e04d01f0a4b224ac858b9a7241d1218",
+  "members": 67,
+  "head": "8697677bc0b1d40767d563c98a90784754a6e58a"
+}

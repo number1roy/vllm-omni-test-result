@@ -1,0 +1,58 @@
+[
+  {
+    "name": "h3-vae-stitch-8697677b-evidence-v2.zip",
+    "id": 832697425,
+    "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/h3-vae-stitch-8697677b-evidence-v2.zip",
+    "bytes": 80146423,
+    "sha256": "209f7c60fbadce1cf69c2fe2f5c066ab7e04d01f0a4b224ac858b9a7241d1218"
+  },
+  {
+    "name": "REPORT-v2.md",
+    "id": 832697417,
+    "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/REPORT-v2.md",
+    "bytes": 7621,
+    "sha256": "49a04808cbcdecc9651e8cc8238e24c055d1be109119617b111386d95005324e"
+  },
+  {
+    "name": "tile192-overlap64-off.mp4",
+    "id": 832697597,
+    "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile192-overlap64-off.mp4",
+    "bytes": 1820626,
+    "sha256": "233b31502823a33b9c1edc0e83fdf993944404a4ce9160bd1b7e20df90b104be"
+  },
+  {
+    "name": "tile192-overlap64-on.mp4",
+    "id": 832697622,
+    "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile192-overlap64-on.mp4",
+    "bytes": 1820626,
+    "sha256": "233b31502823a33b9c1edc0e83fdf993944404a4ce9160bd1b7e20df90b104be"
+  },
+  {
+    "name": "tile256-overlap16-off.mp4",
+    "id": 832697420,
+    "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile256-overlap16-off.mp4",
+    "bytes": 1370327,
+    "sha256": "82a9c75e716cc0a9c22c840caf6195f0b1f96030bbc63748449d840cc584fff3"
+  },
+  {
+    "name": "tile256-overlap16-on.mp4",
+    "id": 832697489,
+    "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile256-overlap16-on.mp4",
+    "bytes": 1370327,
+    "sha256": "82a9c75e716cc0a9c22c840caf6195f0b1f96030bbc63748449d840cc584fff3"
+  },
+  {
+    "name": "tile256-overlap64-off.mp4",
+    "id": 832697430,
+    "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile256-overlap64-off.mp4",
+    "bytes": 1358418,
+    "sha256": "3e0caf3bd475b8a1b7b0971577ebd69a357eb18e817e7e57bc86485444cd0418"
+  },
+  {
+    "name": "tile256-overlap64-on.mp4",
+    "id": 832697468,
+    "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-stitch-20261204-8697677b-v2/tile256-overlap64-on.mp4",
+    "bytes": 1358418,
+    "sha256": "3e0caf3bd475b8a1b7b0971577ebd69a357eb18e817e7e57bc86485444cd0418"
+  }
+]
