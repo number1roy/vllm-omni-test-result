@@ -1,0 +1,27 @@
+{
+  "candidate": "f8341553f0bb4c5207be815fe69aca4b9adfd139",
+  "baseline": "38f185ad2ae749c5f3d2ffc372fc7e17b0eadbed",
+  "protocol": "PREREGISTER-v5.json",
+  "clarification": "PREREGISTER-v6-admission-clarification-v1.json",
+  "primary": "user-selected NPU MP4 consumer",
+  "supplement": "fullVAEresident/offload r1 descriptive, no speedup acceptance",
+  "admission": "npuq, one physical card per window (correctness scheduling class; npuq requires the whole pool for performance jobs), >=8 idle and unleased gate kept",
+  "window_1_origin": "accept-v5/window-01 (frozen v5 flock route, copied byte-for-byte)",
+  "sha256": {
+    "shared_scheduler.py": "223c787027a4b1ad8e9b27c5cb852d29c436133724fa1de0434beb6627697e71",
+    "rgb_switch.py": "60b0486cd4a8f76221ded5821ef8b2ad10dfdb710dbe78a3574248ad0366422e",
+    "native_rgb_arm.py": "2e0181e0cbc2ba89d36e4d7257070aa681b031f1f565479383983d232ba010ab",
+    "window_worker.py": "cc6e10af7092f05dc3a93f6e618c5f3938282c268c8ec4d49a68eae9c8fb3284",
+    "owned_cleanup.py": "4ef831199aa97f54986e5b810a099a621518296bf957f516b964d48bdfcbdd96",
+    "consumer_arm.py": "f26467244cb0a8ce27a09fee529076e4d774e693895462c1d46ea146517e647f",
+    "power_rule.py": "9c74650431f4524628b8d5f92e2644db774ae7083b0704757ad08fde7dba82a1",
+    "reproduce_arm.py": "00173a73467a94b1c94014b498ba8fe3add59a21bf69b0e76cd101706258e91c",
+    "PREREGISTER-v5.json": "4a967a1405443d76d938f21c6b4b766a56ecf740b4f0a80a144bcc8b492d369a",
+    "analyze_windows.py": "831e6e0522d2cd3ee01860b3b6291315d54ca1eae62da62d6a00b62a45235c49"
+  },
+  "old_versions_preserved": true,
+  "remote_write": false,
+  "recorded_fixture_SHA256": "984b18315683f0a87205475320b7aeb9725e9081292c9374819a66d931670ebc",
+  "revision": "v6c",
+  "agent": "agent-ed0f07f280bf4a4f7ca0"
+}
