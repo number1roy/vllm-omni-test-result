@@ -1,0 +1,333 @@
+{
+  "verified_at": "2026-12-04T14:58:18.843317+00:00",
+  "github_prs": [
+    {
+      "pr": "https://github.com/vllm-project/vllm-omni/pull/11409",
+      "head": "82d888d95c67eff83446695af2e9537ca66e056b",
+      "body_sha256": "f974a0a49fa6097ea05e296da52d9a11b26ca2276eba7349e2776841d6f084ab",
+      "original_body_preserved": true,
+      "draft": true
+    },
+    {
+      "pr": "https://github.com/Ascend/MindIE-SD/pull/3",
+      "head": "7e4978dfd4b9cd02550d65d1f36554f0c10af738",
+      "body_sha256": "b9cd85ce3ac5f0d2edea1058d08f94f22e94076316ce672122fe1a88e2312b2e",
+      "original_body_preserved": true,
+      "draft": true
+    }
+  ],
+  "scores": {
+    "code": 100,
+    "code_and_evidence": 90
+  },
+  "assets": [
+    {
+      "id": 832585826,
+      "name": "FINAL_INDEPENDENT_REVIEW.md",
+      "size": 11991,
+      "digest": "sha256:d4666f224cbabdd00cd163fd5728a3a3494d80c363c3ddbe7b2add1becb242dd",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/FINAL_INDEPENDENT_REVIEW.md"
+    },
+    {
+      "id": 830399785,
+      "name": "pr11409-review-regressions-82d888d95.tar.gz",
+      "size": 107681,
+      "digest": "sha256:a707843801c3a094ba8d816fa42884391a7954afeb61fe2df8f1a1a618daac58",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/pr11409-review-regressions-82d888d95.tar.gz"
+    },
+    {
+      "id": 832586135,
+      "name": "raw-tensor-assets.json",
+      "size": 433,
+      "digest": "sha256:8dd3243d7ebdf05680337641ec7486825a5c9efcb40ab05ec42c710658bc3c7e",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/raw-tensor-assets.json"
+    },
+    {
+      "id": 832586039,
+      "name": "SHA256SUMS",
+      "size": 795,
+      "digest": "sha256:6f5b881dd8d3c7145d95bfa3a8a5156ddf491850f958b6d5c54fe29ccb2d9401",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/SHA256SUMS"
+    },
+    {
+      "id": 832585930,
+      "name": "standalone-decoder-pipeline-evidence.tar.gz",
+      "size": 50185,
+      "digest": "sha256:31f64712534c7588500ded678f93155d5044fe901637587fdf949cc6a73b32f0",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-decoder-pipeline-evidence.tar.gz"
+    },
+    {
+      "id": 832581219,
+      "name": "standalone-decoder-pipeline-summary.json",
+      "size": 4372,
+      "digest": "sha256:23bfa5923e880773cb30d211b4a232d58e60740f5687b5b5e934b66aa9d40cb9",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-decoder-pipeline-summary.json"
+    },
+    {
+      "id": 832583240,
+      "name": "standalone-false-raw-outputs.pt.gz",
+      "size": 426075247,
+      "digest": "sha256:b8bb840ade7af5c53bab43342784d83cd7c05a8ec1945e60c0aee11261a7e91b",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-false-raw-outputs.pt.gz"
+    },
+    {
+      "id": 832581009,
+      "name": "standalone-false.mp4",
+      "size": 15612248,
+      "digest": "sha256:f89641a86864b862dc231daff1beb41978eaad493d48019b3a0fd7e7a5f8eb86",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-false.mp4"
+    },
+    {
+      "id": 832581367,
+      "name": "standalone-true-raw-outputs.pt.gz",
+      "size": 426830536,
+      "digest": "sha256:4b61851dd2a83b3669b7bd7ce09e704151848a1956f087c6d057d9480a9e26ec",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-true-raw-outputs.pt.gz"
+    },
+    {
+      "id": 832585614,
+      "name": "standalone-true.mp4",
+      "size": 15671367,
+      "digest": "sha256:9ee1d03676cf6f7bd68c25a314d5ef3da6de7b34f9e36113706a7e51fe997604",
+      "browser_download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-true.mp4"
+    }
+  ],
+  "public_downloads": [
+    {
+      "name": "FINAL_INDEPENDENT_REVIEW.md",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/FINAL_INDEPENDENT_REVIEW.md",
+      "size": 11991,
+      "check": "full unauthenticated download, size and SHA256",
+      "route": "CDN request without credentials; redirect resolved through authenticated API because public API is rate limited"
+    },
+    {
+      "name": "pr11409-review-regressions-82d888d95.tar.gz",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/pr11409-review-regressions-82d888d95.tar.gz",
+      "size": 107681,
+      "check": "full unauthenticated download, size and SHA256",
+      "route": "CDN request without credentials; redirect resolved through authenticated API because public API is rate limited"
+    },
+    {
+      "name": "raw-tensor-assets.json",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/raw-tensor-assets.json",
+      "size": 433,
+      "check": "full unauthenticated download, size and SHA256",
+      "route": "CDN request without credentials; redirect resolved through authenticated API because public API is rate limited"
+    },
+    {
+      "name": "SHA256SUMS",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/SHA256SUMS",
+      "size": 795,
+      "check": "full unauthenticated download, size and SHA256",
+      "route": "CDN request without credentials; redirect resolved through authenticated API because public API is rate limited"
+    },
+    {
+      "name": "standalone-decoder-pipeline-evidence.tar.gz",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-decoder-pipeline-evidence.tar.gz",
+      "size": 50185,
+      "check": "full unauthenticated download, size and SHA256",
+      "route": "CDN request without credentials; redirect resolved through authenticated API because public API is rate limited"
+    },
+    {
+      "name": "standalone-decoder-pipeline-summary.json",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-decoder-pipeline-summary.json",
+      "size": 4372,
+      "check": "full unauthenticated download, size and SHA256",
+      "route": "CDN request without credentials; redirect resolved through authenticated API because public API is rate limited"
+    },
+    {
+      "name": "standalone-false-raw-outputs.pt.gz",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-false-raw-outputs.pt.gz",
+      "size": 426075247,
+      "check": "unauthenticated ranged download and full size; SHA256 verified at upload",
+      "route": "CDN request without credentials; redirect resolved through authenticated API because public API is rate limited"
+    },
+    {
+      "name": "standalone-false.mp4",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-false.mp4",
+      "size": 15612248,
+      "check": "full unauthenticated CDN range download, size and SHA256",
+      "route": "CDN request without credentials; redirect resolved through authenticated API because public API is rate limited"
+    },
+    {
+      "name": "standalone-true-raw-outputs.pt.gz",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-true-raw-outputs.pt.gz",
+      "size": 426830536,
+      "check": "unauthenticated ranged download and full size; SHA256 verified at upload",
+      "route": "CDN request without credentials; redirect resolved through authenticated API because public API is rate limited"
+    },
+    {
+      "name": "standalone-true.mp4",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11409-review-fixes-20261204/standalone-true.mp4",
+      "size": 15671367,
+      "check": "full unauthenticated CDN range download, size and SHA256",
+      "route": "CDN request without credentials; redirect resolved through authenticated API because public API is rate limited"
+    }
+  ],
+  "playback": {
+    "false": {
+      "src": "http://127.0.0.1:37299/download/standalone-false.mp4",
+      "duration": 12.25,
+      "currentTime": 1.008371,
+      "width": 736,
+      "height": 1280,
+      "readyState": 4,
+      "error": null
+    },
+    "true": {
+      "src": "http://127.0.0.1:37299/download/standalone-true.mp4",
+      "duration": 12.25,
+      "currentTime": 1.004949,
+      "width": 736,
+      "height": 1280,
+      "readyState": 4,
+      "error": null
+    },
+    "delivery": "Both MP4 files were fully retrieved from the public CDN in verified byte ranges, then played in Chromium. Direct CDN streaming timed out in the earlier attempt."
+  },
+  "actual_github_render": {
+    "omni": {
+      "url": "https://github.com/vllm-project/vllm-omni/pull/11409",
+      "status": 200,
+      "title": "",
+      "marker_visible": true,
+      "rendered_tables": 5,
+      "images": []
+    },
+    "mindie-github": {
+      "url": "https://github.com/Ascend/MindIE-SD/pull/3",
+      "status": 200,
+      "title": "[Feature][ops]Add bias-preserving QBMM SwiGLU for Video VAE by number1roy \u00b7 Pull Request #3 \u00b7 Ascend/MindIE-SD \u00b7 GitHub",
+      "marker_visible": true,
+      "rendered_tables": 1,
+      "images": []
+    }
+  },
+  "github_threads": {
+    "omni": {
+      "pullRequest": {
+        "reviewThreads": {
+          "nodes": [
+            {
+              "id": "PRRT_kwDOPtqWvc6_H_5v",
+              "isResolved": true,
+              "comments": {
+                "nodes": [
+                  {
+                    "databaseId": 4784039250,
+                    "body": "Please validate that video_vae_w8a8_swiglu is a JSON boolean before consulting it. Both entry points pass the raw additional_config value here. With {\"video_vae_w8a8_swiglu\":\"false\"}, the string is truthy: a native NPU decoder installs the lossy W8A8 adapter and a CPU decoder raises the device error. A shared resolver that rejects strings and integers would preserve the explicit opt-in across both entry points."
+                  },
+                  {
+                    "databaseId": 4794865029,
+                    "body": "Agreed: the string `\"false\"` must not enable this lossy opt-in. The local candidate validates the JSON boolean at the shared constructor boundary before either entry point can load or install the adapter; strings, integers, and explicit null are rejected. The local report records 490 CPU passes and 10 targeted 910B4 passes. It is not on the remote head, so this thread remains open."
+                  },
+                  {
+                    "databaseId": 4801388283,
+                    "body": "Fixed and pushed at `82d888d95c67eff83446695af2e9537ca66e056b`. The shared VAE constructor now requires a JSON boolean before checkpoint loading or device checks, so strings (including `\"false\"`), integers and explicit null cannot enable the lossy opt-in through either caller. The new preflight also rejects unsupported NZ widths before mutation.\n\nCPU validation: 490 passed with 2 inherited skips. Targeted 910B4 validation: 10 passed, no skips; the final VAE/test sources match the device-tested revision byte for byte. The unpatched native decoder pipeline also completes twice per off/on arm on eight ranks with actual video/audio outputs and normal exit. [Versioned source, tests and evidence](https://github.com/number1roy/vllm-omni-test-result/releases/tag/pr11409-review-fixes-20261204). The review finding is closed in the visible remote code.\n"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "mindie": {
+      "pullRequest": {
+        "reviewThreads": {
+          "nodes": []
+        }
+      }
+    }
+  },
+  "gitcode_status": "Local syntax/safety-verified script; awaiting user execution. No GitCode write was attempted this round.",
+  "limitations": [
+    "Direct CDN streaming timed out; full public range downloads and playback of retrieved files passed.",
+    "Public API is rate limited on shared egress; API redirects were resolved with authentication, then CDN requests used no credentials.",
+    "Full three-stage HTTP/SHM/shutdown is outside the new decoder-stage validation.",
+    "Historical component timing only; no new E2E speed or calibrated quality claim."
+  ],
+  "ci": {
+    "baseRefOid": "5496855c9cbe1391c28195701ab7641358308a84",
+    "headRefOid": "82d888d95c67eff83446695af2e9537ca66e056b",
+    "isDraft": true,
+    "mergeStateStatus": "BLOCKED",
+    "mergeable": "MERGEABLE",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-04T05:08:59Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/vllm-project/vllm-omni/actions/runs/47271310785/job/144834308497",
+        "name": "build (3.11)",
+        "startedAt": "2026-12-04T05:08:13Z",
+        "status": "COMPLETED",
+        "workflowName": "Build Wheel"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-04T05:19:32Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/vllm-project/vllm-omni/actions/runs/47271310874/job/144834308655",
+        "name": "Analyze",
+        "startedAt": "2026-12-04T05:06:21Z",
+        "status": "COMPLETED",
+        "workflowName": "CodeQL Advanced"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-04T05:07:37Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/vllm-project/vllm-omni/actions/runs/47271310906/job/144834308580",
+        "name": "pre-commit",
+        "startedAt": "2026-12-04T05:06:28Z",
+        "status": "COMPLETED",
+        "workflowName": "pre-commit"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-04T05:09:25Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/vllm-project/vllm-omni/actions/runs/47271310785/job/144834308783",
+        "name": "build (3.12)",
+        "startedAt": "2026-12-04T05:08:35Z",
+        "status": "COMPLETED",
+        "workflowName": "Build Wheel"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-04T05:19:24Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/vllm-project/vllm-omni/runs/144839891112",
+        "name": "CodeQL",
+        "startedAt": "2026-12-04T05:19:21Z",
+        "status": "COMPLETED",
+        "workflowName": ""
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-04T05:05:46Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://probot.github.io/apps/dco/",
+        "name": "DCO",
+        "startedAt": "2026-12-04T05:05:46Z",
+        "status": "COMPLETED",
+        "workflowName": ""
+      },
+      {
+        "__typename": "StatusContext",
+        "context": "Devin Review",
+        "startedAt": "2026-12-04T05:05:47Z",
+        "state": "SUCCESS",
+        "targetUrl": "https://app.devin.ai/review/vllm-project/vllm-omni/pull/11409"
+      },
+      {
+        "__typename": "StatusContext",
+        "context": "docs/readthedocs.org:vllm-omni",
+        "startedAt": "2026-12-04T05:30:17Z",
+        "state": "SUCCESS",
+        "targetUrl": "https://vllm--11409.org.readthedocs.build/projects/vllm-omni/en/11409/"
+      }
+    ]
+  }
+}
