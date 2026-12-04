@@ -1,0 +1,61 @@
+{
+  "main": {
+    "video_shape": [
+      1,
+      24,
+      87,
+      80,
+      46
+    ],
+    "video_dtype": "torch.float32",
+    "audio_shape": [
+      2,
+      32,
+      490
+    ]
+  },
+  "pr-off": {
+    "video_shape": [
+      1,
+      24,
+      87,
+      80,
+      46
+    ],
+    "video_dtype": "torch.float32",
+    "audio_shape": [
+      2,
+      32,
+      490
+    ]
+  },
+  "pr-on": {
+    "video_shape": [
+      1,
+      24,
+      87,
+      80,
+      46
+    ],
+    "video_dtype": "torch.float32",
+    "audio_shape": [
+      2,
+      32,
+      490
+    ]
+  },
+  "main_vs_pr-off": {
+    "video_bitwise": true,
+    "audio_bitwise": true
+  },
+  "main_vs_pr-on": {
+    "video_bitwise": true,
+    "audio_bitwise": true
+  },
+  "mp4_sha256": {
+    "main": "3d92ab73d2567b25804483942d7a6a22f982ffe63fb411ba76bcae8291c2e4f0",
+    "pr-off": "3d92ab73d2567b25804483942d7a6a22f982ffe63fb411ba76bcae8291c2e4f0",
+    "pr-on": "3d3e986982fb1a8b02877fb67bb35f3bda6da9ec087973f156441e098b560de6"
+  },
+  "mp4_all_equal": false
+}

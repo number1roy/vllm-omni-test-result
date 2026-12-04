@@ -1,0 +1,15 @@
+2026-12-03 22:51:52 poller start: every 600s, need >=8 idle cards, up to 5 submit attempts per arm
+2026-12-03 22:51:54 poll: 0 idle cards []
+2026-12-03 22:53:34 poller start: every 600s, need >=8 idle cards, up to 5 submit attempts per arm
+2026-12-03 22:53:36 poll: 7 idle cards [1, 2, 3, 4, 5, 6, 7]
+2026-12-03 23:03:39 poll: 0 idle cards []
+2026-12-03 23:13:40 poll: 7 idle cards [0, 1, 2, 3, 4, 5, 6]
+2026-12-03 23:23:42 poll: 16 idle cards [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+2026-12-03 23:23:42 lease for [0, 1, 2, 3, 4, 5, 6, 7] held by another lease user; waiting
+2026-12-03 23:33:44 poll: 6 idle cards [10, 11, 12, 13, 14, 15]
+2026-12-03 23:43:47 poll: 14 idle cards [0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+2026-12-03 23:43:49 main: already complete, skipping
+2026-12-03 23:43:49 pr-off: already complete, skipping
+2026-12-03 23:43:51 pr-on: submit attempt 1/5 on cards [0, 3, 4, 5, 6, 7, 8, 9]
+2026-12-03 23:52:58 pr-on: SUCCESS
+2026-12-03 23:52:58 ALL ARMS SUCCESS

@@ -1,0 +1,1716 @@
+diff --git a/docs/design/feature/quantization.md b/docs/design/feature/quantization.md
+index a1ced9a..fe573e7 100644
+--- a/docs/design/feature/quantization.md
++++ b/docs/design/feature/quantization.md
+@@ -129,6 +129,15 @@ and residency modes.
+ 
+ ## Online and pre-quantized checkpoints
+ 
++MiniMax H3's native Video VAE has an explicit, exact `video_vae` component
++opt-in for online dynamic INT8 on Ascend. Its eager adapter converts decoder
++Transformer linears after floating checkpoint loading and before residency
++snapshots. Encoder, convolution, audio VAE, and fallback/global configurations
++do not select this adapter. A VAE-only configuration retains CPU initialization
++and converts one linear at a time on the NPU; configurations that also quantize
++other components retain the shared loader's device-side lifecycle. See the
++[INT8 guide](../../user_guide/quantization/int8.md) for restrictions and usage.
++
+ The same method name can represent two different loading paths:
+ 
+ - **Online**: the source checkpoint contains BF16/FP16 weights; the method
+diff --git a/docs/user_guide/quantization/int8.md b/docs/user_guide/quantization/int8.md
+index 5329c17..27fede8 100644
+--- a/docs/user_guide/quantization/int8.md
++++ b/docs/user_guide/quantization/int8.md
+@@ -115,3 +115,78 @@ omni = Omni(
+ 
+ Only add a new model to the supported table after comparing the Int8 output
+ against a BF16 baseline and documenting any required `ignored_layers`.
++
++## MiniMax H3 Video VAE on Ascend NPU (experimental)
++
++The native H3 video decoder has an explicit online W8A8 path that reuses
++`NPUInt8OnlineLinearMethod`. This path has CPU unit coverage; A2/A3 operator,
++video-quality, and performance validation are still required before deployment.
++It requires the normal floating-point VAE checkpoint and `--trust-remote-code`.
++
++Enable it with the exact `video_vae` component key. A global `int8` config,
++a `default` config, or a transformer-only config does not enable VAE quantization.
++For example, the following starts with VAE-only quantization; keep the other
++serving and offload options appropriate for your deployment:
++
++```bash
++vllm serve /path/to/MiniMax-H3/FL2VA --omni --trust-remote-code \
++  --diffusion-quantization-config '{"transformer":null,"video_vae":{"method":"int8","activation_scheme":"dynamic","is_checkpoint_int8_serialized":false},"text_encoder":null,"audio_vae":null,"default":null}'
++```
++
++To quantize both DiT and Video VAE, replace `"transformer":null` with
++`"transformer":{"method":"int8"}`. The same component config is accepted
++through the Python `quantization_config` argument and by the H3 decoder-only
++pipeline's diffusion-stage configuration.
++
++An explicit `video_vae` MXFP8 configuration uses the existing H3 MXFP8 path
++and its Ascend A5 requirements. It does not enter the INT8 converter; the
++INT8 path likewise does not run MXFP8 validation or installation.
++
++Missing or null `video_vae` overrides leave the native decoder unquantized,
++including upstream null child overrides. An active INT8 override still rejects
++nested `video_vae.*` routes; use `ignored_layers` for INT8 exclusions.
++
++Only these native decoder Transformer-block projections are replaced:
++
++- `video_vae.decoder.transformer_blocks.<i>.attn.to_qkv`
++- `video_vae.decoder.transformer_blocks.<i>.attn.to_out`
++- `video_vae.decoder.transformer_blocks.<i>.ff.w1`
++- `video_vae.decoder.transformer_blocks.<i>.ff.w2`
++
++The reference 36-block decoder has 144 candidate linears. Convolutions,
++`decoder.x_embedder`, `decoder.proj_out`, the video encoder, Audio VAE, and
++Attention core remain unchanged. The two boundary projections retain their
++floating weight dtype because the native helper reads that dtype to cast inputs.
++Use `ignored_layers` inside the `video_vae` config to keep selected candidates
++floating, using the existing INT8 matching rules and the canonical names above:
++
++```json
++{
++  "video_vae": {
++    "method": "int8",
++    "ignored_layers": ["video_vae.decoder.transformer_blocks.0.attn.to_out"]
++  },
++  "default": null
++}
++```
++
++Weights are converted once at startup, one Linear at a time on NPU. The adapter
++stores transposed INT8 weights and FP32 per-output-channel scales/biases; it
++uses the existing per-token activation quantization and NPU quantized matmul
++at forward time. Internal compute defaults to FP16, follows active NPU
++FP16/BF16 autocast, and restores the input dtype when autocast is disabled.
++Restoring FP32 output does not imply FP32 matmul arithmetic. BF16 requires
++validation on the target software stack.
++
++With legacy CPU/layerwise/DLO offload, conversion finishes before residency
++snapshots, which preserve the mixed parameter dtypes. Move the converted VAE
++by device only; do not call whole-module `.half()` or `.bfloat16()`, which also
++cast its scales and biases. Startup logs report the number of quantized and
++ignored linears. No floating-weight fallback is retained after installation.
++
++Serialized INT8 VAE checkpoints, nested `video_vae.*` component routes,
++encode-only quantization, and replacement NVFP4 or LiteVAE decoders are rejected.
++For a checkpoint with an automatically detected `vae_decoder_nvfp4` asset, set
++`additional_config.video_vae_decoder` to `null` to select the original decoder.
++Omit `additional_config.lightvae_decoder_path` when using online INT8. This
++path does not add HWR-required or HSDP support.
+diff --git a/tests/diffusion/model_loader/test_diffusers_loader.py b/tests/diffusion/model_loader/test_diffusers_loader.py
+index 95894d9..5676df7 100644
+--- a/tests/diffusion/model_loader/test_diffusers_loader.py
++++ b/tests/diffusion/model_loader/test_diffusers_loader.py
+@@ -230,6 +230,82 @@ def test_pytorch_checkpoints_use_pytorch_iterator(mocker, torchao_serialized, su
+     assert torch.equal(weights[0][1], torch.ones(1))
+ 
+ 
++@pytest.mark.parametrize(
++    "model_class_name", ["MiniMaxH3Pipeline", "MiniMaxH3ModularPipeline", "MiniMaxH3DecoderPipeline"]
++)
++def test_h3_vae_only_quantization_keeps_cpu_initialization(monkeypatch, model_class_name):
++    from vllm_omni.quantization import int8_config
++    from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++    loader = _make_loader_with_weights([])
++    loader.od_config.model_class_name = model_class_name
++    loader.quant_config = ComponentQuantizationConfig(
++        {"video_vae": DiffusionInt8Config(), "transformer": None, "text_encoder": None, "audio_vae": None}
++    )
++    captured: list[tuple[torch.device, bool]] = []
++
++    class ConstructionInterceptError(Exception):
++        pass
++
++    def capture_initialization(_load_format, target_device, *_args, **_kwargs):
++        captured.append((target_device, int8_config._LOAD_UNQUANTIZABLE_FALLBACK_ON_CPU.get()))
++        raise ConstructionInterceptError
++
++    monkeypatch.setattr(loader, "_init_from_load_format", capture_initialization)
++
++    with pytest.raises(ConstructionInterceptError):
++        loader.load_model(load_device="cpu", device=torch.device("meta"))
++
++    assert captured == [(torch.device("cpu"), False)]
++    assert loader.quant_config.component_configs["video_vae"] is not None
++
++
++@pytest.mark.parametrize(
++    "case",
++    ["global", "mixed_dit", "mixed_encoder", "mixed_audio", "unknown", "default", "offline", "other_model", "adapter"],
++)
++def test_h3_vae_only_exception_preserves_other_device_loading(monkeypatch, case):
++    from vllm_omni.quantization import int8_config
++    from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++    loader = _make_loader_with_weights([])
++    loader.od_config.model_class_name = "MiniMaxH3Pipeline"
++    components = {"video_vae": DiffusionInt8Config()}
++    default = None
++    load_format = "default"
++    if case == "global":
++        loader.quant_config = DiffusionInt8Config()
++    else:
++        if case.startswith("mixed_"):
++            component = {"mixed_dit": "transformer", "mixed_encoder": "text_encoder", "mixed_audio": "audio_vae"}[case]
++            components[component] = DiffusionInt8Config()
++        elif case == "unknown":
++            components["custom_component"] = DiffusionInt8Config()
++        elif case == "default":
++            default = DiffusionInt8Config()
++        elif case == "offline":
++            components["video_vae"] = DiffusionInt8Config(is_checkpoint_int8_serialized=True)
++        elif case == "other_model":
++            loader.od_config.model_class_name = "HeliosPipeline"
++        elif case == "adapter":
++            load_format = "diffusers"
++        loader.quant_config = ComponentQuantizationConfig(components, default_config=default)
++    captured: list[tuple[torch.device, bool]] = []
++
++    class ConstructionInterceptError(Exception):
++        pass
++
++    def capture_initialization(_load_format, target_device, *_args, **_kwargs):
++        captured.append((target_device, int8_config._LOAD_UNQUANTIZABLE_FALLBACK_ON_CPU.get()))
++        raise ConstructionInterceptError
++
++    monkeypatch.setattr(loader, "_init_from_load_format", capture_initialization)
++    with pytest.raises(ConstructionInterceptError):
++        loader.load_model(load_device="cpu", load_format=load_format, device=torch.device("meta"))
++
++    assert captured == [(torch.device("meta"), True)]
++
++
+ def test_hwr_cold_publication_and_warm_restore_skip_ordinary_dit_loading(
+     tmp_path: Path,
+     monkeypatch,
+diff --git a/tests/diffusion/models/minimax_h3/test_decoder_model_path.py b/tests/diffusion/models/minimax_h3/test_decoder_model_path.py
+index a93fc46..d00673e 100644
+--- a/tests/diffusion/models/minimax_h3/test_decoder_model_path.py
++++ b/tests/diffusion/models/minimax_h3/test_decoder_model_path.py
+@@ -4,6 +4,7 @@
+ from importlib import import_module
+ 
+ import pytest
++import torch
+ 
+ from vllm_omni.diffusion.models.minimax_h3.pipeline_minimax_h3_decoder import (
+     resolve_minimax_h3_decoder_model_path,
+@@ -44,3 +45,103 @@ def test_decoder_stage_and_constructor_resolve_the_same_local_partition(tmp_path
+ def test_decoder_resolver_rejects_an_unknown_task(tmp_path):
+     with pytest.raises(ValueError, match="task_type"):
+         resolve_minimax_h3_decoder_model_path(str(tmp_path), None, "unknown")
++
++
++@pytest.mark.parametrize(
++    ("quantized", "offload_mode", "expected_device"),
++    [(True, "legacy", "cpu"), (True, "resident", "meta"), (True, "compact", "meta"), (False, "legacy", "meta")],
++)
++def test_decoder_constructor_routes_vae_quantization_and_legacy_residency(
++    monkeypatch, tmp_path, quantized, offload_mode, expected_device
++):
++    from vllm_omni.diffusion.data import DiffusionParallelConfig, OmniDiffusionConfig
++    from vllm_omni.diffusion.models.minimax_h3 import pipeline_minimax_h3_decoder as pipeline_module
++    from vllm_omni.quantization.component_config import ComponentQuantizationConfig
++    from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++    quant_config = DiffusionInt8Config() if quantized else None
++    od_config = OmniDiffusionConfig(
++        model=str(tmp_path),
++        revision=None,
++        task_type=None,
++        parallel_config=DiffusionParallelConfig(),
++        quantization_config=ComponentQuantizationConfig({"video_vae": quant_config}),
++        diffusion_offload_config={"mode": "layer", "components": ["dit"]} if offload_mode == "compact" else None,
++        enable_cpu_offload=False,
++        enable_layerwise_offload=offload_mode == "legacy",
++        enable_distributed_layerwise_offload=False,
++        trust_remote_code=True,
++        enable_diffusion_pipeline_profiler=False,
++    )
++    video_calls: list[dict] = []
++    audio_calls: list[dict] = []
++
++    class FakeVideoVAE(torch.nn.Module):
++        def __init__(self, _component_path, **kwargs):
++            super().__init__()
++            video_calls.append(kwargs)
++
++    class FakeAudioVAE(torch.nn.Module):
++        def __init__(self, _component_path, **kwargs):
++            super().__init__()
++            audio_calls.append(kwargs)
++
++    monkeypatch.setattr(pipeline_module, "get_local_device", lambda: torch.device("meta"))
++    monkeypatch.setattr(pipeline_module, "resolve_minimax_h3_decoder_model_path", lambda *_args: "unused/FL2VA")
++    monkeypatch.setattr(pipeline_module, "MiniMaxH3VideoVAE", FakeVideoVAE)
++    monkeypatch.setattr(pipeline_module, "MiniMaxH3AudioVAE", FakeAudioVAE)
++    monkeypatch.setattr(
++        pipeline_module.MiniMaxH3DecoderPipeline, "setup_diffusion_pipeline_profiler", lambda self, **_kwargs: None
++    )
++
++    pipeline = pipeline_module.MiniMaxH3DecoderPipeline(od_config=od_config)
++
++    assert pipeline.vae is pipeline.video_vae
++    assert video_calls[0]["quant_config"] is quant_config
++    assert video_calls[0]["load_device"] == torch.device(expected_device)
++    assert video_calls[0]["decode_only"] is True
++    assert "load_device" not in audio_calls[0]
++
++
++@pytest.mark.parametrize(
++    ("quantized", "offload_mode", "on_demand"),
++    [(True, "legacy", True), (True, "resident", False), (False, "legacy", False)],
++)
++def test_decoder_constructor_declares_on_demand_plan_only_for_cpu_staged_vae(
++    monkeypatch, tmp_path, quantized, offload_mode, on_demand
++):
++    from vllm_omni.diffusion.data import DiffusionParallelConfig, OmniDiffusionConfig
++    from vllm_omni.diffusion.models.minimax_h3 import pipeline_minimax_h3_decoder as pipeline_module
++    from vllm_omni.diffusion.offloader.offload_plan import get_offload_plan
++    from vllm_omni.quantization.component_config import ComponentQuantizationConfig
++    from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++    quant_config = DiffusionInt8Config() if quantized else None
++    od_config = OmniDiffusionConfig(
++        model=str(tmp_path),
++        revision=None,
++        task_type=None,
++        parallel_config=DiffusionParallelConfig(),
++        quantization_config=ComponentQuantizationConfig({"video_vae": quant_config}),
++        diffusion_offload_config={"mode": "layer", "components": ["dit"]} if offload_mode == "compact" else None,
++        enable_cpu_offload=False,
++        enable_layerwise_offload=offload_mode == "legacy",
++        enable_distributed_layerwise_offload=False,
++        trust_remote_code=True,
++        enable_diffusion_pipeline_profiler=False,
++    )
++    monkeypatch.setattr(pipeline_module, "get_local_device", lambda: torch.device("meta"))
++    monkeypatch.setattr(pipeline_module, "resolve_minimax_h3_decoder_model_path", lambda *_args: "unused/FL2VA")
++    monkeypatch.setattr(pipeline_module, "MiniMaxH3VideoVAE", lambda *_args, **_kwargs: torch.nn.Module())
++    monkeypatch.setattr(pipeline_module, "MiniMaxH3AudioVAE", lambda *_args, **_kwargs: torch.nn.Module())
++    monkeypatch.setattr(
++        pipeline_module.MiniMaxH3DecoderPipeline, "setup_diffusion_pipeline_profiler", lambda self, **_kwargs: None
++    )
++
++    pipeline = pipeline_module.MiniMaxH3DecoderPipeline(od_config=od_config)
++
++    plan = get_offload_plan(pipeline)
++    if on_demand:
++        assert plan.on_demand_component_paths == frozenset({"video_vae"})
++    else:
++        assert plan is None
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_int8_integration.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_int8_integration.py
+new file mode 100644
+index 0000000..4c2c3b6
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_int8_integration.py
+@@ -0,0 +1,153 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""VAE initialization and residency contracts for the explicit INT8 path."""
++
++from contextlib import nullcontext
++
++import pytest
++import torch
++from torch import nn
++
++from vllm_omni.diffusion.models.minimax_h3 import vae as vae_module
++from vllm_omni.diffusion.models.minimax_h3 import vae_int8, vae_nvfp4
++from vllm_omni.diffusion.offloader.module_residency import PinnedModuleStager
++from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++class _StoredInt8Linear(nn.Module):
++    """Storage fixture; numerical delegation is covered by adapter tests."""
++
++    def __init__(self):
++        super().__init__()
++        self.weight = nn.Parameter(torch.arange(16, dtype=torch.int8).reshape(4, 4), requires_grad=False)
++        self.weight_scale = nn.Parameter(torch.arange(1, 5, dtype=torch.float32), requires_grad=False)
++        self.bias = nn.Parameter(torch.ones(4, dtype=torch.float32), requires_grad=False)
++
++
++class _Remote(nn.Module):
++    def __init__(self, events):
++        super().__init__()
++        self.events = events
++        self.model = nn.Module()
++        self.model.encoder = nn.Linear(4, 4)
++        self.model.quant_conv = nn.Linear(4, 4)
++        self.model.post_quant_conv = nn.Linear(4, 4)
++        self.model.decoder = nn.Sequential(nn.Linear(4, 4))
++
++    def to(self, *args, **kwargs):
++        self.events.append(("place", kwargs.copy()))
++        return super().to(*args, **kwargs)
++
++
++@pytest.fixture
++def quantized_vae(monkeypatch, mocker):
++    monkeypatch.delenv("MINIMAX_H3_VAE_USE_OMNI_OPS", raising=False)
++    events: list[tuple[str, object]] = []
++    remote = _Remote(events)
++    quant_config = DiffusionInt8Config()
++    monkeypatch.setattr(
++        vae_module,
++        "_load_component_config",
++        lambda _: {
++            "latent_channels": 1,
++            "latents_mean": [0.0],
++            "latents_std": [1.0],
++        },
++    )
++    monkeypatch.setattr(vae_module, "_load_remote_component", lambda *args, **kwargs: remote)
++    monkeypatch.setattr(vae_module, "install_temporal_stream_patches", mocker.Mock())
++    validation = mocker.Mock()
++    monkeypatch.setattr(vae_int8, "validate_h3_video_vae_quant_config", validation)
++    optimization = mocker.Mock()
++    monkeypatch.setattr(vae_module, "install_h3_vae_optimizations", optimization)
++
++    def install(decoder, config, **kwargs):
++        assert config is quant_config
++        assert kwargs == {
++            "quant_device": torch.device("cuda"),
++            "storage_device": torch.device("cpu"),
++            "compute_dtype": torch.float16,
++        }
++        assert all(p.device.type == "cpu" and p.dtype == torch.float32 for p in remote.parameters())
++        events.append(("quantize", None))
++        decoder[0] = _StoredInt8Linear()
++
++    def stager(modules, device, **kwargs):
++        assert device == torch.device("cuda")
++        assert kwargs == {"pin_memory": True}
++        modules = list(modules)
++        if modules[-1] is remote.model.decoder:
++            assert modules[-1][0].weight.dtype == torch.int8
++            assert modules[-1][0].weight_scale.dtype == torch.float32
++        assert events[-1][0] in ("place", "snapshot")
++        events.append(("snapshot", None))
++        return mocker.Mock()
++
++    monkeypatch.setattr(vae_int8, "install_h3_video_vae_int8", install)
++    monkeypatch.setattr(vae_module, "PinnedModuleStager", stager)
++    vae = vae_module.MiniMaxH3VideoVAE(
++        "unused",
++        device=torch.device("cuda"),
++        load_device=torch.device("cpu"),
++        quant_config=quant_config,
++    )
++    validation.assert_called_once_with(
++        quant_config,
++        device=torch.device("cuda"),
++        encode_only=False,
++        decoder_source=None,
++    )
++    optimization.assert_not_called()
++    return vae, events
++
++
++def test_quantization_precedes_residency_snapshot(quantized_vae):
++    vae, events = quantized_vae
++    assert [name for name, _ in events] == ["place", "quantize", "place", "snapshot", "snapshot"]
++    assert events[0][1] == {"device": torch.device("cpu"), "dtype": torch.float32}
++    assert events[2][1] == {"device": torch.device("cpu")}
++    assert next(vae.parameters()).dtype == torch.float32
++    assert vae.model.encoder.weight.dtype == torch.float32
++    assert vae.model.post_quant_conv.weight.dtype == torch.float32
++    assert vae.model.decoder[0].weight.dtype == torch.int8
++
++
++def test_keyframe_encode_does_not_recast_quantized_decoder(quantized_vae, monkeypatch, mocker):
++    from PIL import Image
++
++    vae, _ = quantized_vae
++    vae.model.parallel_tiling = False
++    vae.model.encode_images = lambda image, **kwargs: [torch.ones(1, 1, 2, 2)]
++    monkeypatch.setattr(vae, "to", mocker.Mock(side_effect=AssertionError("whole VAE dtype cast")))
++    monkeypatch.setattr(vae, "_encoder_tiling_context", lambda *args: nullcontext())
++    monkeypatch.setattr(vae_module, "_minimax_h3_keyframe_encode_context", lambda *args: nullcontext())
++    torch.testing.assert_close(vae.encode_image(Image.new("RGB", (2, 2))), torch.ones(1, 4))
++    assert vae.model.decoder[0].weight.dtype == torch.int8
++    assert vae.model.decoder[0].weight_scale.dtype == torch.float32
++
++
++def test_invalid_quantization_rejected_before_nvfp4_resolution_or_weight_load(monkeypatch, mocker):
++    resolver = mocker.Mock(side_effect=AssertionError("should validate first"))
++    loader = mocker.Mock(side_effect=AssertionError("should validate first"))
++    monkeypatch.setattr(vae_nvfp4, "resolve_video_decoder_checkpoint", resolver)
++    monkeypatch.setattr(vae_module, "_load_remote_component", loader)
++    with pytest.raises(ValueError):
++        vae_module.MiniMaxH3VideoVAE("unused", device=torch.device("cpu"), quant_config=DiffusionInt8Config())
++    resolver.assert_not_called()
++    loader.assert_not_called()
++
++
++def test_mixed_int8_fp32_parameters_survive_residency_cycle():
++    layer = _StoredInt8Linear()
++    masters = {name: p.detach().clone() for name, p in layer.named_parameters()}
++    parameter_ids = {name: id(p) for name, p in layer.named_parameters()}
++    stager = PinnedModuleStager(layer, torch.device("cpu"), pin_memory=False)
++    for _ in range(2):
++        stager.load()
++        stager.offload()
++        for name, parameter in layer.named_parameters():
++            assert id(parameter) == parameter_ids[name]
++            assert parameter.dtype == masters[name].dtype
++            torch.testing.assert_close(parameter, masters[name])
+diff --git a/tests/diffusion/models/minimax_h3/test_online_int8_loading_contract.py b/tests/diffusion/models/minimax_h3/test_online_int8_loading_contract.py
+new file mode 100644
+index 0000000..0ae8b6b
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_online_int8_loading_contract.py
+@@ -0,0 +1,77 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Protect native H3 Video VAE selection and model-owned INT8 placement."""
++
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import pytest
++import torch
++from vllm.config.load import LoadConfig
++
++from vllm_omni.diffusion.model_loader.diffusers_loader import DiffusersPipelineLoader
++from vllm_omni.diffusion.models.minimax_h3 import vae, vae_int8
++from vllm_omni.diffusion.registry import DiffusionModelRegistry
++from vllm_omni.quantization.component_config import ComponentQuantizationConfig
++from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++def test_litevae_and_online_int8_are_rejected_before_checkpoint_access(monkeypatch):
++    monkeypatch.setattr(vae_int8, "_require_npu_device", Mock())
++    read_config = Mock(side_effect=AssertionError("VAE configuration was read before validation"))
++    monkeypatch.setattr(vae, "_load_component_config", read_config)
++
++    with pytest.raises(ValueError, match="LiteVAE"):
++        vae.MiniMaxH3VideoVAE(
++            "unused",
++            device=torch.device("cpu"),
++            lightvae_decoder_path="unused.safetensors",
++            quant_config=DiffusionInt8Config(),
++        )
++    read_config.assert_not_called()
++
++
++@pytest.mark.parametrize(
++    ("registered_name", "explicit_opt_in", "expected_device"),
++    [("VAEInt8Alias", True, "cpu"), ("MiniMaxH3Pipeline", False, "meta")],
++)
++def test_default_loader_respects_only_the_resolved_class_opt_in(
++    monkeypatch, registered_name, explicit_opt_in, expected_device
++):
++    owns = Mock(return_value=True)
++
++    class SupportedPipeline:
++        owns_eager_quantization = staticmethod(owns)
++
++    class UnverifiedDerivedPipeline(SupportedPipeline):
++        pass
++
++    resolved_class = SupportedPipeline if explicit_opt_in else UnverifiedDerivedPipeline
++    monkeypatch.setattr(DiffusionModelRegistry, "_try_load_model_cls", Mock(return_value=resolved_class))
++    int8 = DiffusionInt8Config()
++    loader = DiffusersPipelineLoader(
++        LoadConfig(),
++        SimpleNamespace(
++            model_class_name=registered_name,
++            dtype=torch.float32,
++            parallel_config=SimpleNamespace(use_hsdp=False),
++            quantization_config=ComponentQuantizationConfig({"video_vae": int8, "transformer": None}),
++        ),
++    )
++
++    class ConstructionReachedError(Exception):
++        pass
++
++    init = Mock(side_effect=ConstructionReachedError)
++    monkeypatch.setattr(loader, "_init_from_load_format", init)
++
++    with pytest.raises(ConstructionReachedError):
++        loader.load_model(load_device="cpu", device=torch.device("meta"))
++
++    assert init.call_args.args[1] == torch.device(expected_device)
++    if explicit_opt_in:
++        owns.assert_called_once_with("video_vae", int8)
++    else:
++        owns.assert_not_called()
+diff --git a/tests/diffusion/models/minimax_h3/test_vae_conflicting_quantization_inputs.py b/tests/diffusion/models/minimax_h3/test_vae_conflicting_quantization_inputs.py
+new file mode 100644
+index 0000000..8abe1fb
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_vae_conflicting_quantization_inputs.py
+@@ -0,0 +1,29 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++"""Reject conflicting explicit Video VAE quantization owners at construction."""
++
++import pytest
++import torch
++from pytest_mock import MockerFixture
++
++from vllm_omni.diffusion.models.minimax_h3 import vae
++from vllm_omni.quantization import build_quant_config
++from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++pytestmark = [pytest.mark.core_model, pytest.mark.diffusion, pytest.mark.cpu]
++
++
++def test_conflicting_explicit_quantization_modes_fail_before_checkpoint_read(mocker: MockerFixture) -> None:
++    """Do not silently prefer legacy INT8 over an explicit MXFP8 component."""
++    container = build_quant_config({"video_vae": {"method": "mxfp8"}})
++    device = mocker.Mock(spec=torch.device, type="npu")
++    mocker.patch.object(vae.current_omni_platform, "is_npu", return_value=True)
++    read_checkpoint = mocker.patch.object(vae, "_load_component_config", side_effect=RuntimeError("checkpoint reached"))
++
++    with pytest.raises(ValueError, match="conflicting Video VAE quantization"):
++        vae.MiniMaxH3VideoVAE(
++            "unused-model", device=device, quant_config=DiffusionInt8Config(), quantization_config=container
++        )
++
++    read_checkpoint.assert_not_called()
+diff --git a/tests/diffusion/models/minimax_h3/test_vae_disabled_quantization_routes.py b/tests/diffusion/models/minimax_h3/test_vae_disabled_quantization_routes.py
+new file mode 100644
+index 0000000..2e42a19
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_vae_disabled_quantization_routes.py
+@@ -0,0 +1,37 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++import pytest
++import torch
++from torch import nn
++
++from vllm_omni.diffusion.data import OmniDiffusionConfig
++from vllm_omni.diffusion.models.minimax_h3 import pipeline_minimax_h3_decoder as decoder
++from vllm_omni.diffusion.models.minimax_h3.vae_int8 import select_h3_video_vae_quant_config
++from vllm_omni.quantization.component_config import ComponentQuantizationConfig
++from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++pytestmark = [pytest.mark.core_model, pytest.mark.diffusion, pytest.mark.cpu]
++
++
++@pytest.mark.parametrize("parent", [{}, {"video_vae": None}], ids=["missing-parent", "null-parent"])
++def test_disabled_video_vae_child_route_preserves_native_decoder(tmp_path, mocker, parent):
++    config = ComponentQuantizationConfig({**parent, "video_vae.decoder": None})
++    od_config = OmniDiffusionConfig(model=str(tmp_path), task_type="fl2va", quantization_config=config)
++    mocker.patch.object(decoder, "get_local_device", return_value=torch.device("cpu"))
++    create_video = mocker.patch.object(decoder, "MiniMaxH3VideoVAE", return_value=nn.Module())
++    mocker.patch.object(decoder, "MiniMaxH3AudioVAE", return_value=nn.Module())
++    mocker.patch.object(decoder.MiniMaxH3DecoderPipeline, "setup_diffusion_pipeline_profiler")
++
++    pipeline = decoder.MiniMaxH3DecoderPipeline(od_config=od_config)
++
++    assert pipeline.vae is pipeline.video_vae
++    assert create_video.call_args.kwargs["quant_config"] is None
++    assert create_video.call_args.kwargs["quantization_config"] is config
++
++
++def test_active_video_vae_child_route_is_rejected_before_decoder_construction():
++    config = ComponentQuantizationConfig({"video_vae.decoder": DiffusionInt8Config()})
++
++    with pytest.raises(ValueError, match="exact video_vae"):
++        select_h3_video_vae_quant_config(config)
+diff --git a/tests/diffusion/models/minimax_h3/test_vae_quantization_dispatch.py b/tests/diffusion/models/minimax_h3/test_vae_quantization_dispatch.py
+new file mode 100644
+index 0000000..5d24928
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_vae_quantization_dispatch.py
+@@ -0,0 +1,40 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++import pytest
++import torch
++
++from vllm_omni.diffusion.models.minimax_h3 import vae, vae_int8
++from vllm_omni.quantization import build_quant_config
++from vllm_omni.quantization.component_config import ComponentQuantizationConfig
++from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++pytestmark = [pytest.mark.core_model, pytest.mark.diffusion, pytest.mark.cpu]
++
++
++def test_int8_constructor_keeps_mxfp8_validation_out_of_its_route(mocker):
++    config = DiffusionInt8Config()
++    device = mocker.Mock(spec=torch.device, type="npu")
++    mocker.patch.object(vae_int8.current_omni_platform, "is_npu", return_value=True)
++    read_config = mocker.patch.object(vae, "_load_component_config", side_effect=FileNotFoundError("native checkpoint"))
++    mxfp8 = mocker.spy(vae, "resolve_h3_vae_mxfp8")
++
++    with pytest.raises(FileNotFoundError, match="native checkpoint"):
++        vae.MiniMaxH3VideoVAE(
++            "unused",
++            device=device,
++            quantization_config=ComponentQuantizationConfig({"video_vae": config}),
++            quant_config=config,
++        )
++
++    read_config.assert_called_once_with("unused")
++    mxfp8.assert_not_called()
++
++
++def test_mxfp8_configuration_retains_the_upstream_device_gate():
++    config = build_quant_config({"video_vae": {"method": "mxfp8"}})
++    int8 = vae_int8.resolve_h3_video_vae_quant_config(config)
++    assert int8 is None
++
++    with pytest.raises(ValueError, match="requires an Ascend A5"):
++        vae.MiniMaxH3VideoVAE("unused", device=torch.device("cpu"), quantization_config=config, quant_config=int8)
+diff --git a/tests/diffusion/quantization/test_minimax_h3_vae_int8.py b/tests/diffusion/quantization/test_minimax_h3_vae_int8.py
+new file mode 100644
+index 0000000..68fcfb8
+--- /dev/null
++++ b/tests/diffusion/quantization/test_minimax_h3_vae_int8.py
+@@ -0,0 +1,424 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""CPU contract tests; NPU operators below are numerical test doubles.
++
++The adapter delegates to the real NPU INT8 method. These tests verify Python
++routing and tensor contracts, not Ascend kernel support, quality or performance.
++"""
++
++import weakref
++from contextlib import contextmanager
++from types import SimpleNamespace
++
++import pytest
++import torch
++from torch import nn
++
++from vllm_omni.diffusion.models.minimax_h3 import vae_int8
++from vllm_omni.quantization import int8_config
++from vllm_omni.quantization.component_config import ComponentQuantizationConfig
++from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++pytestmark = [pytest.mark.core_model, pytest.mark.diffusion, pytest.mark.cpu]
++
++
++@pytest.fixture
++def quant_config():
++    return DiffusionInt8Config(is_checkpoint_int8_serialized=False, activation_scheme="dynamic")
++
++
++@pytest.fixture
++def cpu_kernels(monkeypatch):
++    """Replace device execution only; keep the existing INT8 method intact."""
++    state = SimpleNamespace(dynamic_inputs=[], matmuls=[], autocast=False, autocast_dtype=torch.bfloat16)
++
++    def dynamic_quant(value):
++        state.dynamic_inputs.append(value.detach().clone())
++        scale = value.float().abs().amax(dim=-1).clamp_min(1e-12) / 127
++        quantized = (value.float() / scale.unsqueeze(-1)).round().clamp(-127, 127).to(torch.int8)
++        return quantized, scale
++
++    def quant_matmul(value, weight, weight_scale, *, bias, pertoken_scale, output_dtype):
++        assert bias is None, "FP32 VAE bias must be added outside the INT8 kernel"
++        assert not state.autocast, "INT8 execution must disable ambient NPU autocast"
++        state.matmuls.append((value.shape, weight.shape, output_dtype))
++        result = (value.float() * pertoken_scale[:, None]) @ (weight.float() * weight_scale[None, :])
++        return result.to(output_dtype)
++
++    @contextmanager
++    def autocast(device_type, enabled=True, **kwargs):
++        assert device_type == "npu"
++        previous = state.autocast
++        state.autocast = enabled
++        try:
++            yield
++        finally:
++            state.autocast = previous
++
++    original_is_autocast_enabled = torch.is_autocast_enabled
++    original_get_autocast_dtype = torch.get_autocast_dtype
++    monkeypatch.setattr(vae_int8, "_require_npu_device", lambda device: None)
++    monkeypatch.setattr(
++        int8_config,
++        "torch_npu",
++        SimpleNamespace(npu_dynamic_quant=dynamic_quant, npu_quant_matmul=quant_matmul),
++    )
++    monkeypatch.setattr(torch, "autocast", autocast)
++    monkeypatch.setattr(
++        torch,
++        "is_autocast_enabled",
++        lambda device_type="cuda": state.autocast
++        if device_type == "npu"
++        else original_is_autocast_enabled(device_type),
++    )
++    monkeypatch.setattr(
++        torch,
++        "get_autocast_dtype",
++        lambda device_type: state.autocast_dtype if device_type == "npu" else original_get_autocast_dtype(device_type),
++    )
++    return state
++
++
++def _linear(source, quant_config, compute_dtype=torch.float16):
++    return vae_int8.H3VAEInt8Linear.from_linear(
++        source,
++        quant_config,
++        quant_device=torch.device("cpu"),
++        storage_device=torch.device("cpu"),
++        compute_dtype=compute_dtype,
++    )
++
++
++def _decoder(block_count=2):
++    decoder = nn.Module()
++    decoder.proj_in = nn.Linear(8, 8)
++    decoder.proj_out = nn.Linear(8, 8)
++    decoder.conv = nn.Conv2d(1, 1, 1)
++    decoder.transformer_blocks = nn.ModuleList()
++    for _ in range(block_count):
++        block = nn.Module()
++        block.attn = nn.Module()
++        block.attn.to_qkv = nn.Linear(8, 24)
++        block.attn.to_out = nn.Linear(8, 8)
++        block.ff = nn.Module()
++        block.ff.w1 = nn.Linear(8, 32)
++        block.ff.w2 = nn.Linear(16, 8)
++        block.extra = nn.Linear(8, 8)
++        decoder.transformer_blocks.append(block)
++    return decoder
++
++
++def _install(decoder, quant_config):
++    return vae_int8.install_h3_video_vae_int8(
++        decoder,
++        quant_config,
++        quant_device=torch.device("cpu"),
++        storage_device=torch.device("cpu"),
++        compute_dtype=torch.float16,
++    )
++
++
++def test_vae_requires_explicit_component_route(quant_config):
++    assert vae_int8.resolve_h3_video_vae_quant_config(None) is None
++    assert vae_int8.resolve_h3_video_vae_quant_config(quant_config) is None
++    assert (
++        vae_int8.resolve_h3_video_vae_quant_config(ComponentQuantizationConfig({"transformer": quant_config})) is None
++    )
++    assert (
++        vae_int8.resolve_h3_video_vae_quant_config(ComponentQuantizationConfig({}, default_config=quant_config)) is None
++    )
++    assert (
++        vae_int8.resolve_h3_video_vae_quant_config(
++            ComponentQuantizationConfig({"video_vae": None}, default_config=quant_config)
++        )
++        is None
++    )
++    routed = ComponentQuantizationConfig({"transformer": None, "video_vae": quant_config})
++    assert vae_int8.resolve_h3_video_vae_quant_config(routed) is quant_config
++    assert routed.resolve("transformer") is None
++
++
++def test_factory_component_json_builds_online_int8_without_quantizing_dit():
++    from vllm_omni.quantization.factory import build_quant_config
++
++    config = build_quant_config(
++        {
++            "transformer": None,
++            "video_vae": {"method": "int8", "activation_scheme": "dynamic"},
++        }
++    )
++    assert isinstance(config, ComponentQuantizationConfig)
++    vae_config = vae_int8.resolve_h3_video_vae_quant_config(config)
++    assert isinstance(vae_config, DiffusionInt8Config)
++    assert not vae_config.is_checkpoint_int8_serialized
++    assert vae_config.activation_scheme == "dynamic"
++    assert config.resolve("transformer") is None
++
++
++def test_exact_vae_route_does_not_use_longest_prefix(quant_config):
++    routed = ComponentQuantizationConfig({"video": quant_config, "video_vae.decoder": quant_config})
++    with pytest.raises(ValueError, match="exact video_vae"):
++        vae_int8.resolve_h3_video_vae_quant_config(routed)
++
++
++def test_cpu_execution_is_rejected_without_test_double(quant_config):
++    with pytest.raises((ValueError, RuntimeError), match="NPU|npu"):
++        vae_int8.validate_h3_video_vae_quant_config(quant_config, device=torch.device("cpu"))
++
++
++@pytest.mark.parametrize(
++    "kwargs",
++    [{"encode_only": True}, {"decoder_source": "decoder-nvfp4.safetensors"}],
++)
++def test_unsupported_vae_combinations_are_rejected(cpu_kernels, quant_config, kwargs):
++    with pytest.raises(ValueError):
++        vae_int8.validate_h3_video_vae_quant_config(quant_config, device=torch.device("cpu"), **kwargs)
++
++
++def test_serialized_int8_checkpoint_is_rejected(cpu_kernels):
++    config = DiffusionInt8Config(is_checkpoint_int8_serialized=True, activation_scheme="dynamic")
++    with pytest.raises(ValueError):
++        vae_int8.validate_h3_video_vae_quant_config(config, device=torch.device("cpu"))
++
++
++def test_wrong_quantization_method_is_rejected(cpu_kernels):
++    config = SimpleNamespace(get_name=lambda: "fp8")
++    with pytest.raises((TypeError, ValueError)):
++        vae_int8.validate_h3_video_vae_quant_config(config, device=torch.device("cpu"))
++
++
++def test_real_method_converts_registered_tensors_once(cpu_kernels, quant_config):
++    source = nn.Linear(8, 6)
++    layer = _linear(source, quant_config)
++    assert isinstance(layer._int8_method, int8_config.NPUInt8OnlineLinearMethod)
++    assert not hasattr(layer, "quant_method")
++    assert not any(isinstance(child, nn.Linear) for child in layer.modules())
++    parameters = dict(layer.named_parameters())
++    assert parameters["weight"].shape == (8, 6)
++    assert parameters["weight"].dtype == torch.int8
++    assert parameters["weight"].is_contiguous()
++    assert parameters["weight_scale"].shape == (6,)
++    assert parameters["weight_scale"].dtype == torch.float32
++    assert parameters["bias"].dtype == torch.float32
++    assert all(not value.requires_grad for value in parameters.values())
++    assert len(cpu_kernels.dynamic_inputs) == 1
++    assert cpu_kernels.dynamic_inputs[0].dtype == torch.float16
++    weight = layer.weight
++    scale = layer.weight_scale
++    layer._int8_method.process_weights_after_loading(layer)
++    assert layer.weight is weight
++    assert layer.weight_scale is scale
++    assert len(cpu_kernels.dynamic_inputs) == 1
++
++
++@pytest.mark.parametrize("shape", [(8,), (3, 8), (2, 3, 8), (2, 3, 4, 8)])
++@pytest.mark.parametrize("compute_dtype", [torch.float16, torch.bfloat16])
++def test_forward_preserves_leading_shape_and_parent_dtype(cpu_kernels, quant_config, shape, compute_dtype):
++    torch.manual_seed(7)
++    source = nn.Linear(8, 6)
++    layer = _linear(source, quant_config, compute_dtype)
++    value = torch.randn(shape)
++    result = layer(value)
++    assert isinstance(result, torch.Tensor)
++    assert result.shape == (*shape[:-1], 6)
++    assert result.dtype == torch.float32
++    assert cpu_kernels.dynamic_inputs[-1].dtype == compute_dtype
++    assert cpu_kernels.matmuls[-1][2] == compute_dtype
++    torch.testing.assert_close(result, source(value), atol=0.04, rtol=0.04)
++    layer(value)
++    assert len(cpu_kernels.dynamic_inputs) == 3
++
++
++def test_noncontiguous_input_uses_real_method_reshape(cpu_kernels, quant_config):
++    layer = _linear(nn.Linear(8, 6), quant_config)
++    value = torch.randn(2, 8, 3).transpose(1, 2)
++    assert not value.is_contiguous()
++    assert layer(value).shape == (2, 3, 6)
++    assert cpu_kernels.matmuls[-1][0] == (6, 8)
++
++
++def test_fp32_bias_is_added_after_quantized_matmul(cpu_kernels, quant_config):
++    source = nn.Linear(8, 6)
++    with torch.no_grad():
++        source.weight.zero_()
++        source.bias.copy_(torch.tensor([1.0001, -2.0003, 0.0001, 3.14159, 0.12345, -0.98765]))
++    layer = _linear(source, quant_config)
++    result = layer(torch.randn(2, 8))
++    torch.testing.assert_close(result, source.bias.expand(2, -1), atol=0, rtol=0)
++
++
++def test_bias_free_linear_remains_bias_free(cpu_kernels, quant_config):
++    layer = _linear(nn.Linear(8, 6, bias=False), quant_config)
++    assert layer.bias is None
++    assert "bias" not in dict(layer.named_parameters())
++    assert layer(torch.randn(2, 8)).shape == (2, 6)
++
++
++def test_npu_autocast_controls_public_dtype_and_is_restored(cpu_kernels, quant_config):
++    layer = _linear(nn.Linear(8, 6), quant_config, compute_dtype=torch.float16)
++    cpu_kernels.autocast = True
++    cpu_kernels.autocast_dtype = torch.bfloat16
++    result = layer(torch.randn(2, 8))
++    assert result.dtype == torch.bfloat16
++    assert cpu_kernels.autocast
++    assert cpu_kernels.dynamic_inputs[-1].dtype == torch.bfloat16
++
++
++@pytest.mark.parametrize("shape", [(0, 8), (2, 0, 8)])
++def test_empty_input_does_not_invoke_npu_kernels(cpu_kernels, quant_config, shape):
++    layer = _linear(nn.Linear(8, 6), quant_config)
++    before = len(cpu_kernels.dynamic_inputs)
++    assert layer(torch.empty(shape)).shape == (*shape[:-1], 6)
++    assert len(cpu_kernels.dynamic_inputs) == before
++    assert not cpu_kernels.matmuls
++
++
++def test_installer_selects_only_four_linears_per_block(cpu_kernels, quant_config):
++    decoder = _decoder()
++    untouched = [decoder.proj_in, decoder.proj_out, decoder.conv]
++    untouched.extend(block.extra for block in decoder.transformer_blocks)
++    report = _install(decoder, quant_config)
++    assert report.block_count == 2
++    assert report.candidate_count == 8
++    assert report.quantized_count == 8
++    assert report.ignored_count == 0
++    for block in decoder.transformer_blocks:
++        for layer in (block.attn.to_qkv, block.attn.to_out, block.ff.w1, block.ff.w2):
++            assert isinstance(layer, vae_int8.H3VAEInt8Linear)
++    assert [decoder.proj_in, decoder.proj_out, decoder.conv] == untouched[:3]
++    assert [block.extra for block in decoder.transformer_blocks] == untouched[3:]
++    assert len(cpu_kernels.dynamic_inputs) == 8
++
++
++def test_installer_is_idempotent(cpu_kernels, quant_config):
++    decoder = _decoder(1)
++    first_report = _install(decoder, quant_config)
++    first_layer = decoder.transformer_blocks[0].attn.to_qkv
++    count = len(cpu_kernels.dynamic_inputs)
++    second_report = _install(decoder, quant_config)
++    assert second_report.quantized_count == first_report.quantized_count
++    assert decoder.transformer_blocks[0].attn.to_qkv is first_layer
++    assert len(cpu_kernels.dynamic_inputs) == count
++
++
++def test_explicit_ignored_layer_remains_original(cpu_kernels):
++    config = DiffusionInt8Config(
++        ignored_layers=["video_vae.decoder.transformer_blocks.0.attn.to_qkv"],
++    )
++    decoder = _decoder(1)
++    original = decoder.transformer_blocks[0].attn.to_qkv
++    report = _install(decoder, config)
++    assert report.candidate_count == 4
++    assert report.quantized_count == 3
++    assert report.ignored_count == 1
++    assert decoder.transformer_blocks[0].attn.to_qkv is original
++
++
++def test_structural_failure_is_detected_before_any_conversion(cpu_kernels, quant_config):
++    decoder = _decoder(2)
++    original = decoder.transformer_blocks[0].attn.to_qkv
++    decoder.transformer_blocks[1].ff.w2 = nn.Identity()
++    with pytest.raises((TypeError, ValueError)):
++        _install(decoder, quant_config)
++    assert decoder.transformer_blocks[0].attn.to_qkv is original
++    assert not cpu_kernels.dynamic_inputs
++
++
++def test_overwide_linear_rejected_before_partial_install(cpu_kernels, quant_config):
++    decoder = _decoder(2)
++    original = decoder.transformer_blocks[0].attn.to_qkv
++    decoder.transformer_blocks[1].ff.w2 = nn.Linear(1, 65536, bias=False)
++    with pytest.raises(ValueError):
++        _install(decoder, quant_config)
++    assert decoder.transformer_blocks[0].attn.to_qkv is original
++    assert not cpu_kernels.dynamic_inputs
++
++
++@pytest.mark.parametrize("compute_dtype", [torch.float32, torch.float64])
++def test_unsupported_compute_dtype_rejected(cpu_kernels, quant_config, compute_dtype):
++    with pytest.raises(ValueError):
++        _linear(nn.Linear(8, 6), quant_config, compute_dtype)
++
++
++@pytest.mark.parametrize("invalid_state", ["meta", "int8", "nonfinite", "tied", "hook", "compiled"])
++def test_unsafe_source_state_is_rejected_before_weight_conversion(cpu_kernels, quant_config, invalid_state):
++    decoder = _decoder(2)
++    original = decoder.transformer_blocks[0].attn.to_qkv
++    target = decoder.transformer_blocks[1].attn.to_out
++    if invalid_state == "meta":
++        decoder.transformer_blocks[1].attn.to_out = nn.Linear(8, 8, device="meta")
++    elif invalid_state == "int8":
++        target.weight = nn.Parameter(target.weight.to(torch.int8), requires_grad=False)
++    elif invalid_state == "nonfinite":
++        with torch.no_grad():
++            target.weight[0, 0] = float("nan")
++    elif invalid_state == "tied":
++        target.weight = decoder.transformer_blocks[0].attn.to_out.weight
++    elif invalid_state == "hook":
++        target.register_forward_hook(lambda module, args, output: output)
++    else:
++        decoder._compiled_call_impl = lambda *args, **kwargs: None
++    with pytest.raises(ValueError):
++        _install(decoder, quant_config)
++    assert decoder.transformer_blocks[0].attn.to_qkv is original
++    assert not cpu_kernels.dynamic_inputs
++
++
++def test_excluding_all_candidates_fails_explicit_enable(cpu_kernels):
++    ignored = [
++        f"video_vae.decoder.transformer_blocks.0.{leaf}" for leaf in ("attn.to_qkv", "attn.to_out", "ff.w1", "ff.w2")
++    ]
++    with pytest.raises(ValueError, match="every candidate"):
++        _install(_decoder(1), DiffusionInt8Config(ignored_layers=ignored))
++    assert not cpu_kernels.dynamic_inputs
++
++
++def test_reinstall_with_different_exclusions_is_rejected(cpu_kernels, quant_config):
++    decoder = _decoder(1)
++    _install(decoder, quant_config)
++    before = len(cpu_kernels.dynamic_inputs)
++    different = DiffusionInt8Config(ignored_layers=["video_vae.decoder.transformer_blocks.0.attn.to_qkv"])
++    with pytest.raises(ValueError, match="different configuration"):
++        _install(decoder, different)
++    assert len(cpu_kernels.dynamic_inputs) == before
++
++
++def test_dtype_cast_after_install_is_rejected_before_quantized_matmul(cpu_kernels, quant_config):
++    layer = _linear(nn.Linear(8, 6), quant_config)
++    layer.to(dtype=torch.bfloat16)
++    assert layer.weight.dtype == torch.int8
++    with pytest.raises(RuntimeError, match="scale dtypes"):
++        layer(torch.randn(2, 8))
++    assert not cpu_kernels.matmuls
++
++
++def test_installer_releases_replaced_source_weights_before_later_layers_convert(cpu_kernels, quant_config, monkeypatch):
++    decoder = _decoder(2)
++    source_weights = [
++        weakref.ref(getattr(getattr(block, parent_name), leaf).weight)
++        for block in decoder.transformer_blocks
++        for parent_name, leaf in vae_int8._LEAVES
++    ]
++    alive_before_conversion = []
++    convert = vae_int8.H3VAEInt8Linear._from_validated_linear
++
++    def observing_convert(source, *args, **kwargs):
++        alive_before_conversion.append(sum(ref() is not None for ref in source_weights))
++        return convert(source, *args, **kwargs)
++
++    monkeypatch.setattr(vae_int8.H3VAEInt8Linear, "_from_validated_linear", observing_convert)
++
++    _install(decoder, quant_config)
++
++    assert alive_before_conversion == [8, 7, 6, 5, 4, 3, 2, 1]
++    assert all(ref() is None for ref in source_weights)
++
++
++def test_state_dict_pre_hook_is_rejected_before_any_conversion(cpu_kernels, quant_config):
++    decoder = _decoder(2)
++    original = decoder.transformer_blocks[0].attn.to_qkv
++    decoder.transformer_blocks[1].attn.to_out.register_state_dict_pre_hook(lambda module, prefix, local_metadata: None)
++    with pytest.raises(ValueError, match="registered hooks"):
++        _install(decoder, quant_config)
++    assert decoder.transformer_blocks[0].attn.to_qkv is original
++    assert not cpu_kernels.dynamic_inputs
+diff --git a/vllm_omni/diffusion/model_loader/diffusers_loader.py b/vllm_omni/diffusion/model_loader/diffusers_loader.py
+index 802dcb7..7464831 100644
+--- a/vllm_omni/diffusion/model_loader/diffusers_loader.py
++++ b/vllm_omni/diffusion/model_loader/diffusers_loader.py
+@@ -228,6 +228,32 @@ class DiffusersPipelineLoader(HWRLoaderMixin):
+         self._last_load_request: dict[str, object] | None = None
+         self._force_canonical_load = False
+ 
++    def _uses_pipeline_owned_quantization(self, load_format: str) -> bool:
++        """Keep host initialization when the native pipeline owns the sole quantized component.
++
++        The resolved class must opt in directly with a static
++        ``owns_eager_quantization(component, config)`` predicate. Derived
++        pipelines do not inherit the host initialization exception implicitly.
++        """
++        if load_format != "default":
++            return False
++
++        from vllm_omni.quantization.component_config import ComponentQuantizationConfig
++
++        config = self.quant_config
++        if not isinstance(config, ComponentQuantizationConfig) or config.default_config is not None:
++            return False
++        active = [(name, method) for name, method in config.component_configs.items() if method is not None]
++        if len(active) != 1:
++            return False
++
++        model_class = DiffusionModelRegistry._try_load_model_cls(getattr(self.od_config, "model_class_name", None))
++        if model_class is None:
++            return False
++        owns_quantization = vars(model_class).get("owns_eager_quantization")
++        component, method = active[0]
++        return callable(owns_quantization) and owns_quantization(component, method)
++
+     def take_host_weight_plan(self) -> HostWeightPlan | None:
+         """Transfer the loader-produced plan to the offload backend."""
+         plan = self.host_weight_plan
+@@ -748,7 +774,12 @@ class DiffusersPipelineLoader(HWRLoaderMixin):
+         # For online quantization, load on device so quantization can run on accelerator,
+         # then move back to CPU afterward.
+         offload_after_quant = False
+-        if load_device == "cpu" and self.quant_config is not None and device is not None:
++        if (
++            load_device == "cpu"
++            and self.quant_config is not None
++            and device is not None
++            and not self._uses_pipeline_owned_quantization(load_format)
++        ):
+             quant_cfg = self.quant_config
+             is_offline = getattr(quant_cfg, "data_type", None) == "mx_fp" or getattr(
+                 quant_cfg, "is_checkpoint_quantized", False
+diff --git a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py
+index 96afec6..a09d527 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py
++++ b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py
+@@ -230,6 +230,7 @@ from .vae import (
+     _VideoVAEPartProxy,
+     vae_compile_allowed,
+ )
++from .vae_int8 import owns_h3_eager_quantization, select_h3_video_vae_quant_config
+ from .vae_mxfp8 import supports_h3_vae_mxfp8_cpu_load
+ from .variant import BASE_H3, FASTH3_PREVIEW, H3Variant, control_task
+ from .vdnh3 import VDNCheckpoint
+@@ -751,6 +752,7 @@ class MiniMaxH3Pipeline(
+ ):
+     """CFG-distilled joint video/audio generation for MiniMax H3."""
+ 
++    owns_eager_quantization = staticmethod(owns_h3_eager_quantization)
+     supports_step_execution: ClassVar[bool] = True
+     denoise_step_updates_state: ClassVar[bool] = True
+     # DiT implementation constructed for the primary ``transformer``.
+@@ -1168,6 +1170,9 @@ class MiniMaxH3Pipeline(
+         self.load_text_encoder = od_config.model_loaded.get("text_encoder", True)
+         self.load_vae_encoder = od_config.model_loaded.get("vae_encoder", True)
+         self.load_vae_decoder = od_config.model_loaded.get("vae_decoder", True)
++        video_vae_quant_config = select_h3_video_vae_quant_config(od_config.quantization_config)
++        if video_vae_quant_config is not None and not self.load_vae_decoder:
++            raise ValueError("MiniMax H3 video_vae quantization requires a loaded VAE decoder")
+         if not self.load_vae_decoder and self.load_vae_encoder:
+             raise ValueError(
+                 "MiniMax H3 external decoding requires vae_encoder=false and external encoder conditioning"
+@@ -1552,6 +1557,7 @@ class MiniMaxH3Pipeline(
+                     bool(od_config.enforce_eager),
+                     current_omni_platform,
+                 ),
++                quant_config=video_vae_quant_config,
+             )
+             audio_vae_factory = partial(
+                 MiniMaxH3AudioVAE,
+diff --git a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py
+index 9f967b4..7ffb027 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py
++++ b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py
+@@ -29,6 +29,7 @@ from .pipeline_minimax_h3 import (
+     get_minimax_h3_post_process_func,
+ )
+ from .vae import MiniMaxH3AudioVAE, MiniMaxH3VideoVAE
++from .vae_int8 import owns_h3_eager_quantization, select_h3_video_vae_quant_config
+ from .vae_mxfp8 import supports_h3_vae_mxfp8_cpu_load
+ 
+ 
+@@ -58,6 +59,7 @@ def resolve_minimax_h3_decoder_model_path(
+ class MiniMaxH3DecoderPipeline(
+     nn.Module, DiffusionPipelineProfilerMixin, SupportAudioOutput, SupportsComponentDiscovery
+ ):
++    owns_eager_quantization = staticmethod(owns_h3_eager_quantization)
+     supports_step_execution: ClassVar[bool] = False
+     supports_cpu_load_with_online_quantization = staticmethod(supports_h3_vae_mxfp8_cpu_load)
+     dummy_run_num_frames: ClassVar[int] = 0
+@@ -81,28 +83,35 @@ class MiniMaxH3DecoderPipeline(
+         self.od_config = od_config
+         self.parallel_config = od_config.parallel_config
+         self.device = get_local_device()
+-        model_path = Path(
+-            resolve_minimax_h3_decoder_model_path(str(od_config.model), od_config.revision, od_config.task_type)
+-        )
+         quantization_config = od_config.quantization_config
+-        load_device = self.device
++        video_vae_quant_config = select_h3_video_vae_quant_config(quantization_config)
++        legacy_manual_components = getattr(od_config, "diffusion_offload_config", None) is None and (
++            offload_streams_blocks(od_config)
++        )
++        video_load_device = self.device
+         if (
+-            quantization_config is not None
+-            and od_config.diffusion_offload_config is None
+-            and offload_streams_blocks(od_config)
+-            and self.supports_cpu_load_with_online_quantization(quantization_config, self.device)
++            legacy_manual_components
++            and quantization_config is not None
++            and (
++                video_vae_quant_config is not None
++                or self.supports_cpu_load_with_online_quantization(quantization_config, self.device)
++            )
+         ):
+-            load_device = torch.device("cpu")
++            video_load_device = torch.device("cpu")
+             self._offload_plan = OffloadPlan(on_demand_component_paths=frozenset({"video_vae"}))
++        model_path = Path(
++            resolve_minimax_h3_decoder_model_path(str(od_config.model), od_config.revision, od_config.task_type)
++        )
+         self.video_vae = MiniMaxH3VideoVAE(
+             str(model_path / "video_vae"),
+             device=self.device,
+-            load_device=load_device,
++            load_device=video_load_device,
+             decode_only=True,
+             trust_remote_code=od_config.trust_remote_code,
+             lightvae_decoder_path=resolve_h3_lightvae_decoder_path(od_config.additional_config),
+             stack_decode_tiles=od_config.vae_stack_tiles,
+             quantization_config=quantization_config,
++            quant_config=video_vae_quant_config,
+         )
+         self.audio_vae = MiniMaxH3AudioVAE(
+             str(model_path / "audio_vae"),
+diff --git a/vllm_omni/diffusion/models/minimax_h3/vae.py b/vllm_omni/diffusion/models/minimax_h3/vae.py
+index 9abd0bb..d248950 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/vae.py
++++ b/vllm_omni/diffusion/models/minimax_h3/vae.py
+@@ -377,6 +377,7 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+         quantization_config: QuantizationConfig | None = None,
+         allow_decoder_compile: bool = False,
+         stack_decode_tiles: bool = True,
++        quant_config: QuantizationConfig | None = None,
+     ) -> None:
+         super().__init__()
+         self._device_target = device
+@@ -388,6 +389,26 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+             raise ValueError("MiniMax H3 video VAE cannot be both encode-only and decode-only")
+         if lightvae_decoder_path is not None and decoder_source is not None:
+             raise ValueError("lightvae_decoder_path cannot be combined with video_vae_decoder")
++        if quant_config is not None:
++            from vllm_omni.quantization.component_config import ComponentQuantizationConfig
++
++            if isinstance(quantization_config, ComponentQuantizationConfig):
++                component_quant = quantization_config.component_configs.get("video_vae")
++                if component_quant is not None and component_quant is not quant_config:
++                    raise ValueError("conflicting Video VAE quantization configurations")
++            if lightvae_decoder_path is not None:
++                raise ValueError("MiniMax H3 Video VAE online INT8 cannot be combined with a LiteVAE decoder")
++            from .vae_int8 import (
++                install_h3_video_vae_int8,
++                validate_h3_video_vae_quant_config,
++            )
++
++            validate_h3_video_vae_quant_config(
++                quant_config,
++                device=device,
++                encode_only=self.encode_only,
++                decoder_source=decoder_source,
++            )
+         from .vae_nvfp4 import (
+             install_nvfp4_video_decoder,
+             released_decoder_pixels,
+@@ -398,7 +419,7 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+         self._pixel_transform = released_decoder_pixels if decoder_path is not None else None
+         if self.encode_only and decoder_path is not None:
+             raise ValueError("An encode-only VAE cannot load a replacement video decoder")
+-        decoder_quant = resolve_h3_vae_mxfp8(quantization_config, device)
++        decoder_quant = resolve_h3_vae_mxfp8(quantization_config, device) if quant_config is None else None
+         if decoder_quant is not None and (self.encode_only or decoder_path is not None or lightvae_decoder_path):
+             raise ValueError("video_vae MXFP8 requires the native MiniMax H3 video decoder")
+         self.config_dict = _load_component_config(component_path)
+@@ -426,15 +447,35 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+         # weights may be materialized in FP16 because reference decode casts
+         # those same tensors through CUDA autocast on every tile.
+         initial_device = load_device or device
+-        weight_device = torch.device("cpu") if decoder_path is not None or decoder_quant is not None else initial_device
++        weight_device = (
++            torch.device("cpu")
++            if decoder_path is not None or decoder_quant is not None or quant_config is not None
++            else initial_device
++        )
+         self.remote.eval().to(device=weight_device, dtype=torch.float32)
+         if decoder_path is not None:
+             install_nvfp4_video_decoder(self.remote.model, decoder_path)
+             self.decode_dtype = torch.bfloat16
+             self.remote.to(device=initial_device)
+         decoder = getattr(self.remote.model, "decoder", None)
++        if quant_config is not None:
++            install_h3_video_vae_int8(
++                decoder,
++                quant_config,
++                quant_device=device,
++                storage_device=initial_device,
++                compute_dtype=self.decode_dtype,
++            )
++            self.remote.to(device=initial_device)
++            if not self.decode_only and next(self.remote.parameters()).dtype != torch.float32:
++                raise ValueError("MiniMax H3 INT8 video VAE requires an FP32 encoder/boundary first parameter")
+         # LiteVAE retains native transformer blocks and has a separate validation scope.
+-        if decoder is not None and decoder_path is None and (device.type != "npu" or lightvae_decoder_path is None):
++        if (
++            decoder is not None
++            and decoder_path is None
++            and quant_config is None
++            and (device.type != "npu" or lightvae_decoder_path is None)
++        ):
+             install_h3_vae_optimizations(
+                 decoder,
+                 device=device,
+diff --git a/vllm_omni/diffusion/models/minimax_h3/vae_int8.py b/vllm_omni/diffusion/models/minimax_h3/vae_int8.py
+new file mode 100644
+index 0000000..51c46bb
+--- /dev/null
++++ b/vllm_omni/diffusion/models/minimax_h3/vae_int8.py
+@@ -0,0 +1,367 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Adapt native H3 decoder linears to the existing online NPU INT8 methods.
++
++Install after loading the floating checkpoint and before residency snapshots.
++The native Attention/FFN forwards and boundary projections remain unchanged.
++"""
++
++from __future__ import annotations
++
++from collections import Counter
++from collections.abc import Mapping
++from dataclasses import dataclass
++from time import perf_counter
++from typing import TYPE_CHECKING
++
++import torch
++from torch import nn
++from vllm.logger import init_logger
++from vllm.model_executor.layers.quantization.utils.quant_utils import is_layer_skipped
++
++from vllm_omni.platforms import current_omni_platform
++
++if TYPE_CHECKING:
++    from vllm.model_executor.layers.quantization.base_config import QuantizationConfig
++
++    from vllm_omni.quantization.int8_config import DiffusionInt8Config, NPUInt8OnlineLinearMethod
++
++logger = init_logger(__name__)
++_COMPUTE_DTYPES = (torch.float16, torch.bfloat16)
++_INPUT_DTYPES = (*_COMPUTE_DTYPES, torch.float32)
++_LEAVES = (("attn", "to_qkv"), ("attn", "to_out"), ("ff", "w1"), ("ff", "w2"))
++
++
++def select_h3_video_vae_quant_config(config: QuantizationConfig | None) -> QuantizationConfig | None:
++    """Select an active decoder override without changing disabled routes."""
++    from vllm_omni.quantization.component_config import ComponentQuantizationConfig
++
++    if not isinstance(config, ComponentQuantizationConfig):
++        return None
++    components = config.component_configs
++    if components.get("video_vae") is None and not any(
++        key.startswith("video_vae.") and child is not None for key, child in components.items()
++    ):
++        return None
++    return resolve_h3_video_vae_quant_config(config)
++
++
++def resolve_h3_video_vae_quant_config(config: QuantizationConfig | None) -> QuantizationConfig | None:
++    """Opt in only through an explicit, exact ``video_vae`` component key.
++
++    Global and default configs retain their existing scope. Layer exclusions
++    use ignored_layers rather than nested video_vae component routes.
++    """
++    from vllm_omni.quantization.component_config import ComponentQuantizationConfig
++
++    if not isinstance(config, ComponentQuantizationConfig):
++        return None
++    components = config.component_configs
++    video_config = components.get("video_vae")
++    if video_config is not None and video_config.get_name() == "mxfp8":
++        return None
++    if any(key.startswith("video_vae.") for key in components):
++        raise ValueError("H3 VAE INT8 requires the exact video_vae component key; use ignored_layers for exclusions")
++    return video_config
++
++
++def owns_h3_eager_quantization(component: str, config: QuantizationConfig) -> bool:
++    """Return whether H3 converts this component during native VAE construction."""
++    from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++    return (
++        component == "video_vae"
++        and isinstance(config, DiffusionInt8Config)
++        and not config.is_checkpoint_int8_serialized
++        and config.activation_scheme == "dynamic"
++    )
++
++
++def _require_npu_device(device: torch.device) -> None:
++    if device.type != "npu" or not current_omni_platform.is_npu():
++        raise ValueError("H3 Video VAE online INT8 is supported only on NPU")
++
++
++def validate_h3_video_vae_quant_config(
++    config: QuantizationConfig | None,
++    *,
++    device: torch.device,
++    encode_only: bool = False,
++    decoder_source: str | Mapping[str, str] | None = None,
++) -> None:
++    """Validate before loading a checkpoint or resolving a replacement decoder."""
++    if config is None:
++        return
++    from vllm_omni.quantization.int8_config import DiffusionInt8Config
++
++    _require_npu_device(device)
++    if not isinstance(config, DiffusionInt8Config):
++        raise ValueError("H3 Video VAE supports only an explicit online int8 quantization config")
++    if config.is_checkpoint_int8_serialized or config.activation_scheme != "dynamic":
++        raise ValueError("H3 Video VAE INT8 requires a floating checkpoint and dynamic online quantization")
++    if not isinstance(config.ignored_layers, list) or not all(isinstance(path, str) for path in config.ignored_layers):
++        raise ValueError("H3 Video VAE ignored_layers must be a list of layer names")
++    if encode_only:
++        raise ValueError("An encode-only H3 Video VAE has no decoder linears to quantize")
++    if decoder_source is not None:
++        raise ValueError("H3 Video VAE online INT8 cannot be combined with a replacement video decoder")
++
++
++def _check_uncompiled(module: nn.Module, path: str) -> None:
++    if (
++        hasattr(module, "_orig_mod")
++        or getattr(module, "_compiled_call_impl", None) is not None
++        or getattr(module, "_compiled_forward", None) is not None
++        or getattr(module, "_compile_forward_enabled", False)
++    ):
++        raise ValueError(f"{path}: install INT8 before compiling the decoder")
++
++
++def _check_linear(source: nn.Module, path: str) -> None:
++    from vllm_omni.quantization.int8_config import NPU_QUANT_MATMUL_MAX_OUT_FEATURES
++
++    if type(source) is not nn.Linear or "forward" in source.__dict__:
++        raise ValueError(f"{path}: online INT8 supports ordinary nn.Linear without custom forward behavior")
++    _check_uncompiled(source, path)
++    hook_names = (
++        "_forward_hooks",
++        "_forward_pre_hooks",
++        "_backward_hooks",
++        "_backward_pre_hooks",
++        "_state_dict_hooks",
++        "_state_dict_pre_hooks",
++        "_load_state_dict_pre_hooks",
++        "_load_state_dict_post_hooks",
++    )
++    if any(getattr(source, name, None) for name in hook_names):
++        raise ValueError(f"{path}: replacing a Linear with registered hooks is unsupported")
++    if set(source._parameters) != {"weight", "bias"} or source._buffers or source._modules:
++        raise ValueError(f"{path}: custom Linear parameters, buffers, or submodules are unsupported")
++    if source.in_features <= 0 or not 0 < source.out_features <= NPU_QUANT_MATMUL_MAX_OUT_FEATURES:
++        raise ValueError(
++            f"{path}: NPU INT8 requires K > 0 and 0 < N <= {NPU_QUANT_MATMUL_MAX_OUT_FEATURES}; "
++            "exclude this layer with ignored_layers"
++        )
++    tensors = (("weight", source.weight, (source.out_features, source.in_features)),)
++    if source.bias is not None:
++        tensors += (("bias", source.bias, (source.out_features,)),)
++    for name, tensor, shape in tensors:
++        if tensor.is_meta or tensor.dtype not in _INPUT_DTYPES or tuple(tensor.shape) != shape:
++            raise ValueError(f"{path}.{name}: expected a materialized floating tensor of shape {shape}")
++        if not bool(torch.isfinite(tensor).all().item()):
++            raise ValueError(f"{path}.{name}: non-finite values cannot be quantized")
++
++
++def _check_placement(quant_device: torch.device, storage_device: torch.device, compute_dtype: torch.dtype) -> None:
++    if compute_dtype not in _COMPUTE_DTYPES:
++        raise ValueError("H3 Video VAE INT8 compute_dtype must be FP16 or BF16")
++    if storage_device.type not in ("cpu", quant_device.type):
++        raise ValueError("H3 Video VAE INT8 weights must reside on CPU or NPU")
++
++
++class H3VAEInt8Linear(nn.Module):
++    """Tensor-returning native Linear interface backed by the NPU INT8 method.
++
++    ``weight`` changes from [N,K] floating to [K,N] INT8 during construction.
++    This module does not implement a serialized quantized checkpoint format.
++    The private INT8 method keeps the loader from streaming these eager weights.
++    """
++
++    weight: nn.Parameter
++    weight_scale: nn.Parameter
++    bias: nn.Parameter | None
++    _int8_method: NPUInt8OnlineLinearMethod
++
++    @classmethod
++    @torch.no_grad()
++    def from_linear(
++        cls,
++        source: nn.Linear,
++        quant_config: DiffusionInt8Config,
++        *,
++        quant_device: torch.device,
++        storage_device: torch.device,
++        compute_dtype: torch.dtype,
++    ) -> H3VAEInt8Linear:
++        validate_h3_video_vae_quant_config(quant_config, device=quant_device)
++        _check_placement(quant_device, storage_device, compute_dtype)
++        _check_linear(source, "linear")
++        return cls._from_validated_linear(
++            source,
++            quant_config,
++            quant_device=quant_device,
++            storage_device=storage_device,
++            compute_dtype=compute_dtype,
++        )
++
++    @classmethod
++    def _from_validated_linear(
++        cls,
++        source: nn.Linear,
++        quant_config: DiffusionInt8Config,
++        *,
++        quant_device: torch.device,
++        storage_device: torch.device,
++        compute_dtype: torch.dtype,
++    ) -> H3VAEInt8Linear:
++        """Convert a preflighted layer without rescanning the floating checkpoint."""
++        from vllm_omni.quantization.int8_config import NPUInt8OnlineLinearMethod
++
++        result = cls()
++        result.in_features = source.in_features
++        result.out_features = source.out_features
++        result.compute_dtype = compute_dtype
++        weight = source.weight.detach().to(device=quant_device, dtype=compute_dtype).contiguous()
++        if not bool(torch.isfinite(weight).all().item()):
++            raise ValueError("H3 Video VAE weight overflows its FP16/BF16 quantization input dtype")
++        result.register_parameter("weight", nn.Parameter(weight, requires_grad=False))
++        result._int8_method = NPUInt8OnlineLinearMethod(quant_config)
++        result._int8_method.process_weights_after_loading(result)
++        bias = source.bias.detach().to(dtype=torch.float32) if source.bias is not None else None
++        result.register_parameter("bias", nn.Parameter(bias, requires_grad=False) if bias is not None else None)
++        if (
++            result.weight.dtype != torch.int8
++            or tuple(result.weight.shape) != (result.in_features, result.out_features)
++            or result.weight_scale.dtype != torch.float32
++            or tuple(result.weight_scale.shape) != (result.out_features,)
++        ):
++            raise RuntimeError("H3 Video VAE INT8 post-load method returned an unexpected weight/scale layout")
++        if not bool(torch.isfinite(result.weight_scale).all().item()):
++            raise ValueError("H3 Video VAE INT8 produced non-finite weight scales")
++        result.to(device=storage_device)
++        return result.eval()
++
++    def forward(self, x: torch.Tensor) -> torch.Tensor:
++        _require_npu_device(x.device)
++        if x.device != self.weight.device:
++            raise ValueError("H3 Video VAE INT8 input and weights must be on the same NPU")
++        if x.dtype not in _INPUT_DTYPES or x.ndim < 1 or x.shape[-1] != self.in_features:
++            raise ValueError("H3 Video VAE INT8 expects floating input with the original Linear input width")
++        if self.weight.dtype != torch.int8 or self.weight_scale.dtype != torch.float32:
++            raise RuntimeError("Do not change H3 Video VAE INT8 weight or scale dtypes after installation")
++        if self.bias is not None and self.bias.dtype != torch.float32:
++            raise RuntimeError("H3 Video VAE INT8 bias must remain FP32; use device-only module moves")
++        output_dtype = torch.get_autocast_dtype("npu") if torch.is_autocast_enabled("npu") else x.dtype
++        compute_dtype = output_dtype if output_dtype in _COMPUTE_DTYPES else self.compute_dtype
++        if x.numel() == 0:
++            return x.new_empty((*x.shape[:-1], self.out_features), dtype=output_dtype)
++        with torch.autocast(device_type="npu", enabled=False):
++            y = self._int8_method.apply(self, x.to(dtype=compute_dtype), bias=None)
++            y = y.to(dtype=output_dtype)
++            if self.bias is not None:
++                y = y + self.bias.to(dtype=output_dtype)
++        return y
++
++
++@dataclass(frozen=True)
++class VAEInt8InstallReport:
++    """Summarize conversion at startup without storing per-layer metadata."""
++
++    block_count: int
++    compute_dtype: torch.dtype
++    candidate_count: int
++    quantized_count: int
++    elapsed_seconds: float
++
++    @property
++    def ignored_count(self) -> int:
++        return self.candidate_count - self.quantized_count
++
++
++@dataclass(frozen=True)
++class _LinearPlan:
++    parent: nn.Module
++    leaf: str
++
++
++def _check_aliases(decoder: nn.Module, selected: list[_LinearPlan]) -> None:
++    sources = [getattr(plan.parent, plan.leaf) for plan in selected]
++    module_counts = Counter(id(module) for _, module in decoder.named_modules(remove_duplicate=False))
++    if any(module_counts[id(source)] != 1 for source in sources):
++        raise ValueError("H3 Video VAE INT8 does not support shared Linear modules")
++    selected_parameters = {id(parameter) for source in sources for parameter in source.parameters()}
++    storages: dict[tuple[torch.device, int, int], list[int]] = {}
++    for _, parameter in decoder.named_parameters(remove_duplicate=False):
++        if parameter.is_meta or parameter.numel() == 0:
++            continue
++        storage = parameter.untyped_storage()
++        key = (parameter.device, storage.data_ptr(), storage.nbytes())
++        storages.setdefault(key, []).append(id(parameter))
++    if any(len(ids) > 1 and any(item in selected_parameters for item in ids) for ids in storages.values()):
++        raise ValueError("H3 Video VAE INT8 does not support tied or shared weight/bias storage")
++
++
++@torch.no_grad()
++def install_h3_video_vae_int8(
++    decoder: nn.Module,
++    quant_config: DiffusionInt8Config,
++    *,
++    quant_device: torch.device,
++    storage_device: torch.device,
++    compute_dtype: torch.dtype,
++) -> VAEInt8InstallReport:
++    """Replace only four block linears, before creating any residency stager.
++
++    Static validation completes before replacing modules. An operator error
++    during conversion aborts startup; no runtime floating-weight fallback is kept.
++    """
++    validate_h3_video_vae_quant_config(quant_config, device=quant_device)
++    _check_placement(quant_device, storage_device, compute_dtype)
++    _check_uncompiled(decoder, "video_vae.decoder")
++    identity = (tuple(quant_config.ignored_layers), compute_dtype, str(quant_device), str(storage_device))
++    installed = getattr(decoder, "_omni_h3_vae_int8_config", None)
++    if installed is not None:
++        if installed != identity:
++            raise ValueError("H3 Video VAE INT8 is already installed with a different configuration")
++        return decoder._omni_h3_vae_int8_report
++    blocks = getattr(decoder, "transformer_blocks", None)
++    if not isinstance(blocks, nn.ModuleList) or not blocks:
++        raise ValueError("H3 Video VAE INT8 requires a decoder.transformer_blocks ModuleList")
++    start = perf_counter()
++    plans: list[_LinearPlan] = []
++    for index, block in enumerate(blocks):
++        for parent_name, leaf in _LEAVES:
++            parent = getattr(block, parent_name, None)
++            source = getattr(parent, leaf, None)
++            path = f"video_vae.decoder.transformer_blocks.{index}.{parent_name}.{leaf}"
++            if not isinstance(parent, nn.Module) or not isinstance(source, nn.Linear):
++                raise ValueError(f"{path}: expected a native Linear submodule")
++            for owner in (block, parent):
++                _check_uncompiled(owner, path)
++            ignored = is_layer_skipped(
++                prefix=path,
++                ignored_layers=quant_config.ignored_layers,
++                fused_mapping=getattr(quant_config, "packed_modules_mapping", {}),
++            )
++            if not ignored:
++                _check_linear(source, path)
++                plans.append(_LinearPlan(parent, leaf))
++    if not plans:
++        raise ValueError("H3 Video VAE INT8 was enabled but ignored_layers excludes every candidate")
++    _check_aliases(decoder, plans)
++    for plan in plans:
++        converted = H3VAEInt8Linear._from_validated_linear(
++            getattr(plan.parent, plan.leaf),
++            quant_config,
++            quant_device=quant_device,
++            storage_device=storage_device,
++            compute_dtype=compute_dtype,
++        )
++        setattr(plan.parent, plan.leaf, converted)
++    report = VAEInt8InstallReport(
++        len(blocks), compute_dtype, len(blocks) * len(_LEAVES), len(plans), perf_counter() - start
++    )
++    decoder._omni_h3_vae_int8_config = identity
++    decoder._omni_h3_vae_int8_report = report
++    logger.info(
++        "Installed H3 Video VAE INT8: blocks=%d, quantized=%d, ignored=%d, compute_dtype=%s, "
++        "quant_device=%s, storage_device=%s, elapsed=%.3fs",
++        report.block_count,
++        report.quantized_count,
++        report.ignored_count,
++        compute_dtype,
++        quant_device,
++        storage_device,
++        report.elapsed_seconds,
++    )
++    return report
