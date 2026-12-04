@@ -1,0 +1,15 @@
+{
+  "schema": "preregister-clarification-v1",
+  "created": "2026-12-04T16:20:39+0800",
+  "applies_to": "PREREGISTER-v6b-kind-clarification-v1.json",
+  "measurement_plan_changed": false,
+  "reason": "Hook-provided npuq agent identity is used for the remaining submission.",
+  "agent": "agent-ed0f07f280bf4a4f7ca0",
+  "unchanged": [
+    "gate",
+    "card count",
+    "kind",
+    "measurement plan",
+    "statistics"
+  ]
+}
