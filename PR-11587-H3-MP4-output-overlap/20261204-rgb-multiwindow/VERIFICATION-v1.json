@@ -1,0 +1,489 @@
+{
+  "status": "verified",
+  "windows": [
+    {
+      "window": 1,
+      "path": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-accept-v6/window-01/attempt-001",
+      "physical_card": 0,
+      "video_offload": {
+        "formal_requests": 32,
+        "ABBA_block_saved_s": [
+          0.013050543144345284,
+          -0.020895290188491344,
+          -0.021069157868623734,
+          0.002247924916446209,
+          -0.00021020136773586273,
+          0.02325275633484125,
+          -0.03679400961846113,
+          0.07063116505742073
+        ],
+        "positive_blocks": 4,
+        "reference_s": 5.7654527589911595,
+        "candidate_s": 5.761676042689942,
+        "saved_s": 0.003776716301217675,
+        "reduction_percent": 0.06550597947971958,
+        "paired_99_one_sided_lower_s": -0.03166175420757648,
+        "null_block_saved_s": [
+          -0.06039521284401417,
+          0.02720754686743021,
+          -0.0332817193120718,
+          -0.022456642240285873
+        ],
+        "null_99_two_sided_band_s": [
+          -0.12917554132992043,
+          0.08471252756544963
+        ],
+        "null_neutral": true,
+        "calibrated_null_floor_s": 0.0610452667979789,
+        "stable_in_window": false,
+        "selected_repetitions": 1,
+        "power_limited_at_cap": null,
+        "selection_recomputed_from_A_only_pilot": false,
+        "descriptive_only": true,
+        "final_cleanup_mean_s": 6.011803634464741e-05,
+        "join_mean_s": 0.08301220694556832
+      },
+      "video_resident": {
+        "formal_requests": 32,
+        "ABBA_block_saved_s": [
+          0.0019301148131489754,
+          0.02025720477104187,
+          0.014540637843310833,
+          0.002125261351466179,
+          0.016870111227035522,
+          0.007868793793022633,
+          -0.024375101551413536,
+          -0.004535088315606117
+        ],
+        "positive_blocks": 6,
+        "reference_s": 4.832802638527937,
+        "candidate_s": 4.828467396786436,
+        "saved_s": 0.004335241741500795,
+        "reduction_percent": 0.08970450617907504,
+        "paired_99_one_sided_lower_s": -0.01087191415385872,
+        "null_block_saved_s": [
+          0.004324445500969887,
+          -0.02871065028011799,
+          -0.004285942763090134,
+          0.0008517717942595482
+        ],
+        "null_99_two_sided_band_s": [
+          -0.05055386503240383,
+          0.03664367715841449
+        ],
+        "null_neutral": true,
+        "calibrated_null_floor_s": 0.02277862483947316,
+        "stable_in_window": false,
+        "selected_repetitions": 1,
+        "power_limited_at_cap": null,
+        "selection_recomputed_from_A_only_pilot": false,
+        "descriptive_only": true,
+        "final_cleanup_mean_s": 0.427470299648121,
+        "join_mean_s": 0.0948639158741571
+      },
+      "npu_consumer": {
+        "formal_requests": 192,
+        "ABBA_block_saved_s": [
+          0.019225346855819198,
+          0.00700772025932872,
+          0.01092478601882857,
+          0.0068781926917533265,
+          0.01055202307179573,
+          0.010078664869070053,
+          0.008254049345850972,
+          0.012720123088608204
+        ],
+        "positive_blocks": 8,
+        "reference_s": 0.18466680601704866,
+        "candidate_s": 0.1739616927419168,
+        "saved_s": 0.010705113275131847,
+        "reduction_percent": 5.796988373830182,
+        "paired_99_one_sided_lower_s": 0.0064759342252091725,
+        "null_block_saved_s": [
+          0.0009675977441171713,
+          -0.0012904172763228694,
+          0.0037634572945535183,
+          -0.009991843408594547
+        ],
+        "null_99_two_sided_band_s": [
+          -0.01898707143541088,
+          0.015711468612287515
+        ],
+        "null_neutral": true,
+        "calibrated_null_floor_s": 0.007934463071062641,
+        "stable_in_window": true,
+        "selected_repetitions": 6,
+        "power_limited_at_cap": false,
+        "selection_recomputed_from_A_only_pilot": true,
+        "final_cleanup_mean_s": 0.031015524999626603
+      }
+    },
+    {
+      "window": 2,
+      "path": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-accept-v6/window-02/attempt-001",
+      "physical_card": 0,
+      "video_offload": {
+        "formal_requests": 32,
+        "ABBA_block_saved_s": [
+          -0.054394833743572235,
+          -0.00575073529034853,
+          0.023934141732752323,
+          0.03833049349486828,
+          0.021431774832308292,
+          0.016185641288757324,
+          -0.00288296677172184,
+          0.04465232789516449
+        ],
+        "positive_blocks": 5,
+        "reference_s": 5.7698183574248105,
+        "candidate_s": 5.7596301269950345,
+        "saved_s": 0.010188230429776013,
+        "reduction_percent": 0.17657800988943492,
+        "paired_99_one_sided_lower_s": -0.0231545989050393,
+        "null_block_saved_s": [
+          -0.012268340215086937,
+          -0.035316603258252144,
+          0.007820161990821362,
+          -0.030288673005998135
+        ],
+        "null_99_two_sided_band_s": [
+          -0.07467926891679219,
+          0.039652541672534264
+        ],
+        "null_neutral": true,
+        "calibrated_null_floor_s": 0.038260885771750075,
+        "stable_in_window": false,
+        "selected_repetitions": 1,
+        "power_limited_at_cap": null,
+        "selection_recomputed_from_A_only_pilot": false,
+        "descriptive_only": true,
+        "final_cleanup_mean_s": 6.22686930000782e-05,
+        "join_mean_s": 0.08192748739384115
+      },
+      "video_resident": {
+        "formal_requests": 32,
+        "ABBA_block_saved_s": [
+          -0.0017768805846571922,
+          -0.008679003454744816,
+          0.0029547912999987602,
+          -0.007138464599847794,
+          -0.000867069698870182,
+          0.009672372601926327,
+          0.019620451144874096,
+          -0.00403533224016428
+        ],
+        "positive_blocks": 3,
+        "reference_s": 4.827910880092531,
+        "candidate_s": 4.826692022033967,
+        "saved_s": 0.001218858058564365,
+        "reduction_percent": 0.025246076177383878,
+        "paired_99_one_sided_lower_s": -0.008771232503965063,
+        "null_block_saved_s": [
+          0.031291309744119644,
+          -0.04105008579790592,
+          -0.0014943182468414307,
+          -0.010947722010314465
+        ],
+        "null_99_two_sided_band_s": [
+          -0.09256345278609159,
+          0.0814630446306205
+        ],
+        "null_neutral": true,
+        "calibrated_null_floor_s": 0.03713037928149714,
+        "stable_in_window": false,
+        "selected_repetitions": 1,
+        "power_limited_at_cap": null,
+        "selection_recomputed_from_A_only_pilot": false,
+        "descriptive_only": true,
+        "final_cleanup_mean_s": 0.4270992780220695,
+        "join_mean_s": 0.0925846872269176
+      },
+      "npu_consumer": {
+        "formal_requests": 192,
+        "ABBA_block_saved_s": [
+          0.008231897217532036,
+          0.008628073614090681,
+          0.010918330401182175,
+          0.008656497113406658,
+          0.0078567749199768,
+          0.010135328397154808,
+          0.008245207679768413,
+          0.008302016494174808
+        ],
+        "positive_blocks": 8,
+        "reference_s": 0.18173052029063305,
+        "candidate_s": 0.17285875456097224,
+        "saved_s": 0.008871765729660797,
+        "reduction_percent": 4.8818248665510895,
+        "paired_99_one_sided_lower_s": 0.007735282546903358,
+        "null_block_saved_s": [
+          0.0005650050006807128,
+          -0.002365646573404462,
+          -0.00021670308584967324,
+          -0.000998292273531376
+        ],
+        "null_99_two_sided_band_s": [
+          -0.004403716411627763,
+          0.0028958979455753647
+        ],
+        "null_neutral": true,
+        "calibrated_null_floor_s": 0.0020785529151223425,
+        "stable_in_window": true,
+        "selected_repetitions": 6,
+        "power_limited_at_cap": false,
+        "selection_recomputed_from_A_only_pilot": true,
+        "final_cleanup_mean_s": 0.03155358534422703
+      }
+    },
+    {
+      "window": 3,
+      "path": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-accept-v6/window-03/attempt-001",
+      "physical_card": 0,
+      "video_offload": {
+        "formal_requests": 32,
+        "ABBA_block_saved_s": [
+          -0.032113101333379745,
+          0.024957970716059208,
+          -0.0035909386351704597,
+          0.018872246146202087,
+          0.02020703535526991,
+          -0.015595918521285057,
+          0.01953526120632887,
+          -0.011323310434818268
+        ],
+        "positive_blocks": 4,
+        "reference_s": 5.76663671201095,
+        "candidate_s": 5.764018056448549,
+        "saved_s": 0.002618655562400818,
+        "reduction_percent": 0.045410447947008555,
+        "paired_99_one_sided_lower_s": -0.019793592547076796,
+        "null_block_saved_s": [
+          0.0828387476503849,
+          0.022287405095994473,
+          0.0034896349534392357,
+          -0.0017834967002272606
+        ],
+        "null_99_two_sided_band_s": [
+          -0.0866650195281007,
+          0.14008116502789636
+        ],
+        "null_neutral": true,
+        "calibrated_null_floor_s": 0.06785516437880282,
+        "stable_in_window": false,
+        "selected_repetitions": 1,
+        "power_limited_at_cap": null,
+        "selection_recomputed_from_A_only_pilot": false,
+        "descriptive_only": true,
+        "final_cleanup_mean_s": 6.058899452909827e-05,
+        "join_mean_s": 0.08406464458676055
+      },
+      "video_resident": {
+        "formal_requests": 32,
+        "ABBA_block_saved_s": [
+          0.012220987118780613,
+          0.006506265141069889,
+          0.027810635045170784,
+          0.016654454171657562,
+          0.00024853646755218506,
+          0.0015059420838952065,
+          0.0042134905233979225,
+          -0.01368797104805708
+        ],
+        "positive_blocks": 7,
+        "reference_s": 4.833425602759235,
+        "candidate_s": 4.826491560321301,
+        "saved_s": 0.006934042437933385,
+        "reduction_percent": 0.14346020830391973,
+        "paired_99_one_sided_lower_s": -0.006141598201447995,
+        "null_block_saved_s": [
+          -0.00819311011582613,
+          0.01123485155403614,
+          -0.009900299832224846,
+          0.005347129888832569
+        ],
+        "null_99_two_sided_band_s": [
+          -0.030511212113343886,
+          0.029755497860752753
+        ],
+        "null_neutral": true,
+        "calibrated_null_floor_s": 0.01131431386241492,
+        "stable_in_window": false,
+        "selected_repetitions": 1,
+        "power_limited_at_cap": null,
+        "selection_recomputed_from_A_only_pilot": false,
+        "descriptive_only": true,
+        "final_cleanup_mean_s": 0.42702647380065173,
+        "join_mean_s": 0.08983112376881763
+      },
+      "npu_consumer": {
+        "formal_requests": 96,
+        "ABBA_block_saved_s": [
+          0.008119994464019897,
+          0.007266297625998619,
+          0.009302936183909594,
+          0.005452518040935189,
+          0.010340472372869641,
+          0.009350005226830632,
+          0.008664219640195397,
+          0.010930027502278505
+        ],
+        "positive_blocks": 8,
+        "reference_s": 0.18021975713782012,
+        "candidate_s": 0.17154144825569045,
+        "saved_s": 0.008678308882129684,
+        "reduction_percent": 4.815403715971656,
+        "paired_99_one_sided_lower_s": 0.006825660086271626,
+        "null_block_saved_s": [
+          0.005227174299458681,
+          -0.0033502768104275438,
+          -0.0006299745291471204,
+          -0.003165086110432952
+        ],
+        "null_99_two_sided_band_s": [
+          -0.012166530678428827,
+          0.01120744910315436
+        ],
+        "null_neutral": true,
+        "calibrated_null_floor_s": 0.0047211613894933046,
+        "stable_in_window": true,
+        "selected_repetitions": 3,
+        "power_limited_at_cap": false,
+        "selection_recomputed_from_A_only_pilot": true,
+        "final_cleanup_mean_s": 0.030993823893368244
+      }
+    }
+  ],
+  "stable_scopes": {
+    "video_offload": false,
+    "video_resident": false,
+    "npu_consumer": true
+  },
+  "independent_CPU_windows": [
+    {
+      "window": 1,
+      "path": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-CPU-v4/window-01/cpu_rgb",
+      "formal_requests": 384,
+      "ABBA_block_saved_s": [
+        0.011857009880865577,
+        0.009892700628067047,
+        0.008425389183685184,
+        0.0060243719102194004,
+        0.008485114434733987,
+        0.01350648848650357,
+        0.011359935315946729,
+        0.0023683103887985058
+      ],
+      "positive_blocks": 8,
+      "reference_s": 0.14996553658662984,
+      "candidate_s": 0.14097562155802734,
+      "saved_s": 0.0089899150286025,
+      "reduction_percent": 5.994653993992373,
+      "paired_99_one_sided_lower_s": 0.005226123292924395,
+      "null_block_saved_s": [
+        -6.528439310690692e-05,
+        -0.012385471103092016,
+        -0.01573706107834974,
+        0.007643395336344838
+      ],
+      "null_99_two_sided_band_s": [
+        -0.03685867963007424,
+        0.02658646901097233
+      ],
+      "null_neutral": true,
+      "calibrated_null_floor_s": 0.01664934576232661,
+      "stable_in_window": false,
+      "selected_repetitions": 12,
+      "power_limited_at_cap": false,
+      "selection_recomputed_from_A_only_pilot": true
+    },
+    {
+      "window": 2,
+      "path": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-CPU-v4/window-02/cpu_rgb",
+      "formal_requests": 384,
+      "ABBA_block_saved_s": [
+        0.003993816906586262,
+        0.008434111485257745,
+        0.011232493910938474,
+        0.007505129634713115,
+        0.006247977182889969,
+        0.007905844055737077,
+        -0.005083237852280348,
+        0.007995442642519862
+      ],
+      "positive_blocks": 7,
+      "reference_s": 0.1492448461843499,
+      "candidate_s": 0.14321589893855463,
+      "saved_s": 0.006028947245795269,
+      "reduction_percent": 4.039635136444314,
+      "paired_99_one_sided_lower_s": 0.0008039735385436328,
+      "null_block_saved_s": [
+        0.0009843380345652686,
+        -0.0007588753942400217,
+        0.0003703300996373282,
+        0.001785307113702117
+      ],
+      "null_99_two_sided_band_s": [
+        -0.002537412392999488,
+        0.0037279623198318342
+      ],
+      "null_neutral": true,
+      "calibrated_null_floor_s": 0.0017322376333861636,
+      "stable_in_window": false,
+      "selected_repetitions": 12,
+      "power_limited_at_cap": false,
+      "selection_recomputed_from_A_only_pilot": true
+    },
+    {
+      "window": 3,
+      "path": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-CPU-v4/window-03/cpu_rgb",
+      "formal_requests": 192,
+      "ABBA_block_saved_s": [
+        0.003437870182096958,
+        0.008734099566936493,
+        0.008429349710543932,
+        0.0077420241820315705,
+        0.009068854929258408,
+        0.010243591231604426,
+        0.008281945561369242,
+        0.006804175209254026
+      ],
+      "positive_blocks": 8,
+      "reference_s": 0.14765301729009175,
+      "candidate_s": 0.13981027846845487,
+      "saved_s": 0.007842738821636882,
+      "reduction_percent": 5.311600782412977,
+      "paired_99_one_sided_lower_s": 0.005681976151306586,
+      "null_block_saved_s": [
+        0.0013364738163848533,
+        0.0013172122028967115,
+        -0.004609962304433196,
+        -0.00026126299053430557
+      ],
+      "null_99_two_sided_band_s": [
+        -0.008747609347718791,
+        0.007638839709875823
+      ],
+      "null_neutral": true,
+      "calibrated_null_floor_s": 0.0035279948144568926,
+      "stable_in_window": true,
+      "selected_repetitions": 6,
+      "power_limited_at_cap": false,
+      "selection_recomputed_from_A_only_pilot": true
+    }
+  ],
+  "CPU_stable_three_windows": false,
+  "native_MP4_count": 360,
+  "CPU_MP4_count": 2052,
+  "NPU_consumer_MP4_count": 1332,
+  "native_SHA256": "1e67b404e55771329bc80bcf2f3925229596a3e7088e57d2c3550847ca3be49c",
+  "CPU_SHA256": "978779c351afd840c413e4a75c932266560b5d4b2e5351ad967f47abba06d29a",
+  "full_tensor_bitwise": true,
+  "NPU_consumer_matches_CPU_uint8_oracle": true,
+  "audio_precision_hash_equal": true,
+  "resident_and_offload_witnesses": true,
+  "final_cleanup_in_timer": true,
+  "all_own_workers_exited": true,
+  "all_window_leases_released": true,
+  "raw_cross_window_subtraction": false,
+  "scope": "one-card fixed-geometry native component and separate CPU RGB encoder; no DiT/full-generation claim"
+}
