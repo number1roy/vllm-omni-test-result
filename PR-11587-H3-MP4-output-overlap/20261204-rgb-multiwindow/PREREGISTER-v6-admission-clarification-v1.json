@@ -1,0 +1,31 @@
+{
+  "schema": "preregister-clarification-v1",
+  "created": "2026-12-04T15:44:40+0800",
+  "applies_to": "PREREGISTER-v5.json",
+  "measurement_plan_changed": false,
+  "reason": "The machine-wide npuq scheduler became available after the v5 protocol was frozen. The user directed using the actual number of cards (2026-12-04: '\u5b9e\u9645\u7528\u51e0\u5361\u5c31\u7533\u8bf7\u51e0\u5361').",
+  "window_1": {
+    "root": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-accept-v5",
+    "admission": "frozen v5 flock route, >=8 idle cards, physical card 0",
+    "started_at": "2026-12-04T15:36:41+08:00",
+    "handling": "allowed to complete; copied byte-for-byte into this root; not rerun"
+  },
+  "windows_2_3": {
+    "gate": "npu-smi poll every 600 s; require >=8 cards with no running processes and not held by npuq",
+    "queue": "npuq run --follow --cards 1 --kind performance",
+    "card_assignment": "npuq-assigned physical card; worker reads NPUQ_PHYSICAL_DEVICES",
+    "environment": "curated --env-json (H3_RGB_ATTEMPT, H3_RGB_SOURCES, PATH, HOME, USER, LANG, TMPDIR, optional H3_MP4_RUNTIME_ROOT/H3_MP4_TEST_DEPS); no inherited credentials",
+    "owner": "scheduler PID bound with --owner-pid for crash cancellation",
+    "estimated_seconds": 3600,
+    "max_run_seconds": 5400
+  },
+  "unchanged": [
+    "pilot/null/formal blocks",
+    "power policy and seed",
+    "statistics and gates",
+    "scopes",
+    "fixtures",
+    "candidate and baseline sources"
+  ],
+  "no_B_based_stopping_or_window_replacement": true
+}
