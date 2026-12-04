@@ -1,0 +1,11 @@
+{
+  "code_commit": "03cbaa256188ce85afb4ccc05abc18b892b9be40",
+  "tested_main": "b9303ed9b97615dc9304bf0470a1bcff97d12db6",
+  "tested_baseline": "ebd4c896d513593102340dc5669a592221a89e55",
+  "archive": {
+    "name": "evidence-pr11259-local-03cbaa25-v1.zip",
+    "bytes": 21436105,
+    "sha256": "80eea9ccbc44ba2d12617739d20f461a7958dee8e50310e2716fe98c1eef663e"
+  },
+  "scope": "encode correctness and query-count reduction; no new latency or video-quality claim"
+}
