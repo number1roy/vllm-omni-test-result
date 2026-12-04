@@ -1,0 +1,5 @@
+2026-12-04T15:45:20+08:00 watcher start; waiting for /opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-accept-v5/WINDOW-01-SUCCESS.json
+2026-12-04T15:53:40+08:00 window-01 success; stopping scheduler 3459316
+{"source": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-accept-v5/window-01", "destination": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-accept-v6/window-01", "copied_at": "2026-12-04T15:53:47+0800", "files": 1263, "bytes": 2207328817, "tree_sha256": "a8ce3797d30eae3abbb13a460d3cd713e5c0aa83cc99bbbcf8f992ca98ffab2c", "copy_verified": true}
+2026-12-04T15:53:47+08:00 starting v6 scheduler for windows 2-3; not-before 1796371427.4321833
+2026-12-04T15:53:47+08:00 v6 scheduler pid 3874644
