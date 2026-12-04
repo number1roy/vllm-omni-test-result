@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-04T03:46:27.079500+00:00",
+  "base": "b4544d3896647aaa1e95c9e1661fdf3419030f74",
+  "head": "c8b475d99faf9011aa9235755c3a0aefccbcd69f",
+  "repo_path": "/opt/tiger/liangbowen/patches/lbw/h3-vae-qkv-review-20261203/mindie-sd-final-r4",
+  "files": {
+    "build/build_ops.sh": "f6fec2a5069cdf951db64d595b14863b1ba183b005b8c4f6e74b1ad54aa2c85d",
+    "csrc/CMakeLists.txt": "452a53d641b447e62622fa82697c37613dbc68874d00e900efc38fd5e7b485b8",
+    "csrc/ops/h3_vae_qkv_norm_rope/op_host/CMakeLists.txt": "8447d54b5028e44fca8c44e007e13eb2e56a996630f1edfe8acfab73bb80e826",
+    "csrc/ops/h3_vae_qkv_norm_rope/op_host/h3_vae_qkv_norm_rope_def.cpp": "8984952a0546c3052b408abbab238b442c22216198245821ed216572090e2b2f",
+    "csrc/ops/h3_vae_qkv_norm_rope/op_host/h3_vae_qkv_norm_rope_proto.cpp": "3bd21bbf2e489224df6a71930d442d4e9dfde3c28c1412296970e303c6a8e94e",
+    "csrc/ops/h3_vae_qkv_norm_rope/op_host/h3_vae_qkv_norm_rope_tiling.cpp": "4289f56b4f68f4a53441e9852e8aad636d51c457c7ab4f587c283557d769b571",
+    "csrc/ops/h3_vae_qkv_norm_rope/op_host/h3_vae_qkv_norm_rope_tiling.h": "66f66a78ccc125dc9969039ac32719ebb48860289334528df531038cf74369b3",
+    "csrc/ops/h3_vae_qkv_norm_rope/op_kernel/h3_vae_qkv_norm_rope.cpp": "6e673809133a4dca2a489bff1e4567e07aae1a4b48d06d51e10608fedab6e2f8",
+    "csrc/plugin/h3_vae_qkv_norm_rope.cpp": "f2ed3e617d13254cf223d505b84d3b698143f64fd79eaa2db392a83f72d096eb",
+    "csrc/plugin/h3_vae_qkv_norm_rope.h": "d813cf8aa9eca833eec838acbe85a86cf83fb141271228b8b44802ddfeec0918",
+    "csrc/plugin/register_ops.cpp": "098aaf4b6ed3a43541ff41de073dd4bf0ed672495ccd75c403c3bb1e5f6ae824",
+    "docs/en/features/core_layers.md": "3d697482eddf706b13bb0784838e95e421ff88bc421e770c90fa7cda176bd336",
+    "docs/zh/features/core_layers.md": "74b0579fbbdc3ae29b0587555daa234d6e34a9826afa85a5fce54dd12b3ca6fb",
+    "mindiesd/__init__.py": "09103fcc6604f84dbe1b2951b99416337980caeda4962ce33ab02e9ef31dac78",
+    "mindiesd/layers/__init__.py": "6e72f81cbedc404f5a2c0c7e6de2fc59f499523351d465ddbf230ad6880011a9",
+    "mindiesd/layers/h3_vae_qkv_norm_rope.py": "4430954f53ad2861a209e64829af322c4d61317d3e9f861367cbb57ecf7931de",
+    "tests/UT/layers/test_h3_vae_qkv_norm_rope_cpu.py": "7643d0a5d5c5d02d93defa1d033d518daf2143bf6533a04a35657e453828c7c8",
+    "tests/ops/h3_vae_qkv_norm_rope/bench_h3_vae_qkv_norm_rope.py": "280f54141ab615f25ef8840acff5444a98e6c8ac267bf9c6decf80e9ad72e4e1",
+    "tests/ops/h3_vae_qkv_norm_rope/test_h3_vae_qkv_norm_rope.py": "f325a87923e76d133364668dabc7f597175eb393520bdcefdff2d3ddcdec7480",
+    "tests/ops/h3_vae_qkv_norm_rope/test_h3_vae_qkv_norm_rope_exact.py": "6d78bdf920a6dfc90c976fd9732b9a906cff5c960b8aedcf5c990e2ddba60667"
+  },
+  "diff_sha256": "d753e64805bfaf5d97202e3e625613017bfa7f518910bb41a45b4f3bf9663c9b",
+  "clean": true,
+  "local_only": true
+}

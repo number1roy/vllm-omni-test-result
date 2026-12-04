@@ -1,0 +1,4285 @@
+{
+  "calibration": {
+    "no_op_deltas_s": [
+      -0.001407027244567871,
+      -0.0003350973129272461,
+      -0.009160280227661133,
+      0.003638625144958496,
+      0.0009157657623291016,
+      0.004900693893432617,
+      -0.0017490386962890625,
+      0.0023581981658935547,
+      -0.0035227537155151367,
+      -0.0023959875106811523,
+      0.00514984130859375,
+      0.002298712730407715,
+      0.002895832061767578,
+      -0.001238703727722168,
+      0.005258798599243164,
+      -0.005753636360168457,
+      -0.002650141716003418,
+      -0.0005180835723876953,
+      0.0009073019027709961,
+      -0.001280069351196289,
+      -0.009799957275390625,
+      0.005851626396179199,
+      0.0002428293228149414,
+      0.0025348663330078125,
+      -0.003735065460205078,
+      -1.7762184143066406e-05,
+      -0.0020900964736938477,
+      -0.005387306213378906,
+      0.003272414207458496,
+      0.0009751319885253906,
+      -0.004852890968322754,
+      -0.004621744155883789
+    ],
+    "floor_s": 0.002113020903998342
+  },
+  "blocks": [
+    {
+      "block": 0,
+      "rows": [
+        {
+          "nonce": 143,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7757943402975798,
+          "max_rank_s": 2.7759265899658203,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 144,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7544868011027575,
+          "max_rank_s": 2.754739284515381,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 145,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.760314306244254,
+          "max_rank_s": 2.7604429721832275,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 146,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.770271560177207,
+          "max_rank_s": 2.770324468612671,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.015534400939941406
+    },
+    {
+      "block": 1,
+      "rows": [
+        {
+          "nonce": 147,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7807685136795044,
+          "max_rank_s": 2.780902862548828,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 148,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7785329706966877,
+          "max_rank_s": 2.7786545753479004,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 149,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7724642511457205,
+          "max_rank_s": 2.772547483444214,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 150,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7763220239430666,
+          "max_rank_s": 2.776468515396118,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.0030846595764160156
+    },
+    {
+      "block": 2,
+      "rows": [
+        {
+          "nonce": 151,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.771203685551882,
+          "max_rank_s": 2.771364688873291,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 152,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7543336134403944,
+          "max_rank_s": 2.7546908855438232,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 153,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7758508641272783,
+          "max_rank_s": 2.775988817214966,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 154,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.767101949080825,
+          "max_rank_s": 2.767171859741211,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.003928422927856445
+    },
+    {
+      "block": 3,
+      "rows": [
+        {
+          "nonce": 155,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7845525685697794,
+          "max_rank_s": 2.784766435623169,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 156,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7728888988494873,
+          "max_rank_s": 2.7729578018188477,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 157,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7653692327439785,
+          "max_rank_s": 2.765636682510376,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 158,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.774573888629675,
+          "max_rank_s": 2.774726390838623,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.01044917106628418
+    },
+    {
+      "block": 4,
+      "rows": [
+        {
+          "nonce": 159,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.776010325178504,
+          "max_rank_s": 2.776010274887085,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 160,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.762186160311103,
+          "max_rank_s": 2.7623093128204346,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 161,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.780551854521036,
+          "max_rank_s": 2.7805967330932617,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 162,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7715484853833914,
+          "max_rank_s": 2.7717628479003906,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.0024335384368896484
+    },
+    {
+      "block": 5,
+      "rows": [
+        {
+          "nonce": 163,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7836699411273003,
+          "max_rank_s": 2.7837836742401123,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 164,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.76388892903924,
+          "max_rank_s": 2.7640888690948486,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 165,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7631535306572914,
+          "max_rank_s": 2.763307809829712,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 166,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7767413184046745,
+          "max_rank_s": 2.776839256286621,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.016613125801086426
+    },
+    {
+      "block": 6,
+      "rows": [
+        {
+          "nonce": 167,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.784415701404214,
+          "max_rank_s": 2.7847492694854736,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 168,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7631747536361217,
+          "max_rank_s": 2.7633092403411865,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 169,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7733443416655064,
+          "max_rank_s": 2.7735183238983154,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 170,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7773611806333065,
+          "max_rank_s": 2.7775614261627197,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.012741565704345703
+    },
+    {
+      "block": 7,
+      "rows": [
+        {
+          "nonce": 171,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7785526048392057,
+          "max_rank_s": 2.7786855697631836,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 172,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7628174144774675,
+          "max_rank_s": 2.7630722522735596,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 173,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7689550556242466,
+          "max_rank_s": 2.7691268920898438,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 174,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7898897267878056,
+          "max_rank_s": 2.7900619506835938,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.01827418804168701
+    },
+    {
+      "block": 8,
+      "rows": [
+        {
+          "nonce": 175,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7822901252657175,
+          "max_rank_s": 2.7825677394866943,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 176,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.760638665407896,
+          "max_rank_s": 2.7607178688049316,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 177,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7762560453265905,
+          "max_rank_s": 2.776522636413574,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 178,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7775136716663837,
+          "max_rank_s": 2.777627468109131,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.011477351188659668
+    },
+    {
+      "block": 9,
+      "rows": [
+        {
+          "nonce": 179,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7855398319661617,
+          "max_rank_s": 2.785656690597534,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 180,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.770870190113783,
+          "max_rank_s": 2.7709593772888184,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 181,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.773773053660989,
+          "max_rank_s": 2.7739055156707764,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 182,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7766696177423,
+          "max_rank_s": 2.776883363723755,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.008837580680847168
+    },
+    {
+      "block": 10,
+      "rows": [
+        {
+          "nonce": 183,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7875938713550568,
+          "max_rank_s": 2.787754535675049,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 184,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.77563931979239,
+          "max_rank_s": 2.7760472297668457,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 185,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.777168357744813,
+          "max_rank_s": 2.777186632156372,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 186,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.785773504525423,
+          "max_rank_s": 2.7859063148498535,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.010213494300842285
+    },
+    {
+      "block": 11,
+      "rows": [
+        {
+          "nonce": 187,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.786597516387701,
+          "max_rank_s": 2.7866740226745605,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 188,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.777539759874344,
+          "max_rank_s": 2.777620315551758,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 189,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7770038787275553,
+          "max_rank_s": 2.7771668434143066,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 190,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7726890854537487,
+          "max_rank_s": 2.772812604904175,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.0023497343063354492
+    },
+    {
+      "block": 12,
+      "rows": [
+        {
+          "nonce": 191,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7806554418057203,
+          "max_rank_s": 2.7808587551116943,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 192,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7771684993058443,
+          "max_rank_s": 2.777397394180298,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 193,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7873305659741163,
+          "max_rank_s": 2.7873685359954834,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 194,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.779845690354705,
+          "max_rank_s": 2.7799954414367676,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": -0.001955866813659668
+    },
+    {
+      "block": 13,
+      "rows": [
+        {
+          "nonce": 195,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7919625509530306,
+          "max_rank_s": 2.792112350463867,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 196,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7810535971075296,
+          "max_rank_s": 2.7813096046447754,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 197,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.77755693718791,
+          "max_rank_s": 2.7776079177856445,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 198,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7849220540374517,
+          "max_rank_s": 2.785094738006592,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.009144783020019531
+    },
+    {
+      "block": 14,
+      "rows": [
+        {
+          "nonce": 199,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7774243652820587,
+          "max_rank_s": 2.777496337890625,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 200,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7771759666502476,
+          "max_rank_s": 2.7772679328918457,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 201,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.777530511841178,
+          "max_rank_s": 2.7776429653167725,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 202,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7778724078089,
+          "max_rank_s": 2.7780282497406006,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.00030684471130371094
+    },
+    {
+      "block": 15,
+      "rows": [
+        {
+          "nonce": 203,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7953581996262074,
+          "max_rank_s": 2.795503616333008,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 204,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.761903267353773,
+          "max_rank_s": 2.7622337341308594,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 205,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7755291741341352,
+          "max_rank_s": 2.7756335735321045,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 206,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.782026307657361,
+          "max_rank_s": 2.78210186958313,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.019869089126586914
+    },
+    {
+      "block": 16,
+      "rows": [
+        {
+          "nonce": 207,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7881543822586536,
+          "max_rank_s": 2.7883217334747314,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 208,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.771358869969845,
+          "max_rank_s": 2.7714502811431885,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 209,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.77826433442533,
+          "max_rank_s": 2.7783870697021484,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 210,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7782689929008484,
+          "max_rank_s": 2.7784066200256348,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.008445501327514648
+    },
+    {
+      "block": 17,
+      "rows": [
+        {
+          "nonce": 211,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.776866877451539,
+          "max_rank_s": 2.7769484519958496,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 212,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.783741706982255,
+          "max_rank_s": 2.7838313579559326,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 213,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.778008781373501,
+          "max_rank_s": 2.778153419494629,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 214,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.787130333483219,
+          "max_rank_s": 2.7872281074523926,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.001095890998840332
+    },
+    {
+      "block": 18,
+      "rows": [
+        {
+          "nonce": 215,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.790480561554432,
+          "max_rank_s": 2.790614604949951,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 216,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7736567240208387,
+          "max_rank_s": 2.7738287448883057,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 217,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7818819247186184,
+          "max_rank_s": 2.782036781311035,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 218,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.782127870246768,
+          "max_rank_s": 2.7823245525360107,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.008536815643310547
+    },
+    {
+      "block": 19,
+      "rows": [
+        {
+          "nonce": 219,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.783730037510395,
+          "max_rank_s": 2.783954381942749,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 220,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7745788879692554,
+          "max_rank_s": 2.774658679962158,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 221,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.782315718010068,
+          "max_rank_s": 2.78243350982666,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 222,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.778513353317976,
+          "max_rank_s": 2.7786056995391846,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.002733945846557617
+    },
+    {
+      "block": 20,
+      "rows": [
+        {
+          "nonce": 223,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.792208932340145,
+          "max_rank_s": 2.7923364639282227,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 224,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.771687997505069,
+          "max_rank_s": 2.7717878818511963,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 225,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7736251708120108,
+          "max_rank_s": 2.7737178802490234,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 226,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.791622029617429,
+          "max_rank_s": 2.791842460632324,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.019336581230163574
+    },
+    {
+      "block": 21,
+      "rows": [
+        {
+          "nonce": 227,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7882959339767694,
+          "max_rank_s": 2.7884435653686523,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 228,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.784309385344386,
+          "max_rank_s": 2.784560441970825,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 229,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.77617209777236,
+          "max_rank_s": 2.7762129306793213,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 230,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7871162369847298,
+          "max_rank_s": 2.787137031555176,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.00740361213684082
+    },
+    {
+      "block": 22,
+      "rows": [
+        {
+          "nonce": 231,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.792923867702484,
+          "max_rank_s": 2.7931113243103027,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 232,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.786910690367222,
+          "max_rank_s": 2.7870821952819824,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 233,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7828641440719366,
+          "max_rank_s": 2.782960891723633,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 234,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.788375047966838,
+          "max_rank_s": 2.788461446762085,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.0057648420333862305
+    },
+    {
+      "block": 23,
+      "rows": [
+        {
+          "nonce": 235,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.780619027093053,
+          "max_rank_s": 2.780703067779541,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 236,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.787902720272541,
+          "max_rank_s": 2.7881252765655518,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 237,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7778076976537704,
+          "max_rank_s": 2.7778842449188232,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 238,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7826583720743656,
+          "max_rank_s": 2.782811403274536,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": -0.0012475252151489258
+    },
+    {
+      "block": 24,
+      "rows": [
+        {
+          "nonce": 239,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7920833248645067,
+          "max_rank_s": 2.792128086090088,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 240,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.771219303831458,
+          "max_rank_s": 2.771402359008789,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 241,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.791285715997219,
+          "max_rank_s": 2.7914764881134033,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 242,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7833734825253487,
+          "max_rank_s": 2.783393383026123,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.006321310997009277
+    },
+    {
+      "block": 25,
+      "rows": [
+        {
+          "nonce": 243,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7788169384002686,
+          "max_rank_s": 2.7789440155029297,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 244,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7967838682234287,
+          "max_rank_s": 2.7969284057617188,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 245,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.781102530658245,
+          "max_rank_s": 2.7811684608459473,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 246,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7856840286403894,
+          "max_rank_s": 2.785876750946045,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": -0.006638050079345703
+    },
+    {
+      "block": 26,
+      "rows": [
+        {
+          "nonce": 247,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.798303471878171,
+          "max_rank_s": 2.798449993133545,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 248,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7822898868471384,
+          "max_rank_s": 2.7823574542999268,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 249,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.787782412022352,
+          "max_rank_s": 2.787982702255249,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 250,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.786931799724698,
+          "max_rank_s": 2.787052869796753,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.007581353187561035
+    },
+    {
+      "block": 27,
+      "rows": [
+        {
+          "nonce": 251,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7843262404203415,
+          "max_rank_s": 2.784499406814575,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 252,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7762228175997734,
+          "max_rank_s": 2.776353359222412,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 253,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.794249130412936,
+          "max_rank_s": 2.7944118976593018,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 254,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7958115432411432,
+          "max_rank_s": 2.796002149581909,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.004868149757385254
+    },
+    {
+      "block": 28,
+      "rows": [
+        {
+          "nonce": 255,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7932336442172527,
+          "max_rank_s": 2.7933058738708496,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 256,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.783284930512309,
+          "max_rank_s": 2.783433675765991,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 257,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7771656718105078,
+          "max_rank_s": 2.777308940887451,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 258,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7938968501985073,
+          "max_rank_s": 2.7942421436309814,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.013402700424194336
+    },
+    {
+      "block": 29,
+      "rows": [
+        {
+          "nonce": 259,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7901072185486555,
+          "max_rank_s": 2.7902987003326416,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 260,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.785884415730834,
+          "max_rank_s": 2.786029577255249,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 261,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.782957648858428,
+          "max_rank_s": 2.7831218242645264,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 262,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7945879586040974,
+          "max_rank_s": 2.794647693634033,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.007897496223449707
+    },
+    {
+      "block": 30,
+      "rows": [
+        {
+          "nonce": 263,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.796436646953225,
+          "max_rank_s": 2.796647787094116,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 264,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7877433970570564,
+          "max_rank_s": 2.7878637313842773,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 265,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.790212392807007,
+          "max_rank_s": 2.790212392807007,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 266,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7862826008349657,
+          "max_rank_s": 2.786282539367676,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.0024271011352539062
+    },
+    {
+      "block": 31,
+      "rows": [
+        {
+          "nonce": 267,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.7860426269471645,
+          "max_rank_s": 2.786181688308716,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 268,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.786513179540634,
+          "max_rank_s": 2.7867276668548584,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 269,
+          "mode": "candidate",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.780872629955411,
+          "max_rank_s": 2.780996322631836,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        },
+        {
+          "nonce": 270,
+          "mode": "previous",
+          "phase": "formal",
+          "rank": 0,
+          "host_s": 2.78980072401464,
+          "max_rank_s": 2.789984703063965,
+          "shape": [
+            1,
+            3,
+            294,
+            864,
+            480
+          ],
+          "dtype": "torch.uint8",
+          "peak_allocated_bytes": 15890780672,
+          "qkv": {
+            "calls": 612,
+            "deep": 612,
+            "fallbacks": 0,
+            "forward_calls": 612
+          },
+          "fia": {
+            "calls": 612,
+            "fallbacks": 0
+          },
+          "md5": "95fdbb665b29cabbe07378728c279573"
+        }
+      ],
+      "gain_s": 0.004221200942993164
+    }
+  ],
+  "mean_gain_s": 0.007357906550168991,
+  "paired_99pct_t_interval_s": [
+    0.004252456466212474,
+    0.010463356634125509
+  ],
+  "previous_mean_s": 2.7840213887393475,
+  "candidate_mean_s": 2.7766634821891785,
+  "off_mean_s": 3.1982858657836912,
+  "extra_gain_pct": 0.2642905898614801,
+  "off_gain_pct": 13.182761056638714,
+  "off_rows": [
+    {
+      "nonce": 10,
+      "mode": "off",
+      "phase": "formal",
+      "rank": 0,
+      "host_s": 3.196174820885062,
+      "max_rank_s": 3.196259021759033,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "peak_allocated_bytes": 15890780672,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      },
+      "md5": "95fdbb665b29cabbe07378728c279573"
+    },
+    {
+      "nonce": 11,
+      "mode": "off",
+      "phase": "formal",
+      "rank": 0,
+      "host_s": 3.1987479496747255,
+      "max_rank_s": 3.198866367340088,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "peak_allocated_bytes": 15890780672,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      },
+      "md5": "95fdbb665b29cabbe07378728c279573"
+    },
+    {
+      "nonce": 12,
+      "mode": "off",
+      "phase": "formal",
+      "rank": 0,
+      "host_s": 3.1964641083031893,
+      "max_rank_s": 3.196514129638672,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "peak_allocated_bytes": 15890780672,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      },
+      "md5": "95fdbb665b29cabbe07378728c279573"
+    },
+    {
+      "nonce": 13,
+      "mode": "off",
+      "phase": "formal",
+      "rank": 0,
+      "host_s": 3.19835227355361,
+      "max_rank_s": 3.1983635425567627,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "peak_allocated_bytes": 15890780672,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      },
+      "md5": "95fdbb665b29cabbe07378728c279573"
+    },
+    {
+      "nonce": 14,
+      "mode": "off",
+      "phase": "formal",
+      "rank": 0,
+      "host_s": 3.196022180840373,
+      "max_rank_s": 3.1961112022399902,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "peak_allocated_bytes": 15890780672,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      },
+      "md5": "95fdbb665b29cabbe07378728c279573"
+    },
+    {
+      "nonce": 271,
+      "mode": "off",
+      "phase": "formal",
+      "rank": 0,
+      "host_s": 3.198181513696909,
+      "max_rank_s": 3.1983861923217773,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "peak_allocated_bytes": 15890780672,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      },
+      "md5": "95fdbb665b29cabbe07378728c279573"
+    },
+    {
+      "nonce": 272,
+      "mode": "off",
+      "phase": "formal",
+      "rank": 0,
+      "host_s": 3.2005744352936745,
+      "max_rank_s": 3.2005743980407715,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "peak_allocated_bytes": 15890780672,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      },
+      "md5": "95fdbb665b29cabbe07378728c279573"
+    },
+    {
+      "nonce": 273,
+      "mode": "off",
+      "phase": "formal",
+      "rank": 0,
+      "host_s": 3.2002738378942013,
+      "max_rank_s": 3.2004542350769043,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "peak_allocated_bytes": 15890780672,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      },
+      "md5": "95fdbb665b29cabbe07378728c279573"
+    },
+    {
+      "nonce": 274,
+      "mode": "off",
+      "phase": "formal",
+      "rank": 0,
+      "host_s": 3.1974405590444803,
+      "max_rank_s": 3.1975224018096924,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "peak_allocated_bytes": 15890780672,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      },
+      "md5": "95fdbb665b29cabbe07378728c279573"
+    },
+    {
+      "nonce": 275,
+      "mode": "off",
+      "phase": "formal",
+      "rank": 0,
+      "host_s": 3.1997829638421535,
+      "max_rank_s": 3.1998071670532227,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.uint8",
+      "peak_allocated_bytes": 15890780672,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      },
+      "md5": "95fdbb665b29cabbe07378728c279573"
+    }
+  ],
+  "precision_rows": [
+    {
+      "nonce": 276,
+      "mode": "off",
+      "phase": "precision",
+      "rank": 0,
+      "host_s": 4.179082253947854,
+      "max_rank_s": 4.17908239364624,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.float32",
+      "peak_allocated_bytes": 15524996608,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      }
+    },
+    {
+      "nonce": 277,
+      "mode": "previous",
+      "phase": "precision",
+      "rank": 0,
+      "host_s": 3.684645613655448,
+      "max_rank_s": 3.684645652770996,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.float32",
+      "peak_allocated_bytes": 15524996608,
+      "qkv": {
+        "calls": 612,
+        "deep": 612,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      }
+    },
+    {
+      "nonce": 278,
+      "mode": "candidate",
+      "phase": "precision",
+      "rank": 0,
+      "host_s": 3.627954972907901,
+      "max_rank_s": 3.6279549598693848,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.float32",
+      "peak_allocated_bytes": 15524996608,
+      "qkv": {
+        "calls": 612,
+        "deep": 612,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      }
+    },
+    {
+      "nonce": 279,
+      "mode": "off",
+      "phase": "precision",
+      "rank": 0,
+      "host_s": 4.1042991410940886,
+      "max_rank_s": 4.104299068450928,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.float32",
+      "peak_allocated_bytes": 15524996608,
+      "qkv": {
+        "calls": 0,
+        "deep": 0,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      }
+    },
+    {
+      "nonce": 280,
+      "mode": "previous",
+      "phase": "precision",
+      "rank": 0,
+      "host_s": 3.6279399544000626,
+      "max_rank_s": 3.6279399394989014,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.float32",
+      "peak_allocated_bytes": 15524996608,
+      "qkv": {
+        "calls": 612,
+        "deep": 612,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      }
+    },
+    {
+      "nonce": 281,
+      "mode": "candidate",
+      "phase": "precision",
+      "rank": 0,
+      "host_s": 3.603479901328683,
+      "max_rank_s": 3.6034798622131348,
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.float32",
+      "peak_allocated_bytes": 15524996608,
+      "qkv": {
+        "calls": 612,
+        "deep": 612,
+        "fallbacks": 0,
+        "forward_calls": 612
+      },
+      "fia": {
+        "calls": 612,
+        "fallbacks": 0
+      }
+    }
+  ],
+  "time_gate": true,
+  "submission_success": true,
+  "cards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

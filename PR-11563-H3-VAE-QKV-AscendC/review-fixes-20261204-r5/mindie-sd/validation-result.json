@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "publish_ready": true,
+  "final_comment_count": 1,
+  "evidence_head_sha": "c8b475d99faf9011aa9235755c3a0aefccbcd69f",
+  "subtraction_signal": "triggered",
+  "subtraction_required": true,
+  "subtraction_items": 0,
+  "minimality_proof": true,
+  "existing_feedback_status": "not_applicable",
+  "finding_dispositions": 0,
+  "duplicate_findings_suppressed": 0,
+  "resolved_or_outdated_still_affected": 0,
+  "missing": [],
+  "next_action": "Return the single consolidated review comment with duplicate findings suppressed.",
+  "diagnostics": {
+    "timing_ms": {
+      "validate_direct_review": 0
+    }
+  }
+}

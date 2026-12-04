@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-04T03:46:27.050393+00:00",
+  "base": "7e33b86057c3de494c76fabc38f249844efe939b",
+  "head": "c3000e8d0642b8e3b1552c5daf30b0f8fe904288",
+  "repo_path": "/opt/tiger/liangbowen/patches/lbw/h3-vae-qkv-review-20261203/vllm-omni-final-r4",
+  "files": {
+    "benchmarks/diffusion/minimax_h3_vae_decode.py": "3957c1e48dfeb92d44f412cedb0340bab04d8c836d39eaea5c1be533f5acf027",
+    "recipes/MiniMaxAI/MiniMax-H3-NPU.md": "0dde3d95c6a60274a8ea9238d016bec29ac67b7b0eacef12f0f5cd25b5a69b00",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_benchmark.py": "55f0474a84214c427a1bc2ae51583f0b6ae081e43d9bb566b01fa08d87f3403b",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_fia.py": "f751f5de3ae6a9d87d345e0281a47bf8ced273a7bad6f38909cdcaa11d2775eb",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_fia_nonfinite.py": "c080e10a0db791e2f8688d9699bc0326bda8b1feb18ec4f77b12d83c1fb2bfa0",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_qkv.py": "4198cd01d890bc5e653fc4457f1b59953a4cc9be564d83591ea7164c4d7ab431",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_qkv_boundaries.py": "d1450a920e34a3153e26c8902fcd83608f4ecb1048d3ae4eaa38e72d9a2eb961",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_npu.py": "456f5aabc6f9383d4b71738d4ca7e7dea5391a3e4114209c88d02c1ae50c63fb",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py": "a01601a83c7d59029bfd23afe4869b8f4baa164e2a6e84ea1fc5d4db42fdfc6a",
+    "tests/diffusion/models/minimax_h3/test_vae_fia_mxfp8_exclusion.py": "a6b40f0f526cbe2a9980acf2e8b245bd06ecf0719fcf5c56ac3c1e6281c87caf",
+    "tests/diffusion/models/minimax_h3/test_vae_fia_qkv_integration.py": "edcafcd3d3d2f9b74c1686254d7868930b0887cd3d912fd9470bd8176d776ec4",
+    "vllm_omni/diffusion/models/minimax_h3/ops/vae/__init__.py": "749e550c966a0e904fdd8684aa3f01efbd582ba419e30f25a4bd852070fce2eb",
+    "vllm_omni/diffusion/models/minimax_h3/ops/vae/dispatch.py": "dec289a98c94f38ebed47d5b61cb274270119bb2b50f6e8fa0b87de7a38a2491",
+    "vllm_omni/diffusion/models/minimax_h3/ops/vae/qkv_norm_rope_npu.py": "7c0d50ac36c271b3c49c50079d3c1393f2db84377e6d7353aac10ad90b13ed15",
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "7cbb1abde82aa09b7e7be2bb26cb300f42233daefb3b75dd9f17986f406ea5fb",
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": "d5d02816a55846cb7271ee4a556f0f304d20e013b17849d0096d5fa52fc6f4b7",
+    "vllm_omni/diffusion/models/minimax_h3/vae.py": "9bf99869fe618c5fc65ec9f25417125e85bc1c88fd0057eae4612460f3b19799",
+    "vllm_omni/diffusion/models/minimax_h3/vae_npu_fia.py": "d99aea1468126ea253c7f184593e41da82e1fc90acbdda0bb6f759a9002db10d",
+    "vllm_omni/diffusion/models/minimax_h3/vae_npu_qkv.py": "d883b02d97dd2e6112074e505e07ec18a69c4bdb72ff7c0c5c8858e1d4c38395"
+  },
+  "diff_sha256": "52f41d2a46648b3281aa9e19305cc8dee0313897104227270b656a7c0b5d2121",
+  "clean": true,
+  "local_only": true
+}

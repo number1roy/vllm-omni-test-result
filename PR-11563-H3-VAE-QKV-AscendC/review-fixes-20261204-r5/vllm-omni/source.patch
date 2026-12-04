@@ -1,0 +1,2155 @@
+diff --git a/benchmarks/diffusion/minimax_h3_vae_decode.py b/benchmarks/diffusion/minimax_h3_vae_decode.py
+new file mode 100644
+index 000000000..4d625e22e
+--- /dev/null
++++ b/benchmarks/diffusion/minimax_h3_vae_decode.py
+@@ -0,0 +1,287 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Validate the main/PR VAE adapters on identical captured decoder inputs."""
++
++import argparse
++import json
++import os
++import statistics
++import time
++from datetime import timedelta
++from pathlib import Path
++
++import torch
++import torch.distributed as dist
++
++
++def _load_npu_runtime():
++    import torch_npu
++
++    from vllm_omni.diffusion.models.minimax_h3.vae import MiniMaxH3AudioVAE, MiniMaxH3VideoVAE
++    from vllm_omni.diffusion.utils.chunked_video import quantize_chunk
++    from vllm_omni.platforms import current_omni_platform
++
++    return torch_npu, MiniMaxH3AudioVAE, MiniMaxH3VideoVAE, quantize_chunk, current_omni_platform
++
++
++parser = argparse.ArgumentParser()
++parser.add_argument("--arm", required=True)
++parser.add_argument("--warmups", type=int, default=3)
++parser.add_argument("--formals", type=int, default=3)
++parser.add_argument("--precision", action="store_true")
++parser.add_argument("--model", type=Path, required=True, help="Task partition containing video_vae and audio_vae")
++parser.add_argument("--inputs", type=Path, required=True, help="torch.save((video_latent, audio_latent))")
++parser.add_argument("--output-dir", type=Path, required=True)
++parser.add_argument("--additional-config", type=json.loads, help="JSON object with MiniMax-H3 Video VAE options")
++args = parser.parse_args()
++if args.formals < 1 or args.warmups < 0:
++    parser.error("--formals must be >= 1 and --warmups must be >= 0")
++
++torch_npu, MiniMaxH3AudioVAE, MiniMaxH3VideoVAE, quantize_chunk, current_omni_platform = _load_npu_runtime()
++
++video_options = {}
++if args.additional_config is not None:
++    if not isinstance(args.additional_config, dict):
++        parser.error("--additional-config must be a JSON object")
++    from vllm_omni.diffusion.models.minimax_h3.vae_npu_fia import resolve_video_vae_fused_infer_attention
++    from vllm_omni.diffusion.models.minimax_h3.vae_npu_qkv import resolve_video_vae_qkv_fusion
++
++    video_options["use_fused_infer_attention"] = resolve_video_vae_fused_infer_attention(args.additional_config)
++    video_options["use_qkv_fusion"] = resolve_video_vae_qkv_fusion(args.additional_config)
++rank = int(os.environ.get("RANK", "0"))
++local_rank = int(os.environ.get("LOCAL_RANK", "0"))
++world = int(os.environ.get("WORLD_SIZE", "1"))
++torch_npu.npu.set_device(local_rank)
++device = torch.device("npu", local_rank)
++if world > 1:
++    dist.init_process_group("hccl", timeout=timedelta(minutes=10))
++root = args.output_dir
++if rank == 0:
++    root.mkdir(parents=True, exist_ok=False)
++if world > 1:
++    dist.barrier()
++
++
++def save(name, data):
++    tmp = root / (name + ".tmp")
++    tmp.write_text(json.dumps(data, indent=2) + "\n")
++    tmp.replace(root / name)
++
++
++def synchronize():
++    torch.npu.synchronize()
++    if world > 1:
++        dist.barrier()
++
++
++def _qkv_sample_valid(requested, installed, counts):
++    return not requested or (
++        installed and counts is not None and counts["deep"] > 0 and counts["qk"] == 0 and counts["fallbacks"] == 0
++    )
++
++
++video_input, audio_input = torch.load(args.inputs, map_location="cpu", weights_only=True)
++save(
++    f"input-rank{rank}.json",
++    {
++        "video_shape": list(video_input.shape),
++        "audio_shape": list(audio_input.shape),
++        "arm": args.arm,
++        "device": str(device),
++        "world_size": world,
++        "precision": args.precision,
++        "additional_config": args.additional_config,
++    },
++)
++video = MiniMaxH3VideoVAE(
++    str(args.model / "video_vae"),
++    device=device,
++    load_device=torch.device("cpu"),
++    decode_only=True,
++    trust_remote_code=True,
++    **video_options,
++)
++if world > 1:
++    video.set_parallel_size(world, process_group=dist.group.WORLD)
++video._load_part_to_device("decoder")
++loaded = {
++    "native_code_module": video.model.__class__.__module__,
++    "decoder_class": video.model.decoder.__class__.__name__,
++    "component_group_marker": getattr(video.model, "_h3_component_group_supported", False),
++    "native_stack_tiling": getattr(video.model, "stack_tiling", None),
++    "stack_decode_tiles": video.stack_decode_tiles,
++    "reshape_installed": getattr(video, "_h3_vae_reshape_installed", False),
++    "fia_installed": hasattr(video.model.decoder, "_h3_npu_fia_stats"),
++    "qkv_fusion_installed": hasattr(video.model.decoder, "_h3_npu_qkv_installed"),
++    "qkv_fusion_requested": video_options.get("use_qkv_fusion", False),
++}
++stats = {"calls": 0, "deep": 0, "qk": 0, "fallbacks": 0}
++if loaded["qkv_fusion_installed"]:
++    from vllm_omni.diffusion.models.minimax_h3.ops.vae import qkv_norm_rope_npu
++
++    operator = qkv_norm_rope_npu._load_operator()
++    loaded["qkv_operator"] = None if operator is None else f"{operator.__module__}.{operator.__name__}"
++    for attn in {id(block.attn): block.attn for block in video.model.decoder.transformer_blocks}.values():
++        fused = attn._omni_qkv_norm_rope
++
++        def counted(*args, _fused=fused, _stats=stats, **kwargs):
++            result = _fused(*args, **kwargs)
++            if result is not None:
++                _stats["calls"] += 1
++                _stats["deep" if len(result) == 3 else "qk"] += 1
++            else:
++                _stats["fallbacks"] += 1
++            return result
++
++        attn._omni_qkv_norm_rope = counted
++    video.model.decoder._h3_npu_qkv_bench_stats = stats
++save(f"video-loaded-rank{rank}.json", loaded)
++video_input = video_input.to(device)
++times = []
++fusion_valid = not loaded["qkv_fusion_requested"] or loaded["qkv_fusion_installed"]
++for i in range(args.warmups + args.formals + int(args.precision)):
++    synchronize()
++    qkv_before = dict(stats)
++    torch.npu.reset_peak_memory_stats()
++    start = time.perf_counter()
++    label = "warmup" if i < args.warmups else "formal" if i < args.warmups + args.formals else "precision"
++    floats, rgbs = [], []
++    with (
++        torch.inference_mode(),
++        current_omni_platform.create_autocast_context(device_type="npu", dtype=video.decode_dtype, enabled=True),
++    ):
++        if label == "precision":
++
++            def collect(chunk):
++                floats.append(chunk.cpu())
++                rgbs.append(quantize_chunk(chunk, (0.0, 1.0)).cpu())
++
++            video.decode_with_chunks(video_input, on_chunk=collect)
++            decoded = torch.cat(floats, dim=2) if rank == 0 else video_input.new_empty((0,))
++        else:
++            decoded = video.decode_latent(video_input)
++    torch.npu.synchronize()
++    elapsed = time.perf_counter() - start
++    if world > 1:
++        value = torch.tensor([elapsed], device=device)
++        dist.all_reduce(value, op=dist.ReduceOp.MAX)
++        max_elapsed = value.item()
++    else:
++        max_elapsed = elapsed
++    label = "warmup" if i < args.warmups else "formal" if i < args.warmups + args.formals else "precision"
++    row = {
++        "kind": label,
++        "iteration": i,
++        "rank_host_s": elapsed,
++        "max_rank_host_s": max_elapsed,
++        "shape": list(decoded.shape),
++        "dtype": str(decoded.dtype),
++        "fia": getattr(video.model.decoder, "_h3_npu_fia_stats", None),
++        "qkv": getattr(video.model.decoder, "_h3_npu_qkv_bench_stats", None),
++        "qkv_delta": {key: stats[key] - qkv_before[key] for key in stats},
++        "reshape": getattr(video.model, "_h3_vae_reshape_last_stats", None),
++    }
++    row.update(
++        peak_allocated_bytes=torch.npu.max_memory_allocated(), peak_reserved_bytes=torch.npu.max_memory_reserved()
++    )
++    save(f"video-{i}-rank{rank}.json", row)
++    print(args.arm, rank, label, row, flush=True)
++    if label == "formal":
++        times.append(max_elapsed)
++        fusion_valid = fusion_valid and _qkv_sample_valid(
++            loaded["qkv_fusion_requested"], loaded["qkv_fusion_installed"], row["qkv_delta"]
++        )
++    if label == "precision" and rank == 0:
++        torch.save(torch.cat(rgbs, dim=1), root / "video-rgb.pt")
++        torch.save(decoded, root / "video-float.pt")
++    if label == "formal" and rank == 0 and i == args.warmups + args.formals - 1:
++        rgb = (
++            decoded.permute(0, 2, 3, 4, 1).contiguous()
++            if decoded.dtype == torch.uint8
++            else quantize_chunk(decoded, (0.0, 1.0))
++        )
++        torch.save(rgb.cpu(), root / "video-plain-rgb.pt")
++    del decoded
++video.offload_to_cpu()
++del video, video_input
++synchronize()
++
++audio_times = []
++if rank == 0:
++    audio = MiniMaxH3AudioVAE(
++        str(args.model / "audio_vae"),
++        device=device,
++        load_device=torch.device("cpu"),
++        decode_only=True,
++        trust_remote_code=True,
++    )
++    audio.load_to_device()
++    modules = [m for m in audio.model.decoder.modules() if hasattr(m, "_h3_dense_fir")]
++    save(
++        "audio-loaded-rank0.json",
++        {
++            "fir_modules": len(modules),
++            "derived_devices": sorted(
++                {str(b.device) for m in modules for n, b in m.named_buffers() if n.startswith("_h3_")}
++            ),
++            "derived_dtype": sorted(
++                {str(b.dtype) for m in modules for n, b in m.named_buffers() if n.startswith("_h3_")}
++            ),
++        },
++    )
++    audio_input = audio_input.to(device)
++    for i in range(args.warmups + args.formals + int(args.precision)):
++        torch.npu.synchronize()
++        torch.npu.reset_peak_memory_stats()
++        start = time.perf_counter()
++        waveform = audio.decode_latent(audio_input)
++        torch.npu.synchronize()
++        elapsed = time.perf_counter() - start
++        label = "warmup" if i < args.warmups else "formal" if i < args.warmups + args.formals else "precision"
++        row = {
++            "kind": label,
++            "iteration": i,
++            "host_s": elapsed,
++            "shape": list(waveform.shape),
++            "dtype": str(waveform.dtype),
++            "fir_c16_calls": sum(getattr(m, "_h3_fir_c16_calls", 0) for m in modules),
++        }
++        row.update(
++            peak_allocated_bytes=torch.npu.max_memory_allocated(), peak_reserved_bytes=torch.npu.max_memory_reserved()
++        )
++        save(f"audio-{i}-rank0.json", row)
++        print(args.arm, "audio", row, flush=True)
++        if label == "formal":
++            audio_times.append(elapsed)
++        if label == "precision":
++            torch.save(waveform.cpu(), root / "audio-float.pt")
++        del waveform
++    audio.offload_to_cpu()
++    del audio
++synchronize()
++validity = torch.tensor(int(fusion_valid), device=device, dtype=torch.int32)
++if world > 1:
++    dist.all_reduce(validity, op=dist.ReduceOp.MIN)
++fusion_valid = bool(validity.item())
++if rank == 0:
++    save(
++        "summary.json",
++        {
++            "arm": args.arm,
++            "video_max_rank_s": times,
++            "video_mean_s": statistics.mean(times) if fusion_valid else None,
++            "audio_rank0_s": audio_times,
++            "audio_mean_s": statistics.mean(audio_times) if fusion_valid else None,
++            "full_checkpoint": True,
++            "inputs": str(args.inputs),
++            "model": str(args.model),
++            "scope": "resident decoder compute; excludes staging, DiT and media encoding",
++            "qkv_fusion_requested": loaded["qkv_fusion_requested"],
++            "qkv_fusion_effective": loaded["qkv_fusion_requested"] and fusion_valid,
++            "status": "complete" if fusion_valid else "invalid_qkv_fusion",
++        },
++    )
++if world > 1:
++    dist.destroy_process_group()
++if not fusion_valid:
++    raise SystemExit("requested QKV fusion was not installed or a formal sample did not fully use deep fusion")
+diff --git a/recipes/MiniMaxAI/MiniMax-H3-NPU.md b/recipes/MiniMaxAI/MiniMax-H3-NPU.md
+index 2be17d5e8..54d1d6830 100755
+--- a/recipes/MiniMaxAI/MiniMax-H3-NPU.md
++++ b/recipes/MiniMaxAI/MiniMax-H3-NPU.md
+@@ -692,3 +692,68 @@ logs. A successful HTTP response alone does not prove the cache was used.
+ - [Cache-DiT guide](../../docs/user_guide/diffusion/cache_acceleration/cache_dit.md)
+ - [Supported models](../../docs/models/supported_models.md)
+ - [Video API](../../docs/serving/videos_api.md)
++
++## Optional Video VAE fused infer attention
++
++To opt in to Ascend FIA for MiniMax-H3 Video VAE decode, add this option to the existing `vllm serve` command:
++
++```bash
++--additional-config '{"video_vae_fused_infer_attention": true}'
++```
++
++The option is a JSON boolean. Omitting it or passing `false` keeps the checkpoint's original attention. FIA applies to non-causal, unmasked FP16/BF16 self-attention with matching, nonempty Q/K/V shapes. Unsupported inputs keep the original attention; errors from a selected FIA operator propagate. Validate the workload on the target SoC and CANN version before enabling it.
++
++FIA restores the BSND output layout and applies `nan_to_num(0.0)`, matching the attention helper in the validated Ref2VA checkpoint. This maps NaN to zero and positive/negative infinity to the output dtype's largest/smallest finite value. Operator exceptions still propagate. This output normalization does not establish numerical correctness or compatibility with other custom checkpoint helpers.
++
++### Video VAE QKV RMSNorm + RoPE fusion
++
++To fuse the per-block Q/K RMSNorm and RoPE of the Video VAE decoder into one AscendC operator, enable the FIA option above and add:
++
++```bash
++--additional-config '{"video_vae_fused_infer_attention": true, "video_vae_qkv_fusion": true}'
++```
++
++The option is a JSON boolean, defaults to `false`, and raises `ValueError` at startup when enabled without `video_vae_fused_infer_attention`. The fused operator returns BNSD Q/K/V buffers that the FIA wrapper consumes directly, without a transpose copy. It requires the `h3_vae_qkv_norm_rope` operator from MindIE-SD (`mindiesd`). When the operator is unavailable, the decoder is LiteVAE or replaced, or a block does not match the expected 32 heads x 64 dim FP32 RMSNorm layout, the decoder keeps its original attention and logs `[H3_VAE_NPU_QKV] leaving attention unchanged: <reason>`.
++
++### VAE decode ablation
++
++Use separate Python environments containing editable installs of the baseline and candidate sources on the same vLLM and CANN stack. Run the arms serially on the same cards with the same checkpoint, input latents and unrelated optimization settings.
++
++`MAIN_PYTHON` and `CANDIDATE_PYTHON` select the two editable installs. `MODEL` is the Ref2VA partition, and `LATENTS` contains `torch.save((video_z, audio_z))`.
++
++```bash
++BENCHMARK="$CANDIDATE/benchmarks/diffusion/minimax_h3_vae_decode.py"
++"$MAIN_PYTHON" -m torch.distributed.run --nproc_per_node=8 \
++  "$BENCHMARK" --arm main --model "$MODEL" --inputs "$LATENTS" \
++  --output-dir main-results --warmups 3 --formals 5 --precision
++"$CANDIDATE_PYTHON" -m torch.distributed.run --nproc_per_node=8 \
++  "$BENCHMARK" --arm pr-off --model "$MODEL" --inputs "$LATENTS" \
++  --output-dir pr-off-results --warmups 3 --formals 5 --precision
++"$CANDIDATE_PYTHON" -m torch.distributed.run --nproc_per_node=8 \
++  "$BENCHMARK" --arm pr-on --model "$MODEL" --inputs "$LATENTS" \
++  --additional-config '{"video_vae_fused_infer_attention": true}' \
++  --output-dir pr-on-results --warmups 3 --formals 5 --precision
++```
++
++### Historical results (pre-rebase)
++
++The following data is from the original FIA change on vLLM 0.33 and CANN 9.2.1, not a comparison against the current main. Scope: **resident Video VAE decode, max of eight ranks**.
++
++| Arm | Mean ± sample std (s) | Min–max (s) | Independent round means (s) |
++| --- | ---: | ---: | --- |
++| main | 4.062523 ± 0.007200 | 4.054639–4.070466 | 4.055762, 4.069284 |
++| PR | 3.613800 ± 0.000713 | 3.612586–3.614838 | 3.613377, 3.614222 |
++
++Latency reduction: **11.045%**; speedup: **1.124169x** (main mean / PR mean).
++
++Main samples (s): 4.056119, 4.056571, 4.055717, 4.054639, 4.055761, 4.069841, 4.070460, 4.070466, 4.067707, 4.067945.
++
++PR samples (s): 3.613071, 3.613699, 3.613786, 3.613746, 3.612586, 3.613361, 3.614838, 3.614735, 3.613734, 3.614442.
++
++Peak device memory in the accepted repeat (max rank/request, allocated / reserved GiB): main 14.801 / 16.180; PR 14.804 / 15.994.
++
++Full normalized Float32 video: RMSE 4.418180802e-05, max absolute difference 0.003160476685. Canonical RGB24 and ordinary decode RGB: maximum difference 1, PSNR 71.286561 dB. Audio PCM is bit-exact. Video is **not bit-exact**. These values pass the engineering gates declared before candidate runs (video RMSE <= 0.002, max <= 0.02, RGB PSNR >= 50 dB and max difference <= 3); they are numeric validation on this fixed input, not a subjective or general quality guarantee.
++
++The actual default-codec MP4 capture is decoded and measured separately: H.264 RGB PSNR 41.718508 dB, max channel difference 40; AAC-decoded PCM is bit-exact (including codec padding). These H.264 differences are not treated as isolated patch error: encoding the SAME saved immutable RGB/PCM twice through the unchanged main encoder produces different decoded RGB hashes, and setting threads=1 did not remove this reference variability. The predeclared precision acceptance uses the complete PRE-CODEC tensors above; encoded MP4 bit equality is not claimed. Both the repeatability diagnostic and all per-arm MP4 differences are retained.
++
++The result measures decoder work on eight 910B4-1 NPUs using the nightly image software stack (CANN 9.2.1), main `b7bbfbdb4f2b3c070d9632043ea6cd2b1c601270`, original Ref2VA weights and identical captured latents. Each of two launches uses three warmups and five formal samples. It excludes conditioning/DiT and HTTP latency.
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_benchmark.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_benchmark.py
+new file mode 100644
+index 000000000..4837206eb
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_benchmark.py
+@@ -0,0 +1,82 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""CPU contracts for VAE benchmark sample validity and process placement."""
++
++import ast
++import os
++import subprocess
++import sys
++from pathlib import Path
++from typing import Any
++from unittest.mock import Mock
++
++import pytest
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
++_BENCHMARK = Path(__file__).resolve().parents[4] / "benchmarks/diffusion/minimax_h3_vae_decode.py"
++
++
++@pytest.mark.parametrize("option,value", [("--formals", "0"), ("--formals", "-1"), ("--warmups", "-1")])
++def test_invalid_counts_fail_before_npu_initialization(tmp_path, option, value):
++    command = [
++        sys.executable,
++        str(_BENCHMARK),
++        "--arm",
++        "invalid",
++        "--model",
++        str(tmp_path),
++        "--inputs",
++        str(tmp_path / "missing.pt"),
++        "--output-dir",
++        str(tmp_path / "output"),
++        option,
++        value,
++    ]
++    result = subprocess.run(command, capture_output=True, text=True, check=False)
++    assert result.returncode == 2
++    assert "--formals must be >= 1 and --warmups must be >= 0" in result.stderr
++    assert not (tmp_path / "output").exists()
++
++
++def test_multinode_rank_binds_local_device(monkeypatch):
++    tree = ast.parse(_BENCHMARK.read_text())
++    start = next(
++        i for i, node in enumerate(tree.body) if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) == "rank"
++    )
++    stop = next(
++        i
++        for i, node in enumerate(tree.body)
++        if i > start and isinstance(node, ast.If) and ast.unparse(node.test) == "world > 1"
++    )
++    monkeypatch.setenv("RANK", "8")
++    monkeypatch.setenv("LOCAL_RANK", "0")
++    monkeypatch.setenv("WORLD_SIZE", "16")
++    torch_npu, torch = Mock(), Mock()
++    torch.device.side_effect = lambda name, index: (name, index)
++    namespace = {"os": os, "torch_npu": torch_npu, "torch": torch}
++    exec(compile(ast.Module(tree.body[start:stop], []), str(_BENCHMARK), "exec"), namespace)
++    torch_npu.npu.set_device.assert_called_once_with(0)
++    assert namespace["device"] == ("npu", 0)
++    assert namespace["rank"] == 8
++
++
++@pytest.mark.parametrize(
++    "requested,installed,counts,expected",
++    [
++        (False, False, None, True),
++        (True, False, None, False),
++        (True, True, {"deep": 0, "fallbacks": 0, "qk": 0}, False),
++        (True, True, {"deep": 1, "fallbacks": 1, "qk": 0}, False),
++        (True, True, {"deep": 0, "fallbacks": 0, "qk": 1}, False),
++        (True, True, {"deep": 612, "fallbacks": 0, "qk": 0}, True),
++    ],
++)
++def test_fusion_sample_requires_actual_deep_hits(requested, installed, counts, expected):
++    tree = ast.parse(_BENCHMARK.read_text())
++    function = next(
++        (node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "_qkv_sample_valid"), None
++    )
++    assert function is not None
++    namespace: dict[str, Any] = {}
++    exec(compile(ast.Module([function], []), str(_BENCHMARK), "exec"), namespace)
++    assert namespace["_qkv_sample_valid"](requested, installed, counts) is expected
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_fia.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_fia.py
+new file mode 100644
+index 000000000..adaadfdf0
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_fia.py
+@@ -0,0 +1,261 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++"""CPU tests for the MiniMax-H3 Video VAE NPU fused-infer attention gate."""
++
++import ast
++import importlib
++import sys
++import types
++from pathlib import Path
++from typing import cast
++from unittest.mock import Mock
++
++import pytest
++import torch
++import torch.nn as nn
++
++from vllm_omni.diffusion.models.minimax_h3 import vae_npu_fia as fia_module
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++_CONFIG_KEY = "video_vae_fused_infer_attention"
++
++
++class _FakeAttn(nn.Module):
++    def __init__(self):
++        super().__init__()
++        self.training = False
++        self.calls: list[tuple[object, object, object, dict[str, object]]] = []
++
++        def original(query, key, value, pack_info):
++            self.calls.append((query, key, value, pack_info))
++            return query
++
++        self.perform_attention = original
++        self._original = original
++
++
++class _FakeBlock(nn.Module):
++    def __init__(self):
++        super().__init__()
++        self.attn = _FakeAttn()
++
++
++class _FakeDecoder(nn.Module):
++    def __init__(self, num_blocks=2):
++        super().__init__()
++        self.transformer_blocks = nn.ModuleList([_FakeBlock() for _ in range(num_blocks)])
++
++
++class _NPUTensor:
++    def __init__(self, tensor, device, *, requires_grad=False):
++        self.tensor = tensor
++        self.device = device
++        self.shape = tensor.shape
++        self.ndim = tensor.ndim
++        self.dtype = tensor.dtype
++        self.requires_grad = requires_grad
++
++    def transpose(self, dim0, dim1):
++        return self.tensor.transpose(dim0, dim1)
++
++
++@pytest.fixture
++def decoder():
++    return _FakeDecoder()
++
++
++@pytest.fixture
++def npu_device():
++    return Mock(spec=torch.device, type="npu")
++
++
++def _install(decoder, device, *, enabled=True):
++    fia_module.install_vae_npu_fia(decoder, device, Mock(), enabled=enabled)
++
++
++def _assert_not_installed(decoder):
++    assert getattr(decoder, "_h3_npu_fia_stats", None) is None
++    assert all(block.attn.perform_attention is block.attn._original for block in decoder.transformer_blocks)
++
++
++def test_non_npu_installer_is_silent(decoder):
++    _install(decoder, torch.device("cuda"), enabled=False)
++    _assert_not_installed(decoder)
++
++
++def test_non_npu_installer_is_silent_when_enabled(decoder):
++    _install(decoder, torch.device("cuda"))
++    _assert_not_installed(decoder)
++
++
++def test_npu_installer_wraps_blocks_and_marks_attention(decoder, npu_device):
++    _install(decoder, npu_device, enabled=fia_module.resolve_video_vae_fused_infer_attention({_CONFIG_KEY: True}))
++    assert decoder._h3_npu_fia_stats == {"calls": 0, "fallbacks": 0}
++    for block in decoder.transformer_blocks:
++        assert block.attn.perform_attention is not block.attn._original
++        assert block.attn._h3_decoder_fused_infer_attention is True
++
++
++def test_config_switch_disables_installation(decoder, npu_device):
++    _install(decoder, npu_device, enabled=fia_module.resolve_video_vae_fused_infer_attention({_CONFIG_KEY: False}))
++    _assert_not_installed(decoder)
++
++
++def test_default_off_installs_nothing(decoder, npu_device):
++    _install(decoder, npu_device, enabled=fia_module.resolve_video_vae_fused_infer_attention(None))
++    _assert_not_installed(decoder)
++
++
++@pytest.mark.parametrize("value", ["true", "false", 0, 1, None])
++def test_config_rejects_non_boolean(value):
++    with pytest.raises(ValueError, match=_CONFIG_KEY):
++        fia_module.resolve_video_vae_fused_infer_attention({_CONFIG_KEY: value})
++
++
++@pytest.mark.parametrize("module_name", ["pipeline_minimax_h3", "pipeline_minimax_h3_decoder"])
++def test_pipeline_passes_fia_config_to_video_vae(module_name):
++    module = importlib.import_module(f"vllm_omni.diffusion.models.minimax_h3.{module_name}")
++    tree = ast.parse(Path(cast(str, module.__file__)).read_text(encoding="utf-8"))
++    calls = [
++        node
++        for node in ast.walk(tree)
++        if isinstance(node, ast.Call)
++        and (
++            ast.unparse(node.func) == "MiniMaxH3VideoVAE"
++            or (ast.unparse(node.func) == "partial" and node.args and ast.unparse(node.args[0]) == "MiniMaxH3VideoVAE")
++        )
++    ]
++    assert len(calls) == 1
++    keywords = {kw.arg: ast.unparse(kw.value) for kw in calls[0].keywords}
++    assert (
++        keywords["use_fused_infer_attention"] == "resolve_video_vae_fused_infer_attention(od_config.additional_config)"
++    )
++
++
++@pytest.mark.parametrize(
++    "kwargs",
++    [
++        {"training": True},
++        {"requires_grad": True},
++        {"pack_info": {"cu_seqlens": torch.tensor([0, 1])}},
++        {"pack_info": {"mask_mod": object()}},
++        {"pack_info": {"block_sparse": object()}},
++    ],
++    ids=["training", "gradient", "varlen", "masked", "block-sparse"],
++)
++def test_unsupported_calls_fall_back(decoder, npu_device, kwargs, monkeypatch):
++    fused = Mock()
++    monkeypatch.setattr(fia_module, "_fused_infer_attention", fused)
++    _install(decoder, npu_device)
++    attn = decoder.transformer_blocks[0].attn
++    attn.training = kwargs.get("training", False)
++    query = _NPUTensor(
++        torch.zeros(1, 2, 3, 4, dtype=torch.float16), npu_device, requires_grad=kwargs.get("requires_grad", False)
++    )
++    pack_info = kwargs.get("pack_info", {})
++    out = attn.perform_attention(query, query, query, pack_info)
++    assert out is query
++    assert attn.calls and attn.calls[-1][3] is pack_info
++    assert decoder._h3_npu_fia_stats == {"calls": 0, "fallbacks": 1}
++    fused.assert_not_called()
++
++
++def test_non_npu_tensor_falls_back(decoder, npu_device):
++    _install(decoder, npu_device)
++    attn = decoder.transformer_blocks[0].attn
++    query = torch.zeros(1, 2, 3, 4)
++    out = attn.perform_attention(query, query, query, {})
++    assert out is query
++    assert decoder._h3_npu_fia_stats["fallbacks"] == 1
++
++
++def test_mismatched_qkv_shapes_fall_back(decoder, npu_device, monkeypatch):
++    fused = Mock()
++    monkeypatch.setattr(fia_module, "_fused_infer_attention", fused)
++    _install(decoder, npu_device)
++    attn = decoder.transformer_blocks[0].attn
++    query = _NPUTensor(torch.zeros(1, 2, 3, 4, dtype=torch.float16), npu_device)
++    key = _NPUTensor(torch.zeros(1, 3, 3, 4, dtype=torch.float16), npu_device)
++    assert attn.perform_attention(query, key, query, {}) is query
++    assert attn.calls[-1][1] is key
++    assert decoder._h3_npu_fia_stats == {"calls": 0, "fallbacks": 1}
++    fused.assert_not_called()
++
++
++def test_empty_qkv_falls_back(decoder, npu_device, monkeypatch):
++    fused = Mock()
++    monkeypatch.setattr(fia_module, "_fused_infer_attention", fused)
++    _install(decoder, npu_device)
++    attn = decoder.transformer_blocks[0].attn
++    query = _NPUTensor(torch.zeros(1, 0, 3, 4, dtype=torch.float16), npu_device)
++    assert attn.perform_attention(query, query, query, {}) is query
++    assert decoder._h3_npu_fia_stats == {"calls": 0, "fallbacks": 1}
++    fused.assert_not_called()
++
++
++def test_shape_envelope_accepts_qualifying_geometry():
++    query = torch.zeros(2, 8, 3, 4)
++    assert fia_module._shape_fallback_reason(query, query, query) is None
++
++
++def test_qualifying_call_is_accepted(decoder, npu_device, monkeypatch):
++    result = torch.ones(1, 8, 3, 4, dtype=torch.bfloat16)
++    fused = Mock(return_value=result)
++    monkeypatch.setattr(fia_module, "_fused_infer_attention", fused)
++    _install(decoder, npu_device)
++    attn = decoder.transformer_blocks[0].attn
++    query = _NPUTensor(torch.zeros_like(result), npu_device)
++    assert attn.perform_attention(query, query, query, {}) is result
++    fused.assert_called_once_with(query, query, query)
++    assert not attn.calls
++    assert decoder._h3_npu_fia_stats == {"calls": 1, "fallbacks": 0}
++
++
++def test_dispatch_supports_only_npu(npu_device):
++    assert fia_module.supports_h3_vae_npu_fia(npu_device)
++    assert not fia_module.supports_h3_vae_npu_fia(torch.device("cuda:0"))
++
++
++def test_fast_path_calls_fused_infer_attention(decoder, npu_device, monkeypatch):
++    _install(decoder, npu_device)
++    attn = decoder.transformer_blocks[0].attn
++    calls = []
++
++    def fake_fia(q, k, v, **kwargs):
++        calls.append((q, k, v, kwargs))
++        return q, None
++
++    fake_torch_npu = types.ModuleType("torch_npu")
++    setattr(fake_torch_npu, "npu_fused_infer_attention_score", fake_fia)
++    monkeypatch.setitem(sys.modules, "torch_npu", fake_torch_npu)
++
++    tensor = torch.arange(1 * 2 * 3 * 4, dtype=torch.float16).reshape(1, 2, 3, 4)
++    query = _NPUTensor(tensor, npu_device)
++    out = attn.perform_attention(query, query, query, {})
++
++    assert len(calls) == 1
++    q, k, v, kwargs = calls[0]
++    assert q.shape == (1, 3, 2, 4)
++    assert k.shape == q.shape and v.shape == q.shape
++    assert kwargs["num_heads"] == 3
++    assert kwargs["num_key_value_heads"] == 3
++    assert kwargs["input_layout"] == "BNSD"
++    assert kwargs["scale"] == pytest.approx(4**-0.5)
++    assert kwargs["sparse_mode"] == 0
++    assert kwargs["softmax_lse_flag"] is False
++    assert out.shape == query.shape
++    assert decoder._h3_npu_fia_stats["calls"] == 1
++    assert not attn.calls
++
++
++def test_fia_error_is_not_swallowed(decoder, npu_device, monkeypatch):
++    fused = Mock(side_effect=RuntimeError("FIA failed"))
++    monkeypatch.setattr(fia_module, "_fused_infer_attention", fused)
++    _install(decoder, npu_device)
++    attn = decoder.transformer_blocks[0].attn
++    query = _NPUTensor(torch.zeros(1, 2, 3, 4, dtype=torch.float16), npu_device)
++    with pytest.raises(RuntimeError, match="FIA failed"):
++        attn.perform_attention(query, query, query, {})
++    assert not attn.calls
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_fia_nonfinite.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_fia_nonfinite.py
+new file mode 100644
+index 000000000..b93a6eeec
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_fia_nonfinite.py
+@@ -0,0 +1,37 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++"""Pin FIA output normalization inherited from the measured H3 checkpoint."""
++
++import sys
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import pytest
++import torch
++
++from tests.diffusion.models.minimax_h3.test_minimax_h3_vae_npu_fia import _FakeDecoder, _NPUTensor
++from vllm_omni.diffusion.models.minimax_h3 import vae_npu_fia
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16])
++def test_fia_preserves_checkpoint_nonfinite_normalization(monkeypatch, dtype):
++    raw_output = torch.arange(24, dtype=dtype).reshape(1, 3, 2, 4)
++    raw_output.flatten()[:3] = torch.tensor([float("nan"), float("inf"), -float("inf")], dtype=dtype)
++    operator = Mock(return_value=(raw_output, None))
++    monkeypatch.setitem(sys.modules, "torch_npu", SimpleNamespace(npu_fused_infer_attention_score=operator))
++    device = Mock(spec=torch.device, type="npu")
++    decoder = _FakeDecoder()
++    vae_npu_fia.install_vae_npu_fia(decoder, device, Mock(), enabled=True)
++    query = _NPUTensor(torch.zeros(1, 2, 3, 4, dtype=dtype), device)
++
++    actual = decoder.transformer_blocks[0].attn.perform_attention(query, query, query, {})
++
++    expected = torch.arange(24, dtype=dtype).reshape(1, 3, 2, 4)
++    expected.flatten()[:3] = torch.tensor([0, torch.finfo(dtype).max, torch.finfo(dtype).min], dtype=dtype)
++    assert torch.equal(actual, expected.transpose(1, 2))
++    assert actual.dtype == dtype
++    operator.assert_called_once()
++    assert decoder._h3_npu_fia_stats == {"calls": 1, "fallbacks": 0}
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_qkv.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_qkv.py
+new file mode 100644
+index 000000000..781335468
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_npu_qkv.py
+@@ -0,0 +1,417 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++"""CPU tests for the MiniMax-H3 Video VAE AscendC QKV fusion gate."""
++
++import ast
++import importlib
++from pathlib import Path
++from types import MethodType
++from typing import cast
++from unittest.mock import Mock
++
++import pytest
++import torch
++import torch.nn as nn
++
++from vllm_omni.diffusion.models.minimax_h3 import vae_npu_qkv as qkv_module
++from vllm_omni.diffusion.models.minimax_h3.ops.vae import _optimized_attention
++from vllm_omni.diffusion.models.minimax_h3.ops.vae import qkv_norm_rope_npu as op_module
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++_CONFIG_KEY = "video_vae_qkv_fusion"
++_FIA_KEY = "video_vae_fused_infer_attention"
++
++
++def _vit_norm_input(norm, x):
++    """Remote decoder helper probed by the installer; FP32 norm is supported."""
++
++    return x.float()
++
++
++class _FakeAttention(nn.Module):
++    def __init__(self, *, heads=32, dim_head=64, weighted_norm=False, spatial_parallel=False):
++        super().__init__()
++        self.heads = heads
++        self.dim_head = dim_head
++        self.spatial_parallel = spatial_parallel
++        self.norm_q = nn.RMSNorm(dim_head, eps=1e-5, elementwise_affine=weighted_norm)
++        self.norm_k = nn.RMSNorm(dim_head, eps=1e-5, elementwise_affine=weighted_norm)
++        self.to_qkv = nn.Linear(64, heads * 3 * dim_head, bias=False)
++        self.to_out = nn.Linear(heads * dim_head, 64, bias=False)
++        self.attention_calls = []
++        self.forward_calls = []
++
++    def perform_attention(self, query, key, value, pack_info):
++        self.attention_calls.append((query, key, value, pack_info))
++        return query
++
++    def forward(self, hidden_states, rotary_pos_emb=None, pack_info=None):
++        self.forward_calls.append((hidden_states, rotary_pos_emb, pack_info))
++        return hidden_states
++
++
++class _FakeBlock(nn.Module):
++    def __init__(self, attention=None):
++        super().__init__()
++        self.attn = _FakeAttention() if attention is None else attention
++
++
++class _BareBlock:
++    pass
++
++
++class _FakeDecoder(nn.Module):
++    def __init__(self, num_blocks=2):
++        super().__init__()
++        self.transformer_blocks = nn.ModuleList([_FakeBlock() for _ in range(num_blocks)])
++
++
++@pytest.fixture
++def npu_device():
++    return Mock(spec=torch.device, type="npu")
++
++
++def _install(decoder, device, *, enabled=True, logger=None):
++    qkv_module.install_vae_npu_qkv(decoder, device, logger or Mock(), enabled=enabled)
++
++
++def test_config_default_off():
++    assert qkv_module.resolve_video_vae_qkv_fusion(None) is False
++    assert qkv_module.resolve_video_vae_qkv_fusion({}) is False
++    assert qkv_module.resolve_video_vae_qkv_fusion({_CONFIG_KEY: False}) is False
++
++
++def test_config_requires_fused_infer_attention():
++    assert qkv_module.resolve_video_vae_qkv_fusion({_CONFIG_KEY: True, _FIA_KEY: True}) is True
++    with pytest.raises(ValueError, match=_FIA_KEY):
++        qkv_module.resolve_video_vae_qkv_fusion({_CONFIG_KEY: True})
++
++
++@pytest.mark.parametrize("value", ["true", "false", 0, 1, None])
++def test_config_rejects_non_boolean(value):
++    with pytest.raises(ValueError, match=_CONFIG_KEY):
++        qkv_module.resolve_video_vae_qkv_fusion({_CONFIG_KEY: value, _FIA_KEY: True})
++
++
++def test_structural_gate_accepts_decoder_attention():
++    assert qkv_module._unsupported_reason([_FakeBlock(_FakeAttention())]) is None
++
++
++@pytest.mark.parametrize(
++    "attention,reason",
++    [
++        (_FakeAttention(heads=16), "not 32 heads of 64"),
++        (_FakeAttention(spatial_parallel=True), "spatial parallelism"),
++        (_FakeAttention(weighted_norm=True), "Q/K normalization"),
++    ],
++    ids=["heads", "spatial", "weighted-norm"],
++)
++def test_structural_gate_rejects_mismatch(attention, reason):
++    assert reason in qkv_module._unsupported_reason([_FakeBlock(attention)])
++
++
++def test_structural_gate_rejects_missing_attention_and_patched_forward():
++    assert "no attention module" in qkv_module._unsupported_reason([_BareBlock()])
++
++    attention = _FakeAttention()
++    setattr(attention, "forward", MethodType(_optimized_attention, attention))
++    assert "already patched" in qkv_module._unsupported_reason([_FakeBlock(attention)])
++
++
++def test_install_is_silent_outside_npu(monkeypatch):
++    monkeypatch.setattr(qkv_module, "supports_h3_vae_npu_qkv", lambda device: False)
++    decoder = _FakeDecoder()
++    _install(decoder, torch.device("cuda"))
++    assert not getattr(decoder, "_h3_npu_qkv_installed", False)
++    assert all(block.attn.forward.__func__ is _FakeAttention.forward for block in decoder.transformer_blocks)
++
++
++def test_install_binds_operator_and_forward(npu_device, monkeypatch):
++    decoder = _FakeDecoder()
++    monkeypatch.setattr(qkv_module, "supports_h3_vae_npu_qkv", lambda device: True)
++    _install(decoder, npu_device)
++    _install(decoder, npu_device)
++    assert decoder._h3_npu_qkv_installed is True
++    for block in decoder.transformer_blocks:
++        assert block.attn._omni_qkv_norm_rope is qkv_module.try_fused_qkv_norm_rope_npu
++        assert block.attn.forward.__func__ is _optimized_attention
++
++
++def test_install_leaves_unsupported_decoder_unchanged(npu_device, monkeypatch):
++    decoder = _FakeDecoder(num_blocks=1)
++    decoder.transformer_blocks[0].attn = _FakeAttention(heads=16)
++    logger = Mock()
++    monkeypatch.setattr(qkv_module, "supports_h3_vae_npu_qkv", lambda device: True)
++    _install(decoder, npu_device, logger=logger)
++    assert not getattr(decoder, "_h3_npu_qkv_installed", False)
++    assert logger.info.called
++
++
++def test_optimized_attention_uses_deep_fusion_result():
++    attention = _FakeAttention()
++    batch, sequence = 1, 4
++    hidden = torch.randn(batch, sequence, 64)
++    rotary = (torch.randn(1, sequence, 1, 48), torch.randn(1, sequence, 1, 48))
++    query = torch.randn(batch, 32, sequence, 64)
++    key = torch.randn(batch, 32, sequence, 64)
++    value = torch.randn(batch, 32, sequence, 64)
++    calls = []
++
++    def fused(qkv, rope, eps):
++        calls.append((qkv, rope, eps))
++        return query, key, value
++
++    attention._omni_qkv_norm_rope = fused
++    out = _optimized_attention(attention, hidden, rotary, None)
++    assert out.shape == (batch, sequence, 64)
++    assert calls[0][0].shape == (batch, sequence, 32, 192)
++    assert calls[0][2] == pytest.approx(1e-5)
++    assert attention.attention_calls[-1][0] is query
++    assert attention.attention_calls[-1][1] is key
++    assert attention.attention_calls[-1][2] is value
++    assert not attention.forward_calls
++
++
++def test_optimized_attention_qk_only_keeps_projected_value():
++    attention = _FakeAttention()
++    batch, sequence = 1, 3
++    hidden = torch.randn(batch, sequence, 64)
++    rotary = (torch.randn(1, sequence, 1, 48), torch.randn(1, sequence, 1, 48))
++    query = torch.randn(batch, 32, sequence, 64)
++    key = torch.randn(batch, 32, sequence, 64)
++    seen = []
++
++    def fused(qkv, rope, eps):
++        seen.append(qkv)
++        return query, key
++
++    attention._omni_qkv_norm_rope = fused
++    _optimized_attention(attention, hidden, rotary, None)
++    value = attention.attention_calls[-1][2]
++    assert value.shape == (batch, sequence, 32, 64)
++    assert torch.equal(value, seen[0][..., 128:])
++
++
++def test_optimized_attention_falls_back_to_native():
++    attention = _FakeAttention()
++    attention._omni_qkv_norm_rope = lambda qkv, rope, eps: None
++    hidden = torch.randn(1, 2, 64)
++    rotary = (torch.randn(1, 2, 1, 48), torch.randn(1, 2, 1, 48))
++    assert _optimized_attention(attention, hidden, rotary, None) is hidden
++    assert attention.forward_calls
++
++    attention.forward_calls.clear()
++    assert _optimized_attention(attention, hidden, None, None) is hidden
++    assert attention.forward_calls
++
++
++def test_fused_entry_propagates_operator_failure(monkeypatch):
++    operator = Mock(side_effect=RuntimeError("operator failure"))
++    monkeypatch.setattr(op_module, "_operator", operator)
++    monkeypatch.setattr(op_module, "_load_attempted", True)
++    with torch.no_grad(), pytest.raises(RuntimeError, match="operator failure"):
++        op_module.try_fused_qkv_norm_rope_npu(_make_qkv(), (_make_rope(), _make_rope()), 1e-5)
++    operator.assert_called_once()
++    assert operator.call_args.args[-1] is True
++
++
++def test_operator_wrapper_returns_bnsd_backed_views(monkeypatch):
++    output = torch.arange(3 * 2 * 32 * 5 * 64, dtype=torch.float16).reshape(3, 2, 32, 5, 64)
++    operator = Mock(side_effect=[output, output[:2]])
++    monkeypatch.setattr(op_module, "_operator", operator)
++    monkeypatch.setattr(op_module, "_load_attempted", True)
++    monkeypatch.setattr(op_module, "_supported_inputs", lambda *args: True)
++    with torch.no_grad():
++        result = op_module.try_qkv_norm_rope_npu(torch.empty(0), (torch.empty(0), torch.empty(0)), 1e-5)
++        qk = op_module.try_qk_norm_rope_npu(torch.empty(0), (torch.empty(0), torch.empty(0)), 1e-5)
++    assert len(result) == 3 and len(qk) == 2
++    for branch, logical in enumerate(result):
++        assert logical.shape == (2, 5, 32, 64)
++        assert torch.equal(logical, output[branch].transpose(1, 2))
++    assert operator.call_args_list[0].args[-1] is True
++    assert operator.call_args_list[1].args[-1] is False
++
++
++def test_operator_dispatch_requires_npu_and_operator(monkeypatch):
++    npu_device = Mock(spec=torch.device, type="npu")
++    monkeypatch.setattr(op_module, "_operator", None)
++    monkeypatch.setattr(op_module, "_load_attempted", True)
++    assert op_module.supports_h3_vae_npu_qkv(npu_device) is False
++    assert op_module.supports_h3_vae_npu_qkv(torch.device("cuda:0")) is False
++    monkeypatch.setattr(op_module, "_operator", object())
++    assert op_module.supports_h3_vae_npu_qkv(npu_device) is True
++    assert op_module.supports_h3_vae_npu_qkv(torch.device("cuda:0")) is False
++
++
++@pytest.mark.parametrize("module_name", ["pipeline_minimax_h3", "pipeline_minimax_h3_decoder"])
++def test_pipeline_passes_qkv_config_to_video_vae(module_name):
++    module = importlib.import_module(f"vllm_omni.diffusion.models.minimax_h3.{module_name}")
++    tree = ast.parse(Path(cast(str, module.__file__)).read_text(encoding="utf-8"))
++    calls = [
++        node
++        for node in ast.walk(tree)
++        if isinstance(node, ast.Call)
++        and (
++            ast.unparse(node.func) == "MiniMaxH3VideoVAE"
++            or (ast.unparse(node.func) == "partial" and node.args and ast.unparse(node.args[0]) == "MiniMaxH3VideoVAE")
++        )
++    ]
++    assert len(calls) == 1
++    keywords = {kw.arg: ast.unparse(kw.value) for kw in calls[0].keywords}
++    assert keywords["use_qkv_fusion"] == "resolve_video_vae_qkv_fusion(od_config.additional_config)"
++
++
++def test_qkv_install_precedes_a5_fused_ops_install():
++    module = importlib.import_module("vllm_omni.diffusion.models.minimax_h3.vae")
++    tree = ast.parse(Path(cast(str, module.__file__)).read_text(encoding="utf-8"))
++    calls = {
++        ast.unparse(node.func).rsplit(".", 1)[-1]: node.lineno for node in ast.walk(tree) if isinstance(node, ast.Call)
++    }
++    assert calls["install_vae_npu_qkv"] < calls["install_h3_vae_optimizations"]
++
++
++def test_a5_fused_ops_keeps_installed_qkv_forward(npu_device, monkeypatch):
++    from types import SimpleNamespace
++
++    from vllm_omni.diffusion.models.minimax_h3.ops import vae as vae_ops
++
++    decoder = _FakeDecoder()
++    monkeypatch.setattr(qkv_module, "supports_h3_vae_npu_qkv", lambda device: True)
++    _install(decoder, npu_device)
++    monkeypatch.setattr(vae_ops, "is_a5", lambda device: True)
++    monkeypatch.setattr(
++        vae_ops,
++        "get_current_diffusion_config_or_none",
++        lambda: SimpleNamespace(additional_config={"video_vae_fused_ops": True}),
++    )
++    assert vae_ops.install_h3_vae_optimizations(decoder, device=npu_device) is True
++    for block in decoder.transformer_blocks:
++        assert block.attn.forward.__func__ is _optimized_attention
++        assert block.attn._omni_qkv_norm_rope is qkv_module.try_fused_qkv_norm_rope_npu
++
++
++class _NpuTensor(torch.Tensor):
++    @property
++    def device(self):
++        return torch.device("npu:0")
++
++
++def _make_qkv(*, batch=1, seq=4, heads=32, width=192, dtype=torch.float16, noncontiguous=False):
++    shape = (batch, seq, heads, width)
++    if noncontiguous:
++        strides = tuple(stride * 2 for stride in (seq * heads * width, heads * width, width, 1))
++        return torch.empty_strided(shape, strides, dtype=dtype).as_subclass(_NpuTensor)
++    return torch.empty(shape, dtype=dtype).as_subclass(_NpuTensor)
++
++
++def _make_rope(*, batch=1, seq=4, head_axis=1, rotary_dim=48, dtype=torch.float16, noncontiguous=False):
++    shape = (batch, seq, head_axis, rotary_dim)
++    if noncontiguous:
++        strides = tuple(stride * 2 for stride in (seq * head_axis * rotary_dim, head_axis * rotary_dim, rotary_dim, 1))
++        return torch.empty_strided(shape, strides, dtype=dtype).as_subclass(_NpuTensor)
++    return torch.empty(shape, dtype=dtype).as_subclass(_NpuTensor)
++
++
++def _contract_inputs():
++    return _make_qkv(), (_make_rope(), _make_rope()), 1e-5
++
++
++_REJECTIONS = [
++    ("rotary-list", lambda: (_make_qkv(), [_make_rope(), _make_rope()], 1e-5)),
++    ("rotary-arity", lambda: (_make_qkv(), (_make_rope(),), 1e-5)),
++    ("qkv-type", lambda: (object(), (_make_rope(), _make_rope()), 1e-5)),
++    ("cos-type", lambda: (_make_qkv(), (object(), _make_rope()), 1e-5)),
++    ("sin-type", lambda: (_make_qkv(), (_make_rope(), object()), 1e-5)),
++    ("qkv-device", lambda: (torch.empty(1, 4, 32, 192, dtype=torch.float16), (_make_rope(), _make_rope()), 1e-5)),
++    ("cos-device", lambda: (_make_qkv(), (torch.empty(1, 4, 1, 48, dtype=torch.float16), _make_rope()), 1e-5)),
++    ("qkv-dtype", lambda: (_make_qkv(dtype=torch.bfloat16), (_make_rope(), _make_rope()), 1e-5)),
++    ("cos-dtype", lambda: (_make_qkv(), (_make_rope(dtype=torch.bfloat16), _make_rope()), 1e-5)),
++    ("qkv-ndim", lambda: (_make_qkv()[0], (_make_rope(), _make_rope()), 1e-5)),
++    ("qkv-heads", lambda: (_make_qkv(heads=16), (_make_rope(), _make_rope()), 1e-5)),
++    ("qkv-width", lambda: (_make_qkv(width=128), (_make_rope(), _make_rope()), 1e-5)),
++    ("qkv-empty", lambda: (_make_qkv(seq=0), (_make_rope(seq=0), _make_rope(seq=0)), 1e-5)),
++    ("qkv-noncontiguous", lambda: (_make_qkv(noncontiguous=True), (_make_rope(), _make_rope()), 1e-5)),
++    ("cos-shape", lambda: (_make_qkv(), (_make_rope(seq=3), _make_rope()), 1e-5)),
++    ("cos-ndim", lambda: (_make_qkv(), (_make_rope()[0], _make_rope()[0]), 1e-5)),
++    ("cos-batch", lambda: (_make_qkv(), (_make_rope(batch=2), _make_rope(batch=2)), 1e-5)),
++    ("cos-seq", lambda: (_make_qkv(), (_make_rope(seq=3), _make_rope(seq=3)), 1e-5)),
++    ("cos-head-axis", lambda: (_make_qkv(), (_make_rope(head_axis=2), _make_rope(head_axis=2)), 1e-5)),
++    ("cos-rotary-dim", lambda: (_make_qkv(), (_make_rope(rotary_dim=32), _make_rope(rotary_dim=32)), 1e-5)),
++    ("cos-noncontiguous", lambda: (_make_qkv(), (_make_rope(noncontiguous=True), _make_rope()), 1e-5)),
++    ("eps-bool", lambda: (_make_qkv(), (_make_rope(), _make_rope()), True)),
++    ("eps-zero", lambda: (_make_qkv(), (_make_rope(), _make_rope()), 0.0)),
++    ("eps-negative", lambda: (_make_qkv(), (_make_rope(), _make_rope()), -1e-5)),
++    ("eps-inf", lambda: (_make_qkv(), (_make_rope(), _make_rope()), float("inf"))),
++    ("eps-nan", lambda: (_make_qkv(), (_make_rope(), _make_rope()), float("nan"))),
++    ("eps-string", lambda: (_make_qkv(), (_make_rope(), _make_rope()), "1e-5")),
++]
++
++
++def test_supported_inputs_accepts_operator_contract():
++    qkv, rotary, eps = _contract_inputs()
++    with torch.no_grad():
++        assert op_module._supported_inputs(qkv, rotary, eps) is True
++
++
++@pytest.mark.parametrize("make_args", [case[1] for case in _REJECTIONS], ids=[case[0] for case in _REJECTIONS])
++def test_supported_inputs_rejects_outside_contract(make_args):
++    qkv, rotary, eps = make_args()
++    with torch.no_grad():
++        assert op_module._supported_inputs(qkv, rotary, eps) is False
++
++
++def test_supported_inputs_rejects_gradient_tracking():
++    qkv, rotary, eps = _contract_inputs()
++    assert torch.is_grad_enabled()
++    assert op_module._supported_inputs(qkv, rotary, eps) is False
++
++
++def test_supported_inputs_rejects_compiling(monkeypatch):
++    qkv, rotary, eps = _contract_inputs()
++    monkeypatch.setattr(op_module.torch.compiler, "is_compiling", lambda: True)
++    with torch.no_grad():
++        assert op_module._supported_inputs(qkv, rotary, eps) is False
++
++
++def test_unavailable_reason_reports_import_error(monkeypatch):
++    monkeypatch.setattr(op_module, "_operator", None)
++    monkeypatch.setattr(op_module, "_load_attempted", True)
++    monkeypatch.setattr(op_module, "_load_error", "ImportError: boom")
++    reason = op_module.h3_vae_npu_qkv_unavailable_reason(Mock(spec=torch.device, type="npu"))
++    assert "ImportError: boom" in reason
++
++
++def test_install_logs_unavailable_operator(npu_device, monkeypatch):
++    decoder = _FakeDecoder()
++    logger = Mock()
++    monkeypatch.setattr(qkv_module, "supports_h3_vae_npu_qkv", lambda device: False)
++    monkeypatch.setattr(
++        qkv_module,
++        "h3_vae_npu_qkv_unavailable_reason",
++        lambda device: "MindIE-SD operator is not installed",
++    )
++    _install(decoder, npu_device, logger=logger)
++    assert logger.info.call_args.args[1] == "MindIE-SD operator is not installed"
++
++
++def test_install_logs_decoder_without_blocks(npu_device, monkeypatch):
++    decoder = _FakeDecoder(num_blocks=0)
++    logger = Mock()
++    monkeypatch.setattr(qkv_module, "supports_h3_vae_npu_qkv", lambda device: True)
++    _install(decoder, npu_device, logger=logger)
++    assert "no transformer blocks" in logger.info.call_args.args[0]
++
++
++def test_qkv_install_disabled_for_lightvae():
++    module = importlib.import_module("vllm_omni.diffusion.models.minimax_h3.vae")
++    tree = ast.parse(Path(cast(str, module.__file__)).read_text(encoding="utf-8"))
++    calls = [
++        node
++        for node in ast.walk(tree)
++        if isinstance(node, ast.Call) and ast.unparse(node.func).endswith("install_vae_npu_qkv")
++    ]
++    assert len(calls) == 1
++    enabled = {kw.arg: ast.unparse(kw.value) for kw in calls[0].keywords}["enabled"]
++    assert "lightvae_decoder_path is None" in enabled
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_qkv_boundaries.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_qkv_boundaries.py
+new file mode 100644
+index 000000000..6e628f57f
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_qkv_boundaries.py
+@@ -0,0 +1,53 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Regression cases for native fallback and operator metadata limits."""
++
++from unittest.mock import Mock, patch
++
++import pytest
++import torch
++
++from vllm_omni.diffusion.models.minimax_h3.ops.vae import _optimized_attention
++from vllm_omni.diffusion.models.minimax_h3.ops.vae import qkv_norm_rope_npu as op
++from vllm_omni.diffusion.models.minimax_h3.vae_npu_qkv import _unsupported_reason
++
++from .test_minimax_h3_vae_npu_qkv import _FakeAttention, _FakeBlock, _NpuTensor
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
++
++
++@pytest.mark.parametrize("eps", [None, 0.0, 1e-300, 1e300])
++def test_invalid_norm_epsilon_keeps_native(eps):
++    attn = _FakeAttention()
++    attn.norm_q.eps = attn.norm_k.eps = eps
++    assert _unsupported_reason([_FakeBlock(attn)]) is not None
++
++
++def test_norm_dimension_keeps_native():
++    attn = _FakeAttention()
++    attn.norm_q.normalized_shape = (32,)
++    assert _unsupported_reason([_FakeBlock(attn)]) is not None
++
++
++def test_token_limit_rejects_before_operator():
++    qkv = torch.empty((1, 262145, 32, 192), dtype=torch.float16, device="meta").as_subclass(_NpuTensor)
++    rope = torch.empty((1, 262145, 1, 48), dtype=torch.float16, device="meta").as_subclass(_NpuTensor)
++    with torch.inference_mode():
++        assert not op._supported_inputs(qkv, (rope, rope), 1e-5)
++
++
++@pytest.mark.parametrize("requires_grad", [False, True])
++def test_gradient_input_does_not_project_twice(requires_grad):
++    attn = _FakeAttention()
++    attn._omni_qkv_norm_rope = Mock(return_value=None)
++    hidden = torch.ones(1, 2, 64, requires_grad=requires_grad).as_subclass(_NpuTensor)
++    rotary = (torch.ones(1, 2, 1, 48), torch.zeros(1, 2, 1, 48))
++    with patch.object(attn.to_qkv, "forward", side_effect=AssertionError("unexpected speculative projection")):
++        assert _optimized_attention(attn, hidden, rotary) is hidden
++    attn._omni_qkv_norm_rope.assert_not_called()
++
++
++def test_a5_capability_rejects_before_import(monkeypatch):
++    monkeypatch.setattr(op, "is_a5", lambda device: True)
++    monkeypatch.setattr(op, "_load_operator", Mock(side_effect=AssertionError("unexpected import")))
++    assert "A5" in op.h3_vae_npu_qkv_unavailable_reason(Mock(spec=torch.device, type="npu"))
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_npu.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_npu.py
+new file mode 100644
+index 000000000..caeb278d8
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_npu.py
+@@ -0,0 +1,46 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Run the rejected-fusion attention preparation path on actual NPU tensors."""
++
++from unittest.mock import Mock
++
++import pytest
++import torch
++
++from tests.helpers.mark import hardware_marks
++from vllm_omni.diffusion.models.minimax_h3.ops.vae import _optimized_attention
++from vllm_omni.diffusion.models.minimax_h3.ops.vae import qkv_norm_rope_npu as op
++
++from .test_minimax_h3_vae_review_regressions import _NativeAttention
++
++pytestmark = [pytest.mark.core_model, pytest.mark.diffusion, *hardware_marks(res={"npu": "A2"}, num_cards=1)]
++
++
++@pytest.mark.parametrize("rejection", ["bf16", "strided-rope", "grad-enabled"])
++def test_npu_rejection_preserves_native_bits_with_one_projection(rejection, monkeypatch):
++    device = torch.device("npu:0")
++    dtype = torch.bfloat16 if rejection == "bf16" else torch.float16
++    torch.manual_seed(120303)
++    attention = _NativeAttention().to(device=device, dtype=dtype)
++    hidden = torch.randn(1, 3, 64, device=device, dtype=dtype)
++    table = torch.randn(1, 3, 1, 96, device=device, dtype=dtype)
++    table = table[..., ::2] if rejection == "strided-rope" else table[..., :48].contiguous()
++    rotary = (table, table)
++    operator = Mock(side_effect=AssertionError("unsupported fusion must not execute"))
++    monkeypatch.setattr(op, "_operator", operator)
++    monkeypatch.setattr(op, "_load_attempted", True)
++    attention._omni_qkv_norm_rope = op.try_fused_qkv_norm_rope_npu
++    context = torch.enable_grad() if rejection == "grad-enabled" else torch.inference_mode()
++    with context:
++        expected = attention.forward(hidden, rotary, {})
++        calls = []
++        handle = attention.to_qkv.register_forward_hook(lambda *args: calls.append(1))
++        try:
++            actual = _optimized_attention(attention, hidden, rotary, {})
++        finally:
++            handle.remove()
++        assert torch.equal(
++            actual.detach().contiguous().view(torch.int16), expected.detach().contiguous().view(torch.int16)
++        )
++        assert len(calls) == 1
++    operator.assert_not_called()
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py
+new file mode 100644
+index 000000000..6b3ba8eda
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py
+@@ -0,0 +1,79 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Behavior regressions from the QKV and prerequisite FIA reviews."""
++
++from unittest.mock import Mock, patch
++
++import pytest
++import torch
++from torch import nn
++
++from vllm_omni.diffusion.models.minimax_h3 import vae_npu_fia
++from vllm_omni.diffusion.models.minimax_h3.ops.vae import _optimized_attention
++from vllm_omni.diffusion.models.minimax_h3.ops.vae import qkv_norm_rope_npu as op
++
++from .test_minimax_h3_vae_npu_qkv import _FakeAttention, _FakeBlock, _NpuTensor, _vit_norm_input
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
++
++
++def apply_rotary_pos_emb(x, rotary):
++    cos, sin = (table.to(x.dtype) for table in rotary)
++    rotating, tail = x[..., :48], x[..., 48:]
++    partner = torch.cat((-rotating[..., 24:], rotating[..., :24]), dim=-1)
++    return torch.cat((rotating * cos + partner * sin, tail), dim=-1)
++
++
++class _NativeAttention(_FakeAttention):
++    def forward(self, hidden_states, rotary_pos_emb=None, pack_info=None):
++        batch, sequence, _ = hidden_states.shape
++        query, key, value = self.to_qkv(hidden_states).view(batch, sequence, 32, 192).chunk(3, -1)
++        query = self.norm_q(_vit_norm_input(self.norm_q, query)).to(query.dtype)
++        key = self.norm_k(_vit_norm_input(self.norm_k, key)).to(key.dtype)
++        query = apply_rotary_pos_emb(query, rotary_pos_emb)
++        key = apply_rotary_pos_emb(key, rotary_pos_emb)
++        return self.to_out(self.perform_attention(query, key, value, pack_info).reshape(batch, sequence, -1))
++
++
++@pytest.mark.parametrize("rejection", ["bf16", "strided-rope"])
++def test_rejected_fusion_reuses_projection_and_native_math(rejection, monkeypatch):
++    dtype = torch.bfloat16 if rejection == "bf16" else torch.float16
++    attention = _NativeAttention().to(dtype=dtype)
++    hidden = torch.randn(1, 3, 64, dtype=dtype).as_subclass(_NpuTensor)
++    table = torch.randn(1, 3, 1, 96, dtype=dtype)
++    table = table[..., ::2] if rejection == "strided-rope" else table[..., :48].contiguous()
++    rotary = tuple(table.as_subclass(_NpuTensor) for _ in range(2))
++    attention._omni_qkv_norm_rope = op.try_fused_qkv_norm_rope_npu
++    operator = Mock(side_effect=AssertionError("unsupported fusion must not execute"))
++    monkeypatch.setattr(op, "_operator", operator)
++    monkeypatch.setattr(op, "_load_attempted", True)
++    with torch.inference_mode():
++        expected = attention.forward(hidden, rotary, {})
++        with patch.object(attention.to_qkv, "forward", wraps=attention.to_qkv.forward) as projection:
++            actual = _optimized_attention(attention, hidden, rotary, {})
++        assert torch.equal(actual.contiguous().view(torch.int16), expected.contiguous().view(torch.int16))
++        assert projection.call_count == 1
++    operator.assert_not_called()
++
++
++def test_real_fused_wrapper_does_not_retry_rejected_input(monkeypatch):
++    guard = Mock(return_value=False)
++    monkeypatch.setattr(op, "_supported_inputs", guard)
++    monkeypatch.setattr(op, "_operator", Mock())
++    monkeypatch.setattr(op, "_load_attempted", True)
++    assert op.try_fused_qkv_norm_rope_npu(torch.empty(0), (torch.empty(0), torch.empty(0)), 1e-5) is None
++    assert guard.call_count == 1
++
++
++def test_shared_attention_is_wrapped_once(monkeypatch):
++    attention = _FakeAttention()
++    original = Mock(return_value=torch.tensor(7.0))
++    setattr(attention, "perform_attention", original)
++    decoder = nn.Module()
++    decoder.transformer_blocks = nn.ModuleList([_FakeBlock(attention), _FakeBlock(attention)])
++    monkeypatch.setattr(vae_npu_fia, "supports_h3_vae_npu_fia", lambda device: True)
++    vae_npu_fia.install_vae_npu_fia(decoder, torch.device("cpu"), Mock(), enabled=True)
++    qkv = torch.ones(1, 2, 32, 64)
++    assert attention.perform_attention(qkv, qkv, qkv, {}).item() == 7.0
++    assert decoder._h3_npu_fia_stats == {"calls": 0, "fallbacks": 1}
++    original.assert_called_once()
+diff --git a/tests/diffusion/models/minimax_h3/test_vae_fia_mxfp8_exclusion.py b/tests/diffusion/models/minimax_h3/test_vae_fia_mxfp8_exclusion.py
+new file mode 100644
+index 000000000..7aa1276b0
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_vae_fia_mxfp8_exclusion.py
+@@ -0,0 +1,42 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++"""Keep FIA from replacing an explicitly selected MXFP8 attention owner."""
++
++import pytest
++import torch
++from pytest_mock import MockerFixture
++
++from vllm_omni.diffusion.models.minimax_h3 import vae
++from vllm_omni.quantization import build_quant_config
++
++pytestmark = [pytest.mark.core_model, pytest.mark.diffusion, pytest.mark.cpu]
++
++
++def test_fia_and_mxfp8_conflict_fails_before_checkpoint_loading(mocker: MockerFixture) -> None:
++    """Reject two attention owners before any model parameters are allocated."""
++    config = build_quant_config({"video_vae": {"method": "mxfp8"}})
++    device = mocker.Mock(spec=torch.device, type="npu")
++    mocker.patch.object(vae, "resolve_h3_vae_mxfp8", return_value=config.component_configs["video_vae"])
++    read_checkpoint = mocker.patch.object(vae, "_load_component_config", side_effect=RuntimeError("checkpoint reached"))
++
++    with pytest.raises(ValueError, match="FIA.*MXFP8|MXFP8.*FIA"):
++        vae.MiniMaxH3VideoVAE("unused-model", device=device, quantization_config=config, use_fused_infer_attention=True)
++
++    read_checkpoint.assert_not_called()
++
++
++def test_default_off_fia_keeps_mxfp8_initialization(mocker: MockerFixture) -> None:
++    """Leave the upstream MXFP8 constructor path available with default-off FIA."""
++    config = build_quant_config({"video_vae": {"method": "mxfp8"}})
++    device = mocker.Mock(spec=torch.device, type="npu")
++    resolver = mocker.patch.object(vae, "resolve_h3_vae_mxfp8", return_value=config.component_configs["video_vae"])
++    boundary = RuntimeError("checkpoint boundary")
++    read_checkpoint = mocker.patch.object(vae, "_load_component_config", side_effect=boundary)
++
++    with pytest.raises(RuntimeError, match="checkpoint boundary") as caught:
++        vae.MiniMaxH3VideoVAE("unused-model", device=device, quantization_config=config)
++
++    assert caught.value is boundary
++    resolver.assert_called_once_with(config, device)
++    read_checkpoint.assert_called_once()
+diff --git a/tests/diffusion/models/minimax_h3/test_vae_fia_qkv_integration.py b/tests/diffusion/models/minimax_h3/test_vae_fia_qkv_integration.py
+new file mode 100644
+index 000000000..fad7e10c9
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_vae_fia_qkv_integration.py
+@@ -0,0 +1,102 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++"""Distinct Q/K/V and VAE construction protect the FIA integration contract."""
++
++import sys
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import pytest
++import torch
++from torch import nn
++
++from tests.diffusion.models.minimax_h3.test_minimax_h3_vae_npu_fia import _FakeDecoder, _NPUTensor
++from vllm_omni.diffusion.models.minimax_h3 import vae, vae_npu_fia
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++def test_fia_forwards_distinct_qkv_and_restores_operator_output(monkeypatch):
++    tensors = [torch.arange(24, dtype=torch.float16).reshape(1, 2, 3, 4) + offset for offset in (0, 100, 200)]
++    raw_output = tensors[2].transpose(1, 2) + 7
++    operator = Mock(return_value=(raw_output, None))
++    monkeypatch.setitem(sys.modules, "torch_npu", SimpleNamespace(npu_fused_infer_attention_score=operator))
++    device = Mock(spec=torch.device, type="npu")
++    decoder = _FakeDecoder()
++    vae_npu_fia.install_vae_npu_fia(decoder, device, Mock(), enabled=True)
++
++    result = decoder.transformer_blocks[0].attn.perform_attention(*[_NPUTensor(t, device) for t in tensors], {})
++
++    for actual, expected in zip(operator.call_args.args, tensors):
++        assert actual.is_contiguous()
++        assert torch.equal(actual, expected.transpose(1, 2))
++    assert torch.equal(result, tensors[2] + 7)
++
++
++@pytest.mark.parametrize("enabled", [False, True])
++def test_video_vae_installs_fia_before_constructing_residency_stagers(monkeypatch, enabled):
++    class Remote(nn.Module):
++        def __init__(self):
++            super().__init__()
++            self.model = nn.Module()
++            self.model.decoder = _FakeDecoder()
++
++    monkeypatch.setattr(vae, "_load_component_config", lambda _: {})
++    monkeypatch.setattr(vae, "_load_remote_component", lambda *args, **kwargs: Remote())
++    monkeypatch.setattr(vae, "install_h3_vae_optimizations", Mock())
++    monkeypatch.setattr(vae, "install_temporal_stream_patches", Mock())
++    captured: list[dict[str, int] | None] = []
++    monkeypatch.setattr(
++        vae.MiniMaxH3VideoVAE,
++        "_build_residency_stagers",
++        lambda self, device: captured.append(getattr(self.model.decoder, "_h3_npu_fia_stats", None)),
++    )
++    device = Mock(spec=torch.device, type="npu")
++
++    adapter = vae.MiniMaxH3VideoVAE(
++        "unused", device=device, load_device=torch.device("cpu"), use_fused_infer_attention=enabled
++    )
++
++    assert captured == [{"calls": 0, "fallbacks": 0} if enabled else None]
++    assert all(
++        hasattr(block.attn, "_h3_decoder_fused_infer_attention") is enabled
++        for block in adapter.model.decoder.transformer_blocks
++    )
++
++
++@pytest.mark.parametrize("enabled", [False, True])
++def test_lightvae_on_npu_skips_native_optimizations_and_honors_fia_gate(monkeypatch, enabled):
++    from vllm_omni.diffusion.models.minimax_h3 import lightvae
++
++    class Remote(nn.Module):
++        def __init__(self):
++            super().__init__()
++            self.model = nn.Module()
++            self.model.decoder = _FakeDecoder()
++
++    monkeypatch.setattr(lightvae, "read_h3_lite_decoder_checkpoint", lambda _: SimpleNamespace(kept_layers=[]))
++    monkeypatch.setattr(lightvae, "install_h3_lite_decoder", lambda *args, **kwargs: None)
++    monkeypatch.setattr(vae, "_load_component_config", lambda _: {})
++    monkeypatch.setattr(vae, "_load_remote_component", lambda *args, **kwargs: Remote())
++    optimize = Mock()
++    monkeypatch.setattr(vae, "install_h3_vae_optimizations", optimize)
++    monkeypatch.setattr(vae, "install_temporal_stream_patches", Mock())
++    monkeypatch.setattr(vae.MiniMaxH3VideoVAE, "_build_residency_stagers", lambda self, device: None)
++    device = Mock(spec=torch.device, type="npu")
++
++    adapter = vae.MiniMaxH3VideoVAE(
++        "unused",
++        device=device,
++        load_device=torch.device("cpu"),
++        lightvae_decoder_path="lite.safetensors",
++        use_fused_infer_attention=enabled,
++    )
++
++    optimize.assert_not_called()
++    stats = getattr(adapter.model.decoder, "_h3_npu_fia_stats", None)
++    assert stats == ({"calls": 0, "fallbacks": 0} if enabled else None)
++    assert all(
++        hasattr(block.attn, "_h3_decoder_fused_infer_attention") is enabled
++        for block in adapter.model.decoder.transformer_blocks
++    )
+diff --git a/vllm_omni/diffusion/models/minimax_h3/ops/vae/__init__.py b/vllm_omni/diffusion/models/minimax_h3/ops/vae/__init__.py
+index 216b008f6..f43b781ff 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/ops/vae/__init__.py
++++ b/vllm_omni/diffusion/models/minimax_h3/ops/vae/__init__.py
+@@ -69,7 +69,13 @@ def _optimized_attention(
+     pack_info: dict[str, Any] | None = None,
+ ) -> torch.Tensor:
+     pack_info = {} if pack_info is None else pack_info
+-    if torch.compiler.is_compiling() or self.spatial_parallel or rotary_pos_emb is None:
++    if (
++        torch.compiler.is_compiling()
++        or self.spatial_parallel
++        or rotary_pos_emb is None
++        or getattr(self, "_omni_qkv_norm_rope", None) is not None
++        and (hidden_states.requires_grad or hidden_states.device.type == "npu" and torch.is_grad_enabled())
++    ):
+         return type(self).forward(self, hidden_states, rotary_pos_emb, pack_info)
+ 
+     batch_size, sequence, _ = hidden_states.shape
+@@ -79,17 +85,33 @@ def _optimized_attention(
+         -1,
+         3 * self.dim_head,
+     )
++    fused_qkv = getattr(self, "_omni_qkv_norm_rope", None)
++    if fused_qkv is not None:
++        optimized_qkv = fused_qkv(qkv, rotary_pos_emb, float(self.norm_q.eps))
++        if optimized_qkv is not None:
++            if len(optimized_qkv) == 3:
++                query, key, value = optimized_qkv
++            else:
++                query, key = optimized_qkv
++                value = qkv[..., 2 * self.dim_head :]
++            hidden_states = self.perform_attention(query, key, value, pack_info)
++            return self.to_out(hidden_states.reshape(batch_size, sequence, -1))
++
+     query, key, value = qkv.chunk(3, dim=-1)
+-    optimized_qk = self._omni_qk_norm_rope(
+-        query,
+-        key,
+-        rotary_pos_emb,
+-        float(self.norm_q.eps),
+-    )
++    qk_norm_rope = getattr(self, "_omni_qk_norm_rope", None)
++    optimized_qk = None if qk_norm_rope is None else qk_norm_rope(query, key, rotary_pos_emb, float(self.norm_q.eps))
+     if optimized_qk is None:
+-        return type(self).forward(self, hidden_states, rotary_pos_emb, pack_info)
+-
+-    query, key = optimized_qk
++        if fused_qkv is None or hidden_states.device.type != "npu":
++            return type(self).forward(self, hidden_states, rotary_pos_emb, pack_info)
++        native = type(self).forward.__globals__
++        norm_input = native["_vit_norm_input"]
++        apply_rotary = native["apply_rotary_pos_emb"]
++        query = self.norm_q(norm_input(self.norm_q, query)).to(query.dtype)
++        key = self.norm_k(norm_input(self.norm_k, key)).to(key.dtype)
++        query = apply_rotary(query, rotary_pos_emb)
++        key = apply_rotary(key, rotary_pos_emb)
++    else:
++        query, key = optimized_qk
+     hidden_states = self.perform_attention(query, key, value, pack_info)
+     hidden_states = hidden_states.reshape(batch_size, sequence, -1)
+     return self.to_out(hidden_states)
+diff --git a/vllm_omni/diffusion/models/minimax_h3/ops/vae/dispatch.py b/vllm_omni/diffusion/models/minimax_h3/ops/vae/dispatch.py
+index 665ea61e1..d68204278 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/ops/vae/dispatch.py
++++ b/vllm_omni/diffusion/models/minimax_h3/ops/vae/dispatch.py
+@@ -111,8 +111,14 @@ def resolve_h3_vae_operators(device: torch.device) -> H3VAEOperatorSet | None:
+     return None
+ 
+ 
++def supports_h3_vae_npu_fia(device: torch.device) -> bool:
++    """Return whether FIA applies to this device type."""
++    return device.type == "npu"
++
++
+ __all__ = [
+     "H3VAEOperatorSet",
+     "H3_VAE_OPERATOR_TABLE",
+     "resolve_h3_vae_operators",
++    "supports_h3_vae_npu_fia",
+ ]
+diff --git a/vllm_omni/diffusion/models/minimax_h3/ops/vae/qkv_norm_rope_npu.py b/vllm_omni/diffusion/models/minimax_h3/ops/vae/qkv_norm_rope_npu.py
+new file mode 100644
+index 000000000..8a4cd3724
+--- /dev/null
++++ b/vllm_omni/diffusion/models/minimax_h3/ops/vae/qkv_norm_rope_npu.py
+@@ -0,0 +1,150 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""AscendC QKV RMSNorm + RoPE for the MiniMax-H3 video VAE decoder.
++
++The operator lives in MindIE-SD and consumes the packed ``[B,S,32,192]``
++projection output before it is split. It returns BNSD-backed buffers, so the
++fused-infer attention wrapper's ``transpose(1, 2).contiguous()`` is a view
++instead of a copy.
++"""
++
++from __future__ import annotations
++
++import math
++
++import torch
++
++from vllm_omni.platforms.npu import is_a5
++
++_HEADS = 32
++_HEAD_DIM = 64
++_ROTARY_DIM = 48
++_QKV_WIDTH = 3 * _HEAD_DIM
++_MAX_TOKENS = 262144
++
++_operator = None
++_load_attempted = False
++_load_error = None
++
++
++def _load_operator():
++    """Import the MindIE-SD entry point once; return None when unavailable."""
++
++    global _operator, _load_attempted, _load_error
++    if not _load_attempted:
++        _load_attempted = True
++        try:
++            from mindiesd.layers.h3_vae_qkv_norm_rope import _execute_h3_vae_qkv_norm_rope as h3_vae_qkv_norm_rope
++        except (ImportError, OSError, RuntimeError, AttributeError) as exc:
++            _load_error = f"{type(exc).__name__}: {exc}"
++            h3_vae_qkv_norm_rope = None
++        _operator = h3_vae_qkv_norm_rope
++    return _operator
++
++
++def h3_vae_npu_qkv_unavailable_reason(device: torch.device) -> str | None:
++    """Return why the AscendC operator cannot run here, or None when it can."""
++
++    if device.type != "npu":
++        return f"device {device.type} is not NPU"
++    if is_a5(device):
++        return "AscendC QKV operator is not registered for A5"
++    if _load_operator() is not None:
++        return None
++    if _load_error is not None:
++        return f"MindIE-SD operator failed to import ({_load_error})"
++    return "MindIE-SD operator is not installed"
++
++
++def supports_h3_vae_npu_qkv(device: torch.device) -> bool:
++    """Return whether the AscendC operator applies to this device type."""
++
++    return h3_vae_npu_qkv_unavailable_reason(device) is None
++
++
++def _supported_inputs(
++    qkv: torch.Tensor,
++    rotary_pos_emb: tuple[torch.Tensor, torch.Tensor],
++    eps: float,
++) -> bool:
++    if not isinstance(rotary_pos_emb, tuple) or len(rotary_pos_emb) != 2:
++        return False
++    cos, sin = rotary_pos_emb
++    if not (isinstance(qkv, torch.Tensor) and isinstance(cos, torch.Tensor) and isinstance(sin, torch.Tensor)):
++        return False
++    device = qkv.device
++    dtype = qkv.dtype
++    shape, cos_shape, sin_shape = qkv.shape, cos.shape, sin.shape
++    if device.type != "npu" or cos.device != device or sin.device != device:
++        return False
++    if dtype != torch.float16 or cos.dtype != dtype or sin.dtype != dtype:
++        return False
++    if len(shape) != 4 or shape[2:] != (_HEADS, _QKV_WIDTH) or 0 in shape:
++        return False
++    batch, sequence = shape[:2]
++    if batch * sequence > _MAX_TOKENS or not qkv.is_contiguous():
++        return False
++    if cos_shape != sin_shape or len(cos_shape) != 4:
++        return False
++    if cos_shape[0] not in (1, batch) or cos_shape[1:] != (sequence, 1, _ROTARY_DIM):
++        return False
++    if not cos.is_contiguous() or not sin.is_contiguous():
++        return False
++    if torch.is_grad_enabled() or torch.compiler.is_compiling():
++        return False
++    if (
++        isinstance(eps, bool)
++        or not isinstance(eps, (int, float))
++        or not math.isfinite(eps)
++        or not 2**-149 <= eps <= torch.finfo(torch.float32).max
++    ):
++        return False
++    return True
++
++
++def _run(qkv, rotary_pos_emb, eps, *, copy_value):
++    operator = _load_operator()
++    if operator is None or not _supported_inputs(qkv, rotary_pos_emb, eps):
++        return None
++    cos, sin = rotary_pos_emb
++    out = operator(qkv, cos, sin, float(eps), copy_value)
++    return tuple(out.transpose(2, 3).unbind(0))
++
++
++def try_qkv_norm_rope_npu(
++    qkv: torch.Tensor,
++    rotary_pos_emb: tuple[torch.Tensor, torch.Tensor],
++    eps: float,
++) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor] | None:
++    """Return fused Q/K/V logical BSND views, or ``None`` outside the contract."""
++
++    return _run(qkv, rotary_pos_emb, eps, copy_value=True)
++
++
++def try_qk_norm_rope_npu(
++    qkv: torch.Tensor,
++    rotary_pos_emb: tuple[torch.Tensor, torch.Tensor],
++    eps: float,
++) -> tuple[torch.Tensor, torch.Tensor] | None:
++    """Return fused Q/K logical BSND views and leave V to the caller."""
++
++    return _run(qkv, rotary_pos_emb, eps, copy_value=False)
++
++
++def try_fused_qkv_norm_rope_npu(
++    qkv: torch.Tensor,
++    rotary_pos_emb: tuple[torch.Tensor, torch.Tensor],
++    eps: float,
++) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor] | None:
++    """Return deep Q/K/V fusion, or ``None`` outside the shared input contract."""
++
++    return try_qkv_norm_rope_npu(qkv, rotary_pos_emb, eps)
++
++
++__all__ = [
++    "h3_vae_npu_qkv_unavailable_reason",
++    "supports_h3_vae_npu_qkv",
++    "try_fused_qkv_norm_rope_npu",
++    "try_qk_norm_rope_npu",
++    "try_qkv_norm_rope_npu",
++]
+diff --git a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py
+index 96afec632..1d758feae 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py
++++ b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py
+@@ -231,6 +231,8 @@ from .vae import (
+     vae_compile_allowed,
+ )
+ from .vae_mxfp8 import supports_h3_vae_mxfp8_cpu_load
++from .vae_npu_fia import resolve_video_vae_fused_infer_attention
++from .vae_npu_qkv import resolve_video_vae_qkv_fusion
+ from .variant import BASE_H3, FASTH3_PREVIEW, H3Variant, control_task
+ from .vdnh3 import VDNCheckpoint
+ 
+@@ -1548,6 +1550,8 @@ class MiniMaxH3Pipeline(
+                 lightvae_decoder_path=lightvae_decoder_path,
+                 stack_decode_tiles=od_config.vae_stack_tiles,
+                 quantization_config=od_config.quantization_config,
++                use_fused_infer_attention=resolve_video_vae_fused_infer_attention(od_config.additional_config),
++                use_qkv_fusion=resolve_video_vae_qkv_fusion(od_config.additional_config),
+                 allow_decoder_compile=vae_compile_allowed(
+                     bool(od_config.enforce_eager),
+                     current_omni_platform,
+diff --git a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py
+index 9f967b493..3f7f0b207 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py
++++ b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py
+@@ -30,6 +30,8 @@ from .pipeline_minimax_h3 import (
+ )
+ from .vae import MiniMaxH3AudioVAE, MiniMaxH3VideoVAE
+ from .vae_mxfp8 import supports_h3_vae_mxfp8_cpu_load
++from .vae_npu_fia import resolve_video_vae_fused_infer_attention
++from .vae_npu_qkv import resolve_video_vae_qkv_fusion
+ 
+ 
+ def resolve_minimax_h3_decoder_model_path(
+@@ -103,6 +105,8 @@ class MiniMaxH3DecoderPipeline(
+             lightvae_decoder_path=resolve_h3_lightvae_decoder_path(od_config.additional_config),
+             stack_decode_tiles=od_config.vae_stack_tiles,
+             quantization_config=quantization_config,
++            use_fused_infer_attention=resolve_video_vae_fused_infer_attention(od_config.additional_config),
++            use_qkv_fusion=resolve_video_vae_qkv_fusion(od_config.additional_config),
+         )
+         self.audio_vae = MiniMaxH3AudioVAE(
+             str(model_path / "audio_vae"),
+diff --git a/vllm_omni/diffusion/models/minimax_h3/vae.py b/vllm_omni/diffusion/models/minimax_h3/vae.py
+index 9abd0bbb0..08b809e1c 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/vae.py
++++ b/vllm_omni/diffusion/models/minimax_h3/vae.py
+@@ -377,6 +377,8 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+         quantization_config: QuantizationConfig | None = None,
+         allow_decoder_compile: bool = False,
+         stack_decode_tiles: bool = True,
++        use_fused_infer_attention: bool = False,
++        use_qkv_fusion: bool = False,
+     ) -> None:
+         super().__init__()
+         self._device_target = device
+@@ -386,6 +388,8 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+         self.decode_only = bool(decode_only)
+         if self.encode_only and self.decode_only:
+             raise ValueError("MiniMax H3 video VAE cannot be both encode-only and decode-only")
++        if use_qkv_fusion and not use_fused_infer_attention:
++            raise ValueError("Video VAE QKV fusion requires fused-infer attention")
+         if lightvae_decoder_path is not None and decoder_source is not None:
+             raise ValueError("lightvae_decoder_path cannot be combined with video_vae_decoder")
+         from .vae_nvfp4 import (
+@@ -399,6 +403,8 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+         if self.encode_only and decoder_path is not None:
+             raise ValueError("An encode-only VAE cannot load a replacement video decoder")
+         decoder_quant = resolve_h3_vae_mxfp8(quantization_config, device)
++        if decoder_quant is not None and use_fused_infer_attention:
++            raise ValueError("Video VAE FIA and MXFP8 attention cannot be enabled together")
+         if decoder_quant is not None and (self.encode_only or decoder_path is not None or lightvae_decoder_path):
+             raise ValueError("video_vae MXFP8 requires the native MiniMax H3 video decoder")
+         self.config_dict = _load_component_config(component_path)
+@@ -433,6 +439,21 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+             self.decode_dtype = torch.bfloat16
+             self.remote.to(device=initial_device)
+         decoder = getattr(self.remote.model, "decoder", None)
++        if decoder is not None and decoder_path is None:
++            from .vae_npu_fia import install_vae_npu_fia
++            from .vae_npu_qkv import install_vae_npu_qkv
++
++            install_vae_npu_fia(decoder, device, logger, enabled=use_fused_infer_attention)
++            install_vae_npu_qkv(
++                decoder,
++                device,
++                logger,
++                enabled=use_qkv_fusion and lightvae_decoder_path is None,
++            )
++            if use_qkv_fusion and lightvae_decoder_path is not None:
++                logger.info("[H3_VAE_NPU_QKV] leaving attention unchanged: LiteVAE decoder")
++        elif use_qkv_fusion:
++            logger.info("[H3_VAE_NPU_QKV] leaving attention unchanged: no native video decoder")
+         # LiteVAE retains native transformer blocks and has a separate validation scope.
+         if decoder is not None and decoder_path is None and (device.type != "npu" or lightvae_decoder_path is None):
+             install_h3_vae_optimizations(
+diff --git a/vllm_omni/diffusion/models/minimax_h3/vae_npu_fia.py b/vllm_omni/diffusion/models/minimax_h3/vae_npu_fia.py
+new file mode 100644
+index 000000000..4a290cce5
+--- /dev/null
++++ b/vllm_omni/diffusion/models/minimax_h3/vae_npu_fia.py
+@@ -0,0 +1,152 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Opt-in NPU fused-infer attention for the MiniMax-H3 Video VAE decoder.
++
++Use ``video_vae_fused_infer_attention`` in the model's additional config.
++FIA requires nonempty, equal-shape BSND Q/K/V in FP16 or BF16 and unmasked,
++non-causal inference. Other calls keep the original attention.
++"""
++
++from collections.abc import Mapping
++from logging import Logger
++from types import MethodType
++
++import torch
++
++from .ops.vae.dispatch import supports_h3_vae_npu_fia
++
++_CONFIG_KEY = "video_vae_fused_infer_attention"
++_STATS_LOG_INTERVAL = 1000
++
++
++def resolve_video_vae_fused_infer_attention(additional_config: Mapping[str, object] | None) -> bool:
++    """Read the MiniMax-H3 launch option without coercing non-boolean values."""
++    enabled = (additional_config or {}).get(_CONFIG_KEY, False)
++    if not isinstance(enabled, bool):
++        raise ValueError(f"additional_config.{_CONFIG_KEY} must be a boolean")
++    return enabled
++
++
++def _shape_fallback_reason(query: torch.Tensor, key: torch.Tensor, value: torch.Tensor) -> str | None:
++    """Return a shape rejection for nonempty, equal BSND self-attention."""
++    if query.ndim != 4 or query.shape != key.shape or query.shape != value.shape:
++        return "expected matching BSND Q/K/V shapes"
++    if 0 in query.shape:
++        return "empty Q/K/V"
++    return None
++
++
++def _fallback_reason(
++    attn: torch.nn.Module,
++    query: torch.Tensor,
++    key: torch.Tensor,
++    value: torch.Tensor,
++    pack_info: Mapping[str, object],
++) -> str | None:
++    """Return why the fused path cannot run, or None when it can."""
++    if attn.training:
++        return "training mode"
++    if any(t.requires_grad for t in (query, key, value)):
++        return "gradient tracking"
++    if query.device.type != "npu" or key.device != query.device or value.device != query.device:
++        return "non-NPU or mismatched devices"
++    if query.dtype not in (torch.float16, torch.bfloat16):
++        return f"dtype outside the FP16/BF16 envelope ({query.dtype})"
++    if key.dtype != query.dtype or value.dtype != query.dtype:
++        return "mismatched Q/K/V dtypes"
++    shape_reason = _shape_fallback_reason(query, key, value)
++    if shape_reason is not None:
++        return shape_reason
++    if pack_info.get("cu_seqlens") is not None:
++        return "varlen attention"
++    if pack_info.get("mask_mod") is not None:
++        return "masked attention"
++    if pack_info.get("block_sparse") is not None:
++        return "block-sparse attention"
++    return None
++
++
++def _fused_infer_attention(query: torch.Tensor, key: torch.Tensor, value: torch.Tensor) -> torch.Tensor:
++    """Restore BSND and the checkpoint's nonfinite normalization; operator errors propagate."""
++    import torch_npu
++
++    q = query.transpose(1, 2).contiguous()
++    k = key.transpose(1, 2).contiguous()
++    v = value.transpose(1, 2).contiguous()
++    hidden_states, _ = torch_npu.npu_fused_infer_attention_score(
++        q,
++        k,
++        v,
++        num_heads=q.shape[1],
++        num_key_value_heads=k.shape[1],
++        input_layout="BNSD",
++        scale=q.shape[-1] ** -0.5,
++        pre_tokens=2147483647,
++        next_tokens=2147483647,
++        sparse_mode=0,
++        inner_precise=0,
++        softmax_lse_flag=False,
++    )
++    return hidden_states.transpose(1, 2).nan_to_num(0.0)
++
++
++def install_vae_npu_fia(
++    decoder: torch.nn.Module | None, device: torch.device, logger: Logger, *, enabled: bool
++) -> None:
++    """Bind each original attention once before stagers; disabled calls install nothing."""
++    if not enabled or not supports_h3_vae_npu_fia(device) or decoder is None:
++        return
++    if getattr(decoder, "_h3_npu_fia_stats", None) is not None:
++        return
++    blocks = list(getattr(decoder, "transformer_blocks", []))
++    if not blocks:
++        return
++    stats = {"calls": 0, "fallbacks": 0}
++    seen_fallback_reasons = set()
++
++    def _maybe_log_stats():
++        if (stats["calls"] + stats["fallbacks"]) % _STATS_LOG_INTERVAL == 0:
++            logger.info("[H3_VAE_NPU_FIA] calls=%d fallbacks=%d", stats["calls"], stats["fallbacks"])
++
++    def wrap(original):
++        @torch.compiler.disable
++        def perform(attn, query, key, value, pack_info=None):
++            pack_info = {} if pack_info is None else pack_info
++            reason = _fallback_reason(attn, query, key, value, pack_info)
++            if reason is not None:
++                stats["fallbacks"] += 1
++                if reason not in seen_fallback_reasons:
++                    seen_fallback_reasons.add(reason)
++                    logger.info("[H3_VAE_NPU_FIA] falling back to the original attention: %s", reason)
++                _maybe_log_stats()
++                return original(query, key, value, pack_info)
++            out = _fused_infer_attention(query, key, value)
++            stats["calls"] += 1
++            if stats["calls"] == 1:
++                logger.info(
++                    "[H3_VAE_NPU_FIA] first fast-path call: shape=%s dtype=%s",
++                    tuple(query.shape),
++                    query.dtype,
++                )
++            _maybe_log_stats()
++            return out
++
++        return perform
++
++    installed = 0
++    seen_attentions = set()
++    for block in blocks:
++        attn = getattr(block, "attn", None)
++        if attn is None or not hasattr(attn, "perform_attention") or id(attn) in seen_attentions:
++            continue
++        seen_attentions.add(id(attn))
++        attn.perform_attention = MethodType(wrap(attn.perform_attention), attn)
++        attn._h3_decoder_fused_infer_attention = True
++        installed += 1
++    if installed == 0:
++        return
++    decoder._h3_npu_fia_stats = stats
++    logger.info("[H3_VAE_NPU_FIA] installed on %d blocks", installed)
++
++
++__all__ = ["install_vae_npu_fia", "resolve_video_vae_fused_infer_attention"]
+diff --git a/vllm_omni/diffusion/models/minimax_h3/vae_npu_qkv.py b/vllm_omni/diffusion/models/minimax_h3/vae_npu_qkv.py
+new file mode 100644
+index 000000000..34482fcac
+--- /dev/null
++++ b/vllm_omni/diffusion/models/minimax_h3/vae_npu_qkv.py
+@@ -0,0 +1,118 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Opt-in AscendC QKV RMSNorm + RoPE for the MiniMax-H3 Video VAE decoder.
++
++Use ``video_vae_qkv_fusion`` in the model's additional config. The switch
++requires ``video_vae_fused_infer_attention``: the operator returns BNSD-backed
++Q/K/V buffers, and the FIA wrapper consumes them without a transpose copy.
++"""
++
++import math
++from collections.abc import Mapping
++from logging import Logger
++from types import MethodType
++
++import torch
++from torch import nn
++
++from .ops.vae import _optimized_attention, _uses_fp32_attention_norm
++from .ops.vae.qkv_norm_rope_npu import (
++    h3_vae_npu_qkv_unavailable_reason,
++    supports_h3_vae_npu_qkv,
++    try_fused_qkv_norm_rope_npu,
++)
++from .vae_npu_fia import resolve_video_vae_fused_infer_attention
++
++_CONFIG_KEY = "video_vae_qkv_fusion"
++_HEADS = 32
++_HEAD_DIM = 64
++
++
++def resolve_video_vae_qkv_fusion(additional_config: Mapping[str, object] | None) -> bool:
++    """Read the MiniMax-H3 launch option without coercing non-boolean values."""
++    enabled = (additional_config or {}).get(_CONFIG_KEY, False)
++    if not isinstance(enabled, bool):
++        raise ValueError(f"additional_config.{_CONFIG_KEY} must be a boolean")
++    if enabled and not resolve_video_vae_fused_infer_attention(additional_config):
++        raise ValueError(f"additional_config.{_CONFIG_KEY} requires additional_config.video_vae_fused_infer_attention")
++    return enabled
++
++
++def _unsupported_reason(blocks: list[nn.Module]) -> str | None:
++    """Return the first structural mismatch, or None when every block qualifies."""
++    for index, block in enumerate(blocks):
++        attn = getattr(block, "attn", None)
++        if attn is None:
++            return f"block {index} has no attention module"
++        if getattr(attn, "dim_head", None) != _HEAD_DIM or getattr(attn, "heads", None) != _HEADS:
++            return f"block {index} attention is not {_HEADS} heads of {_HEAD_DIM}"
++        if getattr(attn, "spatial_parallel", False):
++            return f"block {index} attention uses spatial parallelism"
++        norm_q = getattr(attn, "norm_q", None)
++        norm_k = getattr(attn, "norm_k", None)
++        if (
++            not isinstance(norm_q, nn.RMSNorm)
++            or not isinstance(norm_k, nn.RMSNorm)
++            or norm_q.weight is not None
++            or norm_k.weight is not None
++            or norm_q.eps != norm_k.eps
++            or norm_q.normalized_shape != (_HEAD_DIM,)
++            or norm_k.normalized_shape != (_HEAD_DIM,)
++            or norm_q.eps is None
++            or not math.isfinite(norm_q.eps)
++            or not 2**-149 <= norm_q.eps <= torch.finfo(torch.float32).max
++            or not _uses_fp32_attention_norm(attn)
++        ):
++            return f"block {index} Q/K normalization is not the supported FP32 RMSNorm"
++        to_qkv = getattr(attn, "to_qkv", None)
++        to_out = getattr(attn, "to_out", None)
++        if (
++            not isinstance(to_qkv, nn.Linear)
++            or not isinstance(to_out, nn.Linear)
++            or to_qkv.out_features != _HEADS * 3 * _HEAD_DIM
++            or to_out.in_features != _HEADS * _HEAD_DIM
++        ):
++            return f"block {index} projections do not match the operator layout"
++        if not callable(getattr(attn, "perform_attention", None)):
++            return f"block {index} attention has no perform_attention hook"
++        forward = getattr(attn, "forward", None)
++        if getattr(forward, "__func__", forward) is not type(attn).forward:
++            return f"block {index} attention forward is already patched"
++    return None
++
++
++def install_vae_npu_qkv(
++    decoder: torch.nn.Module | None, device: torch.device, logger: Logger, *, enabled: bool
++) -> None:
++    """Bind the fused QKV operator to each original attention once."""
++    if not enabled:
++        return
++    if not supports_h3_vae_npu_qkv(device):
++        logger.info(
++            "[H3_VAE_NPU_QKV] leaving attention unchanged: %s",
++            h3_vae_npu_qkv_unavailable_reason(device),
++        )
++        return
++    if decoder is None:
++        logger.info("[H3_VAE_NPU_QKV] leaving attention unchanged: no video decoder")
++        return
++    if getattr(decoder, "_h3_npu_qkv_installed", False):
++        return
++    blocks = list(getattr(decoder, "transformer_blocks", []))
++    if not blocks:
++        logger.info("[H3_VAE_NPU_QKV] leaving attention unchanged: decoder has no transformer blocks")
++        return
++    reason = _unsupported_reason(blocks)
++    if reason is not None:
++        logger.info("[H3_VAE_NPU_QKV] leaving attention unchanged: %s", reason)
++        return
++
++    for block in blocks:
++        attn = block.attn
++        attn._omni_qkv_norm_rope = try_fused_qkv_norm_rope_npu
++        attn.forward = MethodType(_optimized_attention, attn)
++    decoder._h3_npu_qkv_installed = True
++    logger.info("[H3_VAE_NPU_QKV] installed on %d blocks", len(blocks))
++
++
++__all__ = ["install_vae_npu_qkv", "resolve_video_vae_qkv_fusion"]

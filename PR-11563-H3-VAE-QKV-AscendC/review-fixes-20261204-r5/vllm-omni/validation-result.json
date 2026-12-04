@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "publish_ready": true,
+  "final_comment_count": 1,
+  "evidence_head_sha": "c3000e8d0642b8e3b1552c5daf30b0f8fe904288",
+  "subtraction_signal": "triggered",
+  "subtraction_required": true,
+  "subtraction_items": 0,
+  "minimality_proof": true,
+  "existing_feedback_status": "not_applicable",
+  "finding_dispositions": 0,
+  "duplicate_findings_suppressed": 0,
+  "resolved_or_outdated_still_affected": 0,
+  "missing": [],
+  "next_action": "Return the single consolidated review comment with duplicate findings suppressed.",
+  "knowledge_trace": {
+    "trace_id": "kt-03975fc10a6a452db60139964773d028",
+    "status": "complete",
+    "session_status": "complete",
+    "counts": {
+      "events": 20,
+      "retrievals": 4,
+      "exposures": 10,
+      "provided_rules": 34,
+      "assessments": 3,
+      "unassessed_rules": 34,
+      "evidence": 1,
+      "gaps": 0
+    }
+  },
+  "diagnostics": {
+    "timing_ms": {
+      "validate_direct_review": 154
+    }
+  }
+}

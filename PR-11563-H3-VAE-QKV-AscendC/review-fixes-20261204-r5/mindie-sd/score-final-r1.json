@@ -1,0 +1,39 @@
+{
+  "review_mode": "InferMatrixCopilot Direct with host-owned advisory scoring",
+  "head": "c8b475d99faf9011aa9235755c3a0aefccbcd69f",
+  "base": "b4544d3896647aaa1e95c9e1661fdf3419030f74",
+  "diff_sha256": "d753e64805bfaf5d97202e3e625613017bfa7f518910bb41a45b4f3bf9663c9b",
+  "weights": {
+    "scope": 15,
+    "correctness": 25,
+    "validation": 20,
+    "claim_evidence": 30,
+    "simplicity": 10
+  },
+  "ratings": {
+    "scope": 3,
+    "correctness": 3,
+    "validation": 3,
+    "claim_evidence": 3,
+    "simplicity": 3
+  },
+  "code_only_score": 100,
+  "final_code_and_evidence_score": 100,
+  "required_score": 100,
+  "score_gate": true,
+  "all_actionable_findings_closed_locally": true,
+  "findings": [],
+  "evidence": {
+    "scope": "Final 19/20-file H3 diff, default-off NPU feature, standalone public QK-only API retained; no adjacent model changes.",
+    "correctness": "Native eligibility/exception propagation, reused projection, shared-attention identity deduplication and benchmark per-rank effective-hit checks verified.",
+    "validation": "Full changed-file pre-commit passed; final source hashes match the passing snapshots. Final CPU116+24,6 reference configs bitwise; retained NPU35+3. Fresh final device object is identical to the measured object.",
+    "claim_evidence": "Preregistered32AA/32ABBA: incremental7.357907ms/0.264291%,99%CI[4.252456,10.463357]ms; six full FP32/RGB runs and repeats bitwise; raw rank rows, full tensors, silent videos and negative rounds remain local.",
+    "simplicity": "Dead retry/repeated projection removed; independent V queue has measured necessity. Comments moved to docs or removed as approved; no new explanatory code comments. Approved old-test types retain assertions, tolerances and computation."
+  },
+  "limitations": [
+    "Only the declared local decoder component and Ascend910B4 envelope are accepted; no HTTP E2E/audio claim.",
+    "Full MindIE all-files check has inherited unrelated baseline-format failures; all changed PR files pass.",
+    "No remote CI, publication or GitHub rendering of the local changes; public historical archive gap remains.",
+    "MindIE Direct exact router is unsupported; generic Direct plan and host source/evidence inspection are explicit."
+  ]
+}

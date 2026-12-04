@@ -1,0 +1,22 @@
+{
+  "kind": "independent preregistered higher-power confirmation; prior8-block result remains inconclusive",
+  "blocks": 32,
+  "calibration_blocks": 32,
+  "minimum_positive_blocks": 24,
+  "sign_one_sided_p": 0.0035001833457499743,
+  "previous8_of8_p": 0.00390625,
+  "paired_ci": "99pct t df31",
+  "t_multiplier": 2.744041919,
+  "floor": "max(abs(AAmean),3*AAstdev/sqrt32)",
+  "kernel_rebuilt": false,
+  "immutable_package": "/opt/tiger/liangbowen/benchmark/h3-vae-qkv-review-20261203-abba-r3/package",
+  "prior_window": "/opt/tiger/liangbowen/benchmark/h3-vae-qkv-review-20261203-abba-r3/attempt-01",
+  "source_files": {
+    "frozen-source/candidate/vae_ops.py": "749e550c966a0e904fdd8684aa3f01efbd582ba419e30f25a4bd852070fce2eb",
+    "frozen-source/candidate/mindie_api.py": "4430954f53ad2861a209e64829af322c4d61317d3e9f861367cbb57ecf7931de",
+    "frozen-source/candidate/qkv_norm_rope_npu.py": "7c0d50ac36c271b3c49c50079d3c1393f2db84377e6d7353aac10ad90b13ed15",
+    "frozen-source/previous/vae_ops.py": "74496767e0db0df0476cce9f38da089004f19d72e3fb5e7f878d9203fbab1792",
+    "frozen-source/previous/mindie_api.py": "4430954f53ad2861a209e64829af322c4d61317d3e9f861367cbb57ecf7931de",
+    "frozen-source/previous/qkv_norm_rope_npu.py": "7329e82c028cf6fedd78c513a5829aabaff95b166c018ab888a00ff49e3b71d0"
+  }
+}
