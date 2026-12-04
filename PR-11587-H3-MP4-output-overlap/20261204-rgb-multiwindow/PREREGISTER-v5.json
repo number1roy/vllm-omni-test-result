@@ -1,0 +1,95 @@
+{
+  "schema": "rgb-multiwindow-preregister/5",
+  "windows": 3,
+  "window_separation_after_release_seconds": 600,
+  "conditions": [
+    "video_offload",
+    "video_resident"
+  ],
+  "cpu_secondary": "RGB to completed video-only MP4",
+  "source_baseline": "/opt/tiger/liangbowen/patches/lbw/pr11587-rgb-multiwindow-20261204-133056/baseline",
+  "source_candidate": "/opt/tiger/liangbowen/patches/lbw/pr11587-rgb-multiwindow-20261204-133056/candidate",
+  "baseline_head": "38f185ad2ae749c5f3d2ffc372fc7e17b0eadbed",
+  "input": "/opt/tiger/liangbowen/benchmark/h3-mp4-output-20261202-1/input.pt",
+  "model": "/opt/tiger/models/minimax-h3-whole/Ref2VA",
+  "options": {
+    "max_pending": 4,
+    "transfer_slots": 4,
+    "single_chunk": true,
+    "finish_overlap": true
+  },
+  "codec_options": {
+    "threads": "1",
+    "mbtree": "0",
+    "preset": "ultrafast"
+  },
+  "geometry": [
+    56,
+    480,
+    736
+  ],
+  "audio_sample_rate": 32000,
+  "warmups_per_variant": 5,
+  "null_ABBA_blocks": 4,
+  "null_repetitions_per_token": "Chosen once from A-only pilot; same as formal r",
+  "formal_ABBA_blocks": 8,
+  "formal_repetitions_per_token": "Chosen once from A-only pilot; fixed thereafter",
+  "primary_timer": "native audio/video VAE stages through completed MP4, final forced stage cleanup and explicit device synchronization; excludes initialization, HTTP transfer and DiT",
+  "same_process_flip": "Each request reads a sentinel choosing exact baseline or candidate _frames AST/body. Other production code is identical; baseline method uses the same unchanged module globals and queue sentinel. No new production toggle or allocator/GIL change.",
+  "engagement": "A must have 56 real from_ndarray and 0 buffer-borrow calls; B 0 array-copy and 56 buffer-borrow calls, plus actual pixel storage pointer witness in precision calls.",
+  "residency_witness": "video_resident loads decoder before timing, never loads/offloads it in formal requests and retains same NPU weight pointer; video_offload must execute one load/offload per request. Audio offload stays unchanged.",
+  "accuracy": "All actual native MP4 bytes match within/between variants, conditions and windows; complete prequant/uint8 captures are bitwise identical; audio hashes match. Secondary CPU MP4 compares A/B within/between windows.",
+  "statistics": "Per-window paired ABBA differences, positive-block count, 99% one-sided paired-t lower bound and A/A null calibration. Stable claim for a scope requires all three windows positive, all 8 blocks positive in each window and each 99% lower bound >0; no raw absolute cross-window subtraction. No unstable or negative window may be dropped.",
+  "score_threshold": 90,
+  "allocation": "Poll NPU0-15 every600s; admit only >=8 idle AND both shared locks available; hold only one required card. Unlimited submission-error retries with minimum5 capacity.",
+  "changes": "RGB constructor and active docs plus two new test modules only. Existing tests unchanged.",
+  "remote_write": false,
+  "final_cleanup_targets": "Unmodified pipeline._release_stage_cache: cached-but-unallocated allocator pages only; live resident decoder tensors are untouched. Video-resident weights release only at process/window close outside timing. Audio load/offload and cleanup remain identical.",
+  "statistics_definition": {
+    "block_saved_s": "(mean token0 + mean token3)/2 - (mean token1 + mean token2)/2",
+    "formal_blocks": 8,
+    "formal_calls_per_token": "Selected r",
+    "null_blocks": 4,
+    "null_calls_per_token": "Same selected r",
+    "paired_lower_s": "mean(block_saved) - t99_df7 * sample_sd(block_saved)/sqrt(8)",
+    "t99_df7": 2.9979515668685277,
+    "null_neutral_99_band": "mean(null_saved) +/- t995_df3 * sample_sd(null_saved)/sqrt(4); must include zero",
+    "t995_df3": 5.840909309733352,
+    "calibrated_null_floor_s": "abs(mean(independent matched-r null)) + t99_df7 * sd(matched-r null)/sqrt(8)",
+    "stable_scope_gate": "All3 prospective windows: all8 formal block effects positive;99%paired lower>0;effect>matched-r null floor;99%null band includeszero;media/tensor/residency/cleanup gates pass. Power-limited flag disclosed; no B-based stopping or window replacement."
+  },
+  "primary_scope": "User-selected NPU MP4 video consumer: frame quantization, D2H, encoding/mux, final idle-cache cleanup and sync; initial input H2D, VAE compute, weights, audio, HTTP and DiT excluded.",
+  "additional_npu_scope": "npu_consumer: actual NPU frame quantization/D2H/video-only complete MP4/final idle-cache cleanup/sync; input H2D, VAE compute, weights, audio and HTTP excluded",
+  "power_policy": {
+    "planning_effect_s": 0.008,
+    "planning_power": 0.8,
+    "pilot_blocks": 16,
+    "pilot_repetitions": 3,
+    "repetition_grid": [
+      3,
+      6,
+      12,
+      24,
+      48,
+      64
+    ],
+    "simulation_seed": 8341553,
+    "simulation_windows": 50000,
+    "variance_upper": "90% chi-square upper bound on paired baseline block SD, df15",
+    "selection": "Automatic once per scope/window from independent all-A pilot only, before B warmup/precision/formal. Pick smallest grid count with complete three-window simulation power>=.8; else64 and flag power-limited. No later B-based increase."
+  },
+  "prior_v2_window": "First window admitted before power-review gate could close. Original source/data remain immutable; treated as initial fixed-r exploratory evidence. V3 rules frozen before inspecting its B performance values; retain all its positive/negative/inconclusive results.",
+  "frozen_before_B_performance_inspection_at": 1796365403.5791273,
+  "counterbalanced": true,
+  "counterbalance_definition": "Block0,2,4,6 ABBA; block1,3,5,7 BAAB. Pilot/null use actual A in every token with the same nominal orientation. A-minus-B block effects invert outer/inner on odd blocks. This balances nonlinear position drift as well as within-block linear drift.",
+  "power_calibrated_scopes": [
+    "npu_consumer"
+  ],
+  "supplement_repetitions": 1,
+  "recorded_fixture": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056/window-01/attempt-001/video_resident/precision-A.pt",
+  "cpu_evidence_root": "/opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-CPU-v4",
+  "human_scope_steering": "User explicitly selected NPU MP4 consumer as primary and whole VAE as supplemental via asynchronous answer; no NPU v4 admission occurred.",
+  "full_VAE_supplement": "Both resident/offload; fixedr1,8counterbalanced blocks,4matchednull blocks,5warmups eachvariant and2fullprecisioncaptures; full timer inclfinal cleanup. Report descriptive only; not powered/speedup acceptance.",
+  "CPU_evidence": "3independentCPUwindows already completed with v4 automaticA-onlyrule; separate fromNPUwindow timing, no cross-window subtraction or relabeling.",
+  "frozen_before_primary_NPU_B_observation_at": 1796367506.4174554
+}
