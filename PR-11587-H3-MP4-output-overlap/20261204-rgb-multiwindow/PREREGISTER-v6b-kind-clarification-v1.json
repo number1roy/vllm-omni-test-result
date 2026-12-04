@@ -1,0 +1,18 @@
+{
+  "schema": "preregister-clarification-v1",
+  "created": "2026-12-04T15:54:30+08:00",
+  "applies_to": "PREREGISTER-v6-admission-clarification-v1.json",
+  "measurement_plan_changed": false,
+  "reason": "npuq validate_spec requires all 16 cards for performance/profiling/service jobs; the user directed requesting only the cards actually used (1).",
+  "supersedes": {
+    "queue": "npuq run --follow --cards 1 --kind performance"
+  },
+  "queue": "npuq run --follow --cards 1 --kind correctness --max-run-seconds 5400",
+  "kind_note": "correctness is the npuq scheduling class that permits one card; purpose states this is formal component timing",
+  "unchanged": [
+    "gate",
+    "card count",
+    "measurement plan",
+    "statistics"
+  ]
+}
