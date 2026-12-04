@@ -1,0 +1,5 @@
+2026-12-04T16:05:38+08:00 watcher start; waiting for /opt/tiger/liangbowen/benchmark/pr11587-rgb-multiwindow-20261204-133056-accept-v6/WINDOW-02-SUCCESS.json
+2026-12-04T16:20:38+08:00 window-02 success; stopping scheduler 3876070
+{"scheduler_sha256": "223c787027a4b1ad8e9b27c5cb852d29c436133724fa1de0434beb6627697e71", "agent": "agent-ed0f07f280bf4a4f7ca0"}
+2026-12-04T16:20:40+08:00 starting v6c scheduler for window 3; not-before 1796373026.8510036
+2026-12-04T16:20:40+08:00 v6c scheduler pid 4005807
