@@ -1,0 +1,18 @@
+{
+  "model_sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+  "videos": [
+    {
+      "file": "media-v1/candidate.mp4",
+      "sha256": "04f835c32b8e27c1c5980de3f979f2ef54607ef13005521ae5b3f99e5941d4ac",
+      "frames": 294,
+      "hits": []
+    },
+    {
+      "file": "generation-03/capture.mp4",
+      "sha256": "5aa1b0d934b3a0aab519ab8c6b75cadc39ec486139c95683ebe14e03a71966ca",
+      "frames": 294,
+      "hits": []
+    }
+  ],
+  "method": "OpenCV YuNet, CPU, score threshold 0.80"
+}
