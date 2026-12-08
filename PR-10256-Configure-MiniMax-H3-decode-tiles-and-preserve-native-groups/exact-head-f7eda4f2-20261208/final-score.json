@@ -1,0 +1,10 @@
+{
+  "base": "a129b75a1d9c9f84b7b8dfae538ed01d07f1859f",
+  "head": "f7eda4f24d5a3e58b61dcb507810813b01d84829",
+  "method": "InferMatrixCopilot Direct host advisory scoring on the exact local experiment evidence",
+  "code_only": 95,
+  "code_and_evidence": 97,
+  "ratings": {"scope": 3, "correctness": 3, "validation": 3, "claim_evidence": 3, "simplicity": 2},
+  "direct_validation_receipt": "imreview-claims-validation-f7eda4f2.json",
+  "claim_evidence_review": "All original media and the per-rank records were opened and verified locally before publication."
+}
