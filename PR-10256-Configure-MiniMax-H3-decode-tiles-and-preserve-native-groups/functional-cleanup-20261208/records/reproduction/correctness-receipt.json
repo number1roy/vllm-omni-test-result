@@ -1,0 +1,92 @@
+{
+  "id": "npuq-dc532af09f964c318f5f7ee46ceb5421",
+  "agent_id": "agent-c3c46725d460b76bbefb",
+  "state": "succeeded",
+  "kind": "correctness",
+  "cards": 8,
+  "priority": "medium",
+  "cwd": "/opt/tiger/liangbowen/benchmark/pr10256-functional-cleanup-20261208/final-48acaa54",
+  "allowed_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "task_id": "pr10256-cleanup-20261208",
+  "session_id": "01a21aed-b6be-7cc0-9cf2-acdea00e0fef",
+  "purpose": "Final 48acaa54 correctness: latest-main rebase complete CPU/native precision/topology or paired resident-T2VA speed and quality validation",
+  "estimated_seconds": 1100,
+  "usage_metadata_complete": true,
+  "preempted_by": null,
+  "retry_job_id": null,
+  "retry_root_id": "npuq-dc532af09f964c318f5f7ee46ceb5421",
+  "attempt": 1,
+  "recovery_ticket": null,
+  "created": 1796748402.4258742,
+  "devices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-dc532af09f964c318f5f7ee46ceb5421",
+  "simulation": false,
+  "queue_wait_seconds": 2.3295226097106934,
+  "max_run_seconds": 3600.0,
+  "alert": null,
+  "message": null,
+  "result": {
+    "job_id": "npuq-dc532af09f964c318f5f7ee46ceb5421",
+    "marker": "916a51f3745545ad8c5ea7348d61d12a",
+    "worker_identity": {
+      "pid": 1321396,
+      "state": "R",
+      "start_ticks": 37140998,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "engine_identity": {
+      "pid": 1321447,
+      "state": "R",
+      "start_ticks": 37141005,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "fence_token": 190,
+    "simulation": false,
+    "phases": [
+      {
+        "phase": "command",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 824.7858018779662,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-dc532af09f964c318f5f7ee46ceb5421/command"
+      }
+    ],
+    "success": true,
+    "drained": true,
+    "engine_drained": true,
+    "completed_at": 1796749229.5660028,
+    "guardian_drained": true
+  },
+  "started_at": 1796748404.7553966,
+  "elapsed_seconds": 826.6881754398346,
+  "estimated_remaining_seconds": 0,
+  "estimate_overdue_seconds": 0,
+  "estimated_finish_at": null,
+  "requested_job_id": "npuq-dc532af09f964c318f5f7ee46ceb5421"
+}

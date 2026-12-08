@@ -1,0 +1,155 @@
+{
+  "current_round": "final-cf9f37dc",
+  "historical_rounds": [
+    {
+      "round": "final",
+      "job_id": "npuq-0205a137302a48ef80e5805505ad6a33",
+      "kind": "correctness",
+      "state": "cancelled",
+      "purpose": "Final a6abd52e native/default/K1/K2/K4 and unstacked complete-output correctness; 80 rank records",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final",
+      "job_id": "npuq-8bf93aee8dbb414a9c7e863e7e459fff",
+      "kind": "correctness",
+      "state": "cancelled",
+      "purpose": "Final a6abd52e P1/P2 complete-video native/default/batch/geometry precision and quality evidence",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final",
+      "job_id": "npuq-f31f3a5cbb384c6bab329829f73c4821",
+      "kind": "correctness",
+      "state": "succeeded",
+      "purpose": "Final a6abd52e CPU and platform-gated VAE/offload/configuration regressions on native NPU host",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final",
+      "job_id": "npuq-f726def2fb4c44c181c49e09fd616f82",
+      "kind": "performance",
+      "state": "cancelled",
+      "purpose": "Final a6abd52e exclusive resident geometry/packing ablation and paired T2VA20 inference performance",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-cf9f37dc",
+      "job_id": "npuq-cb41c40a489740c9a043628e02a36ef0",
+      "kind": "correctness",
+      "state": "running",
+      "purpose": "Final cf9f37dc native/default/K1/K2/K4/unstacked full Video VAE output precision;80rank records",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-cf9f37dc",
+      "job_id": "npuq-f34d226e83d84554bc844a8ab4c5f3ab",
+      "kind": "correctness",
+      "state": "running",
+      "purpose": "Final cf9f37dc P1/P2 full-video native/default/batch/geometry accuracy and quality",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-cf9f37dc",
+      "job_id": "npuq-b6ea6a65cabd42d384dd8200c89fd665",
+      "kind": "correctness",
+      "state": "succeeded",
+      "purpose": "Final cf9f37dc complete CPU/platform VAE offload configuration regressions",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-cf9f37dc",
+      "job_id": "npuq-d50410c5c28549de898e45577fc06c8d",
+      "kind": "performance",
+      "state": "queued",
+      "purpose": "Final cf9f37dc exclusive resident geometry packing ablation and matched T2VA20 speed quality evidence",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-ef00fc9c",
+      "job_id": "npuq-640f1515054140809afa39c1b5a309dd",
+      "kind": "correctness",
+      "state": "succeeded",
+      "purpose": "Final ef00fc9c JSON-only native/default/K1/K2/K4 and unstacked full-output precision; 80 rank records",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-ef00fc9c",
+      "job_id": "npuq-0c22cce2ba0f47cba3750755315cead9",
+      "kind": "correctness",
+      "state": "cancelled",
+      "purpose": "Final ef00fc9c P1/P2 complete-video native/default/batch/geometry precision and quality",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-ef00fc9c",
+      "job_id": "npuq-18279199bea647b6912f7ac96a93d30a",
+      "kind": "correctness",
+      "state": "succeeded",
+      "purpose": "Final ef00fc9c complete CPU and platform-gated VAE/offload/configuration regressions",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-ef00fc9c",
+      "job_id": "npuq-bcc931b6b2564e098b5b6352d1b2f19b",
+      "kind": "performance",
+      "state": "cancelled",
+      "purpose": "Final ef00fc9c exclusive resident decode ablation and paired T2VA20 inference speed/quality evidence",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-f34793e0",
+      "job_id": "npuq-4442d5a3e8554642b2b3f43c0b2bc573",
+      "kind": "correctness",
+      "state": "cancelled",
+      "purpose": "Final f34793e0 complete native/default/K1/K2/K4/unstacked Video VAE parity; 80 rank records",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-f34793e0",
+      "job_id": "npuq-719fd7651a8341aa8e8f7b8dff24709e",
+      "kind": "correctness",
+      "state": "cancelled",
+      "purpose": "Final f34793e0 P1/P2 native default/batch/geometry full-video accuracy and quality evidence",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-f34793e0",
+      "job_id": "npuq-c6d5b5ee2f8d4390b725e0e9fd19a24f",
+      "kind": "correctness",
+      "state": "succeeded",
+      "purpose": "Final f34793e0 complete CPU/platform VAE offload and configuration regressions after policy fix",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    },
+    {
+      "round": "final-f34793e0",
+      "job_id": "npuq-be5bb58f92e7446cb5c598ed0986f64f",
+      "kind": "performance",
+      "state": "cancelled",
+      "purpose": "Final f34793e0 exclusive resident geometry/packing ablation and paired T2VA20 inference speed quality",
+      "source_note": "Original frozen source/configuration retained in round directory."
+    }
+  ],
+  "main_refresh_archives": [
+    {
+      "directory": "/opt/tiger/liangbowen/benchmark/pr10256-functional-cleanup-20261208/final-cf9f37dc",
+      "source_head": "cf9f37dcec000a12b9d32b1a89198b3601b7047d",
+      "cpu": "succeeded",
+      "correctness": "succeeded",
+      "topologies": "succeeded",
+      "performance": "cancelled and drained",
+      "reason": "Upstream MUSA Vidu S3 commit landed two minutes after previous baseline; rebase has identical three functional patches."
+    }
+  ],
+  "identity_archives": [
+    {
+      "directory": "/opt/tiger/liangbowen/benchmark/pr10256-functional-cleanup-20261208/final-f2839791",
+      "source_head": "f28397910de537072b568ad1f60060d673343ff6",
+      "cpu": "succeeded",
+      "correctness": "succeeded 80 rank records",
+      "topologies": "succeeded 15 rank records",
+      "performance": "cancelled and drained; partial group is not final evidence",
+      "reason": "Remove automatic TRAE CLI co-author attribution to satisfy the user sole-account instruction; AI assistance stays disclosed in the PR body."
+    }
+  ]
+}

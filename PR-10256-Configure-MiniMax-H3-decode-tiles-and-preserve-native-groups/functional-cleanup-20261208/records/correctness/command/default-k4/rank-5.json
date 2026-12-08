@@ -1,0 +1,129 @@
+{
+  "arm": "default-k4",
+  "label": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-dc532af09f964c318f5f7ee46ceb5421/command/default-k4",
+  "rank": 5,
+  "world": 8,
+  "source_head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "source_file": "/opt/tiger/liangbowen/session/2026-12-08-pr10256-rebase-closure/vllm-omni/vllm_omni/diffusion/models/minimax_h3/vae.py",
+  "config": {
+    "json": {
+      "tile_batch_size": 4
+    },
+    "geometry": [
+      256,
+      64
+    ],
+    "stack": true,
+    "installed": true,
+    "active": true
+  },
+  "installed": true,
+  "input_sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf",
+  "decode_dtype": "torch.float16",
+  "full": [],
+  "stream": [],
+  "schedule": {
+    "active": true,
+    "chunks": 17,
+    "tiles": 15,
+    "total_items": 255,
+    "max_tile_batch": 4,
+    "reference_ffn_batch_size": 1,
+    "wave_items": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      31
+    ],
+    "local_batch_sizes": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "native_stack_groups": true,
+    "reference_group_batches": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "schedule": "balanced-native-groups",
+    "native_groups_per_wave": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "original_latent_tokens": 87,
+    "native_pad_tokens": 0,
+    "reference_projection_count": 73,
+    "reference_ffn_projections": 36,
+    "reference_attention_output_projections": 36,
+    "reference_final_output_projections": 1,
+    "reference_attention_qkv_projections": 0,
+    "reference_ffn_contraction_projections": 0,
+    "projection_out": {
+      "fast_calls": 576,
+      "gemm_calls": 1168,
+      "weight_prepares": 72,
+      "fallback_calls": 0,
+      "native_output_calls": 8
+    },
+    "cards": 8,
+    "rank": 5,
+    "native_tile_group_sizes": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "status": "complete",
+    "idle_item_slots": 1
+  },
+  "status": "complete"
+}

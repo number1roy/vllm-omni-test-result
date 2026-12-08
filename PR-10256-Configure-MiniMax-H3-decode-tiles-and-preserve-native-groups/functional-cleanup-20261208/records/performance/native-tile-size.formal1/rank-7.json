@@ -1,0 +1,56 @@
+{
+  "source_head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "input_sha256": "ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549",
+  "arm": "native-tile-size",
+  "phase": "formal",
+  "config": {
+    "tile_size": 192,
+    "tile_min_overlap": 64,
+    "video_vae_decode": {
+      "tile_size": 192,
+      "tile_min_overlap": 64
+    },
+    "active": false
+  },
+  "rank": 7,
+  "world": 8,
+  "visible_devices": "0,1,2,3,4,5,6,7",
+  "samples": [
+    {
+      "kind": "warmup",
+      "seconds": 3.887157713994384,
+      "peak_allocated_bytes": 16014630912,
+      "peak_reserved_bytes": 16622026752,
+      "schedule": {}
+    },
+    {
+      "kind": "warmup",
+      "seconds": 3.322146426013205,
+      "peak_allocated_bytes": 16014630912,
+      "peak_reserved_bytes": 16622026752,
+      "schedule": {}
+    },
+    {
+      "kind": "formal",
+      "seconds": 3.322600432962645,
+      "peak_allocated_bytes": 16014630912,
+      "peak_reserved_bytes": 16622026752,
+      "schedule": {}
+    },
+    {
+      "kind": "formal",
+      "seconds": 3.322923805040773,
+      "peak_allocated_bytes": 16014630912,
+      "peak_reserved_bytes": 16622026752,
+      "schedule": {}
+    },
+    {
+      "kind": "formal",
+      "seconds": 3.3218751180102117,
+      "peak_allocated_bytes": 16014630912,
+      "peak_reserved_bytes": 16622026752,
+      "schedule": {}
+    }
+  ],
+  "status": "complete"
+}

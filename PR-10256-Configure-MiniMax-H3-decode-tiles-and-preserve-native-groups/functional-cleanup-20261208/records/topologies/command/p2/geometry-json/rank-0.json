@@ -1,0 +1,476 @@
+{
+  "arm": "geometry-json",
+  "label": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-8070c2539dcb4566bec9233c3f980efb/command/p2/geometry-json",
+  "rank": 0,
+  "world": 2,
+  "source_head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "source_file": "/opt/tiger/liangbowen/session/2026-12-08-pr10256-rebase-closure/vllm-omni/vllm_omni/diffusion/models/minimax_h3/vae.py",
+  "config": {
+    "stack": true,
+    "json": {
+      "tile_size": 288,
+      "tile_min_overlap": 16
+    },
+    "geometry": [
+      288,
+      16
+    ],
+    "installed": false,
+    "active": false
+  },
+  "installed": false,
+  "input_sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf",
+  "decode_dtype": "torch.float16",
+  "full": [
+    {
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.uint8",
+      "sha256": "6beeeb31464c373d45877d71aff3f375b78f902274a2eab90099ccac5eba0143"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.uint8",
+      "sha256": "6beeeb31464c373d45877d71aff3f375b78f902274a2eab90099ccac5eba0143"
+    }
+  ],
+  "stream": [
+    {
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "bytes": 1463132160,
+      "sha256": "3730155c1e4e0d550cc316798311192e8dc35838ac866050684d78a48afea0c6",
+      "chunks": [
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "a5841ea3c8e117f46ef18e91e168752ebf6d32994a9b0dc79d9139e32eb59402"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "8f6ca8b00a6d566d2cf876a6d25bdb971a2ffa0e58c5eb9635d55b722c9dd478"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "e07a7f9d0c9616a95e449dfa4368c2d82b70b25d39c4724d477d46c4e3de2381"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "ce5f22c4553efb1a76c55d843e34b6ff6c9d32a7cee1db9a3d290c070112aaff"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "f4662c4116635bd78398db23ad3e8f6a0fa3f09920f95b9044e7de2e40e7e3a5"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "f3f2b0a3257ea1e641d509f0d478472d2ff00c02944fa161e1fb19e9bc8f74dc"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "33a3c204909d66734c9a0484217da9f0cde8f986d3e06f758b8297d1c23528be"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9599f1cf775940484b411a511615de77bf7c4a539ce72b149fdbe5d528852ccb"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "f3b72e0d43ea582874405ac16d23a0bf19671373eaf32a301342f83f47694f1b"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "85536622402b8ffcae470ef74f184cc99d727d7b84fbe53ea1fe6ef0e138296b"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "26bd5f3795b9ec56e468261be3204dffe422887590732eebb9ffb0fae25d4ffc"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "43c8076aebcfdfa40a77eb3d0a793fa21c8d02994c0c38117f3b3456ec1e3721"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "8687971fb44cf79017679f21ab22e996d936b9ebb1d5b0ad972e61323d7b68d8"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0bfba530aa49b9b641ac56e47d340868f6381c6d910874743f19856139e4ebf8"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "8be6ec383ecfce79f6f91ccd0de1acba1f8de2c638fe7ea6ac2f18251148b1b1"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "14acbfff754b8b3b79989cf6fa53b684cc8e7318d0a8b6a96ad59b56998423e3"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "7e81010ad8834424b43ed0034ff31ca0b344cf49e1f485303e12fc332cd2e6e1"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            5,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "96482e163f908ab46be4e9b719c7959a692f9bca8ae199987bae33b3cf11f209"
+        }
+      ]
+    },
+    {
+      "shape": [
+        1,
+        3,
+        294,
+        480,
+        864
+      ],
+      "dtype": "torch.float32",
+      "bytes": 1463132160,
+      "sha256": "3730155c1e4e0d550cc316798311192e8dc35838ac866050684d78a48afea0c6",
+      "chunks": [
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "a5841ea3c8e117f46ef18e91e168752ebf6d32994a9b0dc79d9139e32eb59402"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "8f6ca8b00a6d566d2cf876a6d25bdb971a2ffa0e58c5eb9635d55b722c9dd478"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "e07a7f9d0c9616a95e449dfa4368c2d82b70b25d39c4724d477d46c4e3de2381"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "ce5f22c4553efb1a76c55d843e34b6ff6c9d32a7cee1db9a3d290c070112aaff"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "f4662c4116635bd78398db23ad3e8f6a0fa3f09920f95b9044e7de2e40e7e3a5"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "f3f2b0a3257ea1e641d509f0d478472d2ff00c02944fa161e1fb19e9bc8f74dc"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "33a3c204909d66734c9a0484217da9f0cde8f986d3e06f758b8297d1c23528be"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "9599f1cf775940484b411a511615de77bf7c4a539ce72b149fdbe5d528852ccb"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "f3b72e0d43ea582874405ac16d23a0bf19671373eaf32a301342f83f47694f1b"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "85536622402b8ffcae470ef74f184cc99d727d7b84fbe53ea1fe6ef0e138296b"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "26bd5f3795b9ec56e468261be3204dffe422887590732eebb9ffb0fae25d4ffc"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "43c8076aebcfdfa40a77eb3d0a793fa21c8d02994c0c38117f3b3456ec1e3721"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "8687971fb44cf79017679f21ab22e996d936b9ebb1d5b0ad972e61323d7b68d8"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "0bfba530aa49b9b641ac56e47d340868f6381c6d910874743f19856139e4ebf8"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "8be6ec383ecfce79f6f91ccd0de1acba1f8de2c638fe7ea6ac2f18251148b1b1"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "14acbfff754b8b3b79989cf6fa53b684cc8e7318d0a8b6a96ad59b56998423e3"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            17,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "7e81010ad8834424b43ed0034ff31ca0b344cf49e1f485303e12fc332cd2e6e1"
+        },
+        {
+          "shape": [
+            1,
+            3,
+            5,
+            480,
+            864
+          ],
+          "dtype": "torch.float32",
+          "sha256": "96482e163f908ab46be4e9b719c7959a692f9bca8ae199987bae33b3cf11f209"
+        }
+      ]
+    }
+  ],
+  "schedule": {},
+  "status": "complete"
+}

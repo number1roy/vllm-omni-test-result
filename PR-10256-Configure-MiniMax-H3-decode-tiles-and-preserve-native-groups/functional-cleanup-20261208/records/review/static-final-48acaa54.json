@@ -1,0 +1,30 @@
+{
+  "ruff": 0,
+  "format": 0,
+  "mypy": 0,
+  "spdx": 0,
+  "imports": 0,
+  "torch-cuda": 0,
+  "markdown": 0,
+  "python_files": [
+    "benchmarks/diffusion/minimax_h3_vae_precision.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_offload.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_cross_chunk_tiling.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_tile_config.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_groups.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_storage.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_v2.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_split_residency.py",
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py",
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py",
+    "vllm_omni/diffusion/models/minimax_h3/vae.py",
+    "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py"
+  ],
+  "markdown_files": [
+    "docs/design/feature/vae_parallel.md",
+    "recipes/MiniMaxAI/MiniMax-H3-NPU.md"
+  ],
+  "source_head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "base": "33e717a65fca182645ba992587ee393cb7fea4ec"
+}

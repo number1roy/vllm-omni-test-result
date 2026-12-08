@@ -1,0 +1,25 @@
+{
+  "head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "base": "33e717a65fca182645ba992587ee393cb7fea4ec",
+  "tree": "7eb677ccbd07b205409fd6f8e33d2c85c2826f04",
+  "previous_head": "f28397910de537072b568ad1f60060d673343ff6",
+  "mapping": [
+    {
+      "previous": "c08c4e5b2ff8af3d1ae2cab1d0f8f386824b64b3",
+      "current": "29e8623bbc5700487eccae2fef1202309b917b89",
+      "tree": "f49ebf0ace02a8289caeda6572f302689d053863"
+    },
+    {
+      "previous": "87653bd0202fd5f1f91f0a8b07ae4b15125925c4",
+      "current": "99b6763ace70a63ea1937de83c951e4ba31e8cd9",
+      "tree": "0784c3a539fbbe8bf4609fa707dee51d49fe8358"
+    },
+    {
+      "previous": "f28397910de537072b568ad1f60060d673343ff6",
+      "current": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+      "tree": "7eb677ccbd07b205409fd6f8e33d2c85c2826f04"
+    }
+  ],
+  "reason": "Remove automatic TRAE CLI co-author attribution to satisfy the user sole-account instruction; AI assistance stays disclosed in the PR body.",
+  "source_tree_identical": true
+}

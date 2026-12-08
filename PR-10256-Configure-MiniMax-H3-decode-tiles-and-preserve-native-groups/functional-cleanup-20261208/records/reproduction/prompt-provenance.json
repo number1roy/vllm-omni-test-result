@@ -1,0 +1,8 @@
+{
+  "original": "/opt/tiger/liangbowen/benchmark/PR#10265-t2va/prompt",
+  "used": "/opt/tiger/liangbowen/benchmark/pr10256-functional-cleanup-20261208/final-48acaa54/inputs/prompt",
+  "sha256": "ad2af8da559544d60be38557af4956aea4f446d92ae4b36c261accf77317bd4c",
+  "text": "Two red balloons float up past a brick building at dawn.\n",
+  "task": "t2va",
+  "image_or_face_or_samoyed_input": false
+}

@@ -1,0 +1,7 @@
+{
+  "source_head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "reason": "CANN EC0006: task-owned ASCEND_CACHE_PATH/main missing; Audio VAE Conv1d after completed DiT",
+  "change": "Create task-owned per-arm cache directories only; no source/harness/validator changes",
+  "completed_resident_phases": 24,
+  "final_claim_eligible": false
+}

@@ -1,0 +1,60 @@
+{
+  "main-default": {
+    "stack": true,
+    "json": {},
+    "geometry": [
+      256,
+      64
+    ],
+    "installed": false,
+    "active": false
+  },
+  "native-default": {
+    "stack": true,
+    "json": {},
+    "geometry": [
+      256,
+      64
+    ],
+    "installed": false,
+    "active": false
+  },
+  "equivalent-json": {
+    "stack": true,
+    "json": {
+      "tile_size": 256,
+      "tile_min_overlap": 64
+    },
+    "geometry": [
+      256,
+      64
+    ],
+    "installed": false,
+    "active": false
+  },
+  "batch-json": {
+    "stack": true,
+    "json": {
+      "tile_batch_size": 4
+    },
+    "geometry": [
+      256,
+      64
+    ],
+    "installed": true,
+    "active": false
+  },
+  "geometry-json": {
+    "stack": true,
+    "json": {
+      "tile_size": 288,
+      "tile_min_overlap": 16
+    },
+    "geometry": [
+      288,
+      16
+    ],
+    "installed": false,
+    "active": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "path": "/opt/tiger/liangbowen/benchmark/pr10256-functional-cleanup-20261208/final-48acaa54/t2va-media/produced-frame-comparison.png",
+  "frame_indices": [
+    24,
+    147,
+    276
+  ],
+  "source_base": "33e717a65fca182645ba992587ee393cb7fea4ec",
+  "source_head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "viewing_only": true,
+  "resized_or_cropped": false
+}

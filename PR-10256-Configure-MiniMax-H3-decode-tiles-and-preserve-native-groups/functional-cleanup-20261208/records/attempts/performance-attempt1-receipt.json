@@ -1,0 +1,295 @@
+{
+  "id": "npuq-845310a9b266468fade7b46f8d0e5755",
+  "agent_id": "agent-c3c46725d460b76bbefb",
+  "state": "failed",
+  "kind": "performance",
+  "cards": 16,
+  "priority": "medium",
+  "cwd": "/opt/tiger/liangbowen/benchmark/pr10256-functional-cleanup-20261208/final-48acaa54",
+  "allowed_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "task_id": "pr10256-cleanup-20261208",
+  "session_id": "01a21aed-b6be-7cc0-9cf2-acdea00e0fef",
+  "purpose": "Final 48acaa54 performance: latest-main rebase complete CPU/native precision/topology or paired resident-T2VA speed and quality validation",
+  "estimated_seconds": 5400,
+  "usage_metadata_complete": true,
+  "preempted_by": null,
+  "retry_job_id": null,
+  "retry_root_id": "npuq-845310a9b266468fade7b46f8d0e5755",
+  "attempt": 1,
+  "recovery_ticket": null,
+  "created": 1796748402.5716784,
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755",
+  "simulation": false,
+  "queue_wait_seconds": 1596.9746749401093,
+  "max_run_seconds": 10800.0,
+  "alert": null,
+  "message": null,
+  "result": {
+    "job_id": "npuq-845310a9b266468fade7b46f8d0e5755",
+    "marker": "7a4e1edc5c0a4bd0abac353481874d5e",
+    "worker_identity": {
+      "pid": 1343942,
+      "state": "R",
+      "start_ticks": 37300477,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "engine_identity": {
+      "pid": 1343943,
+      "state": "R",
+      "start_ticks": 37300484,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "fence_token": 192,
+    "simulation": false,
+    "phases": [
+      {
+        "phase": "main-default.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 63.533987502974924,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/main-default.warmup1"
+      },
+      {
+        "phase": "main-default.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 63.056196603982244,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/main-default.warmup2"
+      },
+      {
+        "phase": "main-default.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 82.93894589197589,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/main-default.formal1"
+      },
+      {
+        "phase": "native-default-before.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 61.94245739898179,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-default-before.warmup1"
+      },
+      {
+        "phase": "native-default-before.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 62.10509990202263,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-default-before.warmup2"
+      },
+      {
+        "phase": "native-default-before.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 83.6014387170435,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-default-before.formal1"
+      },
+      {
+        "phase": "native-overlap.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 62.16219051997177,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-overlap.warmup1"
+      },
+      {
+        "phase": "native-overlap.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 62.90058339003008,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-overlap.warmup2"
+      },
+      {
+        "phase": "native-overlap.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 74.0357373089646,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-overlap.formal1"
+      },
+      {
+        "phase": "native-tile-size.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 63.80978731397772,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-tile-size.warmup1"
+      },
+      {
+        "phase": "native-tile-size.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 63.92728259495925,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-tile-size.warmup2"
+      },
+      {
+        "phase": "native-tile-size.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 80.8989359610132,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-tile-size.formal1"
+      },
+      {
+        "phase": "packed-k2.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 59.75168718199711,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/packed-k2.warmup1"
+      },
+      {
+        "phase": "packed-k2.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 60.26101034099702,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/packed-k2.warmup2"
+      },
+      {
+        "phase": "packed-k2.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 73.70466630998999,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/packed-k2.formal1"
+      },
+      {
+        "phase": "packed-k4.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 60.329102403018624,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/packed-k4.warmup1"
+      },
+      {
+        "phase": "packed-k4.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 61.89562607096741,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/packed-k4.warmup2"
+      },
+      {
+        "phase": "packed-k4.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 74.2306195559795,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/packed-k4.formal1"
+      },
+      {
+        "phase": "default-packed-k4.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 62.364898875006475,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/default-packed-k4.warmup1"
+      },
+      {
+        "phase": "default-packed-k4.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 61.69841902999906,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/default-packed-k4.warmup2"
+      },
+      {
+        "phase": "default-packed-k4.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 81.21350466198055,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/default-packed-k4.formal1"
+      },
+      {
+        "phase": "native-default-after.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 61.967763028049376,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-default-after.warmup1"
+      },
+      {
+        "phase": "native-default-after.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 61.56885355897248,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-default-after.warmup2"
+      },
+      {
+        "phase": "native-default-after.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 85.16488347103586,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/native-default-after.formal1"
+      },
+      {
+        "phase": "main.warmup1",
+        "command_exit": 1,
+        "validation_exit": null,
+        "elapsed_seconds": 311.86931948398706,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755/main.warmup1"
+      }
+    ],
+    "success": false,
+    "drained": true,
+    "successful_complete_warmups": 16,
+    "successful_complete_warmups_by_stage": {
+      "main-default": 2,
+      "native-default-before": 2,
+      "native-overlap": 2,
+      "native-tile-size": 2,
+      "packed-k2": 2,
+      "packed-k4": 2,
+      "default-packed-k4": 2,
+      "native-default-after": 2
+    },
+    "error": "RuntimeError: main.warmup1 failed: command=1, validation=None",
+    "engine_drained": true,
+    "completed_at": 1796751940.515248,
+    "guardian_drained": true
+  },
+  "started_at": 1796749999.546353,
+  "elapsed_seconds": 1942.8415961265564,
+  "estimated_remaining_seconds": 0,
+  "estimate_overdue_seconds": 0,
+  "estimated_finish_at": null,
+  "teardown_timeouts_seconds": {
+    "plan": 120.0,
+    "stages": {
+      "main-default": 120.0,
+      "native-default-before": 120.0,
+      "native-overlap": 120.0,
+      "native-tile-size": 120.0,
+      "packed-k2": 120.0,
+      "packed-k4": 120.0,
+      "default-packed-k4": 120.0,
+      "native-default-after": 120.0,
+      "main": 120.0,
+      "pr": 120.0
+    }
+  },
+  "requested_job_id": "npuq-845310a9b266468fade7b46f8d0e5755"
+}

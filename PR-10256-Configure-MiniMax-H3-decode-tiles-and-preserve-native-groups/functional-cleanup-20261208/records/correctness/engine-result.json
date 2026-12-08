@@ -1,0 +1,31 @@
+{
+  "job_id": "npuq-dc532af09f964c318f5f7ee46ceb5421",
+  "marker": "916a51f3745545ad8c5ea7348d61d12a",
+  "worker_identity": {
+    "pid": 1321396,
+    "state": "R",
+    "start_ticks": 37140998,
+    "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+  },
+  "engine_identity": {
+    "pid": 1321447,
+    "state": "R",
+    "start_ticks": 37141005,
+    "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+  },
+  "fence_token": 190,
+  "simulation": false,
+  "phases": [
+    {
+      "phase": "command",
+      "command_exit": 0,
+      "validation_exit": null,
+      "elapsed_seconds": 824.7858018779662,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-dc532af09f964c318f5f7ee46ceb5421/command"
+    }
+  ],
+  "success": true,
+  "drained": true,
+  "engine_drained": true,
+  "completed_at": 1796749229.548078
+}

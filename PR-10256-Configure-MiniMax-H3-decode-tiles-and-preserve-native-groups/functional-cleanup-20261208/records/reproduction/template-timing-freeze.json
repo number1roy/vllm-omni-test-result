@@ -1,0 +1,161 @@
+{
+  "task": "PR 10256 incremental review closure",
+  "checkout": "/opt/tiger/liangbowen/session/2026-12-08-pr10256-rebase-closure/vllm-omni",
+  "source_head": "f7eda4f24d5a3e58b61dcb507810813b01d84829",
+  "source_dirty": [],
+  "source_base": "a129b75a1d9c9f84b7b8dfae538ed01d07f1859f",
+  "source_files": {
+    "vllm_omni/diffusion/models/minimax_h3/vae.py": "9ab8630bc2b318292baab7c818d55796c391f1f334cf1db0bf03a5402b7b77c0",
+    "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py": "cbcb7536336e3080faa5a545a1415e5379184f1317743540b7589af68a4372e6",
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "e2e92ae71ed93a2740c4da8179ffb47e742747f95b38aeb045971a092c135f92",
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": "196db4db20f7a25b1cba901ab8952d44bc76394ce3f6ff91ddc5e1c43409857f",
+    "vllm_omni/config/environment_variable_inventory.py": "51a85ce6e4351633290f763a5d3bb53720be9b0e47edaf7067b5605ff5df1663",
+    "vllm_omni/diffusion/models/minimax_h3/temporal_chunks.py": "533771c28d043b0c78a6750f1bebf1e7e853f402fbb8b474f032d7ab07219e0e",
+    "vllm_omni/diffusion/models/minimax_h3/chunked_decode.py": "5b3ef48d85b1a66e2bb2d88cdad41bd742cdf3c487a81a9b40a4a1b7c85cb5e6",
+    "benchmarks/diffusion/minimax_h3_vae_decode.py": "d142162ebb42e7a8557982673e7d8ba1dd7e8fd320d05181a331c4691565951b"
+  },
+  "harness_files": {
+    "launch.sh": "fa068bb9a384330b048371b9b2515477ce13f8bdc5fe1367e7e79d17d65445e3",
+    "decode_timing.py": "2d5839abd8b83bce8d95d16733d8c87ce31d5754a2b131bb7d665d36abab1f73",
+    "precision_capture.py": "c8575d1a9d18cef35598e268d619e94f20bf24a63c51f4e93385fb5c6e25b0ff",
+    "validate_timing.py": "0b3807776064d51b8e7182815580d11fc7bdf75163394eea88d5f2076cea666e",
+    "timing-configurations.json": "bc686f242127d9405c0456c6ed028d3e492bde755c593f10bac1a6fef95eaccf"
+  },
+  "cards": 8,
+  "decode_dtype": "torch.float16 autocast",
+  "model": "/opt/tiger/models/minimax-h3-ref2va/Ref2VA",
+  "model_files": {
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/attention.py": {
+      "mtime_ns": 1795779660757798534,
+      "sha256": "c9db8465c57f0bfb40c0194227be6e34b2c1ff7c5b5d63abca9964eed6283767",
+      "size": 5785
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/base_module.py": {
+      "mtime_ns": 1795779660864797168,
+      "sha256": "0e7ddf5086179a306298693ac461ffcbc27ccb28dbc786b1a05060de7a3357c0",
+      "size": 9520
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/config.json": {
+      "mtime_ns": 1795779660983795650,
+      "sha256": "3edd2cdd1ebc823c868be55ef917e1b3b8a398fde4d3150dae44a3bf05d9f627",
+      "size": 1807
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/conv.py": {
+      "mtime_ns": 1795779661099794169,
+      "sha256": "b3adee35f27e5d372543242aa86ce5e0138f13b794b6c81f919001e3e2346723",
+      "size": 4487
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/flash.py": {
+      "mtime_ns": 1795779661190793007,
+      "sha256": "c1918463d303a16f278a670bb4f33d3f8d6f7653b0d473313ff5835699b86d04",
+      "size": 5763
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/func.py": {
+      "mtime_ns": 1795779661250792242,
+      "sha256": "0612c26a65f095699cc7acd51937cd153584fa5a0476956e46a4679aa575c22d",
+      "size": 5840
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/klvae.py": {
+      "mtime_ns": 1795779661640787264,
+      "sha256": "d05a22b4918ad303f147d6b0d0ae9038bd1af1f810a5553b04f3542ab9bcff96",
+      "size": 48594
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/minimax_h3_video_vae.py": {
+      "mtime_ns": 1795779661539788553,
+      "sha256": "77fdea69a48485b5434f65d08096657b5d78b78b7cdf24e1241038f237720138",
+      "size": 5123
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/norm.py": {
+      "mtime_ns": 1795779661628787417,
+      "sha256": "258b120ca8d9a16366d7b811fe93eebf98fe1564db0995e8b7747229c651919a",
+      "size": 10686
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/normalize.py": {
+      "mtime_ns": 1795779662810772310,
+      "sha256": "8db651acb9eb551c906a2850bbca8e9d851f00d07b30ccf66ceb6057da687a13",
+      "size": 1200
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/parallel.py": {
+      "mtime_ns": 1795779661850784583,
+      "sha256": "7193522beafd65bc3dbe40b9843e360ab8da3a0bb211e9bfb67bb0d5d0e66919",
+      "size": 12997
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/source/config.json": {
+      "mtime_ns": 1795779661827784877,
+      "sha256": "66c68f541e6578ce613ce7a0fc985eb59097038829e49f7535e6d08e6d95ab12",
+      "size": 1164
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/source/model.safetensors": {
+      "mtime_ns": 1795779757352562615,
+      "sha256": "5f0c2e161d895a9fee7645ca32d4a7e3a22b90cacfcbeba62ec999cdbbefe0d3",
+      "size": 10415548320
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/utils.py": {
+      "mtime_ns": 1795779662069781788,
+      "sha256": "309e45e9d9e33cd5516a10eac2d207eb9f940079a6d9bbe0ee80aaaf7eb42dcd",
+      "size": 764
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/vae_cnn.py": {
+      "mtime_ns": 1795779662201780102,
+      "sha256": "3949b701e6893bd2ea070cd5b18ed8135a7c21d884290df449b1997212d65b11",
+      "size": 8836
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/vae_module.py": {
+      "mtime_ns": 1795779662262779322,
+      "sha256": "9558fb302e10a619f198e12e04701c68988e897d0b627f958f33d27fd2a30d94",
+      "size": 1884
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/vae_processor.py": {
+      "mtime_ns": 1795779662619774754,
+      "sha256": "32870580a1802d9163104a4d68170e35a4772106867181e1bd343dff11f87d2e",
+      "size": 8369
+    },
+    "/opt/tiger/models/minimax-h3-whole/FL2VA/video_vae/vae_vit.py": {
+      "mtime_ns": 1795779662678773999,
+      "sha256": "a372c28441b56ec2dbc6041dbd6ce2766c64c0e61b2c69a16594a97a11da3f58",
+      "size": 13490
+    }
+  },
+  "latent_file_sha256": "ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549",
+  "latent_tensor_signatures": {
+    "audio": {
+      "dtype": "torch.float32",
+      "sha256": "b25e7c2f580c954904c22b0bd4b138cc4162c1086b29e67682a15d5f25c70f77",
+      "shape": [
+        2,
+        32,
+        490
+      ]
+    },
+    "video": {
+      "dtype": "torch.float32",
+      "sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf",
+      "shape": [
+        1,
+        24,
+        87,
+        30,
+        54
+      ]
+    }
+  },
+  "expected_output_shape": [
+    1,
+    3,
+    294,
+    480,
+    864
+  ],
+  "latent_origin": "/opt/tiger/liangbowen/benchmark/pr10256-step20-rerun-20261128.efshy7qc/generation/service/twenty-step-main/warmup-latents.pt",
+  "prompt": "Two red balloons float up past a brick building at dawn.",
+  "dit_steps": 20,
+  "scope": "resident Video VAE decode, same complete frozen T2VA20 balloon input",
+  "copied_from": "/opt/tiger/liangbowen/benchmark/pr10256-review-notes-20261203",
+  "window": {
+    "lease_cards": 16,
+    "model_ranks": 8,
+    "scheduler_warmups_per_stage": 2,
+    "resident_warmups": 2,
+    "formal_samples": 3
+  }
+}

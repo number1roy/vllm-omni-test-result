@@ -1,0 +1,2 @@
+Success: no issues found in 8 source files
+$ mypy --python-version 3.10 --follow-imports skip tests

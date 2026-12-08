@@ -1,0 +1,16 @@
+{
+  "head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "base": "33e717a65fca182645ba992587ee393cb7fea4ec",
+  "code_direct": 95,
+  "full_direct_local": 97,
+  "code_independent": 100,
+  "tests": "677 passed / 17 platform skips",
+  "correctness_rank_records": 80,
+  "topology_rank_records": 15,
+  "timing_rank_records": 192,
+  "video_vae_speedup": 1.714582177361038,
+  "server_inference_speedup": 1.0193232612193814,
+  "psnr_db": 42.265893,
+  "ssim": 0.961122,
+  "public_verification": "pending"
+}

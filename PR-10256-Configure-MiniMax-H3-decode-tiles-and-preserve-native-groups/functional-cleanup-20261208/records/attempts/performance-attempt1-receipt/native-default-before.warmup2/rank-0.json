@@ -1,0 +1,39 @@
+{
+  "source_head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "input_sha256": "ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549",
+  "arm": "native-default-before",
+  "phase": "warmup",
+  "config": {
+    "tile_size": 256,
+    "tile_min_overlap": 64,
+    "video_vae_decode": {},
+    "active": false
+  },
+  "rank": 0,
+  "world": 8,
+  "visible_devices": "0,1,2,3,4,5,6,7",
+  "samples": [
+    {
+      "kind": "warmup",
+      "seconds": 4.309865011018701,
+      "peak_allocated_bytes": 15890767360,
+      "peak_reserved_bytes": 16538140672,
+      "schedule": {},
+      "output": {
+        "shape": [
+          1,
+          3,
+          294,
+          480,
+          864
+        ],
+        "dtype": "torch.uint8",
+        "bytes": 365783040,
+        "sha256": "bf305d2ffc48ec63f66de90596f48dcaad4ac0e391ec15512216bbfe149908c8",
+        "rgb_bytes": 365783040,
+        "rgb_sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff"
+      }
+    }
+  ],
+  "status": "complete"
+}

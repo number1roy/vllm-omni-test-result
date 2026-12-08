@@ -1,0 +1,22 @@
+[rawvideo @ 0x56537f8c6240] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-676c2b4dbd874b5098bd79cddebf3b20/native-default-before.formal1/frames.rgb':
+  Duration: 00:00:12.25, start: 0.000000, bitrate: 238878 kb/s
+  Stream #0:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 864x480, 238878 kb/s, 24 tbr, 24 tbn, 24 tbc
+[rawvideo @ 0x56537f8d2d00] Estimating duration from bitrate, this may be inaccurate
+Input #1, rawvideo, from '/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-676c2b4dbd874b5098bd79cddebf3b20/native-tile-size.formal1/frames.rgb':
+  Duration: 00:00:12.25, start: 0.000000, bitrate: 238878 kb/s
+  Stream #1:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 864x480, 238878 kb/s, 24 tbr, 24 tbn, 24 tbc
+Stream mapping:
+  Stream #0:0 (rawvideo) -> format
+  Stream #1:0 (rawvideo) -> format
+  psnr -> Stream #0:0 (wrapped_avframe)
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf58.76.100
+  Stream #0:0: Video: wrapped_avframe, gbrp(pc, gbr/unknown/unknown, progressive), 864x480, q=2-31, 200 kb/s, 24 fps, 24 tbn (default)
+    Metadata:
+      encoder         : Lavc58.134.100 wrapped_avframe
+frame=    1 fps=0.0 q=-0.0 size=N/A time=00:00:00.04 bitrate=N/A speed= 393x    
+frame=  294 fps=0.0 q=-0.0 Lsize=N/A time=00:00:12.25 bitrate=N/A speed=32.8x    
+video:154kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+[Parsed_psnr_2 @ 0x56537f8e86c0] PSNR r:38.843393 g:40.304392 b:40.787700 average:39.897588 min:38.441209 max:41.278034

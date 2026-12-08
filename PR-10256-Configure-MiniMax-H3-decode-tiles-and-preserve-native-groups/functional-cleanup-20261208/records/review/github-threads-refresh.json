@@ -1,0 +1,662 @@
+{
+  "data": {
+    "repository": {
+      "pullRequest": {
+        "number": 10256,
+        "url": "https://github.com/vllm-project/vllm-omni/pull/10256",
+        "title": "[Model] Configure MiniMax-H3 decode tiles and preserve native groups",
+        "state": "OPEN",
+        "comments": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "Y3Vyc29yOnYyOpHPAAAAAb9Qxmg="
+          },
+          "nodes": [
+            {
+              "id": "IC_kwDOPtqWvc8AAAABloSf2g",
+              "body": "<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":\"688e6ffcf21bfa62e10ea0b9e5a24c23b393527a\",\"has_any_findings\":true,\"has_unresolved_findings\":true,\"status\":\"failed\"},\"security_review\":{\"commit_sha\":null,\"has_any_findings\":null,\"has_unresolved_findings\":null,\"status\":null}} -->\n\n<details>\n<summary><strong>Codex Review Summary</strong>: \u274c Failed</summary>\n\nThis comment shows the latest Codex review activity on this pull request.\n\n| Review | Status | Commit | Review trigger |\n| --- | --- | --- | --- |\n| \ud83d\udcdd **Code Review** | \u274c **Failed** <relative-time datetime=\"2026-11-12T09:46:15.329264Z\">2026-11-12T09:46:15.329264Z</relative-time><br/>We couldn\u2019t complete this review. Comment `@codex review` to try again. | `688e6ff` | PR opened |\n\n\n\n<details> <summary>\u2139\ufe0f About Codex in GitHub</summary>\n<br/>\n\n[Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you\n- Open a pull request for review\n- Mark a draft as ready\n- Comment \"@codex review\" or \"@codex security review\".\n\nCodex reacts with \ud83d\udc40 while any review is running, comments if it has suggestions, and reacts with \ud83d\udc4d once all reviews finish with no findings.\n\n</details>\n\n</details>",
+              "createdAt": "2026-11-12T09:46:18Z",
+              "updatedAt": "2026-11-12T09:46:18Z",
+              "author": {
+                "login": "chatgpt-codex-connector"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABloSicg",
+              "body": "Codex usage limits have been reached for code reviews. Please check with the admins of this repo to increase the limits by adding credits.\nCredits must be used to enable repository wide code reviews.",
+              "createdAt": "2026-11-12T09:46:20Z",
+              "updatedAt": "2026-11-12T09:46:20Z",
+              "author": {
+                "login": "chatgpt-codex-connector"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABlpYfJQ",
+              "body": "This PR appears to belong to: **docs/design/module/diffusion/index.md**, **docs/design/module/diffusion/offloader.md**, **docs/design/module/diffusion/diffusion_model_integration.md**.\n\nModule owners: @david6666666 @Isotr0py @princepride\n\nRouting: @david6666666 via module of the changed files, module named in the PR description, model owner; @Isotr0py via module of the changed files, module named in the PR description; @princepride via module of the changed files, module named in the PR description\n\n@number1roy, please review your own changes and leave a short self-review comment describing what you checked. PRs without author self-review may not be assigned a reviewer.\n\nPlease take a look when you have a chance. If you would like an automated review, mention @vllm-omni-review-bot in a comment.\n\n<!-- omni-reviewbot:assignment:v1 repo=vllm-project/vllm-omni pr=10256 -->",
+              "createdAt": "2026-11-12T10:41:37Z",
+              "updatedAt": "2026-11-12T10:41:37Z",
+              "author": {
+                "login": "vllm-omni-review-bot"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABlxRE2g",
+              "body": "## Omni ReviewBot triage note\n\nAutomated triage of commit `69ff365f90a3` produced:\n\n- **Priority: high.** Prompt maintainer attention is suggested.\n\n*These are automated triage suggestions only \u2014 the final decision belongs to the maintainers.*\n\n<!-- omni-reviewbot:quality-note:v1 repo=vllm-project/vllm-omni pr=10256 -->\n<!-- omni-reviewbot:quality-note-head:69ff365f90a34ae6c3d989a506f4519990d1d970 -->\n<!-- omni-reviewbot:quality-note-state:live -->\n",
+              "createdAt": "2026-11-12T16:37:08Z",
+              "updatedAt": "2026-12-07T14:08:49Z",
+              "author": {
+                "login": "vllm-omni-review-bot"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABmB2-Cg",
+              "body": "## Omni ReviewBot: three questions on the performance claim\n\n@number1roy this PR reads as a performance or value claim:\n\n- claim: - Overlap 64 \u2192 16 at tile 256 yielded 43.03% lower latency (1.755\u00d7).\n- claim: - Tile 256 \u2192 192 at overlap 64 yielded 9.13% lower latency (1.100\u00d7).\n\nBefore the full evidence checklist, three short questions:\n\n1. **Bottleneck** \u2014 what is the current bottleneck, and which profile, trace or per-stage measurement shows it?\n2. **Value** \u2014 what does the change buy the user or the system (latency, throughput, memory, cost), and at which workload?\n3. **A/B or ablation** \u2014 is there a same-workload, same-head/config comparison that isolates each main claim on its own? For stacked optimizations, one number per item rather than a blended delta.\n\nWhen you answer, the evidence that settles it is: base and head SHA, hardware, model, workload, warm-up and repeat count, mean or percentiles with their spread, and a correctness/quality-equivalence signal; an end-to-end claim also needs stage attribution.\n\n<!-- omni-reviewbot:perf-evidence:v1 repo=vllm-project/vllm-omni pr=10256 -->\n<!-- omni-reviewbot:quality-note-head:79c46bcbe11def7b282259e587a4557143b13e91 -->\n<!-- omni-reviewbot:perf-digest afd58dea5da758f0 -->\n<!-- omni-reviewbot:quality-note-state:live -->\n",
+              "createdAt": "2026-11-13T07:35:39Z",
+              "updatedAt": "2026-12-05T11:17:21Z",
+              "author": {
+                "login": "vllm-omni-review-bot"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABpwsM5Q",
+              "body": "## Omni ReviewBot: no human activity for 9 days\n\n@number1roy this pull request has had no human commit, comment or review since 2026-11-13. Please confirm the current plan and next step. The author or a maintainer decides whether to change the PR state.\n\nTo keep it moving, any one of these is enough: push an update, reply to the open blocker, or post the current plan and timeline.\n\n<!-- omni-reviewbot:stale:v1 repo=vllm-project/vllm-omni pr=10256 window=2026-11-13T15:58:17+00:00 -->\n<!-- omni-reviewbot:quality-note-state:live -->\n",
+              "createdAt": "2026-11-23T10:05:41Z",
+              "updatedAt": "2026-11-23T10:05:41Z",
+              "author": {
+                "login": "vllm-omni-review-bot"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABs3I6sQ",
+              "body": "Review score **78/100** on `56e4440e` (base `86563342`). The fixed-geometry P8 comparison covers K=2 and K=4. I'd keep packing on the tested native Ascend path before merging.",
+              "createdAt": "2026-12-01T08:37:57Z",
+              "updatedAt": "2026-12-01T08:37:57Z",
+              "author": {
+                "login": "david6666666"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABs9PV5g",
+              "body": "Pushed `bcfb578d` to close the three findings:\n\n- Packing is now installed on `npu` only, so XPU keeps the checkpoint's persistent tile gather from #7047.\n- Any reference projection that is no longer a plain `nn.Linear` (including MXFP8) keeps the native grouping path.\n- `_TilePool` denormalizes lazily; native fallbacks no longer hold a second full latent copy.\n\nValidation at the new head: 321 CPU tests pass (305 existing + 16 new); the five-arm eight-card re-run reproduces the same complete FP32/RGB bytes as the `b5cc9852` baseline, and timing stays within +/-0.6% of the recorded window. DCO passes; the remaining CI checks are running. Details are in the three thread replies.\n",
+              "createdAt": "2026-12-01T13:00:41Z",
+              "updatedAt": "2026-12-01T13:00:41Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABtRcYJA",
+              "body": "Answered from the current body; no body change is needed.\n\n1. **Bottleneck:** resident Video VAE decode (slowest rank per call); DiT, audio, CPU copies and video encoding are excluded.\n2. **Value:** the geometry change 256/64 \u2192 256/16 measures **43.329597% / 1.764590\u00d7**, and is explicitly lossy (PSNR 48.05 dB, SSIM 0.9951, worst-frame SSIM 0.9934). Bit-exact `tile_batch_size` packing has **no stable cross-chunk speedup claim**.\n3. **A/B:** same source, input, dtype, weights and hardware across five configurations; one warm-up plus three hot calls, slowest rank per call. The earlier **1.772234\u00d7** figure belongs to the previous revision and is superseded by the current table.\n\nDetails are in `Test Result` and `Historical precision and media replacement`.\n",
+              "createdAt": "2026-12-02T02:44:55Z",
+              "updatedAt": "2026-12-02T02:44:55Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABtRvK8w",
+              "body": "@david6666666 the three findings are addressed in `bcfb578d` and all three threads are resolved with the fix details:\n\n- Packing is installed on `npu` only; XPU keeps the checkpoint's persistent tile gather from #7047.\n- MXFP8 (and any non-Linear reference projection) keeps the native grouping path.\n- `_TilePool` denormalizes lazily; native fallbacks no longer hold a second full latent copy.\n\nCI is green on the new head. The five-arm eight-card revalidation reproduces the same complete FP32/RGB bytes as the `b5cc9852` baseline, and timing stays within \u00b10.6% of the recorded window. The metadata-only evidence package is linked in the Review fix section. Could you re-review and update the score when you have a chance?\n",
+              "createdAt": "2026-12-02T03:02:25Z",
+              "updatedAt": "2026-12-02T03:02:25Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABt3YbpQ",
+              "body": "@amy-why-3459 ",
+              "createdAt": "2026-12-03T08:55:51Z",
+              "updatedAt": "2026-12-03T08:55:51Z",
+              "author": {
+                "login": "amy-why-3459"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABuRk3ow",
+              "body": "@david6666666 @amy-why-3459 the reviewed issues are addressed on `6ef5b73b`, and all five review threads are resolved with fix details.\n\n- NPU-only installation and the native fallback for replaced projections are preserved.\n- Both public keyword protocols are preserved (`latent=` and streaming `z=`).\n- Active packing now shares the native denormalized/padded tensor; both entry points assert one total conversion. The older lazy-property claim is clarified in the thread above.\n- File-backed encoder configuration and synchronized-wave planning are also covered by regressions.\n\nValidation: **365 affected CPU cases passed**, plus 117 adjacent passes/5 environment skips; five-arm and two-warmup NPU runs produced **40 + 24 successful rank records** using the complete fixed T2VA20 latent. Same-geometry K2/K4 outputs are bit-exact. Original slow samples are retained, and no stable cross-chunk or E2E speedup is claimed. [Complete closure, evidence and reproduction](https://github.com/number1roy/vllm-omni-test-result/blob/688be78ade330c7f782e280e70eeade276c7d522/pr-review-notes/closures/PR-10256-20261204-v2.md). The body update is append-only and preserves all historical evidence.\n\nLocal InferMatrixCopilot Direct host advisory scores are code **95/100** and code plus evidence **97/100**; these do not replace the maintainer score. Could you re-review the current head and update the score? Current-head CI is tracked separately.",
+              "createdAt": "2026-12-04T03:44:36Z",
+              "updatedAt": "2026-12-04T03:44:36Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABuTVJaQ",
+              "body": "@amy-why-3459 addressed the documentation follow-up. The opening Test Plan paragraph now explicitly labels the earlier measurement/review-fix revisions as historical and links to the `6ef5b73b` validation report. Only that paragraph changed; every other part of the PR body, the historical evidence, and the source head remain unchanged.",
+              "createdAt": "2026-12-04T05:18:33Z",
+              "updatedAt": "2026-12-04T05:18:33Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABuevydA",
+              "body": "@booker123456 @amy-why-3459 @david6666666 the v2 review note and both open threads are addressed on `846d6bc4`, rebased onto `main@9a765c28` without conflicts.\n\n- `video_vae_decode.cross_chunk` enables scheduling in the same JSON object as the tile settings; the environment switch remains a fallback when the field is omitted.\n- Scheduling is installed only for the native video decoder, so LiteVAE and replacement decoders cannot acquire it through the environment.\n- Streaming decode releases the pre-padding latent once the native padded tensor is available.\n- An unstacked single-tile plan keeps native execution when it reduces neither the round count nor the maximum rank tile load, and the reported synchronized-cost tie keeps the native plan.\n- The in-repo benchmark selects its device from `LOCAL_RANK`, releases saved video pixels before the audio stage, and rejects an empty formal sample count.\n\nValidation: **393 affected CPU cases passed**; mypy 1.11.1 and the other repository gates pass on the changed files. On eight Ascend 910B4-1 cards, seven configurations produced **56 complete rank records** with the complete fixed T2VA20 latent, and every arm reproduces the published canonical FP32 hashes. The frozen latent needs no temporal padding, so the padding-release branch is covered on CPU only, and no timing or speed claim is made. An independent review of this head found no blocking issues (87/100 before publication). [Closure, evidence and reproduction](https://github.com/number1roy/vllm-omni-test-result/blob/fa4ac603a58645883b3dda005f89fbb1cfe64bbd/pr-review-notes/closures/PR-10256-v2-20261204.md). The PR body has the appended details. Could you re-review the current head and update the score?",
+              "createdAt": "2026-12-04T14:21:45Z",
+              "updatedAt": "2026-12-04T14:21:45Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "IC_kwDOPtqWvc8AAAABv1DGaA",
+              "body": "@amy-why-3459 @Bounty-hunter PTAL",
+              "createdAt": "2026-12-08T03:25:35Z",
+              "updatedAt": "2026-12-08T03:25:35Z",
+              "author": {
+                "login": "Dong1017"
+              }
+            }
+          ]
+        },
+        "reviews": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "Y3Vyc29yOnYyOpO0MjAyNi0xMi0wOFQxMjoxMToxN1q0MjAyNi0xMi0wOFQxMjoxMToxN1rPAAAAAXPxmGU="
+          },
+          "nodes": [
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABX1HvZQ",
+              "state": "COMMENTED",
+              "body": "Review of `5ba12c66` against `b7bbfbdb`. The scheduler core (`_TilePool` wave construction, replay into the native blend, the completion assertions) was reviewed statically and is unchanged from the earlier revision of this PR; the two new commits are the FFN reference-batch repair and the original-checkpoint gather, so those got the attention here.\n\nBoth mechanisms hold up:\n\n- `_reference_ffn_projection_batches` relies on real-arithmetic row independence of `Linear` plus exact concatenation, which is the right repair for a shape-dependent rounding kernel. The wrap/restore logic is correct in all three cases I checked: no pre-existing instance `forward` (deleted on exit), a pre-existing one (restored), and an exception inside the context (restored via `finally`). The `shape[0] % reference_batch_size` mismatch fails fast instead of guessing. The new batch-3/batch-4 tests pin the call shape and both restoration paths.\n- The request-owned `_gather` matches the round-robin assignment exactly (`indices = range(rank, len, size)` vs. the reorder `gathered[item % size][item // size]`), pads empty-tail ranks so every rank participates in the collective, and validates the broadcast output spec before use. The 2-process gloo test covers counts 1..8 with empty tails.\n- Dropping the private `_h3_component_group_supported` marker in favor of explicit capability checks plus the `stack_tiling` exclusion is the right direction: original checkpoints no longer need a private attribute, and native stacked batches keep their original grouping.\n\nCPU verification at this head: the new test file gives **12 passed** (the earlier revision's structurally-failing no-op test is fixed), and the neighboring suites (`fast_paths` + `ops` + `contract`) give **330 passed, 7 skipped** at both this head and the merge-base `b7bbfbdb` \u2014 identical results, no regression. The four bit-exact failures seen at the earlier base `1b51ce9c` were fixed upstream and do not reappear here.\n\nTwo minor notes, neither blocking:\n\n1. The scheduler patches a shared model instance per request (`tiled_decode`, `_run_tile_tasks`, and now `projection.forward` on every block's `ff.w1`). That is safe under the single-flight decode the H3 worker performs, but the invariant stays implicit; one comment stating it (or a reentrancy guard) would make the contract visible to future readers.\n2. `_reference_ffn_projection_batches` passes the input through unchanged when `value.ndim != 3`, so a decoder variant that invoked `w1` with a 2-D input would silently keep the packed batch. Your layer trace shows the released decoder calls it with `[B, S, D]` and `_supported` gates to that decoder, so this is a hardening question rather than a defect \u2014 but since the point of the commit is bit-exactness, a debug log when the wrap is installed yet bypassed with a larger-than-reference batch would make a future silent no-op visible.\n\nCoordination note, same as on #10252/#10253: the three sibling PRs each carry an identical copy of `benchmarks/diffusion/minimax_h3_vae_decode.py`, the same recipe-doc tail, and the same inventory test-count bump, so merging one conflicts the other two; sequencing the rebases avoids churn.\n\nValidation boundary: the NPU results (1.144x resident decode, zero differing values/bytes on all precision tensors including signed zeros, 36 guarded projections, waves `[32,32,32,32,32,32,32,31]`) are author-reported from the nightly 8x 910B4 stack with main `b7bbfbdb` as the baseline. I have no matching Ascend runtime in the approved environments, so nothing NPU-side was independently run. Not an approval.",
+              "submittedAt": "2026-11-13T15:58:17Z",
+              "author": {
+                "login": "Dong1017"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABbTvIKw",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-01T08:34:06Z",
+              "author": {
+                "login": "david6666666"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABbTwVZg",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-01T08:35:29Z",
+              "author": {
+                "login": "david6666666"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABbTxuNQ",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-01T08:37:00Z",
+              "author": {
+                "login": "david6666666"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABbXrmiA",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-01T13:00:18Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABbXrpig",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-01T13:00:21Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABbXrsWw",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-01T13:00:24Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABb4-Wkg",
+              "state": "COMMENTED",
+              "body": "I reviewed the NPU packing changes at `bcfb578d`. I found a streaming API regression and a remaining allocation on the active packing path. I checked Python argument binding and the two denormalization calls locally with CPU stand-ins. I did not rerun the Ascend benchmark.",
+              "submittedAt": "2026-12-03T09:07:13Z",
+              "author": {
+                "login": "amy-why-3459"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABcITVcQ",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-04T03:34:26Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABcITZBA",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-04T03:34:33Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABcIYfeA",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-04T03:44:33Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABcIdODQ",
+              "state": "COMMENTED",
+              "body": "My updated advisory score is **90/100** for `69dc1756` (merge base) \u2192 `6ef5b73b`. Both findings from my review of `bcfb578d` are resolved. The streaming entry accepts `z=`, the full decode accepts `latent=`, and active packing uses the tensor prepared by the native decoder. All five review threads are resolved.\n\nI ran 10 focused regression cases on CPU using the PR\u2019s test fixtures and a standalone harness. They passed for aligned and padded inputs through both keyword entry points, one denormalization per call, shared storage, native fallback, cleanup after a callback exception, and the synchronized-wave cost example.\n\nI also checked the contributor\u2019s [timing and precision records](https://github.com/number1roy/vllm-omni-test-result/blob/688be78ade330c7f782e280e70eeade276c7d522/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/review-closure-main69dc1756-20261204-v2/REPORT.md). At 256/16, the native, K2 and K4 FP32 hashes match in both windows. With two warmups their mean resident decode times were 2.077, 1.864 and 1.869 seconds respectively. The first window also retains the slower first samples for K2 and K4. Those numbers support the stated single-workload comparison. I did not rerun Ascend or an end-to-end service.\n\n| Dimension | Rating | Basis |\n| --- | --- | --- |\n| Scope | 3/3 | NPU packing and the lossy geometry controls have distinct comparisons. |\n| Correctness | 3/3 | Both entry points and the allocation regression are covered. The failure-path test restores the decoder bindings. |\n| Validation | 2/3 | Focused CPU cases and contributor P8 runs cover the changed behavior. The CUDA file-backed check uses a loader stand-in. |\n| Claim evidence | 3/3 | The pinned records, video previews and separate warmup windows support the bounded decoder claim. |\n| Simplicity | 2/3 | Temporary overrides on the adapter, temporal planner and tile decoder make ownership and cleanup harder to follow. |\n\n- [ ] Minor documentation follow-up: the opening Test Plan still calls `bcfb578d` the \u201ccurrent PR head.\u201d Please label that paragraph as historical and link to the `6ef5b73b` results from there so readers can find the applicable measurements.",
+              "submittedAt": "2026-12-04T03:51:27Z",
+              "author": {
+                "login": "amy-why-3459"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABb4EP8g",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-04T07:37:24Z",
+              "author": {
+                "login": "booker123456"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABcPzstA",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-04T14:21:36Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABcPzwSg",
+              "state": "COMMENTED",
+              "body": "",
+              "submittedAt": "2026-12-04T14:21:39Z",
+              "author": {
+                "login": "number1roy"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABcQBYqg",
+              "state": "COMMENTED",
+              "body": "## Incremental review of `846d6bc45a4d`\n\nThis is an incremental COMMENT review of the unique follow-up commit `846d6bc45a4d499bc1ed5659beeb283a7f1e1f93` (parent `6e30a6947d11`) on the current head. The previous substantive review (6182882829) covered `6ef5b73b57d2`. The `6ef5b73b...846d6bc4` compare is a rebase onto `main` and is not the reviewable delta. Triggered by the re-review request in comment 7414215284.\n\n### Scope of the unique delta\n\nThe commit scopes installation of the native cross-chunk scheduler, tightens the unstacked K1 fallback, fixes streaming latent lifetime and benchmark CLI issues, and documents the JSON `cross_chunk` switch.\n\n- `install_cross_chunk_tiling` is now called only for the native video decoder (`decoder_path is None` and `lightvae_decoder_path is None`) and accepts an explicit `cross_chunk` boolean that overrides `H3_VIDEO_DECODER_CROSS_CHUNK` when present.\n- `configure_video_decode_tiles` validates `cross_chunk` as a JSON boolean before applying geometry, which matches the documented reject-before-mutation contract.\n- Unstacked `batch == 1` plans return to native execution when scheduled waves do not improve on chunk count or native tile-load (`native-unstacked-no-gain`).\n- `_cross_chunk_tiling` drops the denormalized argument after constructing the pool and, when the temporal loop exposes it, replaces `pool.raw` / `pool.latent` with the native padded tensor so the pre-padding storage can be released.\n- The decode benchmark selects the device with `LOCAL_RANK`, rejects `--formals < 1` / `--warmups < 0` before `set_device`, releases saved RGB before the audio stage, and records formal means only after that non-empty formal budget.\n\nThe earlier threads on the JSON opt-in (4781548400) and per-wave synchronized cost (4782484679) are addressed in this commit and in `recipes/MiniMaxAI/MiniMax-H3-NPU.md` and `docs/design/feature/vae_parallel.md`. Unchanged planner code from the previously reviewed head was not re-reviewed here.\n\n### Architecture and change necessity\n\nThese changes fit the existing `configure_video_decode_tiles` / `install_cross_chunk_tiling` / `_cross_chunk_tiling` responsibilities. Skipping LiteVAE and replacement decoders is the right scope for a native-decoder scheduler. The unstacked K1 early exit is the counterpart of the already-landed stacked `_check_schedule_benefit` and avoids installing hooks when there is no gain. Removing the tautological `sum(len(group) * batch) == sum(map(len, rank)) * batch` assertion in `test_minimax_h3_vae_native_groups.py` is correct.\n\nNew tests in `test_minimax_h3_vae_review_v2.py` and `test_minimax_h3_vae_decode_benchmark.py` cover distinct contracts (constructor install matrix, boolean validation without geometry mutation, streaming release, K1 no-gain versus gain, `LOCAL_RANK` / RGB lifetime / CLI rejection). This delta does not add redundant or vacuous tests.\n\nOne residual question in the unstacked K1 benefit rule in `vllm_omni/diffusion/models/minimax_h3/vae_reshape.py`:\n\n```python\nif not stack_tiling and pool.batch == 1:\n    size = int(adapter._native_parallel_state()[\"sp_size\"]) if model.parallel_tiling else 1\n    waves = (pool.total + size - 1) // size\n    native_load = ((pool.tiles + size - 1) // size) * pool.chunks\n    if waves >= pool.chunks and waves >= native_load:\n        # native-unstacked-no-gain\n```\n\nThis keeps native when there is no wave-count or tile-load improvement, which is the right default. The complementary path still schedules K1 when `tiles < sp_size` (see `test_unstacked_one_tile_limit_keeps_plans_that_improve_a_cost` with `tiles=1`, `sp_size=2`), because `waves < pool.chunks`. That test notes that the real adapter decodes rank-locally when tiles are fewer than ranks, while `_TilePool._wave` still pays `dist.barrier` and `_gather`, including idle ranks. A lower wave count alone may not be cheaper than native rank-local decode once those collectives are included. Please either keep native when `tiles < sp_size`, or document why the scheduled collectives are still intended in that geometry.\n\n### Accuracy and performance evidence\n\nAccuracy comparison for this head is present in the v2 closure: 393 affected CPU cases, and on eight Ascend 910B4-1 cards / seven configurations, 56 complete rank records that reproduce the published canonical FP32 hashes at `846d6bc4` (runtime files reported identical to `7368434b`). Closure: https://github.com/number1roy/vllm-omni-test-result/blob/fa4ac603a58645883b3dda005f89fbb1cfe64bbd/pr-review-notes/closures/PR-10256-v2-20261204.md\n\nPerformance comparison is not posted as a claim on this head: the closure explicitly makes no timing or speed claim. Previous timing figures from `6ef5b73b` should not be reused, because this commit changes when packing is installed and which K1 plans stay native, and it changes the official decode benchmark's device selection and measurement lifetime. If a performance claim is still intended, please post timing for `846d6bc4` against the native baseline on the same platform.\n\n### Advisory score\n\n92/100 for this unique delta. The prior review findings and the two follow-up threads are resolved with targeted tests. The remaining item is the `tiles < sp_size` K1 scheduling question above, plus posting timing only if a speed claim is still desired.\n",
+              "submittedAt": "2026-12-04T14:36:04Z",
+              "author": {
+                "login": "amy-why-3459"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABc6AF6A",
+              "state": "COMMENTED",
+              "body": "**InferMatrixCopilot review score: 53/100**\n\nScope 3/3 \u00b7 Correctness 3/3 \u00b7 Validation 2/3 \u00b7 Claim evidence 0/3 \u00b7 Simplicity 0/3.\n\nReviewed head `69ff365f90a3` against base `62a25c33dfd0` (merge base `62a25c33dfd0`).\n\nThe previous review was qualitative. This revision has the NPU scope and quantization guards, native grouping and row-restoration checks, and the fallback for a tile size that does not reduce the number of waves. Those changes address the earlier functional findings I rechecked. The author reports a 365-case closure suite and an NPU P8 K2/K4 check. The inline evidence request tracks the remaining gap between the historical media/timing run and this exact revision.\n\nGitHub check runs observed for this head at review time: 1 successful. I reviewed the diff, callers, tests, and discussion statically and did not run the PR code or hardware tests. Simplicity is 0/3 under the rubric rule for added explanatory code comments.\n\n[Prior thread 1](https://github.com/vllm-project/vllm-omni/pull/10256#discussion_r4782484679) \u00b7 [Scoring rubric](https://github.com/vllm-project/vllm-omni/blob/main/.claude/skills/review-pr/references/checks/review-score.md)\n\nReview assisted by Codex.\n<!-- codex-imscore-20261208-69ff365f90a3 -->",
+              "submittedAt": "2026-12-08T05:29:43Z",
+              "author": {
+                "login": "Dong1017"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABc6_4kw",
+              "state": "COMMENTED",
+              "body": "Incremental COMMENT review of the unique follow-up `79c46bcbe11d` (\u201cKeep native MiniMax-H3 K1 decode when ranks lack tiles\u201d), now at head `69ff365f90a34ae6c3d989a506f4519990d1d970`.\n\nIn `vllm_omni/diffusion/models/minimax_h3/vae_reshape.py`, the unstacked K1 guard changes from `if waves >= pool.chunks and waves >= native_load` to `if pool.tiles < size or waves >= native_load`. `pool.total` is `chunks * tiles`, `waves` is `ceil(pool.total / size)`, and `native_load` is `ceil(pool.tiles / size) * chunks`. When `tiles >= size`, `waves >= pool.chunks`, so dropping the `waves >= pool.chunks` term only changes the case where there are fewer tiles than ranks: that case now stays on native execution. The updated docs in `docs/design/feature/vae_parallel.md` and `recipes/MiniMaxAI/MiniMax-H3-NPU.md` state the same rule.\n\nThe renamed test `test_unstacked_one_tile_limit_requires_rank_coverage_and_less_tile_load` changes the one-tile/two-rank expectation from scheduled gathers to no gather, and asserts `active is bool(gathers)`. The three-tile/two-rank case still expects the six scheduled waves. That matches the code change and covers the fewer-tiles-than-ranks boundary.\n\nNo architecture or redundant-test issue was found in this delta.\n\nEvidence: the PR body section \u201cK1 fallback and Video VAE decode remeasurement \u2014 2026-12-05\u201d says head `79c46bcb` keeps unstacked K=1 native when there are fewer tiles than ranks, and that unstacked K=1 matches the corresponding native outputs byte for byte. The same section\u2019s decode table is on an exclusive 16-device Ascend 910B4-1 lease. It reports native default about 3.65 s, packed K=2 1.860287 s and packed K=4 1.859529 s at tile/overlap 256/16, and says K=2 and K=4 matched the native 256/16 output bytes. The current head is the later merge `69ff365f`. Please link the exact-head native/K2/K4 output and timing evidence for the recipe claims, or a patch-equivalence check if the measured revision is equivalent, as requested in the inline comment on `recipes/MiniMaxAI/MiniMax-H3-NPU.md`. The fewer-tiles-than-ranks fallback itself is covered by the CPU regression\u2019s zero-gather assertion.",
+              "submittedAt": "2026-12-08T07:15:26Z",
+              "author": {
+                "login": "amy-why-3459"
+              }
+            },
+            {
+              "id": "PRR_kwDOPtqWvc8AAAABc_GYZQ",
+              "state": "COMMENTED",
+              "body": "Follow-up on the evidence link added in this revision. Reviewed with Codex assistance.",
+              "submittedAt": "2026-12-08T12:11:17Z",
+              "author": {
+                "login": "Dong1017"
+              }
+            }
+          ]
+        },
+        "reviewThreads": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "Y3Vyc29yOnYyOpK0MjAyNi0xMi0wOFQxMjoxMToxN1rOwSvjdw=="
+          },
+          "nodes": [
+            {
+              "id": "PRRT_kwDOPtqWvc698Tl2",
+              "isResolved": true,
+              "isOutdated": false,
+              "path": "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py",
+              "line": 345,
+              "diffSide": "RIGHT",
+              "startLine": 345,
+              "startDiffSide": null,
+              "originalLine": 321,
+              "originalStartLine": null,
+              "resolvedBy": {
+                "login": "number1roy"
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABGzJ7VA",
+                    "body": "This bypasses the persistent XPU gather from #7047. Fresh receive buffers can bring back the XCCL registration leak under offload. Could we gate packing to Ascend?",
+                    "createdAt": "2026-12-01T08:34:06Z",
+                    "updatedAt": "2026-12-01T08:34:06Z",
+                    "author": {
+                      "login": "david6666666"
+                    }
+                  },
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABG2NGEA",
+                    "body": "Fixed in `bcfb578d`. `install_cross_chunk_tiling` now installs only when `_device_target.type == \"npu\"`; on XPU (and CUDA/CPU/unknown) the checkpoint's `_all_gather_tiled_results` stays in place, so the request-owned `_TilePool._gather` cannot bypass the persistent gather from #7047. Covered by `test_install_is_a_noop_on_untested_devices` for xpu/cuda/cpu/None. The five-arm eight-card re-run at `bcfb578d` is bitwise identical to the baseline, so the gate does not change the validated NPU path.",
+                    "createdAt": "2026-12-01T13:00:18Z",
+                    "updatedAt": "2026-12-01T13:00:18Z",
+                    "author": {
+                      "login": "number1roy"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_kwDOPtqWvc698Vjx",
+              "isResolved": true,
+              "isOutdated": false,
+              "path": "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py",
+              "line": 85,
+              "diffSide": "RIGHT",
+              "startLine": 85,
+              "startDiffSide": null,
+              "originalLine": 81,
+              "originalStartLine": null,
+              "resolvedBy": {
+                "login": "number1roy"
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABGzKt5A",
+                    "body": "MXFP8 replaces `w1` and `to_out` with custom modules, so these guards skip both. Can we keep native grouping for MXFP8 until that combination is covered?",
+                    "createdAt": "2026-12-01T08:35:29Z",
+                    "updatedAt": "2026-12-01T08:35:29Z",
+                    "author": {
+                      "login": "david6666666"
+                    }
+                  },
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABG2NIYw",
+                    "body": "Fixed in `bcfb578d`. Added `_replaced_reference_projection`: if `proj_out`, `ff.w1`, `ff.w2`, `attn.to_qkv`, or `attn.to_out` exists and is not a plain `nn.Linear` (MXFP8 replaces them with `_NPUMxfp8VideoVAELinear`), `_cross_chunk_tiling` keeps the native grouping path with reason `replaced reference projection`. Covered by `test_replaced_reference_projection_keeps_native_path` for w1/w2/to_qkv/to_out/proj_out and the unstacked path. This intentionally keeps MXFP8 on the native path until that combination is covered.",
+                    "createdAt": "2026-12-01T13:00:21Z",
+                    "updatedAt": "2026-12-01T13:00:21Z",
+                    "author": {
+                      "login": "number1roy"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_kwDOPtqWvc698X4_",
+              "isResolved": true,
+              "isOutdated": true,
+              "path": "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py",
+              "line": null,
+              "diffSide": "RIGHT",
+              "startLine": null,
+              "startDiffSide": null,
+              "originalLine": 633,
+              "originalStartLine": null,
+              "resolvedBy": {
+                "login": "number1roy"
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABGzLqjw",
+                    "body": "Both decode paths already denormalize the latent. Could the planner use that tensor? This keeps a second full copy alive even on native fallback.",
+                    "createdAt": "2026-12-01T08:37:00Z",
+                    "updatedAt": "2026-12-01T08:37:00Z",
+                    "author": {
+                      "login": "david6666666"
+                    }
+                  },
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABG2NKig",
+                    "body": "Fixed in `bcfb578d`. Removed the eager `_denormalize_latent` in the wrapper; `_TilePool.latent` is now a lazy property over the raw latent. Native fallbacks never materialize it, and active packing materializes it once. Covered by `test_native_fallback_does_not_denormalize` (native-group-fallback, native-group-no-gain, unsupported), `test_active_packing_denormalizes_once`, and `test_padding_precedes_denormalization_bitwise`. I did not reuse the native path's tensor directly because the pool is constructed before the native decode and the native path denormalizes internally; the second full copy is gone in both fallback and active paths.",
+                    "createdAt": "2026-12-01T13:00:24Z",
+                    "updatedAt": "2026-12-01T13:00:24Z",
+                    "author": {
+                      "login": "number1roy"
+                    }
+                  },
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABHczntA",
+                    "body": "Follow-up correction to the earlier reply: the lazy-property implementation only avoided the duplicate on native fallback; it still allowed a second full-latent conversion during active packing. This is now fixed in `6ef5b73b` by entering scheduling at the native denormalization point and reusing the tensor prepared for its temporal loop, including native padding. The ordinary and streaming regressions each assert **one total denormalization**, preserve complete output-byte checks, and cover allocation/storage identity and restoration on failure. The existing NPU-only installation gate and replaced-projection fallback remain in place.\n\n365 affected CPU cases pass with unchanged case IDs/parameterization/order, and the fixed-full-latent NPU runs preserve same-geometry FP32/RGB and 136 tile identities. [Versioned validation and exact reproduction](https://github.com/number1roy/vllm-omni-test-result/blob/688be78ade330c7f782e280e70eeade276c7d522/pr-review-notes/closures/PR-10256-20261204-v2.md). The PR body now appends this clarification and the new results while retaining the previous history.",
+                    "createdAt": "2026-12-04T03:44:33Z",
+                    "updatedAt": "2026-12-04T03:44:33Z",
+                    "author": {
+                      "login": "number1roy"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_kwDOPtqWvc6_CNVU",
+              "isResolved": true,
+              "isOutdated": true,
+              "path": "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py",
+              "line": null,
+              "diffSide": "RIGHT",
+              "startLine": null,
+              "startDiffSide": null,
+              "originalLine": 638,
+              "originalStartLine": null,
+              "resolvedBy": {
+                "login": "number1roy"
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABHQCjcA",
+                    "body": "Could we also move the H3_VIDEO_DECODER_CROSS_CHUNK opt-in into video_vae_decode, for example as cross_chunk: true with a default of false? That would let users enable cross-chunk scheduling and set tile_batch_size in the same --additional-config object, while still allowing tile_size and tile_min_overlap to be tuned independently. Do any existing deployments rely on the three environment variables? If so, could we keep them as fallbacks only when the corresponding JSON settings are omitted?",
+                    "createdAt": "2026-12-03T07:56:49Z",
+                    "updatedAt": "2026-12-04T07:37:24Z",
+                    "author": {
+                      "login": "booker123456"
+                    }
+                  },
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABHim-yA",
+                    "body": "Fixed in [`846d6bc4`](https://github.com/vllm-project/vllm-omni/pull/10256/commits/846d6bc45a4d499bc1ed5659beeb283a7f1e1f93). `video_vae_decode.cross_chunk` is a boolean: an explicit `true` or `false` overrides `H3_VIDEO_DECODER_CROSS_CHUNK`, and an omitted field keeps that environment fallback, which defaults to off. A non-boolean value is rejected before any geometry changes, and `tile_size` / `tile_min_overlap` remain independent.\n\n```bash\n--additional-config '{\"video_vae_decode\":{\"cross_chunk\":true,\"tile_batch_size\":2,\"tile_size\":256,\"tile_min_overlap\":16}}'\n```\n\nCovered by a JSON/environment matrix and type-validation tests, and on eight Ascend cards by three arms: JSON on with the environment off (scheduler active), JSON off with the environment on (not installed), and the environment opt-in with the field omitted (still active). All reproduce the canonical FP32 hashes. The NPU recipe and design page describe the new field. [Validation and reproduction](https://github.com/number1roy/vllm-omni-test-result/blob/fa4ac603a58645883b3dda005f89fbb1cfe64bbd/pr-review-notes/closures/PR-10256-v2-20261204.md).",
+                    "createdAt": "2026-12-04T14:21:36Z",
+                    "updatedAt": "2026-12-04T14:21:36Z",
+                    "author": {
+                      "login": "number1roy"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_kwDOPtqWvc6_D8RT",
+              "isResolved": true,
+              "isOutdated": true,
+              "path": "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py",
+              "line": null,
+              "diffSide": "RIGHT",
+              "startLine": null,
+              "startDiffSide": null,
+              "originalLine": 658,
+              "originalStartLine": null,
+              "resolvedBy": {
+                "login": "number1roy"
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABHQwNWw",
+                    "body": "Please preserve the `z` keyword accepted by `MiniMaxH3VideoVAE.decode_with_chunks(self, z, *, on_chunk)`. With packing enabled on NPU, `vae.decode_with_chunks(z=latent, on_chunk=consume)` raises `TypeError` for a missing `latent` argument before it reaches either the grid check or the decoder. The same call works before installation. Separate entry-point wrappers can preserve both `decode_latent(latent=...)` and `decode_with_chunks(z=...)`. A keyword-call regression test would cover this.",
+                    "createdAt": "2026-12-03T09:07:13Z",
+                    "updatedAt": "2026-12-03T09:07:13Z",
+                    "author": {
+                      "login": "amy-why-3459"
+                    }
+                  },
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABHcvQ7Q",
+                    "body": "Fixed on [`6ef5b73b`](https://github.com/vllm-project/vllm-omni/pull/10256/commits/6ef5b73b57d2e7b7fc14d2e1504e5bc6933f7cb7). Separate wrappers preserve `decode_with_chunks(z=..., on_chunk=...)` and `decode_latent(latent=...)`. The regression calls both by keyword, asserts packing is actually active, and compares the result bytes. [Validation and reproduction](https://github.com/number1roy/vllm-omni-test-result/blob/b2072a6d4bcce103077c86021a65d800ba866832/pr-review-notes/closures/PR-10256-20261204.md).",
+                    "createdAt": "2026-12-04T03:34:26Z",
+                    "updatedAt": "2026-12-04T03:34:26Z",
+                    "author": {
+                      "login": "number1roy"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_kwDOPtqWvc6_D8Rb",
+              "isResolved": true,
+              "isOutdated": true,
+              "path": "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_cross_chunk_tiling.py",
+              "line": null,
+              "diffSide": "RIGHT",
+              "startLine": null,
+              "startDiffSide": null,
+              "originalLine": 305,
+              "originalStartLine": null,
+              "resolvedBy": {
+                "login": "number1roy"
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABHQwNZQ",
+                    "body": "This assertion locks in a second full-latent denormalization on active packing. The lazy property fixes the native fallback, but `decode_latent` still passes one denormalized tensor to `decode_base`, and the first packed tile calls `adapter._denormalize_latent(self.raw)` again while the native tensor is live. The streaming entry point also denormalizes before its temporal loop. Could the scheduler consume the same denormalized latent as the native loop, including its temporal padding, and could this test assert one total call for each entry point? That would remove the extra allocation for long videos and make the test match the stated memory fix.",
+                    "createdAt": "2026-12-03T09:07:13Z",
+                    "updatedAt": "2026-12-03T09:07:13Z",
+                    "author": {
+                      "login": "amy-why-3459"
+                    }
+                  },
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABHcvT-A",
+                    "body": "Fixed on [`6ef5b73b`](https://github.com/vllm-project/vllm-omni/pull/10256/commits/6ef5b73b57d2e7b7fc14d2e1504e5bc6933f7cb7). The scheduler reuses the native decoder\u2019s denormalized tensor; the active-path regression calls both public entry points and asserts exactly one denormalization for each. The [validated fixed-latent runs](https://github.com/number1roy/vllm-omni-test-result/blob/b2072a6d4bcce103077c86021a65d800ba866832/pr-review-notes/closures/PR-10256-20261204.md) retain the complete FP32 and RGB comparison.",
+                    "createdAt": "2026-12-04T03:34:33Z",
+                    "updatedAt": "2026-12-04T03:34:33Z",
+                    "author": {
+                      "login": "number1roy"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_kwDOPtqWvc6_EYYd",
+              "isResolved": true,
+              "isOutdated": true,
+              "path": "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py",
+              "line": null,
+              "diffSide": "RIGHT",
+              "startLine": null,
+              "startDiffSide": null,
+              "originalLine": 479,
+              "originalStartLine": null,
+              "resolvedBy": {
+                "login": "number1roy"
+              },
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABHQ7sxw",
+                    "body": "Could `_check_schedule_benefit()` sum the maximum per-rank tile count in each wave? `_wave()` synchronizes after every wave, so the rank that determines the wait can change between waves.\n\nFor example, with 4 ranks, two 9-tile chunks, and `tile_batch_size=4`, the native waves are `[3, 2, 2, 2]` twice. Packing produces `[3, 3, 4, 4]` and `[2, 2, 0, 0]`. The current check sees the largest per-rank total drop from 6 to 5 and enables packing. Both plans still take two waves, and their per-wave maxima sum to the same value (`3 + 3` versus `4 + 2`).\n\nCould we keep the native plan on this tie and add it as a regression test? A complementary test could accept a plan that achieves the same summed load in fewer waves.",
+                    "createdAt": "2026-12-03T09:24:05Z",
+                    "updatedAt": "2026-12-04T07:37:24Z",
+                    "author": {
+                      "login": "booker123456"
+                    }
+                  },
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABHinBfw",
+                    "body": "The per-wave maximum rank tile count is summed in `_check_schedule_benefit`, so the plan stays native unless the summed load or the wave count improves. [`846d6bc4`](https://github.com/vllm-project/vllm-omni/pull/10256/commits/846d6bc45a4d499bc1ed5659beeb283a7f1e1f93) adds the reported case as a regression: four ranks, two nine-tile chunks and `tile_batch_size=4` now keep the native plan on the tie, and a complementary case accepts a plan with the same summed load in fewer waves.\n\nThe same head also gives the unstacked single-tile path a matching rule: with native stacking disabled, `tile_batch_size=1` keeps native execution when it reduces neither the round count nor the maximum rank tile load. On eight Ascend cards that configuration reports `native-unstacked-no-gain` and matches the unstacked native output bit for bit. [Validation and reproduction](https://github.com/number1roy/vllm-omni-test-result/blob/fa4ac603a58645883b3dda005f89fbb1cfe64bbd/pr-review-notes/closures/PR-10256-v2-20261204.md).",
+                    "createdAt": "2026-12-04T14:21:39Z",
+                    "updatedAt": "2026-12-04T14:21:39Z",
+                    "author": {
+                      "login": "number1roy"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_kwDOPtqWvc7BBV9s",
+              "isResolved": false,
+              "isOutdated": true,
+              "path": "recipes/MiniMaxAI/MiniMax-H3-NPU.md",
+              "line": null,
+              "diffSide": "RIGHT",
+              "startLine": null,
+              "startDiffSide": null,
+              "originalLine": 731,
+              "originalStartLine": null,
+              "resolvedBy": null,
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABIEU6qA",
+                    "body": "Could you link the exact-head native/K2/K4 evidence for the output and timing claims below? This paragraph names the historical run on `b5cc9852776b`, while the [closure report](https://github.com/number1roy/vllm-omni-test-result/blob/688be78ade330c7f782e280e70eeade276c7d522/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/review-closure-main69dc1756-20261204-v2/REPORT.md) covers a narrower P8 check. A manifest with complete outputs, checksums and per-rank timings (or a linked patch-equivalence check for the historical run) would let reviewers tie this claim to the code being merged.\n\nReview assisted by Codex.",
+                    "createdAt": "2026-12-08T05:29:44Z",
+                    "updatedAt": "2026-12-08T05:29:44Z",
+                    "author": {
+                      "login": "Dong1017"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_kwDOPtqWvc7BK-N3",
+              "isResolved": false,
+              "isOutdated": false,
+              "path": "recipes/MiniMaxAI/MiniMax-H3-NPU.md",
+              "line": 741,
+              "diffSide": "RIGHT",
+              "startLine": 741,
+              "startDiffSide": null,
+              "originalLine": 741,
+              "originalStartLine": null,
+              "resolvedBy": null,
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_kwDOPtqWvc8AAAABIIRniA",
+                    "body": "This link replaces the detailed produced-media validation, but the PR description has no 'Validation on the final rebased head' heading. Readers land at the top of the PR and have to find the evidence themselves. Could you link to the section that contains the produced-media results, or add the matching heading and evidence to the PR description?",
+                    "createdAt": "2026-12-08T12:11:17Z",
+                    "updatedAt": "2026-12-08T12:11:17Z",
+                    "author": {
+                      "login": "Dong1017"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

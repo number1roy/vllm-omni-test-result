@@ -1,0 +1,22 @@
+[rawvideo @ 0x562846085300] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-8070c2539dcb4566bec9233c3f980efb/command/p2/main-default/frames.rgb':
+  Duration: 00:00:12.25, start: 0.000000, bitrate: 238878 kb/s
+  Stream #0:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 864x480, 238878 kb/s, 24 tbr, 24 tbn, 24 tbc
+[rawvideo @ 0x562846091dc0] Estimating duration from bitrate, this may be inaccurate
+Input #1, rawvideo, from '/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-8070c2539dcb4566bec9233c3f980efb/command/p2/geometry-json/frames.rgb':
+  Duration: 00:00:12.25, start: 0.000000, bitrate: 238878 kb/s
+  Stream #1:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 864x480, 238878 kb/s, 24 tbr, 24 tbn, 24 tbc
+Stream mapping:
+  Stream #0:0 (rawvideo) -> format
+  Stream #1:0 (rawvideo) -> format
+  ssim -> Stream #0:0 (wrapped_avframe)
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf58.76.100
+  Stream #0:0: Video: wrapped_avframe, gbrp(pc, gbr/unknown/unknown, progressive), 864x480, q=2-31, 200 kb/s, 24 fps, 24 tbn (default)
+    Metadata:
+      encoder         : Lavc58.134.100 wrapped_avframe
+frame=    1 fps=0.0 q=-0.0 size=N/A time=00:00:00.04 bitrate=N/A speed= 347x    
+frame=  294 fps=0.0 q=-0.0 Lsize=N/A time=00:00:12.25 bitrate=N/A speed=29.9x    
+video:154kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+[Parsed_ssim_2 @ 0x5628460a7500] SSIM R:0.991503 (20.707341) G:0.990050 (20.021656) B:0.990454 (20.201859) All:0.990669 (20.300702)

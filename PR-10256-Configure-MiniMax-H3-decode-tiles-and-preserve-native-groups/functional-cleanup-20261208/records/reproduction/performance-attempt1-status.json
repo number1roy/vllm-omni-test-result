@@ -1,0 +1,214 @@
+{
+  "id": "npuq-845310a9b266468fade7b46f8d0e5755",
+  "agent_id": "agent-c3c46725d460b76bbefb",
+  "state": "running",
+  "kind": "performance",
+  "cards": 16,
+  "priority": "medium",
+  "cwd": "/opt/tiger/liangbowen/benchmark/pr10256-functional-cleanup-20261208/final-48acaa54",
+  "allowed_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "task_id": "pr10256-cleanup-20261208",
+  "session_id": "01a21aed-b6be-7cc0-9cf2-acdea00e0fef",
+  "purpose": "Final 48acaa54 performance: latest-main rebase complete CPU/native precision/topology or paired resident-T2VA speed and quality validation",
+  "estimated_seconds": 5400,
+  "usage_metadata_complete": true,
+  "preempted_by": null,
+  "retry_job_id": null,
+  "retry_root_id": "npuq-845310a9b266468fade7b46f8d0e5755",
+  "attempt": 1,
+  "recovery_ticket": null,
+  "created": 1796748402.5716784,
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-845310a9b266468fade7b46f8d0e5755",
+  "simulation": false,
+  "queue_wait_seconds": 1596.9746749401093,
+  "max_run_seconds": 10800.0,
+  "alert": null,
+  "message": null,
+  "result": null,
+  "started_at": 1796749999.546353,
+  "elapsed_seconds": 1706.6123932090122,
+  "estimated_remaining_seconds": 3693.387606790988,
+  "estimate_overdue_seconds": 0,
+  "estimated_finish_at": 1796755399.3154051,
+  "teardown_timeouts_seconds": {
+    "plan": 120.0,
+    "stages": {
+      "main-default": 120.0,
+      "native-default-before": 120.0,
+      "native-overlap": 120.0,
+      "native-tile-size": 120.0,
+      "packed-k2": 120.0,
+      "packed-k4": 120.0,
+      "default-packed-k4": 120.0,
+      "native-default-after": 120.0,
+      "main": 120.0,
+      "pr": 120.0
+    }
+  },
+  "last_observation": {
+    "status": "ok",
+    "collected_at": "2026-12-08T17:13:21Z",
+    "devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "busy": {},
+    "busy_devices": [],
+    "free": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "free_devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "active_pids": [],
+    "hbm": {
+      "0": {
+        "used_mb": 3456,
+        "total_mb": 65536
+      },
+      "1": {
+        "used_mb": 3451,
+        "total_mb": 65536
+      },
+      "2": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "3": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "4": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "5": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "6": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "7": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "8": {
+        "used_mb": 3453,
+        "total_mb": 65536
+      },
+      "9": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "10": {
+        "used_mb": 3445,
+        "total_mb": 65536
+      },
+      "11": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "12": {
+        "used_mb": 3423,
+        "total_mb": 65536
+      },
+      "13": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "14": {
+        "used_mb": 3423,
+        "total_mb": 65536
+      },
+      "15": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      }
+    },
+    "hbm_busy_threshold_mb": 4096,
+    "source_sha256": "11a10db27ac3b0424a17d646a7041a98a4a2d1be6d3ef0e72ec0d48112bf6bc1",
+    "parser_compatibility": "910B4-1 header label normalized for installed coordinator parser",
+    "at": 1796750001.4298759
+  }
+}

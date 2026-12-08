@@ -1,0 +1,164 @@
+{
+  "id": "npuq-676c2b4dbd874b5098bd79cddebf3b20",
+  "agent_id": "agent-c3c46725d460b76bbefb",
+  "state": "succeeded",
+  "kind": "performance",
+  "cards": 16,
+  "priority": "medium",
+  "cwd": "/opt/tiger/liangbowen/benchmark/pr10256-functional-cleanup-20261208/final-48acaa54",
+  "allowed_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "task_id": "pr10256-cleanup-20261208",
+  "session_id": "01a21aed-b6be-7cc0-9cf2-acdea00e0fef",
+  "purpose": "Final48ac complete resident and pairedT2VA retry after provisioning task-owned CANN cache directories; originalfailedgroup retained",
+  "estimated_seconds": 5400,
+  "usage_metadata_complete": true,
+  "preempted_by": null,
+  "retry_job_id": null,
+  "retry_root_id": "npuq-676c2b4dbd874b5098bd79cddebf3b20",
+  "attempt": 1,
+  "recovery_ticket": null,
+  "created": 1796752114.975265,
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-676c2b4dbd874b5098bd79cddebf3b20",
+  "simulation": false,
+  "queue_wait_seconds": 2.1351191997528076,
+  "max_run_seconds": 10800.0,
+  "alert": null,
+  "message": null,
+  "result": {
+    "job_id": "npuq-676c2b4dbd874b5098bd79cddebf3b20",
+    "marker": "a00a17f09e4945fca25c9211d7eca047",
+    "worker_identity": {
+      "pid": 1388841,
+      "state": "R",
+      "start_ticks": 37512234,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "engine_identity": {
+      "pid": 1388842,
+      "state": "R",
+      "start_ticks": 37512240,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "fence_token": 193,
+    "simulation": false,
+    "phases": [
+      {
+        "phase": "main.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 338.33434979396407,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-676c2b4dbd874b5098bd79cddebf3b20/main.warmup1"
+      },
+      {
+        "phase": "main.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 337.6154121789732,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-676c2b4dbd874b5098bd79cddebf3b20/main.warmup2"
+      },
+      {
+        "phase": "main.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 641.1642664200044,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-676c2b4dbd874b5098bd79cddebf3b20/main.formal1"
+      },
+      {
+        "phase": "pr.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 332.06302935403073,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-676c2b4dbd874b5098bd79cddebf3b20/pr.warmup1"
+      },
+      {
+        "phase": "pr.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 332.24667634099023,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-676c2b4dbd874b5098bd79cddebf3b20/pr.warmup2"
+      },
+      {
+        "phase": "pr.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 627.6186853840481,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-676c2b4dbd874b5098bd79cddebf3b20/pr.formal1"
+      }
+    ],
+    "success": true,
+    "drained": true,
+    "successful_complete_warmups": 20,
+    "successful_complete_warmups_by_stage": {
+      "main-default": 2,
+      "native-default-before": 2,
+      "native-overlap": 2,
+      "native-tile-size": 2,
+      "packed-k2": 2,
+      "packed-k4": 2,
+      "default-packed-k4": 2,
+      "native-default-after": 2,
+      "main": 2,
+      "pr": 2
+    },
+    "engine_drained": true,
+    "completed_at": 1796756350.326541,
+    "guardian_drained": true
+  },
+  "started_at": 1796752117.1103835,
+  "elapsed_seconds": 4235.096646785736,
+  "estimated_remaining_seconds": 0,
+  "estimate_overdue_seconds": 0,
+  "estimated_finish_at": null,
+  "teardown_timeouts_seconds": {
+    "plan": 120.0,
+    "stages": {
+      "main-default": 120.0,
+      "native-default-before": 120.0,
+      "native-overlap": 120.0,
+      "native-tile-size": 120.0,
+      "packed-k2": 120.0,
+      "packed-k4": 120.0,
+      "default-packed-k4": 120.0,
+      "native-default-after": 120.0,
+      "main": 120.0,
+      "pr": 120.0
+    }
+  },
+  "requested_job_id": "npuq-676c2b4dbd874b5098bd79cddebf3b20",
+  "subset_of_performance_job": "npuq-676c2b4dbd874b5098bd79cddebf3b20"
+}

@@ -1,0 +1,12 @@
+{
+  "job_id": "npuq-2c541c7c457f47be9e49ef0b929c53f8",
+  "phases": [
+    {
+      "phase": "command",
+      "command_exit": 0,
+      "validation_exit": null,
+      "elapsed_seconds": 89.24708268698305,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-2c541c7c457f47be9e49ef0b929c53f8/command"
+    }
+  ]
+}

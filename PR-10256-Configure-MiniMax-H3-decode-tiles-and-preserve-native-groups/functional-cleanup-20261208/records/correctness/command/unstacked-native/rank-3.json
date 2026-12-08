@@ -1,0 +1,28 @@
+{
+  "arm": "unstacked-native",
+  "label": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-dc532af09f964c318f5f7ee46ceb5421/command/unstacked-native",
+  "rank": 3,
+  "world": 8,
+  "source_head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "source_file": "/opt/tiger/liangbowen/session/2026-12-08-pr10256-rebase-closure/vllm-omni/vllm_omni/diffusion/models/minimax_h3/vae.py",
+  "config": {
+    "json": {
+      "tile_size": 256,
+      "tile_min_overlap": 16
+    },
+    "geometry": [
+      256,
+      16
+    ],
+    "stack": false,
+    "installed": false,
+    "active": false
+  },
+  "installed": false,
+  "input_sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf",
+  "decode_dtype": "torch.float16",
+  "full": [],
+  "stream": [],
+  "schedule": {},
+  "status": "complete"
+}
