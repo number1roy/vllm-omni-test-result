@@ -1,0 +1,80 @@
+Community
+Sign up
+Log in
+ vllm-omni
+ EN 
+Versions
+14
+Builds
+66228
+Pull request 10256
+/
+Builds
+/
+#36495303
+100%
+Build cancelled
+	
+Started
+an hour ago
+	
+Duration
+4m 55s
+	
+Pull request
+#10256 (48acaa54)
+Output
+Debug
+Wrap output
+View docs
+ Build cancelled manually. 
+
+The user has cancelled this build.
+
+	git clone --depth 1 https://github.com/vllm-project/vllm-omni.git . 8s
+	git fetch origin --force --prune --prune-tags --depth 50 48acaa5413c7d721dded3fb2c74daca04be8c20e:external-10256 1s
+	git checkout --force 48acaa5413c7d721dded3fb2c74daca04be8c20e 0s
+	cat .readthedocs.yml 0s
+	git fetch --unshallow || true 8s
+	asdf global python 3.12.13 0s
+	python -mvirtualenv $READTHEDOCS_VIRTUALENV_PATH 1s
+	python -m pip install --upgrade pip 6s
+	python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch 23s
+	python -m pip install --upgrade --no-cache-dir pip setuptools 1s
+	python -m pip install --upgrade --no-cache-dir mkdocs 2s
+	python -m pip install --upgrade --upgrade-strategy only-if-needed --no-cache-dir .[docs] 75s
+	cat mkdocs.yml 0s
+	python -m mkdocs build --clean --site-dir $READTHEDOCS_OUTPUT/html --config-file mkdocs.yml --strict Killed
+STAY UPDATED
+Blog
+Newsletter 
+Status
+ 
+LEARN MORE
+Documentation
+Tutorial
+Configure your project
+Popular documentation tools
+Compare to other platforms
+PRODUCT
+Features
+Pricing
+Privacy Policy
+Terms of Service
+COMPANY
+About us
+Support
+Advertise with Us 
+Contribute
+ Copyright 2026, Read the Docs, Inc & contributors · Version 2026.12.08
+SPONSORED BY
+AWS
+Cloud Computing
+Cloudflare
+DNS & SSL
+Sentry
+Monitoring
+Elastic
+Search
+New Relic
+Performance

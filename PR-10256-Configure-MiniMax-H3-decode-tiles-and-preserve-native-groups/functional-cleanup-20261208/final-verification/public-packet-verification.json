@@ -1,0 +1,103 @@
+{
+  "head": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "checks": [
+    {
+      "url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/pr10256-48acaa54-records.zip",
+      "bytes": 13435699,
+      "sha256": "7cb76f044a829b50b75de09dc46a8ee565e36721107c8a031d0bd59367e398f5",
+      "complete_decode": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/media/t2va-media-produced-frame-comparison.png",
+      "bytes": 1670634,
+      "sha256": "4831bc26283952cff9547274f162b5cc729f74d9a99c22ab4fd710e640ddea8d",
+      "complete_decode": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/media/t2va-main-formal-1.mp4",
+      "bytes": 4085438,
+      "sha256": "2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002",
+      "complete_decode": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/media/t2va-main-formal-2.mp4",
+      "bytes": 4085438,
+      "sha256": "2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002",
+      "complete_decode": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/media/t2va-main-formal-3.mp4",
+      "bytes": 4085438,
+      "sha256": "2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002",
+      "complete_decode": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/media/t2va-media-main-formal-1.mp4",
+      "bytes": 4085438,
+      "sha256": "2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002",
+      "complete_decode": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/media/t2va-media-pr-formal-1.mp4",
+      "bytes": 4098616,
+      "sha256": "a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92",
+      "complete_decode": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/media/t2va-pr-formal-1.mp4",
+      "bytes": 4098616,
+      "sha256": "a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92",
+      "complete_decode": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/media/t2va-pr-formal-2.mp4",
+      "bytes": 4098616,
+      "sha256": "a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92",
+      "complete_decode": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/media/t2va-pr-formal-3.mp4",
+      "bytes": 4098616,
+      "sha256": "a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92",
+      "complete_decode": true
+    },
+    {
+      "downloaded_public_video": "t2va-main-formal-1.mp4",
+      "playback": {
+        "time": 1.010476,
+        "width": 864,
+        "height": 480,
+        "error": null
+      }
+    },
+    {
+      "downloaded_public_video": "t2va-media-main-formal-1.mp4",
+      "playback": {
+        "time": 1.012094,
+        "width": 864,
+        "height": 480,
+        "error": null
+      }
+    },
+    {
+      "downloaded_public_video": "t2va-media-pr-formal-1.mp4",
+      "playback": {
+        "time": 1.004393,
+        "width": 864,
+        "height": 480,
+        "error": null
+      }
+    },
+    {
+      "downloaded_public_video": "t2va-pr-formal-1.mp4",
+      "playback": {
+        "time": 1.008544,
+        "width": 864,
+        "height": 480,
+        "error": null
+      }
+    }
+  ],
+  "report_rendered": "https://github.com/number1roy/vllm-omni-test-result/blob/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/REPORT.md",
+  "inline_video_supported": false
+}

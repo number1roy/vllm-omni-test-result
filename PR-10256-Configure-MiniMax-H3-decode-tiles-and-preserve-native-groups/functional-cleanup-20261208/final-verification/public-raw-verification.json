@@ -1,0 +1,161 @@
+{
+  "release": "https://github.com/number1roy/vllm-omni-test-result/releases/tag/pr10256-functional-cleanup-20261208",
+  "checks": [
+    {
+      "name": "pr10256-48acaa54-fp32-1926126c4e63.tar.gz",
+      "asset_id": 852089656,
+      "bytes": 1040542498,
+      "sha256": "96cbbd67c25d447187504a5b788c2a8ae2205bd601b1e18f60666550cabd07bb",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-fp32-1926126c4e63.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 1040542498,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-fp32-19bd41839975.tar.gz",
+      "asset_id": 852094408,
+      "bytes": 1159692913,
+      "sha256": "32adb0e35191b69a7b452ad632e3a98462281435d6f2d47c30cb21e9f4849322",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-fp32-19bd41839975.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 1159692913,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-fp32-afbd9a80c9a0.tar.gz",
+      "asset_id": 852100340,
+      "bytes": 1159686640,
+      "sha256": "eec6ed3613708a708212d23af4dc9aa41122c8ee3be7fdb0224f7958eb9e24d6",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-fp32-afbd9a80c9a0.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 1159686640,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-fp32-b6d314b8ee2d.tar.gz",
+      "asset_id": 852105900,
+      "bytes": 1040541800,
+      "sha256": "e668365dd2c935bfa2ed1d2f54d4326b3e96addbfb9dec9bb934626f327dac3c",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-fp32-b6d314b8ee2d.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 1040541800,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-fp32-c75a212a11b7.tar.gz",
+      "asset_id": 852110978,
+      "bytes": 934644167,
+      "sha256": "b2f5fc768279bb21cdb1ca18f7761570635cc64d513cf294cd7ffff08087468e",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-fp32-c75a212a11b7.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 934644167,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-fp32-cbbf03ac89f3.tar.gz",
+      "asset_id": 852115313,
+      "bytes": 1159686544,
+      "sha256": "f820a2eb7e66fadfe9520556af593949d340ea2913ecea3f65b228166299b5af",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-fp32-cbbf03ac89f3.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 1159686544,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-rgb-05319b14bb70.tar.gz",
+      "asset_id": 852120773,
+      "bytes": 204641925,
+      "sha256": "78ed7ba6c9dcb7157eab545c2033fa59269b6c56bfca7cf1793113fe91d8bb15",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-rgb-05319b14bb70.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 204641925,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-rgb-2df0e28ca68f.tar.gz",
+      "asset_id": 852121847,
+      "bytes": 203271305,
+      "sha256": "91ed56df665c9c0caadd6aaa84a8721caea0d4c55e01bb7fd7cc4502130a0024",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-rgb-2df0e28ca68f.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 203271305,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-rgb-5d58c83c22ee.tar.gz",
+      "asset_id": 852123371,
+      "bytes": 204377202,
+      "sha256": "60f41f593427b6d6555cc6451c108f573de8fdbe4917b6de911cab71c49517b5",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-rgb-5d58c83c22ee.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 204377202,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-rgb-76b7b9c84be2.tar.gz",
+      "asset_id": 852124640,
+      "bytes": 204378117,
+      "sha256": "6f103c930eaa4bac522a0029fd4b13d717d8bb25e1e424d2aa427735d71818e5",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-rgb-76b7b9c84be2.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 204378117,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-rgb-8db19e528ba2.tar.gz",
+      "asset_id": 852126084,
+      "bytes": 203271085,
+      "sha256": "6267d06fec759b0470401f27573ea2ad1a43ccf437673f0d5e4bb4e16d4f9761",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-rgb-8db19e528ba2.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 203271085,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-rgb-ce4fa37b4ab2.tar.gz",
+      "asset_id": 852127289,
+      "bytes": 204378732,
+      "sha256": "32892797a60bd06a408aaee8a63605d029788c6e96890c357d83919eef51965e",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-rgb-ce4fa37b4ab2.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 204378732,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "pr10256-48acaa54-rgb-eb220396fcdd.tar.gz",
+      "asset_id": 852128571,
+      "bytes": 210350281,
+      "sha256": "c08796bd86cc6ab915c339277a720e5a02a4e595ba32dc864330c7c7a855bff0",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/pr10256-48acaa54-rgb-eb220396fcdd.tar.gz",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 210350281,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD"
+    },
+    {
+      "name": "SHA256SUMS-release-assets",
+      "asset_id": 852129692,
+      "bytes": 1397,
+      "sha256": "ebce8cb123f29eecc7ef5dd88f8025d38e21b21551e97e90e4bb39dddeb79c04",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-functional-cleanup-20261208/SHA256SUMS-release-assets",
+      "anonymous_redirect_status": 302,
+      "anonymous_status": 200,
+      "content_length": 1397,
+      "transport": "Anonymous Chrome redirect, anonymous urllib CDN HEAD",
+      "download_sha256": "ebce8cb123f29eecc7ef5dd88f8025d38e21b21551e97e90e4bb39dddeb79c04"
+    }
+  ],
+  "scope": "All fourteen anonymous redirects/final HEAD sizes verified. The checksum file was downloaded and hashed; large-archive SHA256 matched GitHub server upload metadata, without downloading large archives anew."
+}
