@@ -1,0 +1,16 @@
+{
+  "pr": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1033",
+  "head": "c91952cdb5fbe58d7c244a0f808a3ae00cd8596d",
+  "body_sha256": "ef662fe0430f141156441329e40dbee24824de48ad01b70027ef72234788b607",
+  "feature_issue": "https://gitcode.com/Ascend/MindIE-SD/issues/575",
+  "associated_issues": [
+    44,
+    549,
+    575
+  ],
+  "author": "number1lbw",
+  "body_matches_exactly": true,
+  "source_branch": "feature/h3-vae-qkv-norm-rope",
+  "state": "open",
+  "draft": false
+}

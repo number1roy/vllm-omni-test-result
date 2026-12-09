@@ -30,6 +30,12 @@ Complete H3 CPU tests on current Omni have 1887 passed / 31 failed / 48 skipped;
 
 ## Evidence
 
-[Versioned release with source archives, raw tensors, rank logs and reproduction bundles](https://github.com/number1roy/vllm-omni-test-result/releases/tag/h3-vae-qkv-gitcode-c91952cd-20261210) · [SHA256 asset manifest](asset-manifest.json) · [Current CPU and source equivalence](current/source-pin.json) · [R10 report](r10/REPORT.md) · [R5 report](r5/REPORT.md) · [R4 report](r4/REPORT.md) · [R3 negative window](r3/REPORT.md).
+[Versioned release with source archives, raw tensors, rank logs and reproduction bundles](https://github.com/number1roy/vllm-omni-test-result/releases/tag/h3-vae-qkv-gitcode-c91952cd-20261210) · [Verified SHA256 asset manifest](asset-manifest-verified.json) · [Current CPU and source equivalence](current/source-pin.json) · [R10 report](r10/REPORT.md) · [R5 report](r5/REPORT.md) · [R4 report](r4/REPORT.md) · [R3 negative window](r3/REPORT.md).
 
 The 251-line validation commit remains local and will be rebased/opened after core #1033 merges into dev. This evidence publication does not update the GitHub Omni PR, merge either PR, or claim remote CI success.
+
+## Serving validity and publication status
+
+Stock serving was actually measured on Omni337f8756: two warmups and capture returnedHTTP200,294frames at24fps/480×864 withstereo32kHz audio. Allthree6,963,518-byte captures are identical. The source-pinned [serving capture](https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/stock-t2va-337f8756-r3.mp4) is published separately from decoder-only previews. This validates serving, not end-to-end acceleration.
+
+GitCode#1033 now has corec91952cd and feature[Issue575](https://gitcode.com/Ascend/MindIE-SD/issues/575), preserving Issue44/549 associations. Its English body was read back exactly. There are20versioned assets, allmatchingserverSHA256; public-reader and browser rendering checks are recorded separately. NoGitHubOmniPRcode/bodywasupdated. The251-linevalidationPRawaitscoremergeandthenrebase.

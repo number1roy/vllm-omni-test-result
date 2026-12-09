@@ -1,0 +1,23 @@
+trim trailing whitespace................................................................Passed
+fix end of files........................................................................Passed
+check yaml..........................................................(no files to check)Skipped
+check for added large files.............................................................Passed
+check for merge conflicts...............................................................Passed
+detect private key......................................................................Passed
+check json..........................................................(no files to check)Skipped
+ruff check..............................................................................Passed
+ruff format.............................................................................Passed
+codespell...............................................................................Passed
+pylint (Python code quality check)......................................................Passed
+bandit (Python 安全漏洞检查)............................................................Passed
+typos...................................................................................Passed
+markdownlint........................................................(no files to check)Skipped
+kb-lint (.agents knowledge base structure)..........................(no files to check)Skipped
+kb-lint selftest (negative samples).................................(no files to check)Skipped
+run-evals selftest (negative samples)...............................(no files to check)Skipped
+stage-gate multi-agent contract selftest (negative samples).........(no files to check)Skipped
+fusion-scope deliverable gate selftest (column cleanliness).........(no files to check)Skipped
+profiling-collect output gate selftest (negative samples)...........(no files to check)Skipped
+profiling-collect collect_profile gate wiring selftest (zero SSH)...(no files to check)Skipped
+clang-format............................................................................Passed
+Gitleaks Secret Scan(Local Binary)......................................................Passed
