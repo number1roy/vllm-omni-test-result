@@ -1,0 +1,382 @@
+Test artifacts: /opt/tiger/liangbowen/benchmark/h3-vae-qkv-pr-rebase-r11-latest-units/full-cpu-core-latest-9da4214b/run-_5l37k8d
+/opt/tiger/liangbowen/benchmark/h3-vae-qkv-pr-rebase-r11-latest-units/dependencies/pytest_asyncio/plugin.py:208: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................ssssssss........ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+.............................................s.......................... [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+........                                                                 [100%]
+=============================== warnings summary ===============================
+mindiesd/layers/quant/block_quant.py:14
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/mindiesd/layers/quant/block_quant.py:14: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+    import scipy.linalg
+
+../../../../../lijia/venv-vllm034/lib/python3.12/site-packages/torch/jit/_script.py:362: 14 warnings
+  /opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/torch/jit/_script.py:362: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/UT/compilation/patterns/test_adalayernorm_pattern.py::TestAdaLayerNormPatternCompilationCase::test_adalayernorm_zero_pattern_diffusers_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_adalayernorm_pattern.py:29: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(x, scale, shift)
+
+tests/UT/compilation/patterns/test_adalayernorm_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_gelu_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_minimax_h3_adaln_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_minimax_h3_gate_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_minimax_h3_rmsnorm_pattern.py: 2 warnings
+tests/UT/compilation/patterns/test_minimax_h3_rope_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_minimax_h3_swiglu_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_norm_out_adalayernorm_pattern.py: 2 warnings
+tests/UT/compilation/patterns/test_qwen_rope_pattern.py: 2 warnings
+tests/UT/compilation/patterns/test_rmsnorm_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_rope_pattern.py: 2 warnings
+tests/UT/compilation/patterns/test_wan_adalayernorm_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py: 4 warnings
+tests/UT/compilation/patterns/test_wan_rmsnorm_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_wan_rope_pattern.py: 1 warning
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_bench_utils.py:30: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    func(*args)
+
+tests/UT/compilation/patterns/test_adalayernorm_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_gelu_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_minimax_h3_adaln_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_minimax_h3_gate_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_minimax_h3_rmsnorm_pattern.py: 2 warnings
+tests/UT/compilation/patterns/test_minimax_h3_rope_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_minimax_h3_swiglu_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_norm_out_adalayernorm_pattern.py: 2 warnings
+tests/UT/compilation/patterns/test_qwen_rope_pattern.py: 2 warnings
+tests/UT/compilation/patterns/test_rmsnorm_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_rope_pattern.py: 2 warnings
+tests/UT/compilation/patterns/test_wan_adalayernorm_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py: 4 warnings
+tests/UT/compilation/patterns/test_wan_rmsnorm_pattern.py: 1 warning
+tests/UT/compilation/patterns/test_wan_rope_pattern.py: 1 warning
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_bench_utils.py:35: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    func(*args)
+
+tests/UT/compilation/patterns/test_adalayernorm_pattern.py::TestAdaLayerNormPatternCompilationCase::test_adalayernorm_zero_pattern_diffusers_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_adalayernorm_pattern.py:35: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(x, scale, shift)
+
+tests/UT/compilation/patterns/test_gelu_pattern.py::TestGeluCompilationCase::test_gelu_pattern_tanh_approx_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_gelu_pattern.py:22: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(x)
+
+tests/UT/compilation/patterns/test_gelu_pattern.py::TestGeluCompilationCase::test_gelu_pattern_tanh_approx_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_gelu_pattern.py:27: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(x)
+
+tests/UT/compilation/patterns/test_group_norm_silu_pattern.py::TestGroupNormSiLUCompilation::test_compile_matches_eager_for_different_spatial_shape
+tests/UT/compilation/patterns/test_group_norm_silu_pattern.py::TestGroupNormSiLUCompilation::test_compile_matches_eager_for_different_spatial_shape
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_group_norm_silu_pattern.py:45: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    actual = compiled(x, weight, bias)
+
+tests/UT/compilation/patterns/test_minimax_h3_adaln_pattern.py::TestMiniMaxH3AdaLnPatternCompilationCase::test_minimax_h3_adaln_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_adaln_pattern.py:28: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(x, scale_table, shift_table, indices)
+
+tests/UT/compilation/patterns/test_minimax_h3_adaln_pattern.py::TestMiniMaxH3AdaLnPatternCompilationCase::test_minimax_h3_adaln_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_adaln_pattern.py:30: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_c = compiled(x, scale_table, shift_table, indices).reshape(1, -1).to(torch.float32)
+
+tests/UT/compilation/patterns/test_minimax_h3_gate_pattern.py::TestMiniMaxH3GatePatternCompilationCase::test_minimax_h3_gate_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_gate_pattern.py:27: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(residual, value, gate_table, indices)
+
+tests/UT/compilation/patterns/test_minimax_h3_gate_pattern.py::TestMiniMaxH3GatePatternCompilationCase::test_minimax_h3_gate_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_gate_pattern.py:29: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_c = compiled(residual, value, gate_table, indices).reshape(1, -1).to(torch.float32)
+
+tests/UT/compilation/patterns/test_minimax_h3_rmsnorm_pattern.py::TestMiniMaxRmsNormPatternCompilationCase::test_minimax_rmsnorm_pattern_bfloat16_3d
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_rmsnorm_pattern.py:30: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(x, weight)
+
+tests/UT/compilation/patterns/test_minimax_h3_rmsnorm_pattern.py::TestMiniMaxRmsNormPatternCompilationCase::test_minimax_rmsnorm_pattern_bfloat16_3d
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_rmsnorm_pattern.py:32: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_c = compiled(x, weight).reshape(1, -1).to(torch.float32)
+
+tests/UT/compilation/patterns/test_minimax_h3_rmsnorm_pattern.py::TestMiniMaxRmsNormPatternCompilationCase::test_minimax_rmsnorm_pattern_bfloat16_4d
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_rmsnorm_pattern.py:46: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(x, weight)
+
+tests/UT/compilation/patterns/test_minimax_h3_rmsnorm_pattern.py::TestMiniMaxRmsNormPatternCompilationCase::test_minimax_rmsnorm_pattern_bfloat16_4d
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_rmsnorm_pattern.py:48: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_c = compiled(x, weight).reshape(1, -1).to(torch.float32)
+
+tests/UT/compilation/patterns/test_minimax_h3_rope_pattern.py::TestMiniMaxH3RopePatternCompilationCase::test_minimax_h3_rope_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_rope_pattern.py:37: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(x, cos, sin)
+
+tests/UT/compilation/patterns/test_minimax_h3_rope_pattern.py::TestMiniMaxH3RopePatternCompilationCase::test_minimax_h3_rope_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_rope_pattern.py:39: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_c = compiled(x, cos, sin).reshape(1, -1).to(torch.float32)
+
+tests/UT/compilation/patterns/test_minimax_h3_swiglu_pattern.py::TestMiniMaxH3SwigluPatternCompilationCase::test_minimax_h3_swiglu_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_swiglu_pattern.py:29: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(proj)
+
+tests/UT/compilation/patterns/test_minimax_h3_swiglu_pattern.py::TestMiniMaxH3SwigluPatternCompilationCase::test_minimax_h3_swiglu_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_minimax_h3_swiglu_pattern.py:31: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_c = compiled(proj).reshape(1, -1).to(torch.float32)
+
+tests/UT/compilation/patterns/test_mul_add_pattern.py::TestMulAddCompilationCase::test_mul_add_large_tensor
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_mul_add_pattern.py:79: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(*args)
+
+tests/UT/compilation/patterns/test_mul_add_pattern.py::TestMulAddCompilationCase::test_mul_add_large_tensor
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_mul_add_pattern.py:81: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(*args)
+
+tests/UT/compilation/patterns/test_mul_add_pattern.py::TestMulAddCompilationCase::test_mul_add_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_mul_add_pattern.py:36: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(*args)
+
+tests/UT/compilation/patterns/test_mul_add_pattern.py::TestMulAddCompilationCase::test_mul_add_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_mul_add_pattern.py:38: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(*args)
+
+tests/UT/compilation/patterns/test_mul_add_pattern.py::TestMulAddCompilationCase::test_mul_add_pattern_float16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_mul_add_pattern.py:51: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(*args)
+
+tests/UT/compilation/patterns/test_mul_add_pattern.py::TestMulAddCompilationCase::test_mul_add_pattern_float16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_mul_add_pattern.py:53: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(*args)
+
+tests/UT/compilation/patterns/test_mul_add_pattern.py::TestMulAddCompilationCase::test_mul_add_pattern_float32
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_mul_add_pattern.py:66: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(*args)
+
+tests/UT/compilation/patterns/test_mul_add_pattern.py::TestMulAddCompilationCase::test_mul_add_pattern_float32
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_mul_add_pattern.py:68: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(*args)
+
+tests/UT/compilation/patterns/test_norm_out_adalayernorm_pattern.py::TestNormOutAdaLayerNormCompilationCase::test_norm_out_adaln_bf16
+tests/UT/compilation/patterns/test_norm_out_adalayernorm_pattern.py::TestNormOutAdaLayerNormCompilationCase::test_norm_out_adaln_fp32
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_norm_out_adalayernorm_pattern.py:27: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(x, scale, shift)
+
+tests/UT/compilation/patterns/test_norm_out_adalayernorm_pattern.py::TestNormOutAdaLayerNormCompilationCase::test_norm_out_adaln_bf16
+tests/UT/compilation/patterns/test_norm_out_adalayernorm_pattern.py::TestNormOutAdaLayerNormCompilationCase::test_norm_out_adaln_fp32
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_norm_out_adalayernorm_pattern.py:33: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(x, scale, shift)
+
+tests/UT/compilation/patterns/test_qwen_residual_gate_pattern.py::TestQwenResidualGatePattern::test_commutative_mul_order_is_numerically_safe
+tests/UT/compilation/patterns/test_qwen_residual_gate_pattern.py::TestQwenResidualGatePattern::test_full_sized_gate_is_not_replaced
+tests/UT/compilation/patterns/test_qwen_residual_gate_pattern.py::TestQwenResidualGatePattern::test_qwen_gate_broadcast_bf16_and_fp32
+tests/UT/compilation/patterns/test_qwen_residual_gate_pattern.py::TestQwenResidualGatePattern::test_qwen_gate_broadcast_bf16_and_fp32
+tests/UT/compilation/patterns/test_qwen_residual_gate_pattern.py::TestQwenResidualGatePattern::test_qwen_gate_broadcast_bf16_and_fp32
+tests/UT/compilation/patterns/test_qwen_residual_gate_pattern.py::TestQwenResidualGatePattern::test_qwen_gate_broadcast_bf16_and_fp32
+tests/UT/compilation/patterns/test_qwen_residual_gate_pattern.py::TestQwenResidualGatePattern::test_rope_like_add_mul_mul_is_not_replaced
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_qwen_residual_gate_pattern.py:72: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    actual = compiled(*inputs)
+
+tests/UT/compilation/patterns/test_qwen_rope_pattern.py::TestQwenRopeCompilationCase::test_qwen_rope_pattern_bf16
+tests/UT/compilation/patterns/test_qwen_rope_pattern.py::TestQwenRopeCompilationCase::test_qwen_rope_pattern_fp32
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_qwen_rope_pattern.py:28: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(x, freqs)
+
+tests/UT/compilation/patterns/test_qwen_rope_pattern.py::TestQwenRopeCompilationCase::test_qwen_rope_pattern_bf16
+tests/UT/compilation/patterns/test_qwen_rope_pattern.py::TestQwenRopeCompilationCase::test_qwen_rope_pattern_fp32
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_qwen_rope_pattern.py:34: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(x, freqs)
+
+tests/UT/compilation/patterns/test_rmsnorm_pattern.py::TestRMSNormCompilationCase::test_rmsnorm_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_rmsnorm_pattern.py:25: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(x, weight)
+
+tests/UT/compilation/patterns/test_rmsnorm_pattern.py::TestRMSNormCompilationCase::test_rmsnorm_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_rmsnorm_pattern.py:31: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(x, weight)
+
+tests/UT/compilation/patterns/test_rope_pattern.py::TestRopeCompilationCase::test_rope_pattern_base
+tests/UT/compilation/patterns/test_rope_pattern.py::TestRopeCompilationCase::test_rope_pattern_diffusers_flux
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_rope_pattern.py:40: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(x, cos, sin)
+
+tests/UT/compilation/patterns/test_rope_pattern.py::TestRopeCompilationCase::test_rope_pattern_base
+tests/UT/compilation/patterns/test_rope_pattern.py::TestRopeCompilationCase::test_rope_pattern_diffusers_flux
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_rope_pattern.py:47: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(x, cos, sin)
+
+tests/UT/compilation/patterns/test_wan_adalayernorm_pattern.py::TestWanAdaLayerNormPatternCompilationCase::test_wan_adalayernorm_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_wan_adalayernorm_pattern.py:28: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled_model(x, scale, shift)
+
+tests/UT/compilation/patterns/test_wan_adalayernorm_pattern.py::TestWanAdaLayerNormPatternCompilationCase::test_wan_adalayernorm_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_wan_adalayernorm_pattern.py:34: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled_model(x, scale, shift)
+
+tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py::TestWanResidualGatePassCompilationCase::test_flux_operand_order_no_crash
+tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py::TestWanResidualGatePassCompilationCase::test_residual_gate_anchored_bf16
+tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py::TestWanResidualGatePassCompilationCase::test_residual_gate_no_ln_no_crash
+tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py::TestWanResidualGatePassCompilationCase::test_rope_like_add_mul_mul_no_crash
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py:49: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(*inputs)
+
+tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py::TestWanResidualGatePassCompilationCase::test_flux_operand_order_no_crash
+tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py::TestWanResidualGatePassCompilationCase::test_residual_gate_anchored_bf16
+tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py::TestWanResidualGatePassCompilationCase::test_residual_gate_no_ln_no_crash
+tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py::TestWanResidualGatePassCompilationCase::test_rope_like_add_mul_mul_no_crash
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_wan_residual_gate_pattern.py:51: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_c = compiled(*inputs).reshape(1, -1).to(torch.float32)
+
+tests/UT/compilation/patterns/test_wan_rmsnorm_pattern.py::TestWanRmsNormPatternCompilationCase::test_wan_rmsnorm_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_wan_rmsnorm_pattern.py:35: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(x, weight)
+
+tests/UT/compilation/patterns/test_wan_rmsnorm_pattern.py::TestWanRmsNormPatternCompilationCase::test_wan_rmsnorm_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_wan_rmsnorm_pattern.py:37: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_c = compiled(x, weight).reshape(1, -1).to(torch.float32)
+
+tests/UT/compilation/patterns/test_wan_rope_pattern.py::TestWanRopePatternCompilationCase::test_wan_rope_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_wan_rope_pattern.py:55: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(x, cos, sin)
+
+tests/UT/compilation/patterns/test_wan_rope_pattern.py::TestWanRopePatternCompilationCase::test_wan_rope_pattern_bfloat16
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/patterns/test_wan_rope_pattern.py:57: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_c = compiled(x, cos, sin).reshape(1, -1).to(torch.float32)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_aclgraph_only_output_consistent
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:102: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled(x)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_aclgraph_with_compile_output_consistent
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:119: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled(x)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_both_modes_output_agree
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:134: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_only = compiled_only(x)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_both_modes_output_agree
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:139: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_with = compiled_with(x)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_different_shape_triggers_recapture
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:186: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out1 = compiled(x1)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_different_shape_triggers_recapture
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:190: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out2 = compiled(x2)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_mixed_scalar_tensor_input
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:220: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_compiled = compiled(x, scale)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_multiple_output_tensors
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:204: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out1, out2 = compiled(x)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_padding_equal_input_no_extra_copy
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:262: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out_captured = compiled(full_inp)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_padding_equal_input_no_extra_copy
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:266: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out = compiled(another)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_padding_longer_input_triggers_recapture
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:280: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(inp)  # trigger initial capture
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_padding_longer_input_triggers_recapture
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:283: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    longer_out = compiled(longer)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_padding_shorter_input_output_correct
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:238: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    _ = compiled(full_inp)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_padding_shorter_input_output_correct
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:245: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output_padded = compiled(padded)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_same_shape_reuses_cached_graph
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:157: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out1 = compiled(x)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_same_shape_reuses_cached_graph
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:160: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    out2 = compiled(x)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_same_shape_with_new_storage_uses_async_copy
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:172: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    compiled(captured)
+
+tests/UT/compilation/test_aclgraph_backend.py::TestAclGraphBackend::test_same_shape_with_new_storage_uses_async_copy
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/UT/compilation/test_aclgraph_backend.py:173: UserWarning: Using `torch.compile(module)` when there are global hooks on modules (e.g., from `register_module_forward_hook`); this will cause the hooks to fire an extra time for the `OptimizedModule` created by `torch.compile(module)`. If this causes undesired behavior, please try using `module.compile()`, or use the per-module hooks instead
+    output = compiled(dynamic)
+
+tests/UT/eplb/test_scheduler_auth.py::TestSchedulerAuth::test_matching_key_connects_and_wrong_keys_are_rejected
+  /usr/local/python3.12.13/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=285230) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+tests/UT/layers/test_embedding.py: 124 warnings
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/utils/utils/precision_compare.py:101: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+    npu_output = np.array(npu_output.to(torch.float32))
+
+tests/UT/layers/test_embedding.py: 124 warnings
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/tests/utils/utils/precision_compare.py:103: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments. To learn more, see the migration guide https://numpy.org/devdocs/numpy_2_0_migration_guide.html#adapting-to-changes-in-the-copy-keyword
+    ground_truth_output = np.array(ground_truth_output.to(torch.float32))
+
+tests/UT/quantization/test_mocked_linear_contracts_cpu.py::TestWeightQuantLinearBFloat16CPU::test_init
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/mindiesd/quantization/layer.py:148: UserWarning: The use of `x.T` on tensors of dimension other than 2 to reverse their shape is deprecated and it will throw an error in a future release. Consider `x.mT` to transpose batches of matrices or `x.permute(*torch.arange(x.ndim - 1, -1, -1))` to reverse the dimensions of a tensor. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4480.)
+    weight_scale = get_quant_weight(weights, f'{prefix}.weight_scale').T.to(self.dtype)
+
+tests/UT/test_share_memory.py::test_handle_exchange_preserves_real_cpu_tensor_values[0]
+  /opt/tiger/liangbowen/session/h3-vae-qkv-pr-rebase-r1/git/mindiesd-latest-dev/mindiesd/share_memory.py:205: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+    local_storage = param.storage()._share_npu_()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /opt/tiger/liangbowen/benchmark/h3-vae-qkv-pr-rebase-r11-latest-units/full-cpu-core-latest-9da4214b/run-_5l37k8d/cpu.xml -
+3311 passed, 9 skipped, 389 warnings in 161.82s (0:02:41)
+Combined 1 file
+Wrote JSON report to /opt/tiger/liangbowen/benchmark/h3-vae-qkv-pr-rebase-r11-latest-units/full-cpu-core-latest-9da4214b/run-_5l37k8d/coverage.json
+151 source files checked; 0 below the per-file 80% requirement

@@ -1,0 +1,121 @@
+{
+  "release_tag": "h3-vae-qkv-gitcode-c91952cd-20261210",
+  "current_gitcode_head": "c91952cdb5fbe58d7c244a0f808a3ae00cd8596d",
+  "assets": [
+    {
+      "name": "omni-base-ea294163-source.tar.gz",
+      "bytes": 58917828,
+      "sha256": "616988a0ef13a88ea4633f32a98b557a4a9f560f694460811b2b3241a60ddd30",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/omni-base-ea294163-source.tar.gz"
+    },
+    {
+      "name": "omni-a4079938-source.tar.gz",
+      "bytes": 58936795,
+      "sha256": "9b7e3eb8dd3cb3a31eb095616ef880f141c87d6459e0f7598ec4aa892b79e43a",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/omni-a4079938-source.tar.gz"
+    },
+    {
+      "name": "h3-vae-qkv-a4079938-r10-r11-reproduction.zip",
+      "bytes": 17252700,
+      "sha256": "0e2004a93116e1a0bb70da592725cca128e0746565b02bad9af536a5045ded6d",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-a4079938-r10-r11-reproduction.zip"
+    },
+    {
+      "name": "h3-vae-qkv-a4079938-r10-native-rgb.zip",
+      "bytes": 229912063,
+      "sha256": "7e8c03ddce40f9fd08831c7f5e41db2864abf430462db3a60184d821cb26417a",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-a4079938-r10-native-rgb.zip"
+    },
+    {
+      "name": "h3-vae-qkv-a4079938-r10-native-fp32.zip",
+      "bytes": 1151844268,
+      "sha256": "a0da7e9e31d491adbb64998cf18a5df6c9cbdcb943769c9437a87d01f8c02c72",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-a4079938-r10-native-fp32.zip"
+    },
+    {
+      "name": "mindie-validation-4b0bad9f-source.tar.gz",
+      "bytes": 31524150,
+      "sha256": "8a94417add4e5e2d7cd23b62bea5bb10729536612fc3caecf3dae1fb31919069",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/mindie-validation-4b0bad9f-source.tar.gz"
+    },
+    {
+      "name": "mindie-core-2b65f72f-source.tar.gz",
+      "bytes": 31522237,
+      "sha256": "5dd346e0170b66b8d51b7094dc496995c631f8de006c4a60e119b87de185b8e2",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/mindie-core-2b65f72f-source.tar.gz"
+    },
+    {
+      "name": "mindie-core-c91952cd-source.tar.gz",
+      "bytes": 31522376,
+      "sha256": "2ae7c3f61cb670355177c564aa028fd4bec1e1f773e8ce5d416588277e6b4f0e",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/mindie-core-c91952cd-source.tar.gz"
+    },
+    {
+      "name": "h3-vae-qkv-gitcode-c91952cd-publication-supplement.zip",
+      "bytes": 244721,
+      "sha256": "c767222b8f11bfd5265ff096e83d8b69f638756fc6d5909449b4b7311d579d7e",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-gitcode-c91952cd-publication-supplement.zip"
+    },
+    {
+      "name": "h3-vae-qkv-337f8756-r3-fia-fp32.zip",
+      "bytes": 1141237211,
+      "sha256": "5346c0a9864b3021b8fc56567d40d09f7f8f462cd6567bc12a984db0540fd09a",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-337f8756-r3-fia-fp32.zip"
+    },
+    {
+      "name": "h3-vae-qkv-337f8756-r3-fia-rgb.zip",
+      "bytes": 223941903,
+      "sha256": "f2cd3e3d804995a7b3a5669772638d5772a1b3f9ea52bdb7da153082ae4ce940",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-337f8756-r3-fia-rgb.zip"
+    },
+    {
+      "name": "h3-vae-qkv-337f8756-r3-inputs-and-runtime.zip",
+      "bytes": 55617274,
+      "sha256": "64fffe0a0d9cd9152be11a1a1d18b8ebf3fd7e8a53e0de902fc0c36d7f54c989",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-337f8756-r3-inputs-and-runtime.zip"
+    },
+    {
+      "name": "h3-vae-qkv-337f8756-r3-reproduction.zip",
+      "bytes": 4976730,
+      "sha256": "ce44c4f4e51deee363c967d942fd91261c2e87c4fee375efd74b930ad785bf75",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-337f8756-r3-reproduction.zip"
+    },
+    {
+      "name": "h3-vae-qkv-337f8756-rebase-history.zip",
+      "bytes": 297800,
+      "sha256": "c6fd4d752c325579bb678e0fceb526d17a80c6bcc6d011752fe36ae8d6918dd2",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-337f8756-rebase-history.zip"
+    },
+    {
+      "name": "h3-vae-qkv-337f8756-c6cde94-r5-reproduction.zip",
+      "bytes": 247814,
+      "sha256": "fe3dee7c35cf70d52100a0691158abef4bbaaf28efbd6c7423ddec29b41a9eb1",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-337f8756-c6cde94-r5-reproduction.zip"
+    },
+    {
+      "name": "media-native-fia-r5-fia.mp4",
+      "bytes": 2311704,
+      "sha256": "04f835c32b8e27c1c5980de3f979f2ef54607ef13005521ae5b3f99e5941d4ac",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/media-native-fia-r5-fia.mp4"
+    },
+    {
+      "name": "media-native-fia-r5-native.mp4",
+      "bytes": 2317159,
+      "sha256": "7dc828655c6f7641ff5411e7d975866ae2e9fcb252dcc19b1e8101b0c66a2301",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/media-native-fia-r5-native.mp4"
+    },
+    {
+      "name": "media-qkv-r5-off.mp4",
+      "bytes": 2311704,
+      "sha256": "04f835c32b8e27c1c5980de3f979f2ef54607ef13005521ae5b3f99e5941d4ac",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/media-qkv-r5-off.mp4"
+    },
+    {
+      "name": "media-qkv-r5-candidate.mp4",
+      "bytes": 2311704,
+      "sha256": "04f835c32b8e27c1c5980de3f979f2ef54607ef13005521ae5b3f99e5941d4ac",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/media-qkv-r5-candidate.mp4"
+    }
+  ],
+  "published_verified": false
+}

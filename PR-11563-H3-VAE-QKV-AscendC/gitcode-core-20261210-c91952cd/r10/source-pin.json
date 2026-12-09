@@ -1,0 +1,12 @@
+{
+  "omni_base": "ea2941630adf462f69211c8e1f440ef07421057f",
+  "omni_fia": "7838d8206e3870b24cd829b7ccfd749aba7fbe3c",
+  "omni": "a407993833e5237794235edcbe4717b440e092f0",
+  "mindie_base": "63cf0069ad411973e3014f7bdded1b7fabaf3f2c",
+  "core": "9da4214b96ef29c8e6c9d58bce5900ee946535f0",
+  "validation": "3b77e4f29da3b1508cd0ce174b6cb0662ff5d8cc",
+  "current_python_overlay": "current-package/mindiesd",
+  "native_build_inputs_equal_c00bba5": true,
+  "kernel_object_sha256": "0cc112d5d466b7947691ac80e92aec0c6b461de7179f9102ff9ed36411759db2",
+  "base_native_frames_match_r5_expected": "verified during run"
+}

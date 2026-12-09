@@ -1,0 +1,18 @@
+{
+  "current_head": "c91952cdb5fbe58d7c244a0f808a3ae00cd8596d",
+  "current_dev": "145b3f6a1453028ecdeacec09e84017813c2c559",
+  "tested_feature_heads": [
+    "9da4214b96ef29c8e6c9d58bce5900ee946535f0",
+    "3b77e4f29da3b1508cd0ce174b6cb0662ff5d8cc"
+  ],
+  "new_cpu": {
+    "passed": 3311,
+    "skipped": 9,
+    "coverage_files": 151,
+    "below_80_percent": 0
+  },
+  "npu_rerun_on_current_head": false,
+  "feature_bytes_identical_2b65": true,
+  "upstream_noncomment_tokens_identical": 117,
+  "independent_advisory_score": 93
+}

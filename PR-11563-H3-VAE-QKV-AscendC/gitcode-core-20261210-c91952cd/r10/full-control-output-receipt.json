@@ -1,0 +1,143 @@
+{
+  "complete_storages": 8,
+  "all_bits_equal_independent_base": true,
+  "canonical_r5_native_hashes_match": true,
+  "outputs": [
+    {
+      "label": "base-a1",
+      "kind": "fp32",
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.float32",
+      "raw_bytes": 1463132160,
+      "raw_sha256": "1e27bf468cbea7da5777d6b4edacf8fc73c31c99eb3e58934b14d19c5d4d5d71",
+      "file_bytes": 1463133652,
+      "file_sha256": "341e337cb2346762b4151217b86a087cd94b998788fa35dcfd51fb644747f888",
+      "bitwise_equal_base_a1": true
+    },
+    {
+      "label": "base-a1",
+      "kind": "rgb",
+      "shape": [
+        1,
+        294,
+        864,
+        480,
+        3
+      ],
+      "dtype": "torch.uint8",
+      "raw_bytes": 365783040,
+      "raw_sha256": "08786dfe5323783b5fe4f0c12e3a9d802521087fba46bc3fad471b2dd6551974",
+      "file_bytes": 365784525,
+      "file_sha256": "0ee350fd477f42fa14863f4dc51ba776270afa5e0f172859a6cb9877e40efb3d",
+      "bitwise_equal_base_a1": true
+    },
+    {
+      "label": "disabled-b1",
+      "kind": "fp32",
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.float32",
+      "raw_bytes": 1463132160,
+      "raw_sha256": "1e27bf468cbea7da5777d6b4edacf8fc73c31c99eb3e58934b14d19c5d4d5d71",
+      "file_bytes": 1463133652,
+      "file_sha256": "341e337cb2346762b4151217b86a087cd94b998788fa35dcfd51fb644747f888",
+      "bitwise_equal_base_a1": true
+    },
+    {
+      "label": "disabled-b1",
+      "kind": "rgb",
+      "shape": [
+        1,
+        294,
+        864,
+        480,
+        3
+      ],
+      "dtype": "torch.uint8",
+      "raw_bytes": 365783040,
+      "raw_sha256": "08786dfe5323783b5fe4f0c12e3a9d802521087fba46bc3fad471b2dd6551974",
+      "file_bytes": 365784525,
+      "file_sha256": "0ee350fd477f42fa14863f4dc51ba776270afa5e0f172859a6cb9877e40efb3d",
+      "bitwise_equal_base_a1": true
+    },
+    {
+      "label": "disabled-b2",
+      "kind": "fp32",
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.float32",
+      "raw_bytes": 1463132160,
+      "raw_sha256": "1e27bf468cbea7da5777d6b4edacf8fc73c31c99eb3e58934b14d19c5d4d5d71",
+      "file_bytes": 1463133652,
+      "file_sha256": "341e337cb2346762b4151217b86a087cd94b998788fa35dcfd51fb644747f888",
+      "bitwise_equal_base_a1": true
+    },
+    {
+      "label": "disabled-b2",
+      "kind": "rgb",
+      "shape": [
+        1,
+        294,
+        864,
+        480,
+        3
+      ],
+      "dtype": "torch.uint8",
+      "raw_bytes": 365783040,
+      "raw_sha256": "08786dfe5323783b5fe4f0c12e3a9d802521087fba46bc3fad471b2dd6551974",
+      "file_bytes": 365784525,
+      "file_sha256": "0ee350fd477f42fa14863f4dc51ba776270afa5e0f172859a6cb9877e40efb3d",
+      "bitwise_equal_base_a1": true
+    },
+    {
+      "label": "base-a2",
+      "kind": "fp32",
+      "shape": [
+        1,
+        3,
+        294,
+        864,
+        480
+      ],
+      "dtype": "torch.float32",
+      "raw_bytes": 1463132160,
+      "raw_sha256": "1e27bf468cbea7da5777d6b4edacf8fc73c31c99eb3e58934b14d19c5d4d5d71",
+      "file_bytes": 1463133652,
+      "file_sha256": "341e337cb2346762b4151217b86a087cd94b998788fa35dcfd51fb644747f888",
+      "bitwise_equal_base_a1": true
+    },
+    {
+      "label": "base-a2",
+      "kind": "rgb",
+      "shape": [
+        1,
+        294,
+        864,
+        480,
+        3
+      ],
+      "dtype": "torch.uint8",
+      "raw_bytes": 365783040,
+      "raw_sha256": "08786dfe5323783b5fe4f0c12e3a9d802521087fba46bc3fad471b2dd6551974",
+      "file_bytes": 365784525,
+      "file_sha256": "0ee350fd477f42fa14863f4dc51ba776270afa5e0f172859a6cb9877e40efb3d",
+      "bitwise_equal_base_a1": true
+    }
+  ]
+}

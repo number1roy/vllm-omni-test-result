@@ -1,0 +1,22 @@
+{
+  "omni": {
+    "base": "ff276c73d507b318617a0bf43906a31711ed7308",
+    "head": "337f87560c91ee4ef041255654c3a9c082ab91c2",
+    "tree": "3a9101d4162ef1993869829a620bc9909d5e8ae4",
+    "diff_sha256": "ca9053b68fd07d632c3423ea26cb612836438991f00264c9c7dcd8fbed61232f"
+  },
+  "mindiesd": {
+    "base": "26e8edb8715224fc57244a0b3c2250e2fe5dde37",
+    "head": "507aeec3b1d42113ba48b3cf5938654e558de726",
+    "tree": "b2ec44877cb522111bcfcfe433af9ac5a56e022c",
+    "diff_sha256": "8f20dbd4f10ae5e1ce8aa9adeea014f4863fc966cf05ebc8aab365f914017223"
+  },
+  "wheel": {
+    "build_source": "c00bba53358884f89db26d93312957a90c8953a2",
+    "path": "/opt/tiger/liangbowen/benchmark/h3-vae-qkv-pr-rebase-r1/build/c00bba5-cann901/wheels/mindiesd-3.3.1-cp312-cp312-linux_x86_64.whl",
+    "sha256": "b761becfecde8297f23bbb17241f45a16762fba0189dab6b96ffb61f38d11294",
+    "identical_production_inputs_at_final_head": true
+  },
+  "r8_bridge_sha256": "ad6be31a54f5e1e3959f10cef7e8bbc2b9cc11d897229a4625a51ef047e64a93",
+  "fixed_latent_sha256": "b3e1b00de414d6b6a16672a3c7493ba11da631c60a9d01cb82e9c8af395ec778"
+}

@@ -1,0 +1,63 @@
+{
+  "pins": {
+    "omni_base": "ea2941630adf462f69211c8e1f440ef07421057f",
+    "omni_fia": "7838d8206e3870b24cd829b7ccfd749aba7fbe3c",
+    "omni": "a407993833e5237794235edcbe4717b440e092f0",
+    "mindie_base": "63cf0069ad411973e3014f7bdded1b7fabaf3f2c",
+    "core": "9da4214b96ef29c8e6c9d58bce5900ee946535f0",
+    "validation": "3b77e4f29da3b1508cd0ce174b6cb0662ff5d8cc",
+    "current_python_overlay": "current-package/mindiesd",
+    "native_build_inputs_equal_c00bba5": true,
+    "kernel_object_sha256": "0cc112d5d466b7947691ac80e92aec0c6b461de7179f9102ff9ed36411759db2",
+    "base_native_frames_match_r5_expected": "verified during run"
+  },
+  "all_rank_records": 672,
+  "full_storages": 8,
+  "independent_abba_groups": 1,
+  "formal_observations_per_process": 4,
+  "processes": {
+    "base-a1": {
+      "mean_seconds": 3.5928883187443716,
+      "peak_allocated_bytes": 15890767872,
+      "peak_reserved_bytes": 16619929600
+    },
+    "base-a2": {
+      "mean_seconds": 3.5923467002576217,
+      "peak_allocated_bytes": 15890767872,
+      "peak_reserved_bytes": 16619929600
+    },
+    "disabled-b1": {
+      "mean_seconds": 3.5982147555041593,
+      "peak_allocated_bytes": 15890767872,
+      "peak_reserved_bytes": 16619929600
+    },
+    "disabled-b2": {
+      "mean_seconds": 3.593270577985095,
+      "peak_allocated_bytes": 15890767872,
+      "peak_reserved_bytes": 16619929600
+    }
+  },
+  "base_mean_seconds": 3.5926175095009967,
+  "disabled_mean_seconds": 3.595742666744627,
+  "disabled_minus_base_ms": 3.125157243630383,
+  "disabled_minus_base_percent": 0.08698830964792847,
+  "statistical_regression_test": false,
+  "current_stack_memory": {
+    "native": {
+      "mean_seconds_observational": 3.5937621397461044,
+      "peak_allocated_bytes": 15890767872,
+      "peak_reserved_bytes_sequential": 16619929600
+    },
+    "fia": {
+      "mean_seconds_observational": 3.153989357262617,
+      "peak_allocated_bytes": 15890767872,
+      "peak_reserved_bytes_sequential": 16619929600
+    },
+    "qkv": {
+      "mean_seconds_observational": 2.714881302745198,
+      "peak_allocated_bytes": 15890767872,
+      "peak_reserved_bytes_sequential": 16619929600
+    }
+  },
+  "isolated_reserved_memory_delta": false
+}
