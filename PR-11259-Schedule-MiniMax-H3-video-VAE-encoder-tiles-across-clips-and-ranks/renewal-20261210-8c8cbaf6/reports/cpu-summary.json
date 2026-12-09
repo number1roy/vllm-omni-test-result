@@ -1,0 +1,13 @@
+{
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "main": "6159c5029895cd22b531d0516909a7755d042ba5",
+  "passed": 1845,
+  "skipped": 2,
+  "deselected": 96,
+  "pytest_seconds": 572.39,
+  "job_seconds": 597.75,
+  "summary_line": "1845 passed, 2 skipped, 96 deselected, 17 warnings in 572.39s (0:09:32)",
+  "scope": "CPU mathematical regressions in the actual Ascend SDK with a leased NPU backend for pinned host memory/allocator APIs",
+  "job_success": true,
+  "resources_drained": true
+}

@@ -1,0 +1,129 @@
+{
+  "pr": "https://github.com/vllm-project/vllm-omni/pull/11259",
+  "main": "6159c5029895cd22b531d0516909a7755d042ba5",
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "tree": "506e18def1c5c7e0dde4a0e7e2be5a3012e0d58e",
+  "changed_files": [
+    {
+      "path": "recipes/MiniMaxAI/MiniMax-H3-NPU.md",
+      "sha256": "a86610aee81ceb41164b8fbbd04e57403fe8f8bda32987b95cef8f2583f36829"
+    },
+    {
+      "path": "tests/diffusion/models/minimax_h3/test_reference_encode_gather_contracts.py",
+      "sha256": "905f57d071efa5856d80da7af7785016e96f61865fe3ce11dca6029e20b8de6a"
+    },
+    {
+      "path": "tests/diffusion/models/minimax_h3/test_reference_encode_output_counts.py",
+      "sha256": "e592c6f523af7814bf2354d9569b6f1bf469ebcbc00561cba4cb52139d59b3c8"
+    },
+    {
+      "path": "tests/diffusion/models/minimax_h3/test_reference_video_tile_boundaries.py",
+      "sha256": "34791746aec9f02ef01274e9f1eb69ccc0c0c4c413adaa98cac6c466d2571d1a"
+    },
+    {
+      "path": "tests/diffusion/models/minimax_h3/test_vae_encode_config.py",
+      "sha256": "ce067b49cc91228c681a641e3139d191b78ff1a384862d1a9f07750d0b42d105"
+    },
+    {
+      "path": "tests/diffusion/models/minimax_h3/test_vae_encode_tiling.py",
+      "sha256": "b23f52af19474100924ac202959eb1ad948f022d8629a013b5407e9dec97fdea"
+    },
+    {
+      "path": "tests/distributed/omni_connectors/test_payload_receiver_shm_stage_id.py",
+      "sha256": "5010c461a495fb89effbbf9ea8dbb0efbff32ba345d3f393c9214a594d4de51d"
+    },
+    {
+      "path": "tests/model_executor/models/test_h3_encoder_full_prefill_deploy.py",
+      "sha256": "1c7983676d7ef356a9e19a36021806d763992414c34f8c3df7dddb5322b50bd7"
+    },
+    {
+      "path": "tests/model_executor/models/test_minimax_h3_encoder_payload.py",
+      "sha256": "c0ca7d730be648b731df270e97863b9722de2ea05822451e93a84e106d187398"
+    },
+    {
+      "path": "tests/model_executor/models/test_reference_conditioning_wire_zero_audio.py",
+      "sha256": "1f8356698966bf7246b389635791f5b7b940276a049bce5fd9a33a4db9e2acf0"
+    },
+    {
+      "path": "vllm_omni/deploy/minimax_h3_disaggregated.yaml",
+      "sha256": "6aca2ac8d743d9d09e90c1432f8368235ed812a2e75720547f2cf2056b63e51c"
+    },
+    {
+      "path": "vllm_omni/deploy/minimax_h3_disaggregated_16card_agkv2.yaml",
+      "sha256": "46b4b886621fc1ba28ee64262a390ad4d6d71d657df2656a2851e01665417cb2"
+    },
+    {
+      "path": "vllm_omni/deploy/minimax_h3_disaggregated_decode.yaml",
+      "sha256": "2af2ccebf945990ab8f76261a1938d724a09b92eb6cb8edc64e2e3e01e10930c"
+    },
+    {
+      "path": "vllm_omni/deploy/minimax_h3_disaggregated_turbo.yaml",
+      "sha256": "837fa338a446f9d9cbec9924b709e05e52b0a8d91bfaad0decf668d1346ce3ee"
+    },
+    {
+      "path": "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py",
+      "sha256": "d0ca70cada2af7babaf28825762eff02f682924c525c81f8b9ea863b03083836"
+    },
+    {
+      "path": "vllm_omni/diffusion/models/minimax_h3/vae.py",
+      "sha256": "0c359108a042816a7f2ebb8ec4e62017e07554b63e05c13ec3c06ee31af66b69"
+    },
+    {
+      "path": "vllm_omni/diffusion/models/minimax_h3/vae_encode_tiling.py",
+      "sha256": "799870990751036872f509bc95260fb11d2c9db42b8215d3fd254051ae95f5d8"
+    },
+    {
+      "path": "vllm_omni/diffusion/models/minimax_h3/vae_temporal.py",
+      "sha256": "2d6a66623c72ad31f2737b8f37ed4885aff8178a4c65ebab0cfe321fcec70d1d"
+    },
+    {
+      "path": "vllm_omni/distributed/omni_connectors/kv_transfer_manager.py",
+      "sha256": "42f886ac0ab6bfeed920064d23f25cd0a5036975b9590d6dee6038ca12b49fd6"
+    },
+    {
+      "path": "vllm_omni/model_executor/models/minimax_h3/conditioning.py",
+      "sha256": "fae82d05b3e239034a25631d03a94b6c9892566d43338ce63c068468d0302271"
+    },
+    {
+      "path": "vllm_omni/model_executor/models/minimax_h3/encoder.py",
+      "sha256": "53ceee11d8919ad6a8682ef4e300a8902bda7d08cc6cabe191c2cbf716ddd046"
+    },
+    {
+      "path": "vllm_omni/model_executor/models/minimax_h3/encoder_processing.py",
+      "sha256": "04a0f2b8a5b4be96d825962a609918437784da81125e216326c8f44f2aed860a"
+    }
+  ],
+  "scope": "Encoder batch-only bitwise and lossy geometry component validation; one-step Ref2VA flow/downstream evidence only; default decoder parameters.",
+  "git_identity": "liangbowen <liangbowen.roy@gmail.com>",
+  "historical_remote_head": "f0361aeefc0d3e93b2e13dbcf70340118c6f188d",
+  "body_before_sha256": "15f2c182441ec8e94c2a6f3ebc7002937acb93ffcc95303d3035699b5f647039",
+  "runtime_restored": true,
+  "zip_excludes": [
+    ".mp4",
+    ".mov",
+    ".mkv",
+    ".webm",
+    ".avi",
+    "weights",
+    "model caches",
+    "compiler caches"
+  ],
+  "raw_rgb_arrays": "Captured before MP4 encoding; numerical arrays are separate from playable MP4 files.",
+  "preview_limit_bytes": 10000000,
+  "final-source.bundle": {
+    "sha256": "315a0c77d6edb84da775d5eab59d335a836f6b95b92c47386342d0a65bfeef6e",
+    "bytes": 26865
+  },
+  "final-candidate.patch": {
+    "sha256": "f32cecef1702409db164bf2ad1bd9870e986131ac8638e7c003c4622b9b065e0",
+    "bytes": 61207
+  },
+  "remote-body-before.md": {
+    "sha256": "15f2c182441ec8e94c2a6f3ebc7002937acb93ffcc95303d3035699b5f647039",
+    "bytes": 58772
+  },
+  "static_checks_passed": 6,
+  "protected_test_files": 9,
+  "publishing_directory": "PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6",
+  "release_tag": "pr11259-renewal-20261210-8c8cbaf6"
+}

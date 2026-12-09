@@ -1,0 +1,212 @@
+{
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "success": true,
+  "resources_drained": true,
+  "topology": "TP2 encoder +USP4 DiT, eight-card lease with six stage devices",
+  "steps": 1,
+  "frames": 107,
+  "fps": 24,
+  "width": 480,
+  "height": 864,
+  "duration": 4.458333333333333,
+  "conditioning_shape": [
+    819,
+    5120
+  ],
+  "conditioning_dtype": "torch.bfloat16",
+  "zero_audio_wire": true,
+  "wire_observations": [
+    {
+      "hidden_shape": [
+        819,
+        5120
+      ],
+      "hidden_dtype": "torch.bfloat16",
+      "ref_blocks": [
+        {
+          "kind": "video",
+          "ref_audio_t": 0,
+          "latent_t": 12,
+          "latent_h": 32,
+          "latent_w": 32
+        }
+      ],
+      "task": "ref2va",
+      "frames": 107,
+      "pid": 1884481
+    },
+    {
+      "hidden_shape": [
+        819,
+        5120
+      ],
+      "hidden_dtype": "torch.bfloat16",
+      "ref_blocks": [
+        {
+          "kind": "video",
+          "ref_audio_t": 0,
+          "latent_t": 12,
+          "latent_h": 32,
+          "latent_w": 32
+        }
+      ],
+      "task": "ref2va",
+      "frames": 107,
+      "pid": 1884482
+    },
+    {
+      "hidden_shape": [
+        819,
+        5120
+      ],
+      "hidden_dtype": "torch.bfloat16",
+      "ref_blocks": [
+        {
+          "kind": "video",
+          "ref_audio_t": 0,
+          "latent_t": 12,
+          "latent_h": 32,
+          "latent_w": 32
+        }
+      ],
+      "task": "ref2va",
+      "frames": 107,
+      "pid": 1884483
+    },
+    {
+      "hidden_shape": [
+        819,
+        5120
+      ],
+      "hidden_dtype": "torch.bfloat16",
+      "ref_blocks": [
+        {
+          "kind": "video",
+          "ref_audio_t": 0,
+          "latent_t": 12,
+          "latent_h": 32,
+          "latent_w": 32
+        }
+      ],
+      "task": "ref2va",
+      "frames": 107,
+      "pid": 1884484
+    },
+    {
+      "hidden_shape": [
+        819,
+        5120
+      ],
+      "hidden_dtype": "torch.bfloat16",
+      "ref_blocks": [
+        {
+          "kind": "video",
+          "ref_audio_t": 0,
+          "latent_t": 12,
+          "latent_h": 32,
+          "latent_w": 32
+        }
+      ],
+      "task": "ref2va",
+      "frames": 107,
+      "pid": 1887723
+    },
+    {
+      "hidden_shape": [
+        819,
+        5120
+      ],
+      "hidden_dtype": "torch.bfloat16",
+      "ref_blocks": [
+        {
+          "kind": "video",
+          "ref_audio_t": 0,
+          "latent_t": 12,
+          "latent_h": 32,
+          "latent_w": 32
+        }
+      ],
+      "task": "ref2va",
+      "frames": 107,
+      "pid": 1884481
+    },
+    {
+      "hidden_shape": [
+        819,
+        5120
+      ],
+      "hidden_dtype": "torch.bfloat16",
+      "ref_blocks": [
+        {
+          "kind": "video",
+          "ref_audio_t": 0,
+          "latent_t": 12,
+          "latent_h": 32,
+          "latent_w": 32
+        }
+      ],
+      "task": "ref2va",
+      "frames": 107,
+      "pid": 1884482
+    },
+    {
+      "hidden_shape": [
+        819,
+        5120
+      ],
+      "hidden_dtype": "torch.bfloat16",
+      "ref_blocks": [
+        {
+          "kind": "video",
+          "ref_audio_t": 0,
+          "latent_t": 12,
+          "latent_h": 32,
+          "latent_w": 32
+        }
+      ],
+      "task": "ref2va",
+      "frames": 107,
+      "pid": 1884483
+    },
+    {
+      "hidden_shape": [
+        819,
+        5120
+      ],
+      "hidden_dtype": "torch.bfloat16",
+      "ref_blocks": [
+        {
+          "kind": "video",
+          "ref_audio_t": 0,
+          "latent_t": 12,
+          "latent_h": 32,
+          "latent_w": 32
+        }
+      ],
+      "task": "ref2va",
+      "frames": 107,
+      "pid": 1884484
+    },
+    {
+      "hidden_shape": [
+        819,
+        5120
+      ],
+      "hidden_dtype": "torch.bfloat16",
+      "ref_blocks": [
+        {
+          "kind": "video",
+          "ref_audio_t": 0,
+          "latent_t": 12,
+          "latent_h": 32,
+          "latent_w": 32
+        }
+      ],
+      "task": "ref2va",
+      "frames": 107,
+      "pid": 1887723
+    }
+  ],
+  "video_repeat_sha256": "020b4667adbd013caf278719514693716df392c4f2f375ac287b24b5f3bda931",
+  "scope": "Separate canonical-frame split-stage functional smoke; excluded from primary294frame quality/performance tables."
+}

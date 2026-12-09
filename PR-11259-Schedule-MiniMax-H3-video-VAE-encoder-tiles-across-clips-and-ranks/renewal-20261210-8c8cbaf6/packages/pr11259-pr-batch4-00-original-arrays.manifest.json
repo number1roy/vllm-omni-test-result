@@ -1,0 +1,11 @@
+{
+  "file": "pr11259-pr-batch4-00-original-arrays.zip",
+  "bytes": 455962454,
+  "sha256": "231fbd6616494aaa3d13f2cc995e34e9701ffdfc928a1135467be619a0cc74e1",
+  "members": [
+    "pixels/request-00.rgb",
+    "pixels/request-00-audio.npy",
+    "pixels/request-00-raw.json",
+    "summary.json"
+  ]
+}

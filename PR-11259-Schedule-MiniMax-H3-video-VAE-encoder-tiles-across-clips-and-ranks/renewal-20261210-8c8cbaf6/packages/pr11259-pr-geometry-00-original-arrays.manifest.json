@@ -1,0 +1,11 @@
+{
+  "file": "pr11259-pr-geometry-00-original-arrays.zip",
+  "bytes": 455933590,
+  "sha256": "3a0d4747db6e2629717dc6c21f4197e989c364c4597b192a154616212e8a1c63",
+  "members": [
+    "pixels/request-00.rgb",
+    "pixels/request-00-audio.npy",
+    "pixels/request-00-raw.json",
+    "summary.json"
+  ]
+}

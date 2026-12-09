@@ -1,0 +1,32 @@
+{
+  "file": "pr11259-encode-tensors.zip",
+  "bytes": 579006913,
+  "sha256": "505267da99c3a4408472f09974f7be9bee3165724b4b64afdbe83d2929284bb5",
+  "members": [
+    "encode/io/main-after/grid320-raw.pt",
+    "encode/io/main-after/idle52-raw.pt",
+    "encode/io/main-after/normal52-raw.pt",
+    "encode/io/main-after/original294-raw.pt",
+    "encode/io/main-after/short22-raw.pt",
+    "encode/io/main-before/grid320-raw.pt",
+    "encode/io/main-before/idle52-raw.pt",
+    "encode/io/main-before/normal52-raw.pt",
+    "encode/io/main-before/original294-raw.pt",
+    "encode/io/main-before/short22-raw.pt",
+    "encode/io/pr-batch1/grid320-raw.pt",
+    "encode/io/pr-batch1/idle52-raw.pt",
+    "encode/io/pr-batch1/normal52-raw.pt",
+    "encode/io/pr-batch1/original294-raw.pt",
+    "encode/io/pr-batch1/short22-raw.pt",
+    "encode/io/pr-batch4/grid320-raw.pt",
+    "encode/io/pr-batch4/idle52-raw.pt",
+    "encode/io/pr-batch4/normal52-raw.pt",
+    "encode/io/pr-batch4/original294-raw.pt",
+    "encode/io/pr-batch4/short22-raw.pt",
+    "encode/io/pr-geometry/grid320-raw.pt",
+    "encode/io/pr-geometry/idle52-raw.pt",
+    "encode/io/pr-geometry/normal52-raw.pt",
+    "encode/io/pr-geometry/original294-raw.pt",
+    "encode/io/pr-geometry/short22-raw.pt"
+  ]
+}

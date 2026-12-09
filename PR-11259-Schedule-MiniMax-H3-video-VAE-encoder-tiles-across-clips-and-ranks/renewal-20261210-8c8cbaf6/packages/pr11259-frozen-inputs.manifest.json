@@ -1,0 +1,13 @@
+{
+  "file": "pr11259-frozen-inputs.zip",
+  "bytes": 301411460,
+  "sha256": "dfdcb79e4315f4f62f7d9f3f6c8a6f6a9bfffcfeff5c5679f52922399fb3c1bc",
+  "members": [
+    "inputs/original294.rgb",
+    "inputs/grid320.rgb",
+    "inputs/normal52.rgb",
+    "inputs/short22.rgb",
+    "inputs/idle52.rgb",
+    "encode/config.json"
+  ]
+}
