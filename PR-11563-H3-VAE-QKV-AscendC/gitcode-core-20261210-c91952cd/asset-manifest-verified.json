@@ -81,7 +81,13 @@
       "sha256": "64fffe0a0d9cd9152be11a1a1d18b8ebf3fd7e8a53e0de902fc0c36d7f54c989",
       "server_digest": "sha256:64fffe0a0d9cd9152be11a1a1d18b8ebf3fd7e8a53e0de902fc0c36d7f54c989",
       "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/h3-vae-qkv-337f8756-r3-inputs-and-runtime.zip",
-      "state": "uploaded"
+      "state": "uploaded",
+      "public_api_url": "https://api.github.com/repos/number1roy/vllm-omni-test-result/releases/assets/856249657",
+      "public_api_headers": {
+        "Accept": "application/octet-stream"
+      },
+      "web_download_http_status": 403,
+      "download_helper": "download-runtime.py"
     },
     {
       "name": "h3-vae-qkv-337f8756-r3-reproduction.zip",
@@ -185,5 +191,6 @@
   ],
   "all_server_sha256_match": true,
   "upload_failures": [],
-  "original_experiments_and_versions_preserved": true
+  "original_experiments_and_versions_preserved": true,
+  "all_public_reader_routes_verified": true
 }

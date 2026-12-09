@@ -1,0 +1,151 @@
+[
+  {
+    "name": "h3-vae-qkv-a4079938-r10-r11-reproduction.zip",
+    "passed": true,
+    "http_status": 206,
+    "expected_bytes": 17252700,
+    "anonymous_bytes": 17252700,
+    "reader_prefix_matches": true,
+    "attempt": 2
+  },
+  {
+    "name": "omni-a4079938-source.tar.gz",
+    "http_status": 200,
+    "anonymous_bytes": 58936795,
+    "expected_bytes": 58936795,
+    "passed": true
+  },
+  {
+    "name": "omni-base-ea294163-source.tar.gz",
+    "http_status": 200,
+    "anonymous_bytes": 58917828,
+    "expected_bytes": 58917828,
+    "passed": true
+  },
+  {
+    "name": "mindie-validation-4b0bad9f-source.tar.gz",
+    "http_status": 200,
+    "anonymous_bytes": 31524150,
+    "expected_bytes": 31524150,
+    "passed": true
+  },
+  {
+    "name": "mindie-core-2b65f72f-source.tar.gz",
+    "http_status": 200,
+    "anonymous_bytes": 31522237,
+    "expected_bytes": 31522237,
+    "passed": true
+  },
+  {
+    "name": "h3-vae-qkv-gitcode-c91952cd-publication-supplement.zip",
+    "http_status": 200,
+    "anonymous_bytes": 244721,
+    "expected_bytes": 244721,
+    "passed": true
+  },
+  {
+    "name": "mindie-core-c91952cd-source.tar.gz",
+    "http_status": 200,
+    "anonymous_bytes": 31522376,
+    "expected_bytes": 31522376,
+    "passed": true
+  },
+  {
+    "name": "h3-vae-qkv-a4079938-r10-native-rgb.zip",
+    "http_status": 200,
+    "anonymous_bytes": 229912063,
+    "expected_bytes": 229912063,
+    "passed": true
+  },
+  {
+    "name": "h3-vae-qkv-337f8756-r3-inputs-and-runtime.zip",
+    "passed": true,
+    "error_type": "URLError",
+    "status": null,
+    "attempt": 2,
+    "verified_public_route": "https://api.github.com/repos/number1roy/vllm-omni-test-result/releases/assets/856249657",
+    "public_request_headers": {
+      "Accept": "application/octet-stream"
+    },
+    "full_reader_sha256": "64fffe0a0d9cd9152be11a1a1d18b8ebf3fd7e8a53e0de902fc0c36d7f54c989",
+    "anonymous_bytes": 55617274,
+    "web_download_http_status": 403
+  },
+  {
+    "name": "h3-vae-qkv-337f8756-r3-reproduction.zip",
+    "http_status": 200,
+    "anonymous_bytes": 4976730,
+    "expected_bytes": 4976730,
+    "passed": true
+  },
+  {
+    "name": "h3-vae-qkv-337f8756-rebase-history.zip",
+    "http_status": 200,
+    "anonymous_bytes": 297800,
+    "expected_bytes": 297800,
+    "passed": true
+  },
+  {
+    "name": "h3-vae-qkv-337f8756-c6cde94-r5-reproduction.zip",
+    "http_status": 200,
+    "anonymous_bytes": 247814,
+    "expected_bytes": 247814,
+    "passed": true
+  },
+  {
+    "name": "media-native-fia-r5-fia.mp4",
+    "http_status": 200,
+    "anonymous_bytes": 2311704,
+    "expected_bytes": 2311704,
+    "passed": true
+  },
+  {
+    "name": "media-native-fia-r5-native.mp4",
+    "http_status": 200,
+    "anonymous_bytes": 2317159,
+    "expected_bytes": 2317159,
+    "passed": true
+  },
+  {
+    "name": "media-qkv-r5-off.mp4",
+    "http_status": 200,
+    "anonymous_bytes": 2311704,
+    "expected_bytes": 2311704,
+    "passed": true
+  },
+  {
+    "name": "media-qkv-r5-candidate.mp4",
+    "http_status": 200,
+    "anonymous_bytes": 2311704,
+    "expected_bytes": 2311704,
+    "passed": true
+  },
+  {
+    "name": "h3-vae-qkv-337f8756-r3-fia-rgb.zip",
+    "http_status": 200,
+    "anonymous_bytes": 223941903,
+    "expected_bytes": 223941903,
+    "passed": true
+  },
+  {
+    "name": "h3-vae-qkv-337f8756-r3-fia-fp32.zip",
+    "http_status": 200,
+    "anonymous_bytes": 1141237211,
+    "expected_bytes": 1141237211,
+    "passed": true
+  },
+  {
+    "name": "h3-vae-qkv-a4079938-r10-native-fp32.zip",
+    "http_status": 200,
+    "anonymous_bytes": 1151844268,
+    "expected_bytes": 1151844268,
+    "passed": true
+  },
+  {
+    "name": "stock-t2va-337f8756-r3.mp4",
+    "http_status": 200,
+    "anonymous_bytes": 6963518,
+    "expected_bytes": 6963518,
+    "passed": true
+  }
+]

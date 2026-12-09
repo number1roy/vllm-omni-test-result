@@ -36,6 +36,10 @@ The 251-line validation commit remains local and will be rebased/opened after co
 
 ## Serving validity and publication status
 
-Stock serving was actually measured on Omni337f8756: two warmups and capture returnedHTTP200,294frames at24fps/480×864 withstereo32kHz audio. Allthree6,963,518-byte captures are identical. The source-pinned [serving capture](https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/stock-t2va-337f8756-r3.mp4) is published separately from decoder-only previews. This validates serving, not end-to-end acceleration.
+Stock serving was actually measured on Omni `337f8756`: two warmups and capture returned HTTP 200 and 294 frames at 24 fps/480×864 with stereo 32 kHz audio. All three 6,963,518-byte captures are identical. The source-pinned [serving capture](https://github.com/number1roy/vllm-omni-test-result/releases/download/h3-vae-qkv-gitcode-c91952cd-20261210/stock-t2va-337f8756-r3.mp4) is published separately from decoder-only previews. This validates serving, not end-to-end acceleration.
 
-GitCode#1033 now has corec91952cd and feature[Issue575](https://gitcode.com/Ascend/MindIE-SD/issues/575), preserving Issue44/549 associations. Its English body was read back exactly. There are20versioned assets, allmatchingserverSHA256; public-reader and browser rendering checks are recorded separately. NoGitHubOmniPRcode/bodywasupdated. The251-linevalidationPRawaitscoremergeandthenrebase.
+GitCode #1033 now has core `c91952cd` and feature [Issue #575](https://gitcode.com/Ascend/MindIE-SD/issues/575), preserving the associations with #44 and #549. Its English body was read back exactly. All 20 versioned assets match the server SHA256; public-reader and browser rendering checks are recorded separately. The GitHub Omni PR code and body are unchanged. The 251-line validation PR waits for core merge before rebase and publication.
+
+## Runtime download route
+
+The runtime bundle's GitHub web download returned HTTP 403 in this environment. The official public Release-assets API supports an anonymous download with `Accept: application/octet-stream`; all 55,617,274 bytes and SHA256 were independently verified. Use [the portable download helper](download-runtime.py). The original web URL and all failed access attempts remain recorded in the manifest and local publication receipts. The other 19 assets passed their normal public URLs.
