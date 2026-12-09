@@ -1,0 +1,20 @@
+{
+  "parent": "48acaa5413c7d721dded3fb2c74daca04be8c20e",
+  "files": [
+    "benchmarks/diffusion/minimax_h3_vae_precision.py",
+    "docs/design/feature/vae_parallel.md",
+    "recipes/MiniMaxAI/MiniMax-H3-NPU.md",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_offload.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_cross_chunk_tiling.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_tile_config.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_groups.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_storage.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_v2.py",
+    "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py"
+  ],
+  "ast_equal_after_stripping_docstrings": true,
+  "decode_tiling_assertion_present": true,
+  "docs_wording_updated": true,
+  "working_tree_clean": false
+}

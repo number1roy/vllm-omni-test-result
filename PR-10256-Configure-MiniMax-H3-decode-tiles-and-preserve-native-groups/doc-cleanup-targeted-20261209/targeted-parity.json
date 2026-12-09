@@ -1,0 +1,156 @@
+{
+  "head": "1482788e7399c02c890fd141de9b8808d60ffa6f",
+  "arms": {
+    "native-overlap": {
+      "ranks": 8,
+      "full_sha256": "4067ea3d1d9689cc16c6832c200e0736a3d5f9799e6a63a62180f7794b1b033a",
+      "stream_sha256": "c75a212a11b79fb3688b9a0490869e29927a0bfa67364f22989e9cfad1c54c4e",
+      "frames_sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "schedule": {},
+      "config": {
+        "json": {
+          "tile_size": 256,
+          "tile_min_overlap": 16
+        },
+        "geometry": [
+          256,
+          16
+        ],
+        "stack": true,
+        "installed": false,
+        "active": false
+      }
+    },
+    "json-k2": {
+      "ranks": 8,
+      "full_sha256": "4067ea3d1d9689cc16c6832c200e0736a3d5f9799e6a63a62180f7794b1b033a",
+      "stream_sha256": "c75a212a11b79fb3688b9a0490869e29927a0bfa67364f22989e9cfad1c54c4e",
+      "frames_sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "schedule": {
+        "active": true,
+        "chunks": 17,
+        "tiles": 8,
+        "total_items": 136,
+        "max_tile_batch": 2,
+        "reference_ffn_batch_size": 1,
+        "wave_items": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          8
+        ],
+        "local_batch_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "native_stack_groups": true,
+        "reference_group_batches": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "schedule": "balanced-native-groups",
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "native_pad_tokens": 0,
+        "reference_projection_count": 73,
+        "reference_ffn_projections": 36,
+        "reference_attention_output_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_contraction_projections": 0,
+        "projection_out": {
+          "fast_calls": 648,
+          "gemm_calls": 1241,
+          "weight_prepares": 72,
+          "fallback_calls": 0,
+          "native_output_calls": 9
+        },
+        "cards": 8,
+        "rank": 0,
+        "native_tile_group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "complete",
+        "idle_item_slots": 0
+      },
+      "config": {
+        "json": {
+          "tile_size": 256,
+          "tile_min_overlap": 16,
+          "tile_batch_size": 2
+        },
+        "geometry": [
+          256,
+          16
+        ],
+        "stack": true,
+        "installed": true,
+        "active": true
+      }
+    }
+  },
+  "parity": true,
+  "scope": "Two-arm 8-rank targeted reinforcement: native 256/16 vs K2 256/16, complete frozen latent."
+}

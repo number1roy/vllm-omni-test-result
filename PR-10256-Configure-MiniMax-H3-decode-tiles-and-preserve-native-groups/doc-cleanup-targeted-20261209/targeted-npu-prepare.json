@@ -1,0 +1,12 @@
+{
+  "source_run": "/opt/tiger/liangbowen/benchmark/pr10256-functional-cleanup-20261208/final-48acaa54",
+  "target": "/opt/tiger/liangbowen/benchmark/pr10256-doc-cleanup-npu-20261209",
+  "head": "1482788e7399c02c890fd141de9b8808d60ffa6f",
+  "vae_reshape_sha256": "3cee28a4cc4a947c5a79d0585c5267503dce92da82a4e91fafdef42cacc7a3b0",
+  "arms": [
+    "native-overlap",
+    "json-k2"
+  ],
+  "ranks": 8,
+  "scope": "Targeted NPU parity reinforcement after doc-only head; not a full campaign rerun."
+}
