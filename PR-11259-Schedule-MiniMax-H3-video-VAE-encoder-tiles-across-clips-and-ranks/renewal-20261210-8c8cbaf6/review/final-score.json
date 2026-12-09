@@ -1,0 +1,32 @@
+{
+  "score": 83,
+  "reviewer": "Independent subagent pr11259_independent_review",
+  "scope": "Complete scoped review of frozen6159c502\u2192candidate8c8cbaf6; not currentvLLM0.35 compatibility or merge approval.",
+  "base": "6159c5029895cd22b531d0516909a7755d042ba5",
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "current_target": "24df9bfceaec10c876237234934a55af9c00085a",
+  "weight_denominator": 100,
+  "ratings": {
+    "scope": 3,
+    "correctness": 3,
+    "validation": 2,
+    "claim_evidence": 2,
+    "simplicity": 3
+  },
+  "findings": [],
+  "unresolved_code_blockers": [],
+  "verified": [
+    "1845CPU passes,2inheritedskips,96deselected",
+    "completeeightcard encoderA/B/A with2warmups3formalperarm,5inputs",
+    "nativegeometryencoder moments/sampledlatents/conditioningbitwise",
+    "5primary294frame12.25s24fpsvideosandoriginalRGB/audiometrics withmeasuredrepeatvariation",
+    "canonical107frameTP2/USP4full819x5120BF16/zeroaudiorealSHM,twoidenticalMP4s",
+    "10ZIPchecksum/members,serverSHA256/size,publicaccess",
+    "4publicpreviewexactdownloadsandactivebrowserplayback"
+  ],
+  "limitations": [
+    "vLLM0.35currenttargetruntimecompatibilityandmatchingheadCIunverified",
+    "actualGitHubfile/index/livePRbodyrenderingunverified; noinlineGitHubplayerclaimed",
+    "one-stepmedia doesnotestablishproduction/promptquality,E2Espeeduporgeneratedoutputlosslessness"
+  ]
+}

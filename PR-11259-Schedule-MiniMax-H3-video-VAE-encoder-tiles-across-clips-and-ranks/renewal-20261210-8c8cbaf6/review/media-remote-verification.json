@@ -1,0 +1,99 @@
+{
+  "commit": "f82d137df61f2d59a0a277d1320152a6e815230f",
+  "media": [
+    {
+      "file": "preview-main-native.mp4",
+      "bytes": 421660,
+      "sha256": "f6c85018af61d5bf00350a78c47260c7f0ae3b52446b54db8d12a9518544e9bf",
+      "page_url": "https://github.com/number1roy/vllm-omni-test-result/blob/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-main-native.mp4",
+      "public_download_url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-main-native.mp4",
+      "download_hash_verified": true,
+      "file_page": {
+        "status": "unverified-network-timeout",
+        "inline_video_count": "unverified"
+      },
+      "download_method": "public raw URL",
+      "browser_playback": {
+        "currentTime": 1.005358,
+        "duration": 12.256,
+        "readyState": 4,
+        "width": 368,
+        "height": 640,
+        "error": null
+      },
+      "method": "Exact public preview bytes were downloaded without authentication, SHA256 verified, and played in a browser test page. Actual GitHub file-page rendering timed out; no inline GitHub player is claimed."
+    },
+    {
+      "file": "preview-main-vs-geometry.mp4",
+      "bytes": 605703,
+      "sha256": "e70559427266f2db89aa65cbe6ce1eb6639958b9cfbc140f05e610ac4de93b22",
+      "page_url": "https://github.com/number1roy/vllm-omni-test-result/blob/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-main-vs-geometry.mp4",
+      "public_download_url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-main-vs-geometry.mp4",
+      "download_hash_verified": true,
+      "file_page": {
+        "status": "unverified-network-timeout",
+        "inline_video_count": "unverified"
+      },
+      "download_method": "public raw URL",
+      "browser_playback": {
+        "currentTime": 1.005366,
+        "duration": 12.256,
+        "readyState": 4,
+        "width": 736,
+        "height": 640,
+        "error": null
+      },
+      "method": "Exact public preview bytes were downloaded without authentication, SHA256 verified, and played in a browser test page. Actual GitHub file-page rendering timed out; no inline GitHub player is claimed."
+    },
+    {
+      "file": "preview-pr-batch4.mp4",
+      "bytes": 421936,
+      "sha256": "46e41474a2c5e19858c5cf19dea07cefcefe8e7dc88b6e5701cdfe5ad6a5dca9",
+      "page_url": "https://github.com/number1roy/vllm-omni-test-result/blob/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-pr-batch4.mp4",
+      "public_download_url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-pr-batch4.mp4",
+      "download_hash_verified": true,
+      "file_page": {
+        "status": "unverified-network-timeout",
+        "inline_video_count": "unverified"
+      },
+      "download_method": "public raw URL",
+      "browser_playback": {
+        "currentTime": 1.012922,
+        "duration": 12.256,
+        "readyState": 4,
+        "width": 368,
+        "height": 640,
+        "error": null
+      },
+      "method": "Exact public preview bytes were downloaded without authentication, SHA256 verified, and played in a browser test page. Actual GitHub file-page rendering timed out; no inline GitHub player is claimed."
+    },
+    {
+      "file": "preview-pr-geometry.mp4",
+      "bytes": 418653,
+      "sha256": "3c57b4d33bb6f8d2c3cd6d7c800cf7b91c3aff7ab866753397a6fa28fe98e079",
+      "page_url": "https://github.com/number1roy/vllm-omni-test-result/blob/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-pr-geometry.mp4",
+      "public_download_url": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-pr-geometry.mp4",
+      "download_hash_verified": true,
+      "file_page": {
+        "status": "unverified-network-timeout",
+        "inline_video_count": "unverified"
+      },
+      "download_method": "public raw URL",
+      "browser_playback": {
+        "currentTime": 1.012223,
+        "duration": 12.256,
+        "readyState": 4,
+        "width": 368,
+        "height": 640,
+        "error": null
+      },
+      "method": "Exact public preview bytes were downloaded without authentication, SHA256 verified, and played in a browser test page. Actual GitHub file-page rendering timed out; no inline GitHub player is claimed."
+    }
+  ],
+  "index": {
+    "url": "https://github.com/number1roy/vllm-omni-test-result/tree/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6",
+    "status": "unverified-network-timeout"
+  },
+  "candidate_pr_rendering": "Pending user-approved replacement; current remote PR is unchanged.",
+  "scope": "Public exact-byte downloads and active browser playback verified. Original MP4 video/audio durations are independently checked by ffprobe; browser preview durations are recorded, including possible AAC padding. GitHub file/index page rendering was not verified due repeated network timeouts; no inline GitHub player claimed."
+}
