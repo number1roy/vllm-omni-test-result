@@ -1,0 +1,674 @@
+{
+  "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "source_base": "ea2941630adf462f69211c8e1f440ef07421057f",
+  "input_sha256": "ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549",
+  "lease_id": "npuq-090cf49460e949cda40657e632ad2775",
+  "lease_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "decode_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "stage_order": [
+    "main-default",
+    "native-default-before",
+    "native-overlap",
+    "native-tile-size",
+    "packed-k2",
+    "packed-k4",
+    "default-packed-k4",
+    "native-default-after"
+  ],
+  "rank_records": 192,
+  "formal_calls": 24,
+  "scope": "resident Video VAE decode",
+  "arms": {
+    "main-default": {
+      "config": {
+        "tile_size": 256,
+        "tile_min_overlap": 64,
+        "video_vae_decode": {},
+        "active": false
+      },
+      "formal_max_rank_s": [
+        3.6551157939829864,
+        3.6550931449746713,
+        3.6551548849674873
+      ],
+      "mean_s": 3.655121274641715,
+      "sample_sd_s": 3.1232753533826396e-05,
+      "output": {
+        "shape": [
+          1,
+          3,
+          294,
+          480,
+          864
+        ],
+        "dtype": "torch.uint8",
+        "bytes": 365783040,
+        "sha256": "bf305d2ffc48ec63f66de90596f48dcaad4ac0e391ec15512216bbfe149908c8",
+        "rgb_bytes": 365783040,
+        "rgb_sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff"
+      },
+      "schedule": {},
+      "peak_allocated_bytes": 15890767872,
+      "peak_reserved_bytes": 16619929600
+    },
+    "native-default-before": {
+      "config": {
+        "tile_size": 256,
+        "tile_min_overlap": 64,
+        "video_vae_decode": {},
+        "active": false
+      },
+      "formal_max_rank_s": [
+        3.656804842001293,
+        3.657434076012578,
+        3.657900507969316
+      ],
+      "mean_s": 3.6573798086610623,
+      "sample_sd_s": 0.0005498451486113738,
+      "output": {
+        "shape": [
+          1,
+          3,
+          294,
+          480,
+          864
+        ],
+        "dtype": "torch.uint8",
+        "bytes": 365783040,
+        "sha256": "bf305d2ffc48ec63f66de90596f48dcaad4ac0e391ec15512216bbfe149908c8",
+        "rgb_bytes": 365783040,
+        "rgb_sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff"
+      },
+      "schedule": {},
+      "peak_allocated_bytes": 15890767872,
+      "peak_reserved_bytes": 16619929600
+    },
+    "native-overlap": {
+      "config": {
+        "tile_size": 256,
+        "tile_min_overlap": 16,
+        "video_vae_decode": {
+          "tile_size": 256,
+          "tile_min_overlap": 16
+        },
+        "active": false
+      },
+      "formal_max_rank_s": [
+        2.0741013970109634,
+        2.0747171510010958,
+        2.0743596870452166
+      ],
+      "mean_s": 2.0743927450190918,
+      "sample_sd_s": 0.00030920521715931446,
+      "output": {
+        "shape": [
+          1,
+          3,
+          294,
+          480,
+          864
+        ],
+        "dtype": "torch.uint8",
+        "bytes": 365783040,
+        "sha256": "4067ea3d1d9689cc16c6832c200e0736a3d5f9799e6a63a62180f7794b1b033a",
+        "rgb_bytes": 365783040,
+        "rgb_sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24"
+      },
+      "schedule": {},
+      "peak_allocated_bytes": 15662994944,
+      "peak_reserved_bytes": 16116613120
+    },
+    "native-tile-size": {
+      "config": {
+        "tile_size": 192,
+        "tile_min_overlap": 64,
+        "video_vae_decode": {
+          "tile_size": 192,
+          "tile_min_overlap": 64
+        },
+        "active": false
+      },
+      "formal_max_rank_s": [
+        3.317082478024531,
+        3.3175466710235924,
+        3.316048421023879
+      ],
+      "mean_s": 3.316892523357334,
+      "sample_sd_s": 0.0007669748021301187,
+      "output": {
+        "shape": [
+          1,
+          3,
+          294,
+          480,
+          864
+        ],
+        "dtype": "torch.uint8",
+        "bytes": 365783040,
+        "sha256": "f237a82e69c0891b3a945a2b21987bb9ee9c9e22bffae88128ff5e98c06beac0",
+        "rgb_bytes": 365783040,
+        "rgb_sha256": "eb220396fcdd2a1df59f263674a393750853b080644f9f1a2a60e1c1aeb4c0ad"
+      },
+      "schedule": {},
+      "peak_allocated_bytes": 16014630912,
+      "peak_reserved_bytes": 16936599552
+    },
+    "packed-k2": {
+      "config": {
+        "tile_size": 256,
+        "tile_min_overlap": 16,
+        "video_vae_decode": {
+          "tile_size": 256,
+          "tile_min_overlap": 16,
+          "tile_batch_size": 2
+        },
+        "active": true
+      },
+      "formal_max_rank_s": [
+        1.8615886030020192,
+        1.8611672130064107,
+        1.8609321920084767
+      ],
+      "mean_s": 1.8612293360056356,
+      "sample_sd_s": 0.00033258577598175296,
+      "output": {
+        "shape": [
+          1,
+          3,
+          294,
+          480,
+          864
+        ],
+        "dtype": "torch.uint8",
+        "bytes": 365783040,
+        "sha256": "4067ea3d1d9689cc16c6832c200e0736a3d5f9799e6a63a62180f7794b1b033a",
+        "rgb_bytes": 365783040,
+        "rgb_sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24"
+      },
+      "schedule": {
+        "active": true,
+        "chunks": 17,
+        "tiles": 8,
+        "total_items": 136,
+        "max_tile_batch": 2,
+        "reference_ffn_batch_size": 1,
+        "wave_items": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          8
+        ],
+        "local_batch_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "native_stack_groups": true,
+        "reference_group_batches": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "schedule": "balanced-native-groups",
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "native_pad_tokens": 0,
+        "reference_projection_count": 73,
+        "reference_ffn_projections": 36,
+        "reference_attention_output_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_contraction_projections": 0,
+        "projection_out": {
+          "fast_calls": 648,
+          "gemm_calls": 1241,
+          "weight_prepares": 72,
+          "fallback_calls": 0,
+          "native_output_calls": 9
+        },
+        "cards": 8,
+        "rank": 0,
+        "native_tile_group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "complete",
+        "idle_item_slots": 0
+      },
+      "peak_allocated_bytes": 15890762752,
+      "peak_reserved_bytes": 16433283072
+    },
+    "packed-k4": {
+      "config": {
+        "tile_size": 256,
+        "tile_min_overlap": 16,
+        "video_vae_decode": {
+          "tile_size": 256,
+          "tile_min_overlap": 16,
+          "tile_batch_size": 4
+        },
+        "active": true
+      },
+      "formal_max_rank_s": [
+        1.865126456017606,
+        1.8650365509674884,
+        1.8639276649919339
+      ],
+      "mean_s": 1.8646968906590093,
+      "sample_sd_s": 0.0006676839257276184,
+      "output": {
+        "shape": [
+          1,
+          3,
+          294,
+          480,
+          864
+        ],
+        "dtype": "torch.uint8",
+        "bytes": 365783040,
+        "sha256": "4067ea3d1d9689cc16c6832c200e0736a3d5f9799e6a63a62180f7794b1b033a",
+        "rgb_bytes": 365783040,
+        "rgb_sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24"
+      },
+      "schedule": {
+        "active": true,
+        "chunks": 17,
+        "tiles": 8,
+        "total_items": 136,
+        "max_tile_batch": 4,
+        "reference_ffn_batch_size": 1,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          8
+        ],
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          1
+        ],
+        "native_stack_groups": true,
+        "reference_group_batches": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "schedule": "balanced-native-groups",
+        "native_groups_per_wave": [
+          4,
+          4,
+          4,
+          4,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "native_pad_tokens": 0,
+        "reference_projection_count": 73,
+        "reference_ffn_projections": 36,
+        "reference_attention_output_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_contraction_projections": 0,
+        "projection_out": {
+          "fast_calls": 360,
+          "gemm_calls": 1241,
+          "weight_prepares": 72,
+          "fallback_calls": 0,
+          "native_output_calls": 5
+        },
+        "cards": 8,
+        "rank": 0,
+        "native_tile_group_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "complete",
+        "idle_item_slots": 0
+      },
+      "peak_allocated_bytes": 16683486208,
+      "peak_reserved_bytes": 17230200832
+    },
+    "default-packed-k4": {
+      "config": {
+        "tile_size": 256,
+        "tile_min_overlap": 64,
+        "video_vae_decode": {
+          "tile_batch_size": 4
+        },
+        "active": true
+      },
+      "formal_max_rank_s": [
+        3.4483566310373135,
+        3.4475239220191725,
+        3.4482117739971727
+      ],
+      "mean_s": 3.4480307756845527,
+      "sample_sd_s": 0.00044488354555070707,
+      "output": {
+        "shape": [
+          1,
+          3,
+          294,
+          480,
+          864
+        ],
+        "dtype": "torch.uint8",
+        "bytes": 365783040,
+        "sha256": "bf305d2ffc48ec63f66de90596f48dcaad4ac0e391ec15512216bbfe149908c8",
+        "rgb_bytes": 365783040,
+        "rgb_sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff"
+      },
+      "schedule": {
+        "active": true,
+        "chunks": 17,
+        "tiles": 15,
+        "total_items": 255,
+        "max_tile_batch": 4,
+        "reference_ffn_batch_size": 1,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ],
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "native_stack_groups": true,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "schedule": "balanced-native-groups",
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "original_latent_tokens": 87,
+        "native_pad_tokens": 0,
+        "reference_projection_count": 73,
+        "reference_ffn_projections": 36,
+        "reference_attention_output_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_contraction_projections": 0,
+        "projection_out": {
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "weight_prepares": 72,
+          "fallback_calls": 0,
+          "native_output_calls": 8
+        },
+        "cards": 8,
+        "rank": 0,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "status": "complete",
+        "idle_item_slots": 1
+      },
+      "peak_allocated_bytes": 17035809792,
+      "peak_reserved_bytes": 17630756864
+    },
+    "native-default-after": {
+      "config": {
+        "tile_size": 256,
+        "tile_min_overlap": 64,
+        "video_vae_decode": {},
+        "active": false
+      },
+      "formal_max_rank_s": [
+        3.656984827015549,
+        3.65732240001671,
+        3.6586524600279517
+      ],
+      "mean_s": 3.6576532290200703,
+      "sample_sd_s": 0.0008816665118467983,
+      "output": {
+        "shape": [
+          1,
+          3,
+          294,
+          480,
+          864
+        ],
+        "dtype": "torch.uint8",
+        "bytes": 365783040,
+        "sha256": "bf305d2ffc48ec63f66de90596f48dcaad4ac0e391ec15512216bbfe149908c8",
+        "rgb_bytes": 365783040,
+        "rgb_sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff"
+      },
+      "schedule": {},
+      "peak_allocated_bytes": 15890767872,
+      "peak_reserved_bytes": 16619929600
+    }
+  },
+  "native_baseline_drift_s": 0.0002734203590080142,
+  "main_vs_head_default": {
+    "reference_mean_s": 3.655121274641715,
+    "latency_delta_s": 0.0023952441988512874,
+    "reduction_pct": -0.06553118265784699,
+    "speedup": 0.999345117325783,
+    "noise_floor_s": 0.0018476180266588926,
+    "minimum_gain_s": 0.005542854079976678,
+    "separation": false,
+    "faster_in_window": false
+  },
+  "geometry": {
+    "native-overlap": {
+      "reference_mean_s": 3.6575165188405663,
+      "latency_delta_s": -1.5831237738214745,
+      "reduction_pct": 43.28411821700603,
+      "speedup": 1.7631745616266625,
+      "noise_floor_s": 0.0018476180266588926,
+      "minimum_gain_s": 0.005542854079976678,
+      "separation": true,
+      "faster_in_window": true
+    },
+    "native-tile-size": {
+      "reference_mean_s": 3.6575165188405663,
+      "latency_delta_s": -0.3406239954832322,
+      "reduction_pct": 9.312985839670523,
+      "speedup": 1.1026937089714488,
+      "noise_floor_s": 0.0018476180266588926,
+      "minimum_gain_s": 0.005542854079976678,
+      "separation": true,
+      "faster_in_window": true
+    }
+  },
+  "packing_descriptive": {
+    "packed-k2": {
+      "reference_mean_s": 2.0743927450190918,
+      "latency_delta_s": -0.2131634090134562,
+      "reduction_pct": 10.275942659618892,
+      "speedup": 1.1145282877772194,
+      "noise_floor_s": 0.0006564109935425222,
+      "minimum_gain_s": 0.0019692329806275666,
+      "separation": true,
+      "faster_in_window": true
+    },
+    "packed-k4": {
+      "reference_mean_s": 2.0743927450190918,
+      "latency_delta_s": -0.20969585436008242,
+      "reduction_pct": 10.10878267211412,
+      "speedup": 1.1124557323018718,
+      "noise_floor_s": 0.001198791025672108,
+      "minimum_gain_s": 0.003596373077016324,
+      "separation": true,
+      "faster_in_window": true
+    }
+  }
+}

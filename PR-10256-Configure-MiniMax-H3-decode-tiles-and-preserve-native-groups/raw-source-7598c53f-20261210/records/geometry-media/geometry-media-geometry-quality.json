@@ -1,0 +1,31 @@
+{
+  "native-default-before": {
+    "frames": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/native-default-before.formal1/frames.rgb",
+    "mp4": "geometry-media/native-default-before.mp4",
+    "raw_rgb_sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff"
+  },
+  "native-overlap": {
+    "frames": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/native-overlap.formal1/frames.rgb",
+    "mp4": "geometry-media/native-overlap.mp4",
+    "raw_rgb_sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+    "psnr": 48.053801,
+    "ssim": 0.995137
+  },
+  "native-tile-size": {
+    "frames": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/native-tile-size.formal1/frames.rgb",
+    "mp4": "geometry-media/native-tile-size.mp4",
+    "raw_rgb_sha256": "eb220396fcdd2a1df59f263674a393750853b080644f9f1a2a60e1c1aeb4c0ad",
+    "psnr": 39.897588,
+    "ssim": 0.976664
+  },
+  "packed-k2": {
+    "frames": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/packed-k2.formal1/frames.rgb",
+    "mp4": "geometry-media/packed-k2.mp4",
+    "raw_rgb_sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24"
+  },
+  "packed-k4": {
+    "frames": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/packed-k4.formal1/frames.rgb",
+    "mp4": "geometry-media/packed-k4.mp4",
+    "raw_rgb_sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24"
+  }
+}

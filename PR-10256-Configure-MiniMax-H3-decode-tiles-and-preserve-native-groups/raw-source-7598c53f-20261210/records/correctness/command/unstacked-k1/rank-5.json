@@ -1,0 +1,43 @@
+{
+  "arm": "unstacked-k1",
+  "label": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/unstacked-k1",
+  "rank": 5,
+  "world": 8,
+  "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "source_file": "/opt/tiger/liangbowen/session/2026-12-08-pr10256-rebase-closure/vllm-omni/vllm_omni/diffusion/models/minimax_h3/vae.py",
+  "config": {
+    "json": {
+      "tile_size": 256,
+      "tile_min_overlap": 16,
+      "tile_batch_size": 1
+    },
+    "geometry": [
+      256,
+      16
+    ],
+    "stack": false,
+    "installed": true,
+    "active": false,
+    "status": "native-unstacked-no-gain"
+  },
+  "installed": true,
+  "input_sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf",
+  "decode_dtype": "torch.float16",
+  "full": [],
+  "stream": [],
+  "schedule": {
+    "active": false,
+    "chunks": 17,
+    "tiles": 8,
+    "total_items": 136,
+    "max_tile_batch": 1,
+    "reference_ffn_batch_size": 1,
+    "wave_items": [],
+    "local_batch_sizes": [],
+    "original_latent_tokens": 87,
+    "native_pad_tokens": 0,
+    "status": "native-unstacked-no-gain",
+    "reason": "K1 has idle ranks or no tile-load gain"
+  },
+  "status": "complete"
+}

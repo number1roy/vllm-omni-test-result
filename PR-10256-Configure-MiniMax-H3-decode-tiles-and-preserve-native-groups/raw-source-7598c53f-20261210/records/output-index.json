@@ -1,0 +1,229 @@
+{
+  "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "outputs": {
+    "correctness-command-default-k4-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/default-k4/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-default-k4-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/default-k4/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "19bd418399754521b379c26c2f980e0b5312d7ed175eb21b5cfdd705744b019a",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-json-k2-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/json-k2/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-json-k2-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/json-k2/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "c75a212a11b79fb3688b9a0490869e29927a0bfa67364f22989e9cfad1c54c4e",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-json-k4-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/json-k4/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-json-k4-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/json-k4/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "c75a212a11b79fb3688b9a0490869e29927a0bfa67364f22989e9cfad1c54c4e",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-main-default-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/main-default/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "ea2941630adf462f69211c8e1f440ef07421057f"
+    },
+    "correctness-command-main-default-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/main-default/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "19bd418399754521b379c26c2f980e0b5312d7ed175eb21b5cfdd705744b019a",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "ea2941630adf462f69211c8e1f440ef07421057f"
+    },
+    "correctness-command-native-default-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/native-default/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-native-default-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/native-default/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "19bd418399754521b379c26c2f980e0b5312d7ed175eb21b5cfdd705744b019a",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-native-overlap-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/native-overlap/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-native-overlap-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/native-overlap/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "c75a212a11b79fb3688b9a0490869e29927a0bfa67364f22989e9cfad1c54c4e",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-unstacked-k4-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/unstacked-k4/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-unstacked-k4-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/unstacked-k4/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "c75a212a11b79fb3688b9a0490869e29927a0bfa67364f22989e9cfad1c54c4e",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-unstacked-native-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/unstacked-native/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "correctness-command-unstacked-native-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/unstacked-native/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "c75a212a11b79fb3688b9a0490869e29927a0bfa67364f22989e9cfad1c54c4e",
+      "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "topologies-command-p1-geometry-json-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-75450a0432e74ea4afd8c0424d1fda93/command/p1/geometry-json/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "8db19e528ba20d0b08e3bae45187e0bbe24169cd1509876f1855951ef0949a88",
+      "job": "npuq-75450a0432e74ea4afd8c0424d1fda93",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "topologies-command-p1-geometry-json-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-75450a0432e74ea4afd8c0424d1fda93/command/p1/geometry-json/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "1926126c4e634549126cb55e4219a0a9e0f71fde53ed659ebb245062e63a5746",
+      "job": "npuq-75450a0432e74ea4afd8c0424d1fda93",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "topologies-command-p1-main-default-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-75450a0432e74ea4afd8c0424d1fda93/command/p1/main-default/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "ce4fa37b4ab2fd70eca23fa7e42b8a2b0b874e7eaeb45956e9e6a4d1adc3f615",
+      "job": "npuq-75450a0432e74ea4afd8c0424d1fda93",
+      "source_head": "ea2941630adf462f69211c8e1f440ef07421057f"
+    },
+    "topologies-command-p1-main-default-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-75450a0432e74ea4afd8c0424d1fda93/command/p1/main-default/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "afbd9a80c9a04b92a5cce83c3834690cebdb1b10aeabf31d2b0f69ede25bcdf2",
+      "job": "npuq-75450a0432e74ea4afd8c0424d1fda93",
+      "source_head": "ea2941630adf462f69211c8e1f440ef07421057f"
+    },
+    "topologies-command-p2-geometry-json-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-75450a0432e74ea4afd8c0424d1fda93/command/p2/geometry-json/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "2df0e28ca68fc1ae86ccaaad1eb2cab5145ae94398c708bfa9c02eeca458f45c",
+      "job": "npuq-75450a0432e74ea4afd8c0424d1fda93",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "topologies-command-p2-geometry-json-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-75450a0432e74ea4afd8c0424d1fda93/command/p2/geometry-json/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "b6d314b8ee2d84d6ea34f6b72c130e2b4191be852b29cd869c100a393498dbdf",
+      "job": "npuq-75450a0432e74ea4afd8c0424d1fda93",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "topologies-command-p2-main-default-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-75450a0432e74ea4afd8c0424d1fda93/command/p2/main-default/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "5d58c83c22ee0478a08c1dc08f70ca95f27c455f1204a4f071ed907d7345f817",
+      "job": "npuq-75450a0432e74ea4afd8c0424d1fda93",
+      "source_head": "ea2941630adf462f69211c8e1f440ef07421057f"
+    },
+    "topologies-command-p2-main-default-stream-fp32.pt": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-75450a0432e74ea4afd8c0424d1fda93/command/p2/main-default/stream-fp32.pt",
+      "bytes": 1463133829,
+      "sha256": "cbbf03ac89f35a45d138ef112badad4b9ae2bb84ca984d113e5198b0fd42ce3e",
+      "job": "npuq-75450a0432e74ea4afd8c0424d1fda93",
+      "source_head": "ea2941630adf462f69211c8e1f440ef07421057f"
+    },
+    "decode-timing-default-packed-k4.formal1-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/default-packed-k4.formal1/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff",
+      "job": "npuq-090cf49460e949cda40657e632ad2775",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "decode-timing-main-default.formal1-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/main-default.formal1/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff",
+      "job": "npuq-090cf49460e949cda40657e632ad2775",
+      "source_head": "ea2941630adf462f69211c8e1f440ef07421057f"
+    },
+    "decode-timing-native-default-after.formal1-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/native-default-after.formal1/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff",
+      "job": "npuq-090cf49460e949cda40657e632ad2775",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "decode-timing-native-default-before.formal1-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/native-default-before.formal1/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff",
+      "job": "npuq-090cf49460e949cda40657e632ad2775",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "decode-timing-native-overlap.formal1-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/native-overlap.formal1/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "job": "npuq-090cf49460e949cda40657e632ad2775",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "decode-timing-native-tile-size.formal1-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/native-tile-size.formal1/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "eb220396fcdd2a1df59f263674a393750853b080644f9f1a2a60e1c1aeb4c0ad",
+      "job": "npuq-090cf49460e949cda40657e632ad2775",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "decode-timing-packed-k2.formal1-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/packed-k2.formal1/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "job": "npuq-090cf49460e949cda40657e632ad2775",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    },
+    "decode-timing-packed-k4.formal1-frames.rgb": {
+      "path": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-090cf49460e949cda40657e632ad2775/packed-k4.formal1/frames.rgb",
+      "bytes": 365783040,
+      "sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "job": "npuq-090cf49460e949cda40657e632ad2775",
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d"
+    }
+  }
+}

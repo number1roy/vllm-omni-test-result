@@ -1,0 +1,43 @@
+{
+  "source_job": "npuq-75450a0432e74ea4afd8c0424d1fda93",
+  "topologies": {
+    "p1": {
+      "cards": 1,
+      "geometry": {
+        "reference": [
+          256,
+          64
+        ],
+        "candidate": [
+          288,
+          16
+        ]
+      },
+      "quality": {
+        "psnr": 45.087607,
+        "ssim": 0.990669
+      },
+      "native_rgb_sha256": "ce4fa37b4ab2fd70eca23fa7e42b8a2b0b874e7eaeb45956e9e6a4d1adc3f615",
+      "geometry_rgb_sha256": "8db19e528ba20d0b08e3bae45187e0bbe24169cd1509876f1855951ef0949a88"
+    },
+    "p2": {
+      "cards": 2,
+      "geometry": {
+        "reference": [
+          256,
+          64
+        ],
+        "candidate": [
+          288,
+          16
+        ]
+      },
+      "quality": {
+        "psnr": 45.087579,
+        "ssim": 0.990669
+      },
+      "native_rgb_sha256": "5d58c83c22ee0478a08c1dc08f70ca95f27c455f1204a4f071ed907d7345f817",
+      "geometry_rgb_sha256": "2df0e28ca68fc1ae86ccaaad1eb2cab5145ae94398c708bfa9c02eeca458f45c"
+    }
+  }
+}

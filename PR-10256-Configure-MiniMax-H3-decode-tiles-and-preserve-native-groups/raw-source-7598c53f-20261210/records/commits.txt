@@ -1,0 +1,14 @@
+7598c53ff0317f0d2311a8afd5af66bf57b6169d liangbowen <liangbowen.roy@gmail.com> / liangbowen <liangbowen.roy@gmail.com>
+[Model] Configure MiniMax-H3 video decoder tiles
+
+Expose decoder tile geometry and explicit cross-chunk packing through --additional-config.
+
+Signed-off-by: liangbowen <liangbowen.roy@gmail.com>
+
+43f048bfe8c25392251db7d26351d8ab09317879 liangbowen <liangbowen.roy@gmail.com> / liangbowen <liangbowen.roy@gmail.com>
+[Hardware][Ascend] Preserve native MiniMax-H3 decode groups
+
+Schedule native tile groups without changing group order, projection batches or storage.
+
+Signed-off-by: liangbowen <liangbowen.roy@gmail.com>
+

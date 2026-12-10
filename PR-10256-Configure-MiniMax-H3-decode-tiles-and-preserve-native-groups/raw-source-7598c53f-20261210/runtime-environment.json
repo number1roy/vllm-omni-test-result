@@ -1,0 +1,14 @@
+{
+  "python": "3.12.13",
+  "executable": "/opt/tiger/lijia/venv-vllm034/bin/python",
+  "packages": {
+    "torch": "2.10.0+cpu",
+    "torch-npu": "2.10.0.post7",
+    "vllm": "0.34.0+empty",
+    "transformers": "5.19.0",
+    "diffusers": "0.38.0",
+    "safetensors": "0.8.0",
+    "numpy": "2.3.5"
+  },
+  "kernel": "5.15.152.bsk.10-amd64"
+}

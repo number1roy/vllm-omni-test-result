@@ -1,0 +1,25 @@
+{
+  "arm": "main-default",
+  "label": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-ddbdb686be784e0dba5e731ae54f6ac7/command/main-default",
+  "rank": 6,
+  "world": 8,
+  "source_head": "ea2941630adf462f69211c8e1f440ef07421057f",
+  "source_file": "/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/diffusion/models/minimax_h3/vae.py",
+  "config": {
+    "json": {},
+    "geometry": [
+      256,
+      64
+    ],
+    "stack": true,
+    "installed": false,
+    "active": false
+  },
+  "installed": false,
+  "input_sha256": "d0393005b059bbaabbe90b07226e9f8574f0550099a07cc38b2b732dbe550fdf",
+  "decode_dtype": "torch.float16",
+  "full": [],
+  "stream": [],
+  "schedule": {},
+  "status": "complete"
+}

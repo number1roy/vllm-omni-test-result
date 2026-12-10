@@ -1,0 +1,2208 @@
+diff --git a/benchmarks/diffusion/minimax_h3_vae_precision.py b/benchmarks/diffusion/minimax_h3_vae_precision.py
+new file mode 100644
+index 00000000..03e6ec2d
+--- /dev/null
++++ b/benchmarks/diffusion/minimax_h3_vae_precision.py
+@@ -0,0 +1,61 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Compare complete decoder outputs, including floating-point bit patterns."""
++
++import argparse
++import json
++from pathlib import Path
++
++import torch
++
++
++def compare(reference: torch.Tensor, candidate: torch.Tensor) -> dict[str, object]:
++    if reference.shape != candidate.shape or reference.dtype != candidate.dtype:
++        raise ValueError("Decoder output shape or dtype changed")
++    a, b = reference.reshape(-1), candidate.reshape(-1)
++    different_values = different_bytes = 0
++    max_abs = error_energy = 0.0
++    for begin in range(0, a.numel(), 2_000_000):
++        x, y = a[begin : begin + 2_000_000], b[begin : begin + 2_000_000]
++        if not torch.isfinite(x).all() or not torch.isfinite(y).all():
++            raise ValueError("Decoder output contains a non-finite value")
++        different_values += int(torch.count_nonzero(x != y))
++        xb, yb = x.contiguous().view(torch.uint8), y.contiguous().view(torch.uint8)
++        different_bytes += int(torch.count_nonzero(xb != yb))
++        delta = y.double() - x.double()
++        max_abs = max(max_abs, delta.abs().max().item())
++        error_energy += delta.square().sum().item()
++    return {
++        "shape": list(reference.shape),
++        "dtype": str(reference.dtype),
++        "elements": reference.numel(),
++        "different_values": different_values,
++        "different_bytes": different_bytes,
++        "max_abs": max_abs,
++        "rmse": (error_energy / reference.numel()) ** 0.5,
++        "bit_exact": different_bytes == 0,
++    }
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--baseline-dir", type=Path, required=True)
++    parser.add_argument("--candidate-dir", type=Path, required=True)
++    parser.add_argument("--output-json", type=Path)
++    args = parser.parse_args()
++    torch.set_num_threads(2)
++    results = {}
++    for filename in ("video-float.pt", "video-rgb.pt", "video-plain-rgb.pt", "audio-float.pt"):
++        reference = torch.load(args.baseline_dir / filename, map_location="cpu", weights_only=True, mmap=True)
++        candidate = torch.load(args.candidate_dir / filename, map_location="cpu", weights_only=True, mmap=True)
++        results[filename] = compare(reference, candidate)
++    text = json.dumps(results, indent=2) + "\n"
++    print(text, end="")
++    if args.output_json:
++        args.output_json.write_text(text)
++    if not all(result["bit_exact"] for result in results.values()):
++        raise SystemExit("Decoder outputs are not bit-exact")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/docs/design/feature/vae_parallel.md b/docs/design/feature/vae_parallel.md
+index 1dbcf345..6255e575 100644
+--- a/docs/design/feature/vae_parallel.md
++++ b/docs/design/feature/vae_parallel.md
+@@ -10,6 +10,7 @@ We use **Qwen-Image** as the reference implementation for decode parallel, and *
+ - [Overview](#overview)
+ - [Step-by-Step Implementation (Decode)](#step-by-step-implementation-decode)
+ - [Encode Parallel Implementation](#encode-parallel-implementation)
++- [MiniMax H3 Video Decoder Overrides](#minimax-h3-video-decoder-overrides)
+ - [Testing](#testing)
+ - [Reference Implementations](#reference-implementations)
+ - [Summary](#summary)
+@@ -440,6 +441,27 @@ def tiled_encode(self, x: torch.Tensor) -> torch.Tensor:
+ | Patchify | Applied in merge (unpatchify) | Handled by parent `_encode()` before `tiled_encode()` |
+ | Temporal chunking | Frame-by-frame | Chunk-based (e.g., 1 + 4n frames) |
+ 
++## MiniMax H3 Video Decoder Overrides
++
++The native MiniMax H3 Video VAE reads `video_vae_decode` from
++`--additional-config` in both the full and decoder-only pipelines. It accepts
++only `tile_size`, `tile_min_overlap` and `tile_batch_size`.
++
++`tile_size` and `tile_min_overlap` override the decoder grid in output pixels.
++The resolved pair must be divisible by the spatial VAE ratio and satisfy
++`0 < tile_min_overlap < tile_size`; omitted values retain checkpoint geometry.
++Changing either value can change decoded pixels and does not affect encoder
++tiling.
++
++An explicit positive `tile_batch_size` enables cross-chunk scheduling and caps
++packed tiles per rank, independently of the latent sample batch. Omission
++retains native scheduling. `1` prevents cross-chunk batched forwards, not
++native stacked forwards; it is not a hard cap on native fallback. Scheduling is
++NPU-only and preserves native group membership, order and shape-sensitive
++projection batches. Native fallback keeps the original groups, including when
++they exceed the requested limit. LiteVAE and replacement decoders do not
++install this scheduler.
++
+ ## Testing
+ 
+ Verify numerical consistency between:
+diff --git a/recipes/MiniMaxAI/MiniMax-H3-NPU.md b/recipes/MiniMaxAI/MiniMax-H3-NPU.md
+index 3697efea..77367e91 100755
+--- a/recipes/MiniMaxAI/MiniMax-H3-NPU.md
++++ b/recipes/MiniMaxAI/MiniMax-H3-NPU.md
+@@ -694,3 +694,23 @@ logs. A successful HTTP response alone does not prove the cache was used.
+ - [Cache-DiT guide](../../docs/user_guide/diffusion/cache_acceleration/cache_dit.md)
+ - [Supported models](../../docs/models/supported_models.md)
+ - [Video API](../../docs/serving/videos_api.md)
++
++## Independent VAE optimization validation
++
++Cross-chunk scheduling is opt-in and NPU-only. It packs complete native tile
++groups while preserving group membership, order and shape-sensitive projection
++batches. Native fallback keeps the original groups, including when they exceed
++the requested limit.
++
++```bash
++--additional-config '{"video_vae_decode":{"tile_batch_size":4,"tile_size":288,"tile_min_overlap":16}}'
++```
++
++The object accepts only `tile_batch_size`, `tile_size` and `tile_min_overlap`.
++Omit `tile_batch_size` to retain native scheduling. `1` prevents cross-chunk
++batched forwards, not native stacked forwards, and is not a hard cap on native
++fallback. Geometry is in output pixels, must align to the spatial VAE ratio,
++and is lossy. See the [final-head validation][h3-vae-final-validation] for
++timing, memory, PSNR/SSIM and videos.
++
++[h3-vae-final-validation]: https://github.com/number1roy/vllm-omni-test-result/blob/pr10256-functional-cleanup-20261208/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/functional-cleanup-20261208/REPORT.md
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_offload.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_offload.py
+index 2aace3a6..2ce9e654 100644
+--- a/tests/diffusion/models/minimax_h3/test_minimax_h3_offload.py
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_offload.py
+@@ -71,6 +71,7 @@ def test_file_backed_encode_only_vae_stages_audio_on_demand(encode_audio):
+         encode_only=True,
+         decode_only=False,
+         decoder_source=None,
++        decode_tiling=None,
+         pin_memory=False,
+     )
+     if encode_audio:
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_cross_chunk_tiling.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_cross_chunk_tiling.py
+new file mode 100644
+index 00000000..c7ce1b97
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_cross_chunk_tiling.py
+@@ -0,0 +1,300 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++
++import importlib.util
++import types
++from pathlib import Path
++
++import pytest
++import torch
++import torch.distributed as dist
++import torch.multiprocessing as mp
++import torch.nn as nn
++
++from vllm_omni.diffusion.models.minimax_h3 import vae_reshape as reshape_module
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++class _FakeModel(nn.Module):
++    def __init__(self) -> None:
++        super().__init__()
++        self.tokens_chunk_size = 2
++        self.token_overlap = 0
++        self.token_drop = 0
++        self.vae_ratio = 1
++        self.parallel_tiling = False
++        self.h3_component_parallel = False
++        self._h3_component_group_supported = True
++        self.use_3d_conv = True
++        self.use_vit_decoder = True
++        self.decoder_tiling = True
++        self.decoder = types.SimpleNamespace(spatial_parallel=False)
++        self.isolated_first_frame = False
++        self.isolated_last_frame = False
++
++    def split_tiles(self, length, latent_space):
++        assert latent_space is True
++        starts = [0, 2]
++        lengths = [2, 2]
++        overlaps = [0, 0]
++        return starts, lengths, overlaps
++
++    def decode(self, z):
++        return z.sum().reshape(1)
++
++    def _run_tile_tasks(self, tiles, tile_indices, forward_fn, stack_tiling, cls_agg=None):
++        return [forward_fn(tiles[index]) for index in tile_indices]
++
++    def tiled_decode(self, clip):
++        ordered = self._run_tile_tasks([], [], self.decode, True)
++        if not ordered:
++            return torch.zeros(1)
++        return torch.stack([value.reshape(()) for value in ordered])
++
++    def _skip_decode_output(self):
++        return False
++
++
++class _FakeAdapter:
++    def __init__(self) -> None:
++        self.model = _FakeModel()
++        self.model.eval()
++        self.config_dict = {"latent_channels": 1, "latents_mean": [0.0], "latents_std": [1.0]}
++        self._device_target = types.SimpleNamespace(type="npu")
++        self._h3_decode_tile_batch_size = 4
++
++    def _native_parallel_state(self):
++        return {"sp_size": 1, "sp_rank": 0, "sp_process_group": None}
++
++    def _denormalize_latent(self, latent):
++        return latent
++
++    def _native_decode(self, latent):
++        denormalized = self._denormalize_latent(latent)
++        step = self.model.tokens_chunk_size
++        chunks = (denormalized.shape[2] + self.model.token_drop) // step - int(self.model.token_drop > 0)
++        outputs = []
++        for chunk in range(chunks):
++            clip = denormalized[:, :, chunk * step : (chunk + 1) * step]
++            outputs.append(self.model.tiled_decode(clip))
++        return torch.cat(outputs)
++
++    def decode_latent(self, latent):
++        return self._native_decode(latent)
++
++    def decode_with_chunks(self, z, *, on_chunk):
++        result = self._native_decode(z)
++        on_chunk(result)
++
++
++def _expected_tile_sums(latent: torch.Tensor) -> list[float]:
++    step = 2
++    rows = [0, 2]
++    cols = [0, 2]
++    expected = []
++    for chunk in range(latent.shape[2] // step):
++        for row in rows:
++            for col in cols:
++                expected.append(
++                    float(latent[:, :, chunk * step : (chunk + 1) * step, row : row + 2, col : col + 2].sum())
++                )
++    return expected
++
++
++def test_install_is_a_noop_when_disabled(monkeypatch):
++    adapter = _FakeAdapter()
++    original = adapter.decode_latent
++    reshape_module.install_cross_chunk_tiling(adapter)
++    assert getattr(adapter.decode_latent, "__func__") is getattr(original, "__func__")
++    assert getattr(adapter.decode_latent, "__self__") is getattr(original, "__self__")
++    assert getattr(adapter, "_h3_vae_reshape_installed", False) is False
++
++
++def test_install_wraps_entrypoints_and_completes_the_native_plan(monkeypatch):
++    adapter = _FakeAdapter()
++    reshape_module.install_cross_chunk_tiling(adapter, tile_batch_size=4)
++    assert getattr(adapter, "_h3_vae_reshape_installed") is True
++
++    latent = torch.arange(1, 65, dtype=torch.float32).reshape(1, 1, 4, 4, 4)
++    output = adapter.decode_latent(latent)
++    torch.testing.assert_close(output, torch.tensor(_expected_tile_sums(latent)))
++
++    stats = adapter.model._h3_vae_reshape_last_stats
++    assert stats["active"] is True
++    assert stats["status"] == "complete"
++    assert stats["chunks"] == 2
++    assert stats["tiles"] == 4
++    assert stats["total_items"] == 8
++    assert stats["wave_items"] == [4, 4]
++    assert stats["local_batch_sizes"] == [4, 4]
++    assert stats["idle_item_slots"] == 0
++    assert adapter.model.parallel_tiling is False
++    assert "_run_tile_tasks" not in adapter.model.__dict__
++
++
++def test_decode_with_chunks_uses_the_same_scheduler(monkeypatch):
++    adapter = _FakeAdapter()
++    reshape_module.install_cross_chunk_tiling(adapter, tile_batch_size=4)
++    latent = torch.arange(1, 65, dtype=torch.float32).reshape(1, 1, 4, 4, 4)
++    received: list[torch.Tensor] = []
++    adapter.decode_with_chunks(latent, on_chunk=received.append)
++    assert len(received) == 1
++    torch.testing.assert_close(received[0], torch.tensor(_expected_tile_sums(latent)))
++    assert adapter.model._h3_vae_reshape_last_stats["status"] == "complete"
++
++
++def test_unsupported_geometry_keeps_the_native_path(monkeypatch):
++    adapter = _FakeAdapter()
++    adapter.model.isolated_first_frame = True
++    reshape_module.install_cross_chunk_tiling(adapter, tile_batch_size=4)
++    latent = torch.arange(1, 65, dtype=torch.float32).reshape(1, 1, 4, 4, 4)
++    adapter.decode_latent(latent)
++    stats = adapter.model._h3_vae_reshape_last_stats
++    assert stats["active"] is False
++    assert "unsupported" in stats["reason"]
++
++
++def test_wrong_clip_length_is_rejected(monkeypatch):
++    adapter = _FakeAdapter()
++    pool = reshape_module._TilePool(adapter, torch.zeros(1, 1, 4, 4, 4), all_outputs=False)
++    with pytest.raises(RuntimeError, match="native temporal plan"):
++        pool.decode_chunk(torch.zeros(1, 1, 1, 4, 4))
++
++
++def test_original_checkpoint_does_not_need_a_private_component_marker():
++    adapter = _FakeAdapter()
++    del adapter.model._h3_component_group_supported
++    assert reshape_module._supported(adapter.model, torch.zeros(1, 1, 4, 4, 4))
++
++
++def test_native_stacked_batches_keep_their_original_path():
++    adapter = _FakeAdapter()
++    adapter.model.stack_tiling = True
++    assert not reshape_module._supported(adapter.model, torch.zeros(1, 1, 4, 4, 4))
++
++
++class _BatchSensitiveProjection(nn.Linear):
++    def __init__(self):
++        super().__init__(1, 1)
++        self.calls: list[int] = []
++
++    def forward(self, value):
++        self.calls.append(value.shape[0])
++        return value + (0.25 if value.shape[0] > 1 else 0.0)
++
++
++@pytest.mark.parametrize("batch", [3, 4])
++def test_ffn_projection_keeps_reference_batch_and_restores_forward(batch):
++    projection = _BatchSensitiveProjection()
++    model = types.SimpleNamespace(
++        decoder=types.SimpleNamespace(
++            transformer_blocks=[types.SimpleNamespace(ff=types.SimpleNamespace(w1=projection))]
++        )
++    )
++    value = torch.arange(batch, dtype=torch.float32).reshape(batch, 1, 1)
++    assert not torch.equal(projection(value), value)
++    projection.calls.clear()
++    with reshape_module._reference_ffn_projection_batches(model, 1):
++        result = projection(value)
++    assert torch.equal(result, value)
++    assert projection.calls == [1] * batch
++    assert "forward" not in projection.__dict__
++    assert not torch.equal(projection(value), value)
++
++
++def test_ffn_projection_restores_forward_on_failure():
++    projection = _BatchSensitiveProjection()
++    model = types.SimpleNamespace(
++        decoder=types.SimpleNamespace(
++            transformer_blocks=[types.SimpleNamespace(ff=types.SimpleNamespace(w1=projection))]
++        )
++    )
++    with pytest.raises(RuntimeError, match="consumer failed"):
++        with reshape_module._reference_ffn_projection_batches(model, 1):
++            raise RuntimeError("consumer failed")
++    assert "forward" not in projection.__dict__
++
++
++def test_precision_comparator_checks_float_bits_including_signed_zero():
++    path = Path(__file__).resolve().parents[4] / "benchmarks/diffusion/minimax_h3_vae_precision.py"
++    spec = importlib.util.spec_from_file_location("h3_precision_benchmark", path)
++    assert spec is not None and spec.loader is not None
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    result = getattr(module, "compare")(torch.tensor([-0.0]), torch.tensor([0.0]))
++    assert result["different_values"] == 0
++    assert result["different_bytes"] > 0
++    assert result["bit_exact"] is False
++
++
++def _gather_worker(rank, rendezvous):
++    dist.init_process_group("gloo", init_method=rendezvous, rank=rank, world_size=2)
++    try:
++        adapter = _FakeAdapter()
++        pool = reshape_module._TilePool(adapter, torch.zeros(1, 1, 4, 4, 4), all_outputs=True)
++        pool.state = {"sp_process_group": dist.group.WORLD}
++        pool.rank, pool.size = rank, 2
++        for count in (1, 2, 3, 4, 7, 8):
++            outputs = [torch.full((1,), float(item), dtype=torch.float64) for item in range(rank, count, 2)]
++            gathered = pool._gather(outputs, count)
++            torch.testing.assert_close(torch.cat(gathered), torch.arange(count, dtype=torch.float64), atol=0, rtol=0)
++    finally:
++        dist.destroy_process_group()
++
++
++def test_gather_restores_round_robin_order_with_empty_tail_ranks(tmp_path):
++    mp.spawn(_gather_worker, args=(f"file://{tmp_path / 'gather-store'}",), nprocs=2, join=True)
++
++
++@pytest.mark.parametrize("device", ["xpu", "cuda", "cpu", None])
++def test_install_is_a_noop_on_untested_devices(monkeypatch, device):
++    adapter = _FakeAdapter()
++    if device is None:
++        del adapter._device_target
++    else:
++        adapter._device_target = types.SimpleNamespace(type=device)
++    original = adapter.decode_latent
++    reshape_module.install_cross_chunk_tiling(adapter, tile_batch_size=4)
++    assert getattr(adapter.decode_latent, "__func__") is getattr(original, "__func__")
++    assert getattr(adapter, "_h3_vae_reshape_installed", False) is False
++
++
++def test_unstacked_path_consults_the_projection_check():
++    adapter = _FakeAdapter()
++    adapter.model.decoder = types.SimpleNamespace(
++        spatial_parallel=False,
++        transformer_blocks=[types.SimpleNamespace(ff=types.SimpleNamespace(w2=nn.Identity()))],
++    )
++    latent = torch.zeros(1, 1, 4, 4, 4)
++    with reshape_module._cross_chunk_tiling(adapter, latent, all_outputs=False):
++        assert "tiled_decode" not in adapter.model.__dict__
++    assert adapter.model._h3_vae_reshape_last_stats["reason"] == "replaced reference projection"
++
++
++def test_active_packing_denormalizes_once(monkeypatch):
++    adapter = _FakeAdapter()
++    calls = []
++    adapter._denormalize_latent = (  # type: ignore[method-assign]
++        lambda latent: calls.append(1) or latent  # type: ignore[func-returns-value]
++    )
++    latent = torch.arange(1, 65, dtype=torch.float32).reshape(1, 1, 4, 4, 4)
++    adapter.decode_latent(latent)
++    native_calls = len(calls)
++    assert native_calls == 1
++    reshape_module.install_cross_chunk_tiling(adapter, tile_batch_size=4)
++    for entry in ("decode_latent", "decode_with_chunks"):
++        calls.clear()
++        if entry == "decode_latent":
++            actual = adapter.decode_latent(latent=latent)
++        else:
++            output: list[torch.Tensor] = []
++            adapter.decode_with_chunks(z=latent, on_chunk=output.append)
++            assert len(output) == 1
++            actual = output[0]
++        expected = torch.tensor(_expected_tile_sums(latent))
++        assert torch.equal(actual.view(torch.uint8), expected.view(torch.uint8))
++        assert adapter.model._h3_vae_reshape_last_stats["active"] is True
++        assert adapter.model._h3_vae_reshape_last_stats["status"] == "complete"
++        assert len(calls) == 1
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_tile_config.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_tile_config.py
+new file mode 100644
+index 00000000..a0b7a23d
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_tile_config.py
+@@ -0,0 +1,103 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++
++from types import SimpleNamespace
++
++import pytest
++import torch
++
++from vllm_omni.diffusion.models.minimax_h3 import vae_reshape
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++@pytest.fixture
++def checkpoint():
++    return SimpleNamespace(
++        vae_ratio=16,
++        tile_size=256,
++        tile_overlap_min=64,
++        decoder_tile_size=256,
++        decoder_tile_overlap_min=64,
++    )
++
++
++@pytest.mark.parametrize(
++    ("config", "decoder_geometry", "batch_size"),
++    [
++        (None, (256, 64), None),
++        ({}, (256, 64), None),
++        ({"tile_batch_size": 3}, (256, 64), 3),
++        ({"tile_size": 288}, (288, 64), None),
++        ({"tile_min_overlap": 16}, (256, 16), None),
++        ({"tile_size": 32, "tile_min_overlap": 16, "tile_batch_size": 1}, (32, 16), 1),
++    ],
++)
++def test_config_updates_only_decoder_geometry(checkpoint, config, decoder_geometry, batch_size):
++    assert vae_reshape.configure_video_decode_tiles(checkpoint, config) == batch_size
++    assert (checkpoint.decoder_tile_size, checkpoint.decoder_tile_overlap_min) == decoder_geometry
++    assert (checkpoint.tile_size, checkpoint.tile_overlap_min) == (256, 64)
++
++
++@pytest.mark.parametrize(
++    ("config", "field"),
++    [
++        ([], "video_vae_decode"),
++        ({"tile_overlap": 16}, "tile_overlap"),
++        ({"tile_batch_size": True}, "tile_batch_size"),
++        ({"tile_size": "288"}, "tile_size"),
++        ({"tile_min_overlap": 0}, "tile_min_overlap"),
++        ({"tile_min_overlap": 17, "tile_size": 288}, "tile_min_overlap"),
++        ({"tile_size": 64}, "tile_min_overlap"),
++    ],
++)
++def test_invalid_config_does_not_apply_partial_overrides(checkpoint, config, field):
++    with pytest.raises(ValueError, match=field):
++        vae_reshape.configure_video_decode_tiles(checkpoint, config)
++    assert (checkpoint.decoder_tile_size, checkpoint.decoder_tile_overlap_min) == (256, 64)
++    assert (checkpoint.tile_size, checkpoint.tile_overlap_min) == (256, 64)
++
++
++def test_explicit_batch_size_respects_native_cap():
++    model = SimpleNamespace(
++        tokens_chunk_size=2,
++        token_overlap=0,
++        token_drop=0,
++        vae_ratio=1,
++        stack_tiling=False,
++        split_tiles=lambda length, is_decoder: ([0], [length], []),
++        tiled_decode=lambda latent: latent,
++    )
++    adapter = SimpleNamespace(
++        model=model, stack_decode_tiles=True, max_stacked_decode_tiles=7, _device_target=SimpleNamespace(type="npu")
++    )
++    vae_reshape.install_cross_chunk_tiling(adapter, tile_batch_size=9)
++    latent = torch.zeros(1, 1, 4, 4, 4)
++    pool = vae_reshape._TilePool(adapter, latent, all_outputs=False)
++    assert pool.batch == 7
++    assert pool.batching is True
++    assert model.stack_tiling is False
++
++
++def test_nonuniform_grid_uses_native_decoder(monkeypatch):
++    model = SimpleNamespace()
++    latent = torch.ones(1, 1, 4, 4, 4)
++    adapter = SimpleNamespace(
++        model=model,
++        decode_latent=lambda value: value + 1,
++        _decoder_tile_grid_uniform=lambda value: False,
++        _device_target=SimpleNamespace(type="npu"),
++    )
++    vae_reshape.install_cross_chunk_tiling(adapter, tile_batch_size=3)
++    torch.testing.assert_close(adapter.decode_latent(latent), latent + 1)
++    assert model._h3_vae_reshape_last_stats["active"] is False
++
++
++def test_geometry_survives_the_device_gate(monkeypatch):
++    model = SimpleNamespace(vae_ratio=16, decoder_tile_size=256, decoder_tile_overlap_min=64)
++    adapter = SimpleNamespace(model=model, _device_target=SimpleNamespace(type="xpu"))
++    assert vae_reshape.configure_video_decode_tiles(model, {"tile_size": 288}) is None
++    vae_reshape.install_cross_chunk_tiling(adapter, tile_batch_size=4)
++    assert model.decoder_tile_size == 288
++    assert getattr(adapter, "_h3_vae_reshape_installed", False) is False
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_groups.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_groups.py
+new file mode 100644
+index 00000000..d41a71a1
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_groups.py
+@@ -0,0 +1,370 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++import types
++
++import pytest
++import torch
++import torch.distributed as dist
++import torch.multiprocessing as mp
++from torch import nn
++
++from vllm_omni.diffusion.models.minimax_h3 import vae_reshape as module
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++class _PositionSensitiveProjection(nn.Linear):
++    def __init__(self):
++        super().__init__(1, 1)
++        self.calls = []
++
++    def forward(self, value):
++        self.calls.append(value.shape[0])
++        position = torch.arange(value.shape[0], dtype=value.dtype).reshape(-1, 1, 1)
++        return value + value.shape[0] * 0.25 + position
++
++
++class _NativeModel(nn.Module):
++    def __init__(self, rank=0, size=1):
++        super().__init__()
++        self.tokens_chunk_size = 2
++        self.token_overlap = self.token_drop = 0
++        self.vae_ratio = 1
++        self.parallel_tiling = size > 1
++        self.stack_tiling = True
++        self.use_3d_conv = self.use_vit_decoder = self.decoder_tiling = True
++        self.isolated_first_frame = self.isolated_last_frame = False
++        self.decoder = nn.Module()
++        self.decoder.spatial_parallel = False
++        block = nn.Module()
++        block.ff = nn.Module()
++        block.ff.w1 = _PositionSensitiveProjection()
++        self.decoder.transformer_blocks = nn.ModuleList([block])
++        self.rank, self.size = rank, size
++        self.eval()
++
++    def split_tiles(self, length, latent_space):
++        assert latent_space
++        count = 3 if length == 3 else 1
++        return list(range(count)), [1] * count, [0] * count
++
++    def _local_tile_indices(self, count, rank, size):
++        return list(range(rank, count, size))
++
++    def decode(self, value):
++        features = value.sum(dim=(1, 2, 3, 4)).reshape(-1, 1, 1)
++        return self.decoder.transformer_blocks[0].ff.w1(features)
++
++    def _run_tile_tasks(self, tiles, indices, forward, stacked, cls_agg=None):
++        if stacked and indices:
++            batch = tiles[0].shape[0]
++            output = forward(torch.cat([tiles[i] for i in indices], dim=0))
++            return list(output.unflatten(0, (len(indices), batch)).unbind(dim=0))
++        return [forward(tiles[i]) for i in indices]
++
++    def tiled_decode(self, clip):
++        tiles = [clip[..., row : row + 1, :] for row in range(3)]
++        size = self.size if self.parallel_tiling else 1
++        rank = self.rank if self.parallel_tiling else 0
++        indices = self._local_tile_indices(3, rank, size)
++        results = self._run_tile_tasks(tiles, indices, self.decode, True)
++        if size > 1:
++            gathered = [None] * size
++            dist.all_gather_object(gathered, results)
++            results = [gathered[item % size][item // size] for item in range(3)]
++        return torch.cat(results, dim=1).squeeze(-1)
++
++    def _skip_decode_output(self):
++        return False
++
++
++class _NativeAdapter:
++    def __init__(self, rank=0, size=1):
++        self.model = _NativeModel(rank, size)
++        self.rank, self.size = rank, size
++        self._device_target = types.SimpleNamespace(type="npu")
++        self._h3_decode_tile_batch_size = 4
++
++    def _native_parallel_state(self):
++        return {
++            "sp_size": self.size,
++            "sp_rank": self.rank,
++            "sp_process_group": dist.group.WORLD if self.size > 1 else None,
++        }
++
++    def _denormalize_latent(self, latent):
++        return latent
++
++    def decode_latent(self, latent):
++        latent = self._denormalize_latent(latent)
++        return torch.cat(
++            [self.model.tiled_decode(latent[:, :, i : i + 2]) for i in range(0, latent.shape[2], 2)], dim=1
++        )
++
++    def decode_with_chunks(self, latent, *, on_chunk):
++        on_chunk(self.decode_latent(latent))
++
++
++class _PlanModel:
++    tokens_chunk_size = 5
++    token_overlap = 2
++    token_drop = 3
++    vae_ratio = 1
++    parallel_tiling = True
++    stack_tiling = True
++
++    def __init__(self, tiles):
++        self.tiles = tiles
++
++    def split_tiles(self, length, decoder):
++        return (list(range(self.tiles)), [1] * self.tiles, []) if length > 1 else ([0], [1], [])
++
++    def _local_tile_indices(self, count, rank, size):
++        return list(range(rank, count, size))
++
++    def tiled_decode(self, clip):
++        return clip
++
++
++@pytest.mark.parametrize("tiles", [1, 7, 8, 9, 15, 16, 28, 32])
++@pytest.mark.parametrize("chunks", [1, 2, 3, 5, 17, 21])
++@pytest.mark.parametrize("limit", [1, 2, 3, 4, 8])
++def test_plan_preserves_every_native_group_and_member_order(tiles, chunks, limit, monkeypatch):
++    adapter = types.SimpleNamespace(
++        model=_PlanModel(tiles),
++        _native_parallel_state=lambda: {"sp_size": 8, "sp_rank": 0},
++        _h3_decode_tile_batch_size=limit,
++    )
++    pool = module._BalancedNativeStackTilePool(adapter, torch.zeros(1, 1, 5 * chunks + 2, 2, 1), all_outputs=True)
++    pool._initialize_native_plan()
++    if limit == 1 or (tiles + 7) // 8 > limit:
++        assert pool.native_fallback
++        return
++    actual = [group for wave in pool.wave_plans for rank in wave for group in rank]
++    expected = [
++        tuple(chunk * tiles + tile for tile in range(rank, tiles, 8))
++        for chunk in range(chunks)
++        for rank in range(8)
++        if rank < tiles
++    ]
++    assert sorted(actual) == sorted(expected)
++    assert all(sum(map(len, rank)) <= limit for wave in pool.wave_plans for rank in wave)
++
++
++@pytest.mark.parametrize("batch", [1, 2, 3, 4])
++@pytest.mark.parametrize("sizes", [(1, 1), (2, 2), (2, 1, 1), (3, 1), (4,)])
++def test_projection_outputs_preserve_reference_values_and_restore(batch, sizes):
++    torch.manual_seed(91)
++    linear = nn.Linear(5, 7)
++    model = types.SimpleNamespace(
++        decoder=types.SimpleNamespace(transformer_blocks=[types.SimpleNamespace(ff=types.SimpleNamespace(w1=linear))])
++    )
++    groups = tuple(size * batch for size in sizes)
++    value = torch.randn(sum(groups), 3, 5)
++    with torch.inference_mode():
++        expected = torch.cat([linear(part) for part in value.split(groups, dim=0)])
++        with module._reference_ffn_projection_outputs(model, lambda: groups):
++            actual = linear(value)
++            assert torch.equal(actual.view(torch.uint8), expected.view(torch.uint8))
++            assert model._h3_projection_out_activity["fast_calls"] == 1
++            assert model._h3_projection_out_activity["fallback_calls"] == 0
++    assert "forward" not in linear.__dict__
++    assert "_h3_projection_out_activity" not in model.__dict__
++
++
++@pytest.mark.parametrize("batch", [1, 2, 3, 4])
++def test_attention_output_projection_also_keeps_native_groups(batch):
++    torch.manual_seed(191)
++    w1, to_out = nn.Linear(5, 7), nn.Linear(5, 7)
++    model = types.SimpleNamespace(
++        decoder=types.SimpleNamespace(
++            transformer_blocks=[
++                types.SimpleNamespace(ff=types.SimpleNamespace(w1=w1), attn=types.SimpleNamespace(to_out=to_out))
++            ]
++        )
++    )
++    groups = (2 * batch, batch, batch)
++    value = torch.randn(sum(groups), 3, 5)
++    with torch.inference_mode():
++        references = [torch.cat([linear(part) for part in value.split(groups, dim=0)]) for linear in (w1, to_out)]
++        with module._reference_ffn_projection_outputs(model, lambda: groups) as count:
++            assert count == 2
++            for linear, expected in zip((w1, to_out), references):
++                assert torch.equal(linear(value).view(torch.uint8), expected.view(torch.uint8))
++            assert model._h3_projection_out_activity["fast_calls"] == 2
++    assert "forward" not in w1.__dict__ and "forward" not in to_out.__dict__
++
++
++@pytest.mark.parametrize("tiles,chunks", [(15, 1), (28, 3), (32, 3)])
++def test_native_schedule_without_a_load_or_wave_reduction_is_retained(tiles, chunks, monkeypatch):
++    adapter = types.SimpleNamespace(
++        model=_PlanModel(tiles),
++        _native_parallel_state=lambda: {"sp_size": 8, "sp_rank": 0},
++        _h3_decode_tile_batch_size=4,
++    )
++    pool = module._BalancedNativeStackTilePool(adapter, torch.zeros(1, 1, 5 * chunks + 2, 2, 1), all_outputs=True)
++    pool._initialize_native_plan()
++    assert pool.native_fallback and not pool.stats["active"]
++    assert pool.stats["status"] == "native-group-no-gain"
++
++
++@pytest.mark.parametrize("batch", [1, 2, 3, 4])
++def test_final_projection_retains_original_calls_and_restores_forward(batch):
++    class ShapeSensitiveLinear(nn.Linear):
++        def __init__(self):
++            super().__init__(1, 1)
++            self.calls = []
++
++        def forward(self, value):
++            self.calls.append(value.shape[0])
++            return value + value.shape[0] * 0.125
++
++    linear = ShapeSensitiveLinear()
++    model = types.SimpleNamespace(decoder=types.SimpleNamespace(transformer_blocks=[], proj_out=linear))
++    groups = (2 * batch, batch)
++    value = torch.arange(sum(groups), dtype=torch.float32).view(-1, 1, 1)
++    expected = torch.cat([linear(part) for part in value.split(groups, dim=0)])
++    linear.calls.clear()
++    with torch.inference_mode(), module._reference_ffn_projection_outputs(model, lambda: groups):
++        actual = linear(value)
++        assert torch.equal(actual.view(torch.uint8), expected.view(torch.uint8))
++        assert linear.calls == list(groups)
++        assert model._h3_projection_out_activity["native_output_calls"] == 1
++        assert model._h3_projection_out_activity["fast_calls"] == 0
++    assert "forward" not in linear.__dict__
++
++
++@pytest.mark.parametrize("batch", [1, 2, 3, 4])
++def test_unstacked_mode_preserves_qkv_and_ffn_contraction(batch):
++    class BatchSensitive(nn.Linear):
++        def __init__(self):
++            super().__init__(1, 1)
++            self.calls = []
++
++        def forward(self, value):
++            self.calls.append(value.shape[0])
++            return value + value.shape[0] * 0.125
++
++    linears = [BatchSensitive() for _ in range(5)]
++    model = types.SimpleNamespace(
++        stack_tiling=False,
++        decoder=types.SimpleNamespace(
++            transformer_blocks=[
++                types.SimpleNamespace(
++                    ff=types.SimpleNamespace(w1=linears[0], w2=linears[1]),
++                    attn=types.SimpleNamespace(to_qkv=linears[2], to_out=linears[3]),
++                )
++            ],
++            proj_out=linears[4],
++        ),
++    )
++    value = torch.arange(4 * batch, dtype=torch.float32).view(-1, 1, 1)
++    expected = value + batch * 0.125
++    with module._reference_ffn_projection_batches(model, batch) as count:
++        assert count == 5
++        for linear in linears:
++            assert torch.equal(linear(value).view(torch.uint8), expected.view(torch.uint8))
++            assert linear.calls == [batch] * 4
++    assert all("forward" not in linear.__dict__ for linear in linears)
++
++
++def worker(rank, rendezvous):
++    dist.init_process_group("gloo", rank=rank, world_size=2, init_method=rendezvous)
++    try:
++        for batch in (1, 3):
++            adapter = _NativeAdapter(rank, 2)
++            value = torch.arange(batch * 30, dtype=torch.float32).reshape(batch, 1, 10, 3, 1)
++            reference = adapter.decode_latent(value)
++            module.install_cross_chunk_tiling(adapter, tile_batch_size=4)
++            actual = adapter.decode_latent(value)
++            assert torch.equal(actual.view(torch.uint8), reference.view(torch.uint8))
++            stats = adapter.model._h3_vae_reshape_last_stats
++            assert stats["active"] and stats["schedule"] == "balanced-native-groups"
++            assert stats["total_items"] == 15 and sum(stats["wave_items"]) == 15
++            assert max(stats["local_batch_sizes"]) <= 4
++            assert all(
++                sum(groups) == size * batch
++                for groups, size in zip(stats["reference_group_batches"], stats["local_batch_sizes"])
++            )
++            assert "tiled_decode" not in adapter.model.__dict__
++            assert "_run_tile_tasks" not in adapter.model.__dict__
++            assert "_h3_projection_out_activity" not in adapter.model.__dict__
++    finally:
++        dist.destroy_process_group()
++
++
++def test_balanced_members_positions_and_sample_batches(tmp_path):
++    mp.spawn(worker, args=(f"file://{tmp_path / 'balanced-store'}",), nprocs=2, join=True)
++
++
++def test_packer_preserves_every_group_and_its_member_order():
++    groups = [
++        (0, 8),
++        (1, 9),
++        (2, 10),
++        (3, 11),
++        (4, 12),
++        (5, 13),
++        (6, 14),
++        (7,),
++        (15, 23),
++        (16, 24),
++        (17, 25),
++        (18, 26),
++        (19, 27),
++        (20, 28),
++        (21, 29),
++        (22,),
++        (30, 38),
++    ]
++    packed = module._pack_native_groups(groups, 8, 4)
++    assert packed is not None
++    assert sorted(group for rank in packed for group in rank) == sorted(groups)
++    assert all(sum(map(len, rank)) == 4 for rank in packed)
++
++
++@pytest.mark.parametrize(
++    ("owner", "name"),
++    [("ff", "w1"), ("ff", "w2"), ("attn", "to_qkv"), ("attn", "to_out"), (None, "proj_out")],
++)
++def test_replaced_reference_projection_keeps_native_path(monkeypatch, owner, name):
++    adapter = _NativeAdapter()
++    block = adapter.model.decoder.transformer_blocks[0]
++    target = adapter.model.decoder if owner is None else getattr(block, owner, None)
++    if target is None:
++        target = nn.Module()
++        setattr(block, owner, target)
++    setattr(target, name, nn.Identity())
++    value = torch.arange(30, dtype=torch.float32).reshape(1, 1, 10, 3, 1)
++    reference = adapter.decode_latent(value)
++    with module._cross_chunk_tiling(adapter, value, all_outputs=True):
++        actual = adapter.decode_latent(value)
++    assert torch.equal(actual.view(torch.uint8), reference.view(torch.uint8))
++    assert adapter.model._h3_vae_reshape_last_stats == {"active": False, "reason": "replaced reference projection"}
++    assert "tiled_decode" not in adapter.model.__dict__
++    assert "_h3_projection_out_activity" not in adapter.model.__dict__
++
++
++@pytest.mark.parametrize("fallback", ["native-group-fallback", "native-group-no-gain", "unsupported"])
++def test_native_fallback_does_not_denormalize(monkeypatch, fallback):
++    adapter = _NativeAdapter()
++    if fallback == "unsupported":
++        adapter.model.isolated_first_frame = True
++    calls = []
++    adapter._denormalize_latent = (  # type: ignore[method-assign]
++        lambda latent: calls.append(1) or latent  # type: ignore[func-returns-value]
++    )
++    value = torch.arange(30, dtype=torch.float32).reshape(1, 1, 10, 3, 1)
++    reference = adapter.decode_latent(value)
++    assert calls == [1]
++    calls.clear()
++    module.install_cross_chunk_tiling(adapter, tile_batch_size=1 if fallback == "native-group-fallback" else 4)
++    actual = adapter.decode_latent(value)
++    assert torch.equal(actual.view(torch.uint8), reference.view(torch.uint8))
++    assert calls == [1]
++    assert adapter.model._h3_vae_reshape_last_stats["active"] is False
++    if fallback == "unsupported":
++        assert adapter.model._h3_vae_reshape_last_stats["reason"] == "unsupported native boundary/parallel mode"
++    else:
++        assert adapter.model._h3_vae_reshape_last_stats["status"] == fallback
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_storage.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_storage.py
+new file mode 100644
+index 00000000..6067b830
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_storage.py
+@@ -0,0 +1,59 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++import pytest
++import torch
++
++from tests.diffusion.models.minimax_h3.test_minimax_h3_vae_review_v2 import TemporalAdapter
++from vllm_omni.diffusion.models.minimax_h3 import vae_reshape
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++@pytest.mark.parametrize("entry", ["decode_latent", "decode_with_chunks"])
++@pytest.mark.parametrize("tokens", [9, 10])
++def test_native_temporal_storage_preserves_affine_input_and_padding(monkeypatch, entry, tokens):
++    adapter = TemporalAdapter()
++    value = torch.arange(2 * tokens * 3, dtype=torch.float32).reshape(1, 2, tokens, 3, 1)
++    scale = torch.tensor([3.0, 7.0]).reshape(1, 2, 1, 1, 1)
++    shift = torch.tensor([0.1, -0.3]).reshape(1, 2, 1, 1, 1)
++    conversions = []
++
++    def denormalize(latent):
++        conversions.append(1)
++        return latent * scale + shift
++
++    monkeypatch.setattr(adapter, "_denormalize_latent", denormalize)
++    expected = adapter.decode_latent(value)
++    conversions.clear()
++    prepared = value * scale + shift
++    padding = -tokens % adapter.model.tokens_chunk_size
++    observed = []
++    original = vae_reshape._TilePool._tile
++    original_frame_plan = adapter.model._decode_temporal_output_frame_plan
++
++    def tile(pool, item):
++        storage = pool.latent
++        assert storage.shape[2] == tokens + padding
++        assert torch.equal(storage[:, :, :tokens].contiguous().view(torch.uint8), prepared.view(torch.uint8))
++        if padding:
++            tail = prepared[:, :, -1:].repeat(1, 1, padding, 1, 1)
++            assert torch.equal(storage[:, :, tokens:].contiguous().view(torch.uint8), tail.view(torch.uint8))
++        observed.append(storage.data_ptr())
++        return original(pool, item)
++
++    monkeypatch.setattr(vae_reshape._TilePool, "_tile", tile)
++    vae_reshape.install_cross_chunk_tiling(adapter, tile_batch_size=8)
++    if entry == "decode_latent":
++        actual = adapter.decode_latent(latent=value)
++    else:
++        chunks: list[torch.Tensor] = []
++        adapter.decode_with_chunks(z=value, on_chunk=chunks.append)
++        actual = torch.cat(chunks, dim=2)
++    assert torch.equal(actual.contiguous().view(torch.uint8), expected.contiguous().view(torch.uint8))
++    assert conversions == [1]
++    assert observed and len(set(observed)) == 1
++    assert adapter.model._h3_vae_reshape_last_stats["status"] == "complete"
++    assert "tiled_decode" not in adapter.model.__dict__
++    assert adapter.model._decode_temporal_output_frame_plan == original_frame_plan
++    assert adapter._denormalize_latent is denormalize
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py
+new file mode 100644
+index 00000000..c01b6eb3
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py
+@@ -0,0 +1,210 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++from functools import partial
++from types import SimpleNamespace
++
++import pytest
++import torch
++from torch import nn
++
++from tests.diffusion.models.minimax_h3.test_minimax_h3_vae_native_groups import _NativeModel, _PlanModel
++from vllm_omni.diffusion.models.minimax_h3 import vae_reshape as module
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++def test_temporary_bindings_restore_instance_inherited_and_missing_attributes():
++    class Owner:
++        inherited = "class"
++
++        def __init__(self):
++            self.instance = "original"
++
++    owner = Owner()
++    with module._temporary_bindings([(owner, "instance", "outer"), (owner, "inherited", "temporary")]):
++        with module._temporary_bindings([(owner, "instance", "inner"), (owner, "missing", "temporary")]):
++            assert owner.instance == "inner"
++            assert owner.inherited == "temporary"
++            assert owner.missing == "temporary"
++        assert owner.instance == "outer"
++        assert owner.inherited == "temporary"
++        assert not hasattr(owner, "missing")
++    assert owner.instance == "original"
++    assert owner.inherited == "class"
++    assert "inherited" not in owner.__dict__
++
++
++class PreparedAdapter:
++    def __init__(self):
++        self.model = _NativeModel()
++        self._device_target = SimpleNamespace(type="npu")
++        self._h3_decode_tile_batch_size = 4
++        self.denormalizations = 0
++        self.prepared = None
++        self.plan_before_tiles = True
++        self.model._decode_temporal_output_frame_plan = self.frame_plan
++
++    def _native_parallel_state(self):
++        return {"sp_size": 1, "sp_rank": 0, "sp_process_group": None}
++
++    def _denormalize_latent(self, latent):
++        self.denormalizations += 1
++        return latent * 1.7 + 0.3
++
++    def frame_plan(self, latent, *args):
++        self.prepared = latent
++        return ()
++
++    def decode(self, latent):
++        latent = self._denormalize_latent(latent)
++        step = self.model.tokens_chunk_size
++        pad = -(latent.shape[2] + self.model.token_drop) % step
++        if pad:
++            latent = torch.cat((latent, latent[:, :, -1:].repeat(1, 1, pad, 1, 1)), dim=2)
++        if self.plan_before_tiles:
++            self.model._decode_temporal_output_frame_plan(latent, None, None, latent.shape[2] // step, pad)
++        return torch.cat(
++            [self.model.tiled_decode(latent[:, :, i : i + step]) for i in range(0, latent.shape[2], step)], dim=1
++        )
++
++    def decode_latent(self, latent):
++        return self.decode(latent)
++
++    def decode_with_chunks(self, z, *, on_chunk):
++        on_chunk(self.decode(z))
++
++
++@pytest.mark.parametrize("entry", ["decode_latent", "decode_with_chunks"])
++@pytest.mark.parametrize("tokens", [9, 10])
++def test_native_keywords_share_one_denormalization(monkeypatch, entry, tokens):
++    adapter = PreparedAdapter()
++    value = torch.arange(tokens * 3, dtype=torch.float32).reshape(1, 1, tokens, 3, 1)
++    reference = adapter.decode_latent(value)
++    adapter.denormalizations = 0
++    prepared_storage = []
++    original = module._TilePool._tile
++
++    def tile(pool, item):
++        prepared_storage.append(pool.latent is adapter.prepared)
++        return original(pool, item)
++
++    monkeypatch.setattr(module._TilePool, "_tile", tile)
++    module.install_cross_chunk_tiling(adapter, tile_batch_size=6)
++    if entry == "decode_latent":
++        actual = adapter.decode_latent(latent=value)
++    else:
++        outputs: list[torch.Tensor] = []
++        adapter.decode_with_chunks(z=value, on_chunk=outputs.append)
++        actual = outputs[0]
++    assert torch.equal(actual.view(torch.uint8), reference.view(torch.uint8))
++    assert adapter.denormalizations == 1
++    assert prepared_storage and all(prepared_storage)
++    assert adapter.model._h3_vae_reshape_last_stats["active"]
++    assert adapter.model._h3_vae_reshape_last_stats["status"] == "complete"
++
++
++@pytest.mark.parametrize("reason", ["projection", "unsupported", "limit"])
++def test_native_fallback_allocates_only_native_temporal_padding(monkeypatch, reason):
++    adapter = PreparedAdapter()
++    if reason == "projection":
++        adapter.model.decoder.transformer_blocks[0].ff.w2 = nn.Identity()
++    elif reason == "unsupported":
++        adapter.model.decoder.spatial_parallel = True
++    value = torch.arange(27, dtype=torch.float32).reshape(1, 1, 9, 3, 1)
++    reference = adapter.decode_latent(value)
++    adapter.denormalizations = 0
++    padding = []
++    original = torch.cat
++
++    def cat(tensors, dim=0, **kwargs):
++        result = original(tensors, dim=dim, **kwargs)
++        if dim == 2 and tuple(tensors[0].shape) == tuple(value.shape):
++            padding.append(result)
++        return result
++
++    monkeypatch.setattr(torch, "cat", cat)
++    module.install_cross_chunk_tiling(adapter, tile_batch_size=1 if reason == "limit" else 6)
++    actual = adapter.decode_latent(latent=value)
++    assert len(padding) == 1
++    assert adapter.denormalizations == 1
++    assert torch.equal(actual.view(torch.uint8), reference.view(torch.uint8))
++    assert not adapter.model._h3_vae_reshape_last_stats["active"]
++
++
++def test_native_bindings_restore_after_consumer_failure(monkeypatch):
++    adapter = PreparedAdapter()
++    value = torch.arange(30, dtype=torch.float32).reshape(1, 1, 10, 3, 1)
++    reference = adapter.decode_latent(value)
++    module.install_cross_chunk_tiling(adapter, tile_batch_size=6)
++
++    def fail(_chunk):
++        raise RuntimeError("consumer failed")
++
++    with pytest.raises(RuntimeError, match="consumer failed"):
++        adapter.decode_with_chunks(z=value, on_chunk=fail)
++    assert "_denormalize_latent" not in adapter.__dict__
++    assert "tiled_decode" not in adapter.model.__dict__
++    assert adapter.model._decode_temporal_output_frame_plan == adapter.frame_plan
++    actual = adapter.decode_latent(latent=value)
++    assert torch.equal(actual.view(torch.uint8), reference.view(torch.uint8))
++
++
++def test_nonstreaming_temporal_loop_keeps_native_padding(monkeypatch):
++    adapter = PreparedAdapter()
++    adapter.plan_before_tiles = False
++    value = torch.arange(27, dtype=torch.float32).reshape(1, 1, 9, 3, 1)
++    reference = adapter.decode_latent(value)
++    padding = []
++    original = torch.cat
++
++    def cat(tensors, dim=0, **kwargs):
++        result = original(tensors, dim=dim, **kwargs)
++        if dim == 2 and tuple(tensors[0].shape) == tuple(value.shape):
++            padding.append(result)
++        return result
++
++    monkeypatch.setattr(torch, "cat", cat)
++    module.install_cross_chunk_tiling(adapter, tile_batch_size=6)
++    actual = adapter.decode_latent(value)
++    assert len(padding) == 1
++    assert torch.equal(actual.view(torch.uint8), reference.view(torch.uint8))
++    assert adapter.model._h3_vae_reshape_last_stats["status"] == "native-temporal-fallback"
++
++
++def test_file_backed_factory_keeps_geometry_on_decoder_only():
++    from vllm_omni.diffusion.models.minimax_h3.pipeline_minimax_h3 import MiniMaxH3Pipeline
++
++    geometry = {"tile_size": 256, "tile_min_overlap": 16}
++    stages = []
++
++    def video_factory(*, decode_tiling, encode_only=False, **kwargs):
++        if encode_only and decode_tiling:
++            raise ValueError("video_vae_decode requires the native MiniMax-H3 video decoder")
++        stages.append((encode_only, decode_tiling))
++        return SimpleNamespace()
++
++    pipeline = SimpleNamespace(
++        _file_backed_vae_factories=(partial(video_factory, decode_tiling=geometry), lambda **kwargs: SimpleNamespace()),
++        video_vae=None,
++        audio_vae=None,
++        vae=None,
++        _release_stage_cache=lambda: None,
++    )
++    for encode_only in (True, False):
++        with MiniMaxH3Pipeline._file_backed_vaes(pipeline, encode_only=encode_only):
++            assert pipeline.video_vae is not None
++        assert pipeline.video_vae is pipeline.audio_vae is pipeline.vae is None
++    assert stages == [(True, None), (False, geometry)]
++
++
++def test_synchronized_wave_cost_rejects_more_tile_work(monkeypatch):
++    adapter = SimpleNamespace(
++        model=_PlanModel(10), _native_parallel_state=lambda: {"sp_size": 4, "sp_rank": 0}, _h3_decode_tile_batch_size=4
++    )
++    pool = module._BalancedNativeStackTilePool(adapter, torch.zeros(1, 1, 17, 2, 1), all_outputs=True)
++    pool._initialize_native_plan()
++    assert sum(max(sum(map(len, rank)) for rank in wave) for wave in pool.wave_plans) == 10
++    assert max(map(len, pool.native_indices)) * pool.chunks == 9
++    assert pool.native_fallback
++    assert pool.stats["status"] == "native-group-no-gain"
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_v2.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_v2.py
+new file mode 100644
+index 00000000..36d8f55e
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_v2.py
+@@ -0,0 +1,221 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++import weakref
++from types import SimpleNamespace
++
++import pytest
++import torch
++from torch import nn
++
++from tests.diffusion.models.minimax_h3.test_minimax_h3_vae_native_groups import _NativeAdapter, _NativeModel, _PlanModel
++from tests.diffusion.models.minimax_h3.test_minimax_h3_vae_review_regressions import PreparedAdapter
++from vllm_omni.diffusion.models.minimax_h3 import vae, vae_reshape
++from vllm_omni.diffusion.models.minimax_h3.temporal_chunks import decode_temporal_chunks
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++@pytest.mark.parametrize(
++    "lite,config,enabled",
++    [
++        (False, None, False),
++        (True, {"tile_batch_size": 2}, False),
++        (False, {"tile_batch_size": 2}, True),
++        (False, {"tile_size": 256, "tile_min_overlap": 16}, False),
++        (False, {"tile_batch_size": 1}, True),
++    ],
++)
++def test_constructor_installs_explicit_packing_on_native_decoder_only(monkeypatch, lite, config, enabled):
++    from vllm_omni.diffusion.models.minimax_h3 import lightvae
++
++    remote = nn.Module()
++    remote.model = _NativeModel()
++    remote.model.vae_ratio = 16
++    remote.model.decoder_tile_size = 256
++    remote.model.decoder_tile_overlap_min = 64
++    blocks = [remote.model.decoder.transformer_blocks[0]]
++    remote.model.decoder.transformer_blocks = nn.ModuleList(blocks * 4)
++    monkeypatch.setattr(vae, "_load_component_config", lambda path: {})
++    monkeypatch.setattr(vae, "_check_trust_remote_code", lambda *args: None)
++    monkeypatch.setattr(vae, "_load_remote_component", lambda *args, **kwargs: remote)
++    monkeypatch.setattr(vae, "install_h3_vae_optimizations", lambda *args, **kwargs: None)
++    monkeypatch.setattr(vae, "install_temporal_stream_patches", lambda *args, **kwargs: None)
++    monkeypatch.setattr(vae.MiniMaxH3VideoVAE, "_build_residency_stagers", lambda *args: None)
++    monkeypatch.setattr(lightvae, "read_h3_lite_decoder_checkpoint", lambda path: SimpleNamespace(kept_layers=(0, 2)))
++
++    def install(model, checkpoint, **kwargs):
++        model.decoder.transformer_blocks = nn.ModuleList(
++            [model.decoder.transformer_blocks[index] for index in checkpoint.kept_layers]
++        )
++
++    monkeypatch.setattr(lightvae, "install_h3_lite_decoder", install)
++    if lite and config:
++        with pytest.raises(ValueError, match="requires the native MiniMax-H3 video decoder"):
++            vae.MiniMaxH3VideoVAE(
++                "loader-stand-in",
++                device=SimpleNamespace(type="npu"),
++                load_device=torch.device("cpu"),
++                lightvae_decoder_path="lite-stand-in",
++                decode_tiling=config,
++            )
++        assert len(remote.model.decoder.transformer_blocks) == 4
++        return
++    adapter = vae.MiniMaxH3VideoVAE(
++        "loader-stand-in",
++        device=SimpleNamespace(type="npu"),
++        load_device=torch.device("cpu"),
++        lightvae_decoder_path="lite-stand-in" if lite else None,
++        decode_tiling=config,
++    )
++    assert len(adapter.model.decoder.transformer_blocks) == (2 if lite else 4)
++    assert getattr(adapter, "_h3_vae_reshape_installed", False) is enabled
++
++
++@pytest.mark.parametrize("tiles,fallback", [(9, True), (4, False)])
++def test_stacked_equal_load_requires_fewer_waves(monkeypatch, tiles, fallback):
++    adapter = SimpleNamespace(
++        model=_PlanModel(tiles),
++        _native_parallel_state=lambda: {"sp_size": 4, "sp_rank": 0},
++        _h3_decode_tile_batch_size=4,
++    )
++    pool = vae_reshape._BalancedNativeStackTilePool(adapter, torch.zeros(1, 1, 12, 2, 1), all_outputs=True)
++    pool._initialize_native_plan()
++    planned = sum(max(sum(map(len, rank)) for rank in wave) for wave in pool.wave_plans)
++    assert planned == max(map(len, pool.native_indices)) * pool.chunks
++    assert pool.native_fallback is fallback
++    assert len(pool.wave_plans) == (2 if fallback else 1)
++
++
++@pytest.mark.parametrize("batch", [1, 2, 3, 4])
++def test_packing_passes_actual_native_sample_groups_to_projection(monkeypatch, batch):
++    adapter = _NativeAdapter()
++    value = torch.arange(batch * 30, dtype=torch.float32).reshape(batch, 1, 10, 3, 1)
++    projection = adapter.model.decoder.transformer_blocks[0].ff.w1
++    expected = adapter.decode_latent(value)
++    native_calls = list(projection.calls)
++    projection.calls.clear()
++    vae_reshape.install_cross_chunk_tiling(adapter, tile_batch_size=6)
++    actual = adapter.decode_latent(latent=value)
++    assert actual.shape == expected.shape and torch.equal(actual.view(torch.uint8), expected.view(torch.uint8))
++    assert projection.calls == native_calls == [3 * batch] * 5
++    stats = adapter.model._h3_vae_reshape_last_stats
++    assert stats["active"] and stats["status"] == "complete"
++    assert [size for wave in stats["reference_group_batches"] for size in wave] == projection.calls
++
++
++class TemporalModel(_NativeModel):
++    def __init__(self):
++        super().__init__()
++        self.vae_ratio_t = 1
++        self.frame_pre_padding = self.frame_overlap = 0
++        self.native_calls = 0
++
++    def split_tiles(self, length, latent_space):
++        return list(range(length)), [1] * length, [0] * length
++
++    def decode(self, value):
++        return value + 1
++
++    def tiled_decode(self, clip):
++        self.native_calls += 1
++        tiles = [clip[..., row : row + 1, :] for row in range(clip.shape[-2])]
++        outputs = self._run_tile_tasks(tiles, list(range(len(tiles))), self.decode, self.stack_tiling)
++        return torch.cat(outputs, dim=-2)
++
++    def _adaptive_decode(self, clip):
++        return self.tiled_decode(clip)
++
++
++class TemporalAdapter(PreparedAdapter):
++    def __init__(self):
++        super().__init__()
++        self.model = TemporalModel()
++        self.model._decode_temporal_output_frame_plan = self.frame_plan
++        self.stack_decode_tiles = True
++        self.max_stacked_decode_tiles = 7
++        self.parallel_state = {"sp_size": 1, "sp_rank": 0, "sp_process_group": None}
++        self.converted: weakref.ReferenceType[torch.UntypedStorage] | None = None
++
++    def _native_parallel_state(self):
++        return self.parallel_state
++
++    def _denormalize_latent(self, latent):
++        value = super()._denormalize_latent(latent)
++        self.converted = weakref.ref(value.untyped_storage())
++        return value
++
++    def frame_plan(self, latent, *args):
++        padding = args[-1]
++        return latent.shape[2], padding, latent.shape[2] - padding
++
++    def decode_latent(self, latent):
++        return decode_temporal_chunks(self.model, self._denormalize_latent(latent), None)
++
++    def decode_with_chunks(self, z, *, on_chunk):
++        decode_temporal_chunks(self.model, self._denormalize_latent(z), on_chunk)
++
++
++@pytest.mark.parametrize("tokens", [9, 10])
++def test_streaming_releases_replaced_latent_before_callbacks(monkeypatch, tokens):
++    adapter = TemporalAdapter()
++    value = torch.arange(tokens * 3, dtype=torch.float32).reshape(1, 1, tokens, 3, 1)
++    expected = adapter.decode_latent(value)
++    chunks, alive = [], []
++
++    def collect(chunk):
++        chunks.append(chunk)
++        reference = adapter.converted
++        alive.append(reference is not None and reference() is not None)
++
++    vae_reshape.install_cross_chunk_tiling(adapter, tile_batch_size=8)
++    adapter.decode_with_chunks(z=value, on_chunk=collect)
++    actual = torch.cat(chunks, dim=2)
++    assert actual.shape == value.shape
++    assert torch.equal(actual.view(torch.uint8), expected.view(torch.uint8))
++    assert len(alive) == 5 and alive == [tokens == 10] * 5
++    assert adapter.model._h3_vae_reshape_last_stats["active"]
++
++
++def test_unstacked_one_tile_limit_keeps_native_calls(monkeypatch):
++    adapter = TemporalAdapter()
++    adapter.model.stack_tiling = adapter.stack_decode_tiles = False
++    adapter.model.parallel_tiling = True
++    adapter.parallel_state = {"sp_size": 2, "sp_rank": 0, "sp_process_group": None}
++    value = torch.arange(40, dtype=torch.float32).reshape(1, 1, 10, 4, 1)
++    expected = adapter.decode_latent(value)
++    adapter.model.native_calls = 0
++
++    def unexpected_wave(pool):
++        pytest.fail("K1 unstacked decode entered a scheduler wave")
++
++    monkeypatch.setattr(vae_reshape._TilePool, "_wave", unexpected_wave)
++    vae_reshape.install_cross_chunk_tiling(adapter, tile_batch_size=1)
++    actual = adapter.decode_latent(latent=value)
++    assert actual.shape == value.shape and torch.equal(actual.view(torch.uint8), expected.view(torch.uint8))
++    assert adapter.model.native_calls == 5
++    assert adapter.model._h3_vae_reshape_last_stats["active"] is False
++    assert adapter.model._h3_vae_reshape_last_stats["status"] == "native-unstacked-no-gain"
++
++
++@pytest.mark.parametrize(("tiles", "gathers"), [(3, [2, 2, 2, 2, 2, 2]), (1, [])])
++def test_unstacked_one_tile_limit_requires_rank_coverage_and_less_tile_load(monkeypatch, tiles, gathers):
++    adapter = TemporalAdapter()
++    adapter.model.stack_tiling = adapter.stack_decode_tiles = False
++    adapter.model.parallel_tiling = True
++    adapter.parallel_state = {"sp_size": 2, "sp_rank": 0, "sp_process_group": None}
++    value = torch.arange(8 * tiles, dtype=torch.float32).reshape(1, 1, 8, tiles, 1)
++    expected = adapter.decode_latent(value)
++    observed = []
++
++    def gather(pool, outputs, count):
++        observed.append(count)
++        return [pool.model.decode(pool._tile(index)) for index in range(pool.next_item, pool.next_item + count)]
++
++    monkeypatch.setattr(vae_reshape.dist, "barrier", lambda **kwargs: None)
++    monkeypatch.setattr(vae_reshape._TilePool, "_gather", gather)
++    vae_reshape.install_cross_chunk_tiling(adapter, tile_batch_size=1)
++    actual = adapter.decode_latent(latent=value)
++    assert actual.shape == value.shape and torch.equal(actual.view(torch.uint8), expected.view(torch.uint8))
++    assert observed == gathers
++    assert adapter.model._h3_vae_reshape_last_stats["active"] is bool(gathers)
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_split_residency.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_split_residency.py
+index 166f4353..59738f23 100644
+--- a/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_split_residency.py
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_vae_split_residency.py
+@@ -42,6 +42,7 @@ def _vae() -> MiniMaxH3VideoVAE:
+     vae = object.__new__(MiniMaxH3VideoVAE)
+     nn.Module.__init__(vae)  # bare instance: enable Module attribute assignment
+     vae._device_target = torch.device("cpu")
++    vae._pin_memory = False
+     vae.remote = _FakeRemote()
+     vae.model = vae.remote.model
+     vae._stager = None
+@@ -196,6 +197,7 @@ def test_missing_checkpoint_structure_falls_back_to_whole_stager():
+     vae = object.__new__(MiniMaxH3VideoVAE)
+     nn.Module.__init__(vae)
+     vae._device_target = torch.device("cpu")
++    vae._pin_memory = False
+ 
+     class BareRemote(nn.Module):
+         def __init__(self):
+diff --git a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py
+index 82ff0bd1..f6671c12 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py
++++ b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py
+@@ -1627,6 +1627,7 @@ class MiniMaxH3Pipeline(
+                 lightvae_decoder_path=lightvae_decoder_path,
+                 stack_decode_tiles=od_config.vae_stack_tiles,
+                 quantization_config=od_config.quantization_config,
++                decode_tiling=additional_config.get("video_vae_decode"),
+                 allow_decoder_compile=vae_compile_allowed(
+                     bool(od_config.enforce_eager),
+                     current_omni_platform,
+@@ -1758,6 +1759,7 @@ class MiniMaxH3Pipeline(
+                     encode_only=True,
+                     decode_only=False,
+                     decoder_source=None,
++                    decode_tiling=None,
+                     pin_memory=False,
+                 )
+                 if encode_audio:
+diff --git a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py
+index 9f967b49..e423fae7 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py
++++ b/vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py
+@@ -103,6 +103,7 @@ class MiniMaxH3DecoderPipeline(
+             lightvae_decoder_path=resolve_h3_lightvae_decoder_path(od_config.additional_config),
+             stack_decode_tiles=od_config.vae_stack_tiles,
+             quantization_config=quantization_config,
++            decode_tiling=(od_config.additional_config or {}).get("video_vae_decode"),
+         )
+         self.audio_vae = MiniMaxH3AudioVAE(
+             str(model_path / "audio_vae"),
+diff --git a/vllm_omni/diffusion/models/minimax_h3/vae.py b/vllm_omni/diffusion/models/minimax_h3/vae.py
+index 9abd0bbb..9ec957c6 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/vae.py
++++ b/vllm_omni/diffusion/models/minimax_h3/vae.py
+@@ -37,6 +37,7 @@ from .chunked_decode import decode_h3_chunks
+ from .ops import install_h3_vae_optimizations
+ from .packed_tokens import minimax_h3_patchify_video_latent
+ from .vae_mxfp8 import install_h3_vae_mxfp8, resolve_h3_vae_mxfp8
++from .vae_reshape import configure_video_decode_tiles, install_cross_chunk_tiling
+ from .vae_temporal import install_temporal_stream_patches
+ 
+ if TYPE_CHECKING:
+@@ -377,6 +378,7 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+         quantization_config: QuantizationConfig | None = None,
+         allow_decoder_compile: bool = False,
+         stack_decode_tiles: bool = True,
++        decode_tiling: Mapping[str, object] | None = None,
+     ) -> None:
+         super().__init__()
+         self._device_target = device
+@@ -395,6 +397,8 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+         )
+ 
+         decoder_path = resolve_video_decoder_checkpoint(decoder_source, device)
++        if decode_tiling and (self.encode_only or decoder_path is not None or lightvae_decoder_path is not None):
++            raise ValueError("video_vae_decode requires the native MiniMax-H3 video decoder")
+         self._pixel_transform = released_decoder_pixels if decoder_path is not None else None
+         if self.encode_only and decoder_path is not None:
+             raise ValueError("An encode-only VAE cannot load a replacement video decoder")
+@@ -485,6 +489,9 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+                 "[H3_VAE_FP16_WEIGHTS] %d decoder-block linears persisted as fp16 device=%s", len(_linears), device
+             )
+         self.model = self.remote.model
++        tile_batch_size = configure_video_decode_tiles(self.model, decode_tiling)
++        if not self.encode_only and decoder_path is None and lightvae_decoder_path is None:
++            install_cross_chunk_tiling(self, tile_batch_size=tile_batch_size)
+         self._stager = None
+         self._encoder_stager = None
+         self._decoder_stager = None
+diff --git a/vllm_omni/diffusion/models/minimax_h3/vae_reshape.py b/vllm_omni/diffusion/models/minimax_h3/vae_reshape.py
+new file mode 100644
+index 00000000..502ef892
+--- /dev/null
++++ b/vllm_omni/diffusion/models/minimax_h3/vae_reshape.py
+@@ -0,0 +1,665 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++"""Request-local cross-chunk scheduling for the native H3 video decoder.
++
++Preserves native group order and restores request-local bindings on exit.
++"""
++
++from __future__ import annotations
++
++import json
++from collections.abc import Mapping
++from contextlib import ExitStack, contextmanager
++from functools import wraps
++from typing import TYPE_CHECKING
++
++if TYPE_CHECKING:
++    from .vae import MiniMaxH3VideoVAE
++
++import torch
++import torch.distributed as dist
++from vllm.logger import init_logger
++
++logger = init_logger(__name__)
++_MISSING = object()
++
++
++@contextmanager
++def _temporary_bindings(bindings):
++    """Apply request-local attribute replacements and restore them on exit."""
++    previous = []
++    try:
++        for owner, name, value in bindings:
++            saved = owner.__dict__.get(name, _MISSING)
++            previous.append((owner, name, saved))
++            setattr(owner, name, value)
++        yield
++    finally:
++        for owner, name, saved in reversed(previous):
++            if saved is _MISSING:
++                delattr(owner, name)
++            else:
++                setattr(owner, name, saved)
++
++
++def configure_video_decode_tiles(model: torch.nn.Module, config: Mapping[str, object] | None) -> int | None:
++    """Apply optional decoder grid overrides and return the explicit packing limit.
++
++    Omitted geometry keeps checkpoint values; an explicit tile_batch_size enables
++    scheduling. Invalid values raise before mutating the model.
++    """
++    if config is None:
++        return None
++    if not isinstance(config, Mapping):
++        raise ValueError("video_vae_decode must be a JSON object")
++
++    values: dict[str, int] = {}
++    for key, value in config.items():
++        if key not in ("tile_batch_size", "tile_size", "tile_min_overlap"):
++            raise ValueError(f"Unknown video_vae_decode option: {key}")
++        if type(value) is not int or value <= 0:
++            raise ValueError(f"video_vae_decode.{key} must be a positive integer")
++        values[key] = value
++
++    if "tile_size" in values or "tile_min_overlap" in values:
++        tile_size = values.get("tile_size", model.decoder_tile_size)
++        min_overlap = values.get("tile_min_overlap", model.decoder_tile_overlap_min)
++        ratio = model.vae_ratio
++        if not 0 < min_overlap < tile_size or tile_size % ratio or min_overlap % ratio:
++            raise ValueError(
++                "video_vae_decode requires 0 < tile_min_overlap < tile_size "
++                f"and both values divisible by the VAE spatial ratio ({ratio})"
++            )
++        model.decoder_tile_size = tile_size
++        model.decoder_tile_overlap_min = min_overlap
++    return values.get("tile_batch_size")
++
++
++def _native_stacking_enabled(adapter) -> bool:
++    model = adapter.model
++    return hasattr(model, "stack_tiling") and (model.stack_tiling or getattr(adapter, "stack_decode_tiles", False))
++
++
++def _reference_projection_modules(model, *, stack_tiling: bool):
++    for block in getattr(model.decoder, "transformer_blocks", ()):
++        projections = [
++            getattr(getattr(block, "ff", None), "w1", None),
++            getattr(getattr(block, "attn", None), "to_out", None),
++        ]
++        if not stack_tiling:
++            projections.extend(
++                [
++                    getattr(getattr(block, "attn", None), "to_qkv", None),
++                    getattr(getattr(block, "ff", None), "w2", None),
++                ]
++            )
++        for projection in projections:
++            if isinstance(projection, torch.nn.Linear):
++                yield projection
++    projection = getattr(model.decoder, "proj_out", None)
++    if isinstance(projection, torch.nn.Linear):
++        yield projection
++
++
++def _replaced_reference_projection(model) -> bool:
++    projections = [getattr(model.decoder, "proj_out", None)]
++    for block in getattr(model.decoder, "transformer_blocks", ()):
++        for owner, name in (("ff", "w1"), ("ff", "w2"), ("attn", "to_qkv"), ("attn", "to_out")):
++            projections.append(getattr(getattr(block, owner, None), name, None))
++    return any(p is not None and not isinstance(p, torch.nn.Linear) for p in projections)
++
++
++@contextmanager
++def _reference_ffn_projection_batches(model, reference_batch_size: int):
++    def wrap(original):
++        @wraps(original)
++        def forward(value):
++            if value.ndim != 3:
++                return original(value)
++            if value.shape[0] <= reference_batch_size:
++                return original(value)
++            if value.shape[0] % reference_batch_size:
++                raise RuntimeError("Packed FFN input disagrees with the native tile batch")
++            return torch.cat([original(part) for part in value.split(reference_batch_size, dim=0)], dim=0)
++
++        return forward
++
++    bindings = [
++        (projection, "forward", wrap(projection.forward))
++        for projection in _reference_projection_modules(model, stack_tiling=False)
++    ]
++    with _temporary_bindings(bindings):
++        yield len(bindings)
++
++
++@contextmanager
++def _reference_ffn_projection_outputs(model, reference_groups):
++    activity = {"fast_calls": 0, "gemm_calls": 0, "weight_prepares": 0, "fallback_calls": 0, "native_output_calls": 0}
++
++    def wrap(projection, original, standard, native_only=False):
++        cached_key = cached_weight = cached_bias = None
++
++        @wraps(original)
++        def forward(value):
++            nonlocal cached_key, cached_weight, cached_bias
++            groups = reference_groups()
++            if value.ndim != 3 or not groups:
++                return original(value)
++            if sum(groups) != value.shape[0]:
++                raise RuntimeError("Packed FFN input disagrees with native stack groups")
++            if native_only:
++                activity["native_output_calls"] += 1
++                activity["gemm_calls"] += len(groups)
++                if len(groups) == 1:
++                    return original(value)
++                return torch.cat([original(part) for part in value.split(groups, dim=0)], dim=0)
++            enabled = torch.is_autocast_enabled(value.device.type)
++            dtype = torch.get_autocast_dtype(value.device.type) if enabled else value.dtype
++            supported = (
++                standard
++                and projection.bias is not None
++                and value.is_contiguous()
++                and not torch.is_grad_enabled()
++                and value.dtype != torch.float64
++                and projection.weight.dtype != torch.float64
++                and (enabled or (projection.weight.dtype == value.dtype and projection.bias.dtype == value.dtype))
++            )
++            if not supported:
++                activity["fallback_calls"] += 1
++                return torch.cat([original(part) for part in value.split(groups, dim=0)], dim=0)
++            activity["fast_calls"] += 1
++            key = (projection.weight.data_ptr(), projection.bias.data_ptr(), value.device, dtype)
++            if cached_key != key:
++                cached_weight = projection.weight.to(dtype=dtype)
++                cached_bias = projection.bias.to(dtype=dtype)
++                cached_key = key
++                activity["weight_prepares"] += 1
++            inputs = value.to(dtype=dtype)
++            result = torch.empty((*value.shape[:-1], projection.out_features), device=value.device, dtype=dtype)
++            with torch.autocast(device_type=value.device.type, enabled=False):
++                for part, output in zip(inputs.split(groups, dim=0), result.split(groups, dim=0)):
++                    activity["gemm_calls"] += 1
++                    torch.addmm(
++                        cached_bias,
++                        part.reshape(-1, part.shape[-1]),
++                        cached_weight.t(),
++                        out=output.view(-1, projection.out_features),
++                    )
++            return result
++
++        return forward
++
++    bindings = []
++    for projection in _reference_projection_modules(model, stack_tiling=True):
++        saved = projection.__dict__.get("forward", _MISSING)
++        standard = type(projection) is torch.nn.Linear and saved is _MISSING
++        bindings.append(
++            (
++                projection,
++                "forward",
++                wrap(
++                    projection,
++                    projection.forward,
++                    standard,
++                    native_only=projection is getattr(model.decoder, "proj_out", None),
++                ),
++            )
++        )
++    bindings.append((model, "_h3_projection_out_activity", activity))
++    with _temporary_bindings(bindings):
++        yield len(bindings) - 1
++
++
++class _TilePool:
++    def __init__(self, adapter, latent, *, all_outputs):
++        self.adapter, self.model = adapter, adapter.model
++        self.raw, self.all_outputs = latent, all_outputs
++        model = self.model
++        self.step = int(model.tokens_chunk_size)
++        self.pad_tokens = -(int(latent.shape[2]) + int(model.token_drop)) % self.step
++        if not self.pad_tokens:
++            self.latent = latent
++        self.length = self.step + int(model.token_overlap)
++        self.chunks = (int(latent.shape[2]) + self.pad_tokens + int(model.token_drop)) // self.step - int(
++            model.token_drop > 0
++        )
++        self.y = model.split_tiles(int(latent.shape[-2]) * model.vae_ratio, True)
++        self.x = model.split_tiles(int(latent.shape[-1]) * model.vae_ratio, True)
++        self.tiles = len(self.y[0]) * len(self.x[0])
++        self.total = self.chunks * self.tiles
++        self.batch = adapter._h3_decode_tile_batch_size
++        self.batching = self.batch > 1
++        if _native_stacking_enabled(adapter) and getattr(adapter, "stack_decode_tiles", False):
++            cap = adapter.max_stacked_decode_tiles
++            if cap is not None:
++                self.batch = min(self.batch, cap)
++        self.next_item = self.next_chunk = 0
++        self.pending = {}
++        self.state = None
++        self.output_spec = None
++        self.original_tiled = model.tiled_decode
++        self.stats = {
++            "active": True,
++            "chunks": self.chunks,
++            "tiles": self.tiles,
++            "total_items": self.total,
++            "max_tile_batch": self.batch,
++            "reference_ffn_batch_size": int(latent.shape[0]),
++            "wave_items": [],
++            "local_batch_sizes": [],
++        }
++
++    def _tile(self, item):
++        chunk, tile = divmod(item, self.tiles)
++        row, col = divmod(tile, len(self.x[0]))
++        ratio = self.model.vae_ratio
++        y, h = self.y[0][row] // ratio, self.y[1][row] // ratio
++        x, w = self.x[0][col] // ratio, self.x[1][col] // ratio
++        begin = chunk * self.step
++        return self.latent[:, :, begin : begin + self.length, y : y + h, x : x + w]
++
++    def _wave(self):
++        model = self.model
++        if self.state is None:
++            self.state = dict(self.adapter._native_parallel_state())
++            self.size = int(self.state["sp_size"]) if model.parallel_tiling else 1
++            self.rank = int(self.state["sp_rank"]) if model.parallel_tiling else 0
++            self.stats.update(cards=self.size, rank=self.rank)
++        begin = self.next_item
++        end = min(begin + self.size * self.batch, self.total)
++        views = [self._tile(item) for item in range(begin, end)]
++        indices = list(range(self.rank, len(views), self.size))
++        outputs = model._run_tile_tasks(views, indices, model.decode, self.batching)
++        if self.size > 1:
++            dist.barrier(group=self.state["sp_process_group"])
++            outputs = self._gather(outputs, len(views))
++        for offset, output in enumerate(outputs):
++            self.pending[begin + offset] = output
++        self.stats["wave_items"].append(end - begin)
++        self.stats["local_batch_sizes"].append(len(indices))
++        self.next_item = end
++
++    def _gather(self, outputs, count):
++        group = self.state["sp_process_group"]
++        dtypes = (torch.float16, torch.bfloat16, torch.float32, torch.float64, torch.uint8)
++        if self.output_spec is None:
++            metadata = torch.zeros(7, device=self.latent.device, dtype=torch.int64)
++            if self.rank == 0:
++                output = outputs[0]
++                metadata[0] = output.ndim
++                metadata[1] = dtypes.index(output.dtype) if output.dtype in dtypes else -1
++                if output.ndim <= 5:
++                    metadata[2 : 2 + output.ndim] = metadata.new_tensor(output.shape)
++            dist.broadcast(metadata, src=dist.get_global_rank(group, 0), group=group)
++            values = metadata.tolist()
++            if not 0 < values[0] <= 5 or not 0 <= values[1] < len(dtypes):
++                raise RuntimeError("Unsupported native cross-chunk tile output")
++            self.output_spec = (tuple(values[2 : 2 + values[0]]), dtypes[values[1]])
++        shape, dtype = self.output_spec
++        max_local = (count + self.size - 1) // self.size
++        local = torch.zeros((max_local, *shape), dtype=dtype, device=self.latent.device)
++        if outputs:
++            local[: len(outputs)].copy_(torch.stack(outputs))
++        gathered = [torch.empty_like(local) for _ in range(self.size)]
++        dist.all_gather(gathered, local, group=group)
++        return [gathered[item % self.size][item // self.size] for item in range(count)]
++
++    def decode_chunk(self, clip):
++        chunk = self.next_chunk
++        if chunk >= self.chunks or int(clip.shape[2]) != self.length:
++            raise RuntimeError("H3 cross-chunk scheduler disagrees with the native temporal plan")
++        if self.pad_tokens and "latent" not in self.__dict__:
++            self.next_chunk += 1
++            self.next_item += self.tiles
++            self.native_fallback = True
++            self.stats.update(
++                active=False, status="native-temporal-fallback", reason="Native padded latent was not exposed"
++            )
++            return self.original_tiled(clip)
++        target = (chunk + 1) * self.tiles
++        while self.next_item < target:
++            self._wave()
++        ordered = [self.pending.pop(item) for item in range(chunk * self.tiles, target)]
++        self.next_chunk += 1
++        skip = getattr(self.model, "_skip_decode_output", None)
++        if not self.all_outputs and skip is not None and skip():
++            return None
++        model = self.model
++        previous_parallel = model.parallel_tiling
++        previous_tasks = model.__dict__.get("_run_tile_tasks", _MISSING)
++        model.parallel_tiling = False
++        model._run_tile_tasks = lambda *args, **kwargs: ordered
++        try:
++            return self.original_tiled(clip)
++        finally:
++            model.parallel_tiling = previous_parallel
++            if previous_tasks is _MISSING:
++                del model._run_tile_tasks
++            else:
++                model._run_tile_tasks = previous_tasks
++
++
++def _pack_native_groups(groups, size, limit):
++    bins = [[] for _ in range(size)]
++    counts = [0] * size
++    for group in sorted(groups, key=lambda item: -len(item)):
++        choices = [rank for rank in range(size) if counts[rank] + len(group) <= limit]
++        if not choices:
++            return None
++        rank = max(choices, key=lambda item: (counts[item], -item))
++        bins[rank].append(group)
++        counts[rank] += len(group)
++    return tuple(tuple(items) for items in bins)
++
++
++class _BalancedNativeStackTilePool(_TilePool):
++    def __init__(self, adapter, latent, *, all_outputs):
++        super().__init__(adapter, latent, all_outputs=all_outputs)
++        self.reference_groups = None
++        self.native_fallback = False
++        self.wave_index = 0
++        self.stats.update(
++            native_stack_groups=True,
++            reference_group_batches=[],
++            schedule="balanced-native-groups",
++            native_groups_per_wave=[],
++        )
++
++    def _initialize_native_plan(self):
++        if self.state is not None:
++            return
++        self.state = dict(self.adapter._native_parallel_state())
++        self.size = int(self.state["sp_size"]) if self.model.parallel_tiling else 1
++        self.rank = int(self.state["sp_rank"]) if self.model.parallel_tiling else 0
++        self.native_indices = [self.model._local_tile_indices(self.tiles, rank, self.size) for rank in range(self.size)]
++        self.native_fallback = not self.batching or max(map(len, self.native_indices)) > self.batch
++        self.stats.update(
++            cards=self.size,
++            rank=self.rank,
++            native_tile_group_sizes=list(map(len, self.native_indices)),
++        )
++        if self.native_fallback:
++            self.stats.update(
++                active=False,
++                status="native-group-fallback",
++                reason="Native stack group exceeds the requested packing limit",
++            )
++            return
++        key = (self.size, self.batch, self.chunks, tuple(tuple(items) for items in self.native_indices))
++        cached = self.model.__dict__.get("_h3_native_group_plan_cache")
++        if cached is not None and cached[0] == key:
++            self.wave_plans = cached[1]
++            self._check_schedule_benefit()
++            return
++        groups = [
++            tuple(chunk * self.tiles + tile for tile in items)
++            for chunk in range(self.chunks)
++            for items in self.native_indices
++            if items
++        ]
++        plans = []
++        cursor = 0
++        while cursor < len(groups):
++            selected = []
++            packed = None
++            while cursor < len(groups):
++                trial = selected + [groups[cursor]]
++                trial_plan = _pack_native_groups(trial, self.size, self.batch)
++                if trial_plan is None:
++                    break
++                selected, packed = trial, trial_plan
++                cursor += 1
++            if not selected:
++                raise RuntimeError("Native group cannot fit its packing limit")
++            if cursor == len(groups):
++                total = sum(map(len, selected))
++                limit = max(max(map(len, selected)), (total + self.size - 1) // self.size)
++                while limit < self.batch:
++                    compact = _pack_native_groups(selected, self.size, limit)
++                    if compact is not None:
++                        packed = compact
++                        break
++                    limit += 1
++            plans.append(packed)
++        self.wave_plans = tuple(plans)
++        self.model._h3_native_group_plan_cache = (key, self.wave_plans)
++        self._check_schedule_benefit()
++
++    def decode_chunk(self, clip):
++        self._initialize_native_plan()
++        if self.native_fallback:
++            self.next_chunk += 1
++            self.next_item += self.tiles
++            return self.original_tiled(clip)
++        return super().decode_chunk(clip)
++
++    def _check_schedule_benefit(self):
++        native_max_load = max(map(len, self.native_indices)) * self.chunks
++        planned_max_load = sum(max(sum(map(len, groups)) for groups in wave) for wave in self.wave_plans)
++        if len(self.wave_plans) >= self.chunks and planned_max_load >= native_max_load:
++            self.native_fallback = True
++            self.stats.update(
++                active=False,
++                status="native-group-no-gain",
++                reason="Native groups already have the same wave count and maximum tile load",
++            )
++
++    def _wave(self):
++        self._initialize_native_plan()
++        groups_by_rank = self.wave_plans[self.wave_index]
++        plan = [[item for group in groups for item in group] for groups in groups_by_rank]
++        local = plan[self.rank]
++        views = [self._tile(item) for item in local]
++        reference = tuple(len(group) * int(self.latent.shape[0]) for group in groups_by_rank[self.rank])
++        self.reference_groups = reference
++        try:
++            outputs = self.model._run_tile_tasks(views, list(range(len(views))), self.model.decode, True)
++        finally:
++            self.reference_groups = None
++        if self.size > 1:
++            dist.barrier(group=self.state["sp_process_group"])
++            max_local = max(map(len, plan))
++            gathered = _TilePool._gather(self, outputs, self.size * max_local)
++            for rank, items in enumerate(plan):
++                for offset, item in enumerate(items):
++                    self.pending[item] = gathered[rank + offset * self.size]
++        else:
++            self.pending.update(zip(local, outputs))
++        count = sum(map(len, plan))
++        self.next_item += count
++        self.wave_index += 1
++        self.stats["wave_items"].append(count)
++        self.stats["local_batch_sizes"].append(len(local))
++        self.stats["reference_group_batches"].append(list(reference))
++        self.stats["native_groups_per_wave"].append(len(groups_by_rank[self.rank]))
++
++
++def _supported(model, latent, *, stack_tiling: bool | None = None, pad_tokens: int = 0):
++    if stack_tiling is None:
++        stack_tiling = getattr(model, "stack_tiling", False)
++    return (
++        latent.ndim == 5
++        and not getattr(model, "training", True)
++        and getattr(model, "use_3d_conv", False)
++        and getattr(model, "use_vit_decoder", False)
++        and getattr(model, "decoder_tiling", False)
++        and (not stack_tiling or callable(getattr(model, "_local_tile_indices", None)))
++        and not getattr(getattr(model, "decoder", None), "spatial_parallel", False)
++        and not getattr(model, "isolated_first_frame", False)
++        and not getattr(model, "isolated_last_frame", False)
++        and int(getattr(model, "tokens_chunk_size", 0)) > 0
++        and (int(latent.shape[2]) + pad_tokens + int(model.token_drop)) % int(model.tokens_chunk_size) == 0
++        and int(latent.shape[2]) + pad_tokens >= int(model.tokens_chunk_size) + int(model.token_overlap)
++        and all(
++            callable(getattr(model, name, None))
++            for name in ("split_tiles", "decode", "tiled_decode", "_run_tile_tasks")
++        )
++    )
++
++
++@contextmanager
++def _cross_chunk_tiling(adapter, latent, *, all_outputs):
++    model = adapter.model
++    original_tokens = int(latent.shape[2]) if latent.ndim == 5 else None
++    pad_tokens = 0
++    if (
++        latent.ndim == 5
++        and latent.shape[2] > 0
++        and not getattr(model, "training", True)
++        and not getattr(model, "isolated_first_frame", False)
++        and not getattr(model, "isolated_last_frame", False)
++        and int(getattr(model, "tokens_chunk_size", 0)) > 0
++    ):
++        pad_tokens = -(int(latent.shape[2]) + int(model.token_drop)) % int(model.tokens_chunk_size)
++    stack_tiling = _native_stacking_enabled(adapter)
++    if not _supported(model, latent, stack_tiling=stack_tiling, pad_tokens=pad_tokens):
++        reason = "unsupported native boundary/parallel mode"
++    elif _replaced_reference_projection(model):
++        reason = "replaced reference projection"
++    else:
++        reason = None
++    if reason:
++        model._h3_vae_reshape_last_stats = {"active": False, "reason": reason}
++        logger.info("H3_VAE_RESHAPE inactive: %s", reason)
++        del latent
++        yield
++        return
++    pool_class = _BalancedNativeStackTilePool if stack_tiling else _TilePool
++    pool = pool_class(adapter, latent, all_outputs=all_outputs)
++    pool.stats.update(original_latent_tokens=original_tokens, native_pad_tokens=pad_tokens)
++    if not stack_tiling and pool.batch == 1:
++        size = int(adapter._native_parallel_state()["sp_size"]) if model.parallel_tiling else 1
++        waves = (pool.total + size - 1) // size
++        native_load = ((pool.tiles + size - 1) // size) * pool.chunks
++        if pool.tiles < size or waves >= native_load:
++            pool.stats.update(
++                active=False, status="native-unstacked-no-gain", reason="K1 has idle ranks or no tile-load gain"
++            )
++            model._h3_vae_reshape_last_stats = pool.stats
++            del pool, latent
++            yield
++            return
++    del latent
++    frame_plan = getattr(model, "_decode_temporal_output_frame_plan", None)
++
++    def capture_native_latent(prepared, *args, **kwargs):
++        pool.raw = prepared
++        pool.latent = prepared
++        return frame_plan(prepared, *args, **kwargs)
++
++    bindings = [(model, "tiled_decode", pool.decode_chunk)]
++    if callable(frame_plan):
++        bindings.append((model, "_decode_temporal_output_frame_plan", capture_native_latent))
++    try:
++        with _temporary_bindings(bindings):
++            reference = (
++                (lambda: pool.reference_groups)
++                if isinstance(pool, _BalancedNativeStackTilePool)
++                else int(pool.raw.shape[0])
++            )
++            context = (
++                _reference_ffn_projection_outputs
++                if isinstance(pool, _BalancedNativeStackTilePool)
++                else _reference_ffn_projection_batches
++            )
++            with context(model, reference) as projections:
++                pool.stats["reference_projection_count"] = projections
++                pool.stats["reference_ffn_projections"] = sum(
++                    isinstance(getattr(getattr(block, "ff", None), "w1", None), torch.nn.Linear)
++                    for block in getattr(model.decoder, "transformer_blocks", ())
++                )
++                pool.stats["reference_attention_output_projections"] = sum(
++                    isinstance(getattr(getattr(block, "attn", None), "to_out", None), torch.nn.Linear)
++                    for block in getattr(model.decoder, "transformer_blocks", ())
++                )
++                pool.stats["reference_final_output_projections"] = int(
++                    isinstance(getattr(model.decoder, "proj_out", None), torch.nn.Linear)
++                )
++                pool.stats["reference_attention_qkv_projections"] = (
++                    sum(
++                        isinstance(getattr(getattr(block, "attn", None), "to_qkv", None), torch.nn.Linear)
++                        for block in getattr(model.decoder, "transformer_blocks", ())
++                    )
++                    if not stack_tiling
++                    else 0
++                )
++                pool.stats["reference_ffn_contraction_projections"] = (
++                    sum(
++                        isinstance(getattr(getattr(block, "ff", None), "w2", None), torch.nn.Linear)
++                        for block in getattr(model.decoder, "transformer_blocks", ())
++                    )
++                    if not stack_tiling
++                    else 0
++                )
++                if isinstance(pool, _BalancedNativeStackTilePool):
++                    pool.stats["projection_out"] = model._h3_projection_out_activity
++                yield
++                if getattr(pool, "native_fallback", False):
++                    return
++                if pool.next_chunk == 0:
++                    pool.stats.update(active=False, status="native-rank-skip")
++                    return
++                if pool.next_chunk != pool.chunks or pool.next_item != pool.total or pool.pending:
++                    raise RuntimeError("H3 cross-chunk decode did not consume its complete native plan")
++                pool.stats["status"] = "complete"
++                pool.stats["idle_item_slots"] = (-pool.total) % pool.size
++    finally:
++        model._h3_vae_reshape_last_stats = pool.stats
++        logger.info("H3_VAE_RESHAPE %s", json.dumps(pool.stats, sort_keys=True))
++
++
++def install_cross_chunk_tiling(adapter: MiniMaxH3VideoVAE, *, tile_batch_size: int | None = None) -> None:
++    """Install cross-chunk decode for an explicit packing limit.
++
++    None keeps native scheduling; installation is NPU-only and restores bindings on exit.
++    """
++    if tile_batch_size is None:
++        return
++    target = getattr(adapter, "_device_target", None)
++    if target is None or target.type != "npu":
++        logger.info(
++            "H3_VAE_RESHAPE not installed: device %s is outside the validated npu envelope", target and target.type
++        )
++        return
++    if getattr(adapter, "_h3_vae_reshape_installed", False):
++        return
++    adapter._h3_decode_tile_batch_size = tile_batch_size
++    grid_is_uniform = getattr(adapter, "_decoder_tile_grid_uniform", None)
++    for name in ("decode_latent", "decode_with_chunks"):
++        original = getattr(adapter, name, None)
++        if original is None:
++            continue
++
++        def wrap(function, all_outputs):
++            def run(latent, *args, **kwargs):
++                if latent.ndim == 5 and grid_is_uniform is not None and not grid_is_uniform(latent):
++                    adapter.model._h3_vae_reshape_last_stats = {"active": False, "reason": "nonuniform tile grid"}
++                    logger.info("H3_VAE_RESHAPE inactive: nonuniform tile grid")
++                    return function(latent, *args, **kwargs)
++                original_denormalize = adapter._denormalize_latent
++                with ExitStack() as scope:
++
++                    def denormalize(value):
++                        prepared = original_denormalize(value)
++                        scope.enter_context(_cross_chunk_tiling(adapter, prepared, all_outputs=all_outputs))
++                        return prepared
++
++                    with _temporary_bindings([(adapter, "_denormalize_latent", denormalize)]):
++                        return function(latent, *args, **kwargs)
++
++            if all_outputs:
++
++                def decode(z, *args, **kwargs):
++                    return run(z, *args, **kwargs)
++            else:
++
++                def decode(latent, *args, **kwargs):
++                    return run(latent, *args, **kwargs)
++
++            return wraps(function)(torch.inference_mode()(decode))
++
++        setattr(adapter, name, wrap(original, name == "decode_with_chunks"))
++    adapter._h3_vae_reshape_installed = True
++
++
++__all__ = ["configure_video_decode_tiles", "install_cross_chunk_tiling"]
