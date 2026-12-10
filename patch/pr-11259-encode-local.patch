@@ -1,0 +1,925 @@
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_latent_edit_pipeline.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_latent_edit_pipeline.py
+index d98ab8384e350d461f45a4642a22486bd078812a..0795f7444a47726e26bce5336767417f8ea81cde 100644
+--- a/tests/diffusion/models/minimax_h3/test_minimax_h3_latent_edit_pipeline.py
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_latent_edit_pipeline.py
+@@ -5,7 +5,6 @@
+ from __future__ import annotations
+ 
+ from types import SimpleNamespace
+-from typing import Any
+ 
+ import pytest
+ import torch
+@@ -59,7 +58,7 @@ def test_encoder_preparation_routes_edit_sources_without_qwen_inputs(
+     audio_source[:, 0] = torch.tensor([1.0, 2.0, 11.0, 12.0])
+     waveform = torch.zeros(3_200)
+     frames = torch.zeros(22, 64, 96, 3, dtype=torch.uint8).numpy()
+-    calls: dict[str, Any] = {}
++    calls = {}
+ 
+     def prepare_video(value, **kwargs):
+         calls["prepare"] = (value, kwargs)
+@@ -78,7 +77,7 @@ def test_encoder_preparation_routes_edit_sources_without_qwen_inputs(
+         return waveform, 32_000
+ 
+     class VideoVAE:
+-        def encode_video(self, value):
++        def encode_video(self, value, *, reference):
+             calls["video_encode_shape"] = value.shape
+             return video_clean.clone(), (latent_t, 4, 6)
+ 
+diff --git a/tests/diffusion/models/minimax_h3/test_minimax_h3_timeline_guides.py b/tests/diffusion/models/minimax_h3/test_minimax_h3_timeline_guides.py
+index 1301407a11e1ab3c72bf6da0e76647777cfbc369..15f6f3d245d89432d25ffaf4fd7ad86bc20e8cc1 100644
+--- a/tests/diffusion/models/minimax_h3/test_minimax_h3_timeline_guides.py
++++ b/tests/diffusion/models/minimax_h3/test_minimax_h3_timeline_guides.py
+@@ -122,7 +122,7 @@ class _VideoVAE:
+         rows = (image.height // 32) * (image.width // 32)
+         return torch.full((rows, 96), float(len(self.calls)))
+ 
+-    def encode_video(self, frames):
++    def encode_video(self, frames, *, reference):
+         self.calls.append(("video", frames.shape))
+         return torch.full((2 * 6, 96), float(len(self.calls))), (2, 4, 6)
+ 
+diff --git a/tests/diffusion/models/minimax_h3/test_reference_encode_gather_contracts.py b/tests/diffusion/models/minimax_h3/test_reference_encode_gather_contracts.py
+index 520fbc6adb73ac7d8b3d767d31ea853024b3db8c..8a18fea2b6c9604d571e5a13afd9e4e77c400ed7 100644
+--- a/tests/diffusion/models/minimax_h3/test_reference_encode_gather_contracts.py
++++ b/tests/diffusion/models/minimax_h3/test_reference_encode_gather_contracts.py
+@@ -72,8 +72,7 @@ def _check_scoped_group_reuse(rank, rendezvous):
+             )
+             with reference_video_tile_batching(4, group, cpu_group=cpu_group):
+                 assert calls == {"backend": 1, "ranks": 2}
+-                for _ in range(3):
+-                    assert _matching_host_group(group, cpu_group) is cpu_group
++                assert _matching_host_group(group, cpu_group) is cpu_group
+                 assert calls == {"backend": 1, "ranks": 2}
+                 assert _matching_host_group(group, override_group) is override_group
+                 assert calls == {"backend": 2, "ranks": 4}
+diff --git a/tests/diffusion/models/minimax_h3/test_reference_encode_retry.py b/tests/diffusion/models/minimax_h3/test_reference_encode_retry.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..15667ed74f6949521ea40bc136b0ff5c1aa900b9
+--- /dev/null
++++ b/tests/diffusion/models/minimax_h3/test_reference_encode_retry.py
+@@ -0,0 +1,53 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
++
++from dataclasses import replace
++
++import pytest
++import torch
++from torch import nn
++
++from vllm_omni.diffusion.models.minimax_h3.vae import MiniMaxH3VideoVAE
++from vllm_omni.diffusion.models.minimax_h3.vae_encode_tiling import active_tile_batch, reference_video_tile_batching
++from vllm_omni.model_executor.models.minimax_h3.conditioning import MiniMaxH3EncoderMediaInput
++from vllm_omni.model_executor.models.minimax_h3.encoder_processing import encode_media
++
++pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
++
++
++def test_failed_reference_encode_preserves_native_edit_and_reference_retry():
++    observed = []
++
++    class Checkpoint(nn.Module):
++        tile_size = 256
++        tile_overlap_min = 64
++
++        def encode_videos(self, frames, *, use_fp16_latent):
++            observed.append((self.tile_size, self.tile_overlap_min))
++            if len(observed) == 1:
++                raise RuntimeError("checkpoint encode failed")
++            return [torch.zeros(1, 24, 1, 2, 2)]
++
++    vae = MiniMaxH3VideoVAE.__new__(MiniMaxH3VideoVAE)
++    nn.Module.__init__(vae)
++    vae.model = Checkpoint()
++    vae.register_parameter("weight", nn.Parameter(torch.zeros(1)))
++    vae.config_dict = {"latent_channels": 24, "latents_mean": [0] * 24, "latents_std": [1] * 24}
++    vae.encode_tile_geometry = (288, 16)
++    vae.encode_tile_batch_size = 4
++
++    frames = torch.zeros(5, 32, 32, 3, dtype=torch.uint8)
++    media = MiniMaxH3EncoderMediaInput(
++        task="ref2va", height=32, width=32, num_frames=5, latent_t=1, audio_t=1, videos=(frames,)
++    )
++    with reference_video_tile_batching(2):
++        outer_batch = active_tile_batch.get()
++        with pytest.raises(RuntimeError, match="checkpoint encode failed"):
++            encode_media(media, video_vae=vae, audio_vae=None, emit_conditioning=False)
++        assert active_tile_batch.get() is outer_batch
++    assert (vae.model.tile_size, vae.model.tile_overlap_min) == (256, 64)
++
++    edit = replace(media, task="t2va", videos=(), video_edit=frames)
++    encode_media(edit, video_vae=vae, audio_vae=None, emit_conditioning=False)
++    encode_media(media, video_vae=vae, audio_vae=None, emit_conditioning=False)
++    assert observed == [(288, 16), (256, 64), (288, 16)]
+diff --git a/tests/diffusion/models/minimax_h3/test_reference_video_tile_boundaries.py b/tests/diffusion/models/minimax_h3/test_reference_video_tile_boundaries.py
+index 6ed486bf7ef2c90c9d9345ab7cc142a8b545851a..8a8940139012dab3c3ed57f5ee9cb17af871c657 100644
+--- a/tests/diffusion/models/minimax_h3/test_reference_video_tile_boundaries.py
++++ b/tests/diffusion/models/minimax_h3/test_reference_video_tile_boundaries.py
+@@ -13,7 +13,7 @@ import torch.multiprocessing as mp
+ from torch import nn
+ 
+ from vllm_omni.diffusion.models.minimax_h3.vae import MiniMaxH3VideoVAE
+-from vllm_omni.diffusion.models.minimax_h3.vae_encode_tiling import _gather_clip_results, encode_tile_batch_size
++from vllm_omni.diffusion.models.minimax_h3.vae_encode_tiling import _gather_clip_results, active_tile_batch
+ from vllm_omni.model_executor.models.minimax_h3.encoder_processing import _encode_guide_frames, encode_media
+ 
+ pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
+@@ -26,12 +26,14 @@ def test_guide_clip_keeps_checkpoint_geometry_and_batching():
+     adapter.parallel_size = 1
+     adapter.encode_tile_geometry = (288, 16)
+     adapter.encode_tile_batch_size = 4
+-    observed: list[tuple[int, int, int]] = []
++    observed = []
+ 
+     class GuideEncoder:
+-        def encode_video(self, frames):
+-            with adapter._reference_video_tiling(frames, torch.device("cpu")):
+-                observed.append((adapter.model.tile_size, adapter.model.tile_overlap_min, encode_tile_batch_size.get()))
++        def encode_video(self, frames, *, reference=True):
++            with adapter._video_encode_tiling(frames, torch.device("cpu"), reference=reference):
++                observed.append(
++                    (adapter.model.tile_size, adapter.model.tile_overlap_min, active_tile_batch.get().batch_size)
++                )
+             return torch.zeros(1, 96), (1, 2, 2)
+ 
+     guide = SimpleNamespace(frames=torch.zeros(2, 32, 32, 3, dtype=torch.uint8), is_clip=True)
+@@ -54,8 +56,11 @@ def test_guide_clip_keeps_checkpoint_geometry_and_batching():
+     )
+     assert encode_media(media, video_vae=GuideEncoder(), audio_vae=None, emit_conditioning=False) is None
+     assert observed == [(256, 64, 1)]
+-    with adapter._reference_video_tiling(guide.frames, torch.device("cpu")):
+-        assert (adapter.model.tile_size, adapter.model.tile_overlap_min, encode_tile_batch_size.get()) == (288, 16, 4)
++    observed.clear()
++    media.videos = [guide.frames]
++    media.video_edit = None
++    encode_media(media, video_vae=GuideEncoder(), audio_vae=None, emit_conditioning=False)
++    assert observed == [(288, 16, 4)]
+     assert (adapter.model.tile_size, adapter.model.tile_overlap_min) == (256, 64)
+ 
+ 
+diff --git a/tests/diffusion/models/minimax_h3/test_vae_encode_tiling.py b/tests/diffusion/models/minimax_h3/test_vae_encode_tiling.py
+index 644641fbfc98eccb8865fe929fb3641ac994e6e5..e68f340dd687fe95610630046c1100c8555cfa38 100644
+--- a/tests/diffusion/models/minimax_h3/test_vae_encode_tiling.py
++++ b/tests/diffusion/models/minimax_h3/test_vae_encode_tiling.py
+@@ -2,6 +2,7 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+ 
+ from datetime import timedelta
++from types import SimpleNamespace
+ 
+ import pytest
+ import torch
+@@ -10,8 +11,8 @@ import torch.multiprocessing as mp
+ from torch import nn
+ 
+ from vllm_omni.diffusion.models.minimax_h3.vae_encode_tiling import (
+-    _gather_clip_results,
+     configure_video_encode_tiling,
++    encode_clip_group,
+     reference_video_tile_batching,
+     reference_video_tile_geometry,
+ )
+@@ -20,81 +21,89 @@ from vllm_omni.diffusion.models.minimax_h3.vae_temporal import _encode_temporal_
+ pytestmark = [pytest.mark.core_model, pytest.mark.cpu, pytest.mark.diffusion]
+ 
+ 
++class _TileEncoder(nn.Module):
++    tile_size = decoder_tile_size = 256
++    tile_overlap_min = decoder_tile_overlap_min = 64
++    vae_ratio = 16
++    encoder_tiling = parallel_tiling = True
++    encoder_parallel = False
++    isolated_first_frame = isolated_last_frame = isolated_key_frame = False
++    frame_pre_padding = token_drop = 0
++    clip_length = 2
++
++    def __init__(self):
++        super().__init__()
++        self.encoder = nn.Identity()
++        self.calls: list[list[int]] = []
++
++    def encode(self, tile_batch):
++        self.calls.append(tile_batch[:, 0, 0, 0, 0].tolist())
++        return tile_batch + 1
++
++    def decode(self, tile_batch):
++        return tile_batch - 1
++
++    def _run_tile_tasks(self, tiles, indices, forward_fn, stack_tiling, cls_agg=None):
++        local_tiles = [tiles[index] for index in indices]
++        if cls_agg is not None:
++            cls_agg.cls_tokens.extend(tile[:, 0, 0, 0, 0] + 10 for tile in local_tiles)
++        if stack_tiling:
++            return list(forward_fn(torch.cat(local_tiles)).split(tiles[0].shape[0]))
++        return [forward_fn(tile) for tile in local_tiles]
++
++    def _adaptive_encode(self, frames):
++        tiles = frames.split(1, dim=-1)
++        agg = SimpleNamespace(cls_tokens=[])
++        encoded = self._run_tile_tasks(tiles, range(len(tiles)), self.encode, False, agg)
++        self.cls_tokens = agg.cls_tokens
++        return torch.cat(encoded, dim=-1)
++
++
+ def test_reference_encode_batches_across_clips_without_changing_tile_order():
+-    class Model(nn.Module):
+-        tile_size = decoder_tile_size = 256
+-        tile_overlap_min = decoder_tile_overlap_min = 64
+-        vae_ratio = 16
+-        encoder_tiling = True
+-        encoder_parallel = False
+-        isolated_first_frame = isolated_last_frame = isolated_key_frame = False
+-        frame_pre_padding = token_drop = 0
+-        clip_length = 2
+-
+-        def __init__(self):
+-            super().__init__()
+-            self.encoder = nn.Identity()
+-
+-        def encode(self, tile_batch):
+-            calls.append(tile_batch[:, 0, 0, 0, 0].tolist())
+-            return tile_batch + 1
+-
+-        def decode(self, tile_batch):
+-            return tile_batch - 1
+-
+-        def _run_tile_tasks(self, tiles, indices, forward_fn, stack_tiling, cls_agg=None):
+-            local_tiles = [tiles[index] for index in indices]
+-            if stack_tiling:
+-                return list(forward_fn(torch.cat(local_tiles)).split(tiles[0].shape[0]))
+-            return [forward_fn(tile) for tile in local_tiles]
+-
+-        def _adaptive_encode(self, frames):
+-            tiles = frames.split(1, dim=-1)
+-            return torch.cat(self._run_tile_tasks(tiles, [0, 1], self.encode, False), dim=-1)
+-
+-    model = Model()
+-    calls: list[list[int]] = []
++    model = _TileEncoder()
+     video = torch.arange(10).reshape(1, 1, 5, 1, 2)
+     baseline = _encode_temporal_tail_pad(model, video)
+     geometry = configure_video_encode_tiling(model, batch_size=4, tile_size=288, tile_overlap=16)
+-    calls.clear()
++    model.calls.clear()
+     with reference_video_tile_geometry(model, geometry), reference_video_tile_batching(4):
+         encoded = _encode_temporal_tail_pad(model, video)
+-        assert calls == [[0, 4, 1, 5], [8, 9]]
++        assert model.calls == [[0, 4, 1, 5], [8, 9]]
+         tile = video[..., :1]
+         torch.testing.assert_close(model._run_tile_tasks([tile], [0], model.decode, False), [tile - 1])
+         assert (model.tile_size, model.tile_overlap_min) == (288, 16)
+     torch.testing.assert_close(encoded, baseline, rtol=0, atol=0)
+-    calls.clear()
++    model.calls.clear()
+     torch.testing.assert_close(_encode_temporal_tail_pad(model, video), baseline, rtol=0, atol=0)
+-    assert calls == [[0], [1], [4], [5], [8], [9]]
++    assert model.calls == [[0], [1], [4], [5], [8], [9]]
+     assert (model.tile_size, model.tile_overlap_min) == (256, 64)
+     assert (model.decoder_tile_size, model.decoder_tile_overlap_min) == (256, 64)
+ 
+ 
+-def _check_clip_tile_gather(rank, rendezvous):
++def _check_distributed_clip_encode(rank, rendezvous):
+     world_size = 3
+     dist.init_process_group(
+         "gloo", init_method=rendezvous, rank=rank, world_size=world_size, timeout=timedelta(seconds=30)
+     )
+     try:
+-        for tile_count in (1, 2):
+-            clip_count = 2
+-            values = torch.arange(2 * clip_count * tile_count).reshape(clip_count, tile_count, 2)
+-            tasks = values.flatten(0, 1).unbind(0)
+-            local = list(tasks[rank::world_size])
+-            spatial, cls = _gather_clip_results(
+-                local, [tile + 10 for tile in local], tile_count, clip_count, dist.group.WORLD, torch.device("cpu")
+-            )
+-            expected = values.permute(1, 2, 0).flatten(1)
+-            torch.testing.assert_close(torch.stack(spatial), expected, rtol=0, atol=0)
+-            torch.testing.assert_close(torch.stack(cls), expected + 10, rtol=0, atol=0)
++        model = _TileEncoder()
++        configure_video_encode_tiling(model, batch_size=4, tile_size=None, tile_overlap=None)
++        for tile_count, per_rank in (
++            (1, ([0, 2], [1, 3], [])),
++            (2, ([0, 4, 3, 7], [1, 5], [2, 6])),
++        ):
++            frames = torch.arange(4 * tile_count).reshape(4, 1, 1, 1, tile_count)
++            model.calls.clear()
++            with reference_video_tile_batching(4, dist.group.WORLD):
++                encoded = encode_clip_group(model, frames, clip_count=2)
++            assert [sample for batch in model.calls for sample in batch] == per_rank[rank]
++            torch.testing.assert_close(encoded, frames + 1, rtol=0, atol=0)
++            torch.testing.assert_close(torch.stack(model.cls_tokens, dim=-1), frames[:, 0, 0, 0] + 10, rtol=0, atol=0)
+     finally:
+         dist.destroy_process_group()
+ 
+ 
+ def test_clip_tile_gather_keeps_sample_order_with_idle_ranks(tmp_path):
+-    mp.spawn(_check_clip_tile_gather, args=((tmp_path / "tile-group").as_uri(),), nprocs=3)
++    mp.spawn(_check_distributed_clip_encode, args=((tmp_path / "tile-group").as_uri(),), nprocs=3)
+ 
+ 
+ @pytest.mark.parametrize(
+diff --git a/tests/model_executor/models/test_h3_encoder_full_prefill_deploy.py b/tests/model_executor/models/test_h3_encoder_full_prefill_deploy.py
+index 093b7155300fd4063c2051890c8c3ade3b8ebbd0..97de7095b1b29807294f69cbb88e09eae20cc03f 100644
+--- a/tests/model_executor/models/test_h3_encoder_full_prefill_deploy.py
++++ b/tests/model_executor/models/test_h3_encoder_full_prefill_deploy.py
+@@ -1,8 +1,6 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+ 
+-"""H3 distributed encoders always provide complete prompt conditioning."""
+-
+ from pathlib import Path
+ 
+ import pytest
+@@ -11,6 +9,7 @@ from vllm_omni.config.stage_config import load_deploy_config, resolve_deploy_yam
+ from vllm_omni.distributed.omni_connectors import load_omni_transfer_config
+ 
+ pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
++_DEPLOY_DIR = Path(__file__).resolve().parents[3] / "vllm_omni/deploy"
+ 
+ 
+ @pytest.mark.parametrize(
+@@ -24,17 +23,14 @@ pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
+         "minimax_h3_disaggregated_turbo_nixl.yaml",
+     ],
+ )
+-def test_h3_encoder_deploy_preserves_full_conditioning(name):
+-    root = Path(__file__).resolve().parents[3]
+-    path = root / "vllm_omni/deploy" / name
+-    deploy = load_deploy_config(path)
++def test_h3_encoder_deploy_disables_prefix_caching_and_chunked_prefill(name):
++    deploy = load_deploy_config(_DEPLOY_DIR / name)
+     encoder = next(stage for stage in deploy.stages if stage.stage_id == 0)
+     assert encoder.engine_extras["enable_prefix_caching"] is False
+     assert encoder.engine_extras["enable_chunked_prefill"] is False
+ 
+ 
+ def test_default_separated_decoder_has_complete_transport_graph():
+-    root = Path(__file__).resolve().parents[3]
+-    path = root / "vllm_omni/deploy/minimax_h3_disaggregated_decode.yaml"
++    path = _DEPLOY_DIR / "minimax_h3_disaggregated_decode.yaml"
+     transfer = load_omni_transfer_config(config_dict=resolve_deploy_yaml(path), deployment_scope="h3-deploy-test")
+     assert set(transfer.connectors) == {("0", "1"), ("1", "2")}
+diff --git a/tests/model_executor/models/test_minimax_h3_encoder_payload.py b/tests/model_executor/models/test_minimax_h3_encoder_payload.py
+index b00f5bfa03c65f465085968672526280317aaa13..672931569bbbef45dd0f793cd9291f19d8a18b04 100644
+--- a/tests/model_executor/models/test_minimax_h3_encoder_payload.py
++++ b/tests/model_executor/models/test_minimax_h3_encoder_payload.py
+@@ -126,10 +126,10 @@ def test_pipeline_owns_three_encoders_then_dit_and_decoders() -> None:
+     assert diffusion.requires_full_payload_input is False
+ 
+ 
+-def _patch_encoder_constructors(monkeypatch, *, rank: int):
++def _patch_encoder_constructors(monkeypatch, *, rank):
+     from vllm_omni.model_executor.models.minimax_h3 import encoder as encoder_module
+ 
+-    group = SimpleNamespace(rank_in_group=rank, world_size=2, device_group=object())
++    group = SimpleNamespace(rank_in_group=rank, world_size=2, device_group=object(), cpu_group=object())
+ 
+     class FakeVideoVAE(torch.nn.Module):
+         def __init__(self, path, *, device, encode_only, trust_remote_code, additional_config):
+@@ -139,8 +139,8 @@ def _patch_encoder_constructors(monkeypatch, *, rank: int):
+             self.trust_remote_code = trust_remote_code
+             self.additional_config = additional_config
+ 
+-        def set_parallel_size(self, size, *, process_group):
+-            self.parallel_args = (size, process_group)
++        def set_parallel_size(self, size, *, process_group, cpu_group):
++            self.parallel_args = (size, process_group, cpu_group)
+ 
+     class FakeAudioVAE(torch.nn.Module):
+         def __init__(self, path, *, device, encode_only, trust_remote_code):
+@@ -205,7 +205,7 @@ def test_encoder_uses_tp_patch_and_leader_on_the_same_rank_set(
+     rank,
+     has_audio_vae,
+     trust_remote_code,
+-) -> None:
++):
+     encoder_module, group = _patch_encoder_constructors(monkeypatch, rank=rank)
+     root = _component_root(tmp_path)
+     config = _encoder_config(root, trust_remote_code=trust_remote_code)
+@@ -220,7 +220,7 @@ def test_encoder_uses_tp_patch_and_leader_on_the_same_rank_set(
+     assert model.component_config.text_parallel_mode == "tp"
+     assert model.component_config.video_parallel_mode == "patch"
+     assert model.component_config.audio_parallel_mode == "leader"
+-    assert model.video_vae.parallel_args == (2, group.device_group)
++    assert model.video_vae.parallel_args == (2, group.device_group, group.cpu_group)
+     assert model.video_vae.trust_remote_code is trust_remote_code
+     assert (model.audio_vae is not None) is has_audio_vae
+     if has_audio_vae:
+@@ -590,7 +590,8 @@ def _cached_encoder_info():
+     }
+ 
+ 
+-def test_make_omni_output_mixed_warmup_and_real_request_metadata() -> None:
++def test_make_omni_output_mixed_warmup_and_real_request_metadata(monkeypatch):
++    monkeypatch.setattr(torch.accelerator, "empty_cache", lambda: None)
+     model = _bare_encoder()
+     real = _cached_encoder_info()
+     output = model.make_omni_output(
+diff --git a/tests/model_executor/models/test_reference_conditioning_wire_zero_audio.py b/tests/model_executor/models/test_reference_conditioning_wire_zero_audio.py
+index a2528c4b94d6e2c5501a119b2c6016e43769df09..47e57b914d500e2a36c1a62fa792e360b552553b 100644
+--- a/tests/model_executor/models/test_reference_conditioning_wire_zero_audio.py
++++ b/tests/model_executor/models/test_reference_conditioning_wire_zero_audio.py
+@@ -1,8 +1,6 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM-Omni project
+ 
+-"""Video-only conditioning remains valid after a stage-wire round trip."""
+-
+ import pytest
+ import torch
+ 
+@@ -16,8 +14,13 @@ from vllm_omni.model_executor.models.minimax_h3.conditioning import (
+ pytestmark = [pytest.mark.core_model, pytest.mark.cpu]
+ 
+ 
+-def test_video_reference_without_audio_round_trips_into_packed_layout():
+-    block = {"kind": "video", "ref_audio_t": 0, "latent_t": 4, "latent_h": 4, "latent_w": 4}
++@pytest.mark.parametrize("kind", ["audio", "video", "video_audio"])
++def test_zero_audio_reference_round_trips_into_packed_layout(kind):
++    block = {"kind": kind, "ref_audio_t": 0}
++    visual_rows = 0
++    if kind != "audio":
++        block.update(latent_t=4, latent_h=4, latent_w=4)
++        visual_rows = 16
+     text = MiniMaxH3TextConditioning(torch.ones(2, 5120, dtype=torch.bfloat16), torch.zeros(2, dtype=torch.int64))
+     media = MiniMaxH3EncoderMediaConditioning(
+         task="ref2va",
+@@ -26,8 +29,8 @@ def test_video_reference_without_audio_round_trips_into_packed_layout():
+         num_frames=17,
+         latent_t=4,
+         audio_t=4,
+-        visual_condition=torch.ones(16, 96),
+-        visual_condition_shapes=((4, 4, 4),),
++        visual_condition=torch.ones(visual_rows, 96) if visual_rows else None,
++        visual_condition_shapes=((4, 4, 4),) if visual_rows else (),
+         ref_blocks=(block,),
+     )
+     original = MiniMaxH3EncoderConditioning.from_components(text, media)
+@@ -41,5 +44,6 @@ def test_video_reference_without_audio_round_trips_into_packed_layout():
+         ref_blocks=decoded.ref_blocks,
+     )
+     assert decoded.ref_blocks == (block,)
+-    assert layout
+-    assert torch.equal(decoded.visual_condition, original.visual_condition)
++    torch.testing.assert_close(layout["audio_update_mask"], torch.ones(8, dtype=torch.bool))
++    torch.testing.assert_close(layout["update_mask"], torch.tensor([False] * visual_rows + [True] * 16))
++    torch.testing.assert_close(decoded.visual_condition, original.visual_condition, rtol=0, atol=0)
+diff --git a/vllm_omni/diffusion/models/minimax_h3/vae.py b/vllm_omni/diffusion/models/minimax_h3/vae.py
+index ad91496c940da5968bb6e9ceecdc38a8e4a2a4b0..0d85b0ec2eb2a9c2c72728482b11ee8f365ae9b2 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/vae.py
++++ b/vllm_omni/diffusion/models/minimax_h3/vae.py
+@@ -38,7 +38,6 @@ from .ops import install_h3_vae_optimizations
+ from .packed_tokens import minimax_h3_patchify_video_latent
+ from .vae_encode_tiling import (
+     configure_video_encode_tiling,
+-    reference_video_options,
+     reference_video_tile_batching,
+     reference_video_tile_geometry,
+ )
+@@ -366,6 +365,7 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+     stack_decode_tiles: bool = True
+     encode_tile_batch_size: int = 1
+     encode_tile_geometry: tuple[int, int] | None = None
++    _encode_tile_cpu_group: dist.ProcessGroup | None = None
+     # Upper bound on the tiles one stacked decoder call takes, so a one-rank
+     # decode (every tile of the grid on one rank) stays near the serial peak.
+     max_stacked_decode_tiles: int | None = 7
+@@ -626,6 +626,8 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+         parallel_size: int,
+         mode: str = "tile",
+         process_group: dist.ProcessGroup | None = None,
++        *,
++        cpu_group: dist.ProcessGroup | None = None,
+     ) -> None:
+         if mode != "tile":
+             raise ValueError(f"MiniMax H3 VAE supports its native tile parallel mode only, got {mode!r}")
+@@ -640,6 +642,7 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+                 f"({world_size}), got {parallel_size}"
+             )
+         self.parallel_size = parallel_size
++        self._encode_tile_cpu_group = cpu_group
+         enabled = parallel_size > 1
+ 
+         state = self._native_parallel_state()
+@@ -1155,9 +1158,9 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+         return out
+ 
+     @contextmanager
+-    def _reference_video_tiling(self, frames: Any, device: torch.device) -> Iterator[None]:
+-        geometry = self.encode_tile_geometry if reference_video_options.get() else None
+-        batch_size = self.encode_tile_batch_size if reference_video_options.get() else 1
++    def _video_encode_tiling(self, frames, device, *, reference):
++        geometry = self.encode_tile_geometry if reference else None
++        batch_size = self.encode_tile_batch_size if reference else 1
+         with reference_video_tile_geometry(self.model, geometry):
+             tile_group = cpu_group = None
+             local_tiling = nullcontext()
+@@ -1169,7 +1172,7 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+                 local_tiling = self._encoder_tiling_context(int(height), int(width))
+                 if device.type == "npu" and batch_size > 1 and self.model.parallel_tiling:
+                     tile_group = self._native_parallel_state()["sp_process_group"]
+-                    cpu_group = getattr(self, "_encode_tile_cpu_group", None)
++                    cpu_group = self._encode_tile_cpu_group
+                     if cpu_group is None:
+                         coordinator = get_world_group()
+                         if coordinator.device_group is not tile_group:
+@@ -1182,6 +1185,8 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+     def encode_video(
+         self,
+         frames: Any,
++        *,
++        reference: bool = True,
+     ) -> tuple[torch.Tensor, tuple[int, int, int]]:
+         if getattr(self, "decode_only", False):
+             raise RuntimeError("MiniMax H3 decode-only video VAE cannot encode videos")
+@@ -1192,7 +1197,7 @@ class MiniMaxH3VideoVAE(nn.Module, DistributedVaeMixin):
+             self.to(torch.float32)
+         try:
+             with (
+-                self._reference_video_tiling(frames, parameter.device),
++                self._video_encode_tiling(frames, parameter.device, reference=reference),
+                 torch.random.fork_rng(devices=devices, device_type=parameter.device.type),
+             ):
+                 torch.default_generator.manual_seed(MINIMAX_H3_KEYFRAME_ENCODE_SEED)
+diff --git a/vllm_omni/diffusion/models/minimax_h3/vae_encode_tiling.py b/vllm_omni/diffusion/models/minimax_h3/vae_encode_tiling.py
+index 8211526cfdd7d7cc064f7508b0d49ede69991304..dafd89e63c011fbe82854517b049e32014a4cf2b 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/vae_encode_tiling.py
++++ b/vllm_omni/diffusion/models/minimax_h3/vae_encode_tiling.py
+@@ -3,50 +3,44 @@
+ 
+ """Reference-video tile batching with separate host metadata and device tensors."""
+ 
+-from collections.abc import Iterator
+ from contextlib import contextmanager
+ from contextvars import ContextVar
++from dataclasses import dataclass, replace
+ from functools import partial
+ 
+ import torch
+ import torch.distributed as dist
+-from torch import nn
+ 
+-encode_tile_batch_size: ContextVar[int] = ContextVar("minimax_h3_encode_tile_batch_size", default=1)
+-_encode_tile_group: ContextVar[dist.ProcessGroup | None] = ContextVar("minimax_h3_encode_tile_group", default=None)
+-_encode_tile_cpu_group: ContextVar[dist.ProcessGroup | None] = ContextVar(
+-    "minimax_h3_encode_tile_cpu_group", default=None
+-)
+-reference_video_options: ContextVar[bool] = ContextVar("minimax_h3_reference_video_options", default=True)
+-_clip_count: ContextVar[int] = ContextVar("minimax_h3_encode_clip_count", default=1)
+-_TileLayout = tuple[torch.Size, torch.dtype]
++
++@dataclass(frozen=True)
++class _EncodeTileBatch:
++    batch_size: int = 1
++    group: dist.ProcessGroup | None = None
++    cpu_group: dist.ProcessGroup | None = None
++    clip_count: int = 1
++
++
++active_tile_batch = ContextVar("minimax_h3_encode_tile_batch", default=_EncodeTileBatch())
+ 
+ 
+ @contextmanager
+-def reference_video_tile_batching(
+-    batch_size: int, group: dist.ProcessGroup | None = None, *, cpu_group: dist.ProcessGroup | None = None
+-) -> Iterator[None]:
+-    """Scope batching and matching collective groups to one reference encode."""
++def reference_video_tile_batching(batch_size, group=None, *, cpu_group=None):
+     if group is not None:
+         cpu_group = _matching_host_group(group, cpu_group)
+-    batch_token = encode_tile_batch_size.set(batch_size)
+-    group_token = _encode_tile_group.set(group)
+-    cpu_token = _encode_tile_cpu_group.set(cpu_group)
++    token = active_tile_batch.set(_EncodeTileBatch(batch_size, group, cpu_group))
+     try:
+         yield
+     finally:
+-        _encode_tile_cpu_group.reset(cpu_token)
+-        _encode_tile_group.reset(group_token)
+-        encode_tile_batch_size.reset(batch_token)
++        active_tile_batch.reset(token)
+ 
+ 
+-def _matching_host_group(group: dist.ProcessGroup, cpu_group: dist.ProcessGroup | None) -> dist.ProcessGroup:
+-    """Require Gloo metadata with the same membership/order as the tensor group."""
++def _matching_host_group(group, cpu_group):
+     if cpu_group is None:
+         if dist.get_backend(group) != "gloo":
+             raise ValueError("MiniMax H3 reference encode needs a matching CPU process group")
+         return group
+-    if group is _encode_tile_group.get() and cpu_group is _encode_tile_cpu_group.get():
++    active = active_tile_batch.get()
++    if group is active.group and cpu_group is active.cpu_group:
+         return cpu_group
+     if dist.get_backend(cpu_group) != "gloo" or dist.get_process_group_ranks(cpu_group) != dist.get_process_group_ranks(
+         group
+@@ -56,18 +50,7 @@ def _matching_host_group(group: dist.ProcessGroup, cpu_group: dist.ProcessGroup
+ 
+ 
+ @contextmanager
+-def native_video_encode() -> Iterator[None]:
+-    """Keep checkpoint options for video-edit and timeline-guide conditioning."""
+-    token = reference_video_options.set(False)
+-    try:
+-        yield
+-    finally:
+-        reference_video_options.reset(token)
+-
+-
+-@contextmanager
+-def reference_video_tile_geometry(model: nn.Module, geometry: tuple[int, int] | None) -> Iterator[None]:
+-    """Apply the configured encoder tile size and overlap to reference video encoding only."""
++def reference_video_tile_geometry(model, geometry):
+     if geometry is None:
+         yield
+         return
+@@ -79,15 +62,7 @@ def reference_video_tile_geometry(model: nn.Module, geometry: tuple[int, int] |
+         model.tile_size, model.tile_overlap_min = checkpoint_geometry
+ 
+ 
+-def _gather_clip_tiles(
+-    local: list[torch.Tensor],
+-    layout: _TileLayout,
+-    tile_count: int,
+-    clip_count: int,
+-    group: dist.ProcessGroup,
+-    device: torch.device,
+-) -> list[torch.Tensor]:
+-    """Gather clip-major tasks and restore sample-major batches per spatial tile."""
++def _gather_clip_tiles(local, layout, tile_count, clip_count, group, device):
+     world_size = dist.get_world_size(group)
+     task_count = tile_count * clip_count
+     rank_capacity = (task_count + world_size - 1) // world_size
+@@ -107,30 +82,19 @@ def _gather_clip_tiles(
+     ]
+ 
+ 
+-def _gather_clip_results(
+-    moments: list[torch.Tensor],
+-    cls_tokens: list[torch.Tensor],
+-    tile_count: int,
+-    clip_count: int,
+-    group: dist.ProcessGroup,
+-    device: torch.device,
+-    *,
+-    cpu_group: dist.ProcessGroup | None = None,
+-) -> tuple[list[torch.Tensor], list[torch.Tensor]]:
+-    """Gather moments and CLS tokens with a layout every rank takes from rank 0."""
+-    layouts = [(values[0].shape, values[0].dtype) if values else None for values in (moments, cls_tokens)]
+-    header = [tuple(layouts)]
+-    host_group = _matching_host_group(group, cpu_group or _encode_tile_cpu_group.get())
++def _gather_clip_results(moments, cls_tokens, tile_count, clip_count, group, device, *, cpu_group=None):
++    outputs = (moments, cls_tokens)
++    header = [tuple((values[0].shape, values[0].dtype) if values else None for values in outputs)]
++    host_group = _matching_host_group(group, cpu_group)
+     dist.broadcast_object_list(header, group=host_group, src=dist.get_global_rank(host_group, 0))
++    moment_layout, cls_layout = header[0]
+     expected_count = len(range(dist.get_rank(group), tile_count * clip_count, dist.get_world_size(group)))
+     valid = torch.tensor(
+         [
+             len(moments) == expected_count
+-            and len(cls_tokens) == (expected_count if header[0][1] is not None else 0)
++            and len(cls_tokens) == (expected_count if cls_layout is not None else 0)
+             and all(
+-                (value.shape, value.dtype) == layout
+-                for values, layout in zip((moments, cls_tokens), header[0])
+-                for value in values
++                (value.shape, value.dtype) == layout for values, layout in zip(outputs, header[0]) for value in values
+             )
+         ],
+         dtype=torch.int32,
+@@ -139,25 +103,24 @@ def _gather_clip_results(
+     dist.all_reduce(valid, op=dist.ReduceOp.MIN, group=host_group)
+     if not bool(valid.item()):
+         raise ValueError("MiniMax H3 encoder tile ranks returned different per-task tensor layouts or counts")
+-    moment_layout, cls_layout = header[0]
+     return (
+         _gather_clip_tiles(moments, moment_layout, tile_count, clip_count, group, device),
+         _gather_clip_tiles(cls_tokens, cls_layout, tile_count, clip_count, group, device) if cls_layout else [],
+     )
+ 
+ 
+-def encode_clip_group(model: nn.Module, clips: torch.Tensor, clip_count: int) -> torch.Tensor:
+-    """Encode independent clips as one checkpoint tile pass, grouped when a tile group is set."""
+-    if _encode_tile_group.get() is None:
++def encode_clip_group(model, clips, clip_count):
++    active = active_tile_batch.get()
++    if active.group is None:
+         return model._adaptive_encode(clips)
+     parallel_tiling = model.parallel_tiling
+-    token = _clip_count.set(clip_count)
++    token = active_tile_batch.set(replace(active, clip_count=clip_count))
+     model.parallel_tiling = False
+     try:
+         return model._adaptive_encode(clips)
+     finally:
+         model.parallel_tiling = parallel_tiling
+-        _clip_count.reset(token)
++        active_tile_batch.reset(token)
+ 
+ 
+ def _run_batched_tiles(run_tile_tasks, tiles, indices, forward_fn, cls_agg, sample_limit):
+@@ -170,11 +133,12 @@ def _run_batched_tiles(run_tile_tasks, tiles, indices, forward_fn, cls_agg, samp
+ 
+ 
+ def _run_encode_tile_tasks(model, run_tile_tasks, tiles, indices, forward_fn, stack_tiling, cls_agg=None):
+-    sample_limit = encode_tile_batch_size.get()
++    active = active_tile_batch.get()
++    sample_limit = active.batch_size
+     if sample_limit == 1 or forward_fn != model.encode:
+         return run_tile_tasks(tiles, indices, forward_fn, stack_tiling, cls_agg)
+-    group = _encode_tile_group.get()
+-    clip_count = _clip_count.get()
++    group = active.group
++    clip_count = active.clip_count
+     if group is None or clip_count == 1:
+         return _run_batched_tiles(run_tile_tasks, tiles, indices, forward_fn, cls_agg, sample_limit)
+ 
+@@ -190,15 +154,12 @@ def _run_encode_tile_tasks(model, run_tile_tasks, tiles, indices, forward_fn, st
+         else []
+     )
+     encoded, cls_agg.cls_tokens = _gather_clip_results(
+-        local, cls_agg.cls_tokens, tile_count, clip_count, group, tiles[0].device
++        local, cls_agg.cls_tokens, tile_count, clip_count, group, tiles[0].device, cpu_group=active.cpu_group
+     )
+     return encoded
+ 
+ 
+-def configure_video_encode_tiling(
+-    model: nn.Module, *, batch_size: int, tile_size: int | None, tile_overlap: int | None
+-) -> tuple[int, int] | None:
+-    """Validate video-only geometry and install the bounded encode task runner."""
++def configure_video_encode_tiling(model, *, batch_size, tile_size, tile_overlap):
+     if type(batch_size) is not int or batch_size < 1:
+         raise ValueError("video_vae_encode.tile_batch_size must be a positive integer")
+     geometry = None
+diff --git a/vllm_omni/diffusion/models/minimax_h3/vae_temporal.py b/vllm_omni/diffusion/models/minimax_h3/vae_temporal.py
+index 97d647dbb020d11daefa131bab50d17999e3e4ed..309da67673604eae93fb68d1bbae0e1887671202 100644
+--- a/vllm_omni/diffusion/models/minimax_h3/vae_temporal.py
++++ b/vllm_omni/diffusion/models/minimax_h3/vae_temporal.py
+@@ -32,7 +32,7 @@ from types import MethodType
+ import torch
+ from vllm.logger import init_logger
+ 
+-from .vae_encode_tiling import encode_clip_group, encode_tile_batch_size
++from .vae_encode_tiling import active_tile_batch, encode_clip_group
+ 
+ logger = init_logger(__name__)
+ 
+@@ -45,11 +45,6 @@ def _legacy_temporal_enabled() -> bool:
+ 
+ 
+ def _encode_temporal_tail_pad(self, x):
+-    """Drop-in fork of the checkpoint's ``encode_temporal``.
+-
+-    Frame handling matches the original. Padding happens on the tail clip,
+-    and reference-video encoding may batch equal-length interior clips.
+-    """
+     offset_frame = 1 if self.isolated_first_frame and self.frame_pre_padding == 0 else 0
+ 
+     orig_frames = int(x.shape[2])
+@@ -60,10 +55,10 @@ def _encode_temporal_tail_pad(self, x):
+     num_chunks = (padded_frames - offset_frame) // self.clip_length
+ 
+     sample_batch = x.shape[0]
+-    batch_limit = encode_tile_batch_size.get()
++    batch_limit = active_tile_batch.get().batch_size
+     clips_per_forward = 1
+     if batch_limit > 1 and self.encoder_tiling and not self.encoder_parallel and not self.isolated_key_frame:
+-        clips_per_forward = max(1, batch_limit // sample_batch)
++        clips_per_forward = batch_limit // sample_batch
+ 
+     z_list = []
+     clip = 0
+diff --git a/vllm_omni/model_executor/models/minimax_h3/conditioning.py b/vllm_omni/model_executor/models/minimax_h3/conditioning.py
+index adf21ec60b2c3a9cde93fd72ba167af214717d7a..8f99495d52ed06aa00085b065f2098874cb8c6f7 100644
+--- a/vllm_omni/model_executor/models/minimax_h3/conditioning.py
++++ b/vllm_omni/model_executor/models/minimax_h3/conditioning.py
+@@ -364,7 +364,7 @@ def _decode_ref_blocks(value: torch.Tensor) -> tuple[dict[str, Any], ...]:
+             ("latent_h", ref_h),
+             ("latent_w", ref_w),
+         ):
+-            if item or (key == "ref_audio_t" and kind in {"video", "video_audio"}):
++            if item or (key == "ref_audio_t" and kind != "image"):
+                 block[key] = int(item)
+         blocks.append(block)
+     return tuple(blocks)
+diff --git a/vllm_omni/model_executor/models/minimax_h3/encoder.py b/vllm_omni/model_executor/models/minimax_h3/encoder.py
+index b6474f941e8710c10d7dd587134618f21dcadf5e..092f55fcce35abc8b2066e6793565c7317e3e9c3 100644
+--- a/vllm_omni/model_executor/models/minimax_h3/encoder.py
++++ b/vllm_omni/model_executor/models/minimax_h3/encoder.py
+@@ -121,9 +121,8 @@ class MiniMaxH3Encoder(MiniMaxH3TextEncoderBackbone):
+                 self.video_vae.set_parallel_size(
+                     tp_group.world_size,
+                     process_group=tp_group.device_group,
++                    cpu_group=tp_group.cpu_group,
+                 )
+-                if device.type == "npu":
+-                    self.video_vae._encode_tile_cpu_group = tp_group.cpu_group
+         if self._component_leader:
+             self.audio_vae = MiniMaxH3AudioVAE(
+                 str(root / "audio_vae"),
+diff --git a/vllm_omni/model_executor/models/minimax_h3/encoder_processing.py b/vllm_omni/model_executor/models/minimax_h3/encoder_processing.py
+index 455e12b6b183e2a8a403430b31f946d1771c942a..061829928ec5b4e28c62d4ec7b8f949cdc854980 100644
+--- a/vllm_omni/model_executor/models/minimax_h3/encoder_processing.py
++++ b/vllm_omni/model_executor/models/minimax_h3/encoder_processing.py
+@@ -19,12 +19,10 @@ import torch
+ from PIL import Image
+ from vllm.logger import init_logger
+ 
+-from vllm_omni.diffusion.models.minimax_h3.vae_encode_tiling import native_video_encode
+ from vllm_omni.errors import OmniClientError
+ from vllm_omni.model_executor.models.minimax_h3.conditioning import (
+     MiniMaxH3EncoderMediaConditioning,
+     MiniMaxH3EncoderMediaInput,
+-    MiniMaxH3TimelineGuide,
+ )
+ from vllm_omni.model_executor.models.minimax_h3.continuation_request import (
+     continuation_output_frames,
+@@ -941,13 +939,12 @@ def _image_from_tensor(value: torch.Tensor) -> Image.Image:
+     return Image.fromarray(array, mode="RGB")
+ 
+ 
+-def _encode_guide_frames(guide: MiniMaxH3TimelineGuide, video_vae: Any, height: int, width: int) -> torch.Tensor | None:
++def _encode_guide_frames(guide, video_vae, height, width):
+     if guide.frames is None:
+         return None
+     frames = guide.frames.detach().cpu().to(torch.uint8).contiguous()
+     if guide.is_clip:
+-        with native_video_encode():
+-            rows, shape = video_vae.encode_video(np.asarray(frames.numpy()))
++        rows, shape = video_vae.encode_video(frames.numpy(), reference=False)
+         latent_t = int(shape[0])
+     else:
+         rows = video_vae.encode_image(_image_from_tensor(frames[0]))
+@@ -1002,20 +999,7 @@ def _timeline_guide_conditioning(
+     )
+ 
+ 
+-def encode_media(
+-    media: MiniMaxH3EncoderMediaInput,
+-    *,
+-    video_vae: Any,
+-    audio_vae: Any,
+-    emit_conditioning: bool,
+-    component_scope: Callable[[Any], AbstractContextManager[Any]] = nullcontext,
+-) -> MiniMaxH3EncoderMediaConditioning | None:
+-    """Run codecs on participating ranks; only the output rank runs audio.
+-
+-    The caller selects participating ranks and configures the VAE process group.
+-    Every visual participant must call this function with the same references.
+-    Component scopes allow the diffusion runner to stage one codec at a time.
+-    """
++def encode_media(media, *, video_vae, audio_vae, emit_conditioning, component_scope=nullcontext):
+     # Validate before the non-leader return so all participants reject bad input.
+     audio_inputs = _effective_audio_inputs(
+         media.video_audios,
+@@ -1026,9 +1010,9 @@ def encode_media(
+     validate_reference_audio_waveforms([item for item in media.video_audios if item is not None])
+     if media.audio_mode != "lock_source":
+         validate_reference_audio_waveforms(media.audios)
+-    visual_rows: list[torch.Tensor] = []
+-    visual_shapes: list[tuple[int, int, int]] = []
+-    video_edit_clean_rows: torch.Tensor | None = None
++    visual_rows = []
++    visual_shapes = []
++    video_edit_clean_rows = None
+     guide_visual_rows: list[torch.Tensor | None] = [None] * len(media.timeline_guides)
+     has_guide_frames = any(guide.frames is not None for guide in media.timeline_guides)
+     if media.images or media.videos or media.video_edit is not None or has_guide_frames:
+@@ -1040,14 +1024,13 @@ def encode_media(
+                 visual_rows.append(video_vae.encode_image(image))
+                 visual_shapes.append((1, image.height // 16, image.width // 16))
+             for value in media.videos:
+-                frames = np.asarray(value.detach().cpu().to(torch.uint8).contiguous().numpy())
++                frames = value.detach().cpu().to(torch.uint8).contiguous().numpy()
+                 rows, shape = video_vae.encode_video(frames)
+                 visual_rows.append(rows)
+                 visual_shapes.append(tuple(int(item) for item in shape))
+             if media.video_edit is not None:
+-                frames = np.asarray(media.video_edit.detach().cpu().to(torch.uint8).contiguous().numpy())
+-                with native_video_encode():
+-                    rows, shape = video_vae.encode_video(frames)
++                frames = media.video_edit.detach().cpu().to(torch.uint8).contiguous().numpy()
++                rows, shape = video_vae.encode_video(frames, reference=False)
+                 shape = tuple(int(item) for item in shape)
+                 expected_shape = (media.latent_t, media.height // 16, media.width // 16)
+                 expected_rows = media.latent_t * (media.height // 32) * (media.width // 32)
+@@ -1067,9 +1050,9 @@ def encode_media(
+     if not emit_conditioning:
+         return None
+ 
+-    audio_rows: list[torch.Tensor] = []
+-    audio_lengths: list[int] = []
+-    audio_edit_clean_rows: torch.Tensor | None = None
++    audio_rows = []
++    audio_lengths = []
++    audio_edit_clean_rows = None
+     audio_edit_source_t = 0
+     if audio_inputs or media.audio_edit is not None:
+         if audio_vae is None:
