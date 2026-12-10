@@ -1,0 +1,4169 @@
+{
+  "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "arms": {
+    "main": [],
+    "native": [],
+    "pr": [
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 3,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 5,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 4,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1752,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 7,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 0,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 2,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 6,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 1,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 3,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 5,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 2,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 1,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 6,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 0,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 4,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1752,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 7,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 3,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 6,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 2,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 0,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1752,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 7,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 1,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 5,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 4,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 6,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 1,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 5,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 2,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1752,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 7,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 3,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 0,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 4,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1752,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 7,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 1,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 2,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 5,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 3,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 0,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 6,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      },
+      {
+        "active": true,
+        "cards": 8,
+        "chunks": 17,
+        "idle_item_slots": 1,
+        "local_batch_sizes": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "max_tile_batch": 4,
+        "native_groups_per_wave": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "native_pad_tokens": 0,
+        "native_stack_groups": true,
+        "native_tile_group_sizes": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        "original_latent_tokens": 87,
+        "projection_out": {
+          "fallback_calls": 0,
+          "fast_calls": 576,
+          "gemm_calls": 1168,
+          "native_output_calls": 8,
+          "weight_prepares": 72
+        },
+        "rank": 4,
+        "reference_attention_output_projections": 36,
+        "reference_attention_qkv_projections": 0,
+        "reference_ffn_batch_size": 1,
+        "reference_ffn_contraction_projections": 0,
+        "reference_ffn_projections": 36,
+        "reference_final_output_projections": 1,
+        "reference_group_batches": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "reference_projection_count": 73,
+        "schedule": "balanced-native-groups",
+        "status": "complete",
+        "tiles": 15,
+        "total_items": 255,
+        "wave_items": [
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          31
+        ]
+      }
+    ]
+  }
+}

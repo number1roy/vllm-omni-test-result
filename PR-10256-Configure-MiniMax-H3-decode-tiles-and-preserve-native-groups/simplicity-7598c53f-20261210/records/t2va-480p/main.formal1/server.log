@@ -1,0 +1,1306 @@
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+2026-12-10 10:21:09,887 - 2238316 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0+empty: default 1
+The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+(MainProcess pid=2238316) INFO 12-10 10:21:10 [serve.py:387] Detected diffusion model: /opt/tiger/models/minimax-h3-fl2va-pr10256-20261208/FL2VA
+(MainProcess pid=2238316) INFO 12-10 10:21:10 [logo.py:52]        █     █     █▄   ▄█       ▄▀▀▀▀▄ █▄   ▄█ █▄    █ ▀█▀ 
+(MainProcess pid=2238316) INFO 12-10 10:21:10 [logo.py:52]  ▄▄ ▄█ █     █     █ ▀▄▀ █  ▄▄▄  █    █ █ ▀▄▀ █ █ ▀▄  █  █  
+(MainProcess pid=2238316) INFO 12-10 10:21:10 [logo.py:52]   █▄█▀ █     █     █     █       █    █ █     █ █   ▀▄█  █  
+(MainProcess pid=2238316) INFO 12-10 10:21:10 [logo.py:52]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀        ▀▀▀▀  ▀     ▀ ▀     ▀ ▀▀▀ 
+(MainProcess pid=2238316) INFO 12-10 10:21:10 [logo.py:52] 
+(APIServer pid=2238316) INFO 12-10 10:21:10 [startup.py:38] vLLM server version 0.34.0, serving model /opt/tiger/models/minimax-h3-fl2va-pr10256-20261208/FL2VA
+(APIServer pid=2238316) INFO 12-10 10:21:10 [startup.py:96] non-default args: {'model_tag': '/opt/tiger/models/minimax-h3-fl2va-pr10256-20261208/FL2VA', 'host': '127.0.0.1', 'port': 31000, 'model': '/opt/tiger/models/minimax-h3-fl2va-pr10256-20261208/FL2VA', 'trust_remote_code': True, 'enforce_eager': True, 'served_model_name': ['pr10256-t2va-main'], 'shutdown_timeout': 45}
+(APIServer pid=2238316) INFO 12-10 10:21:10 [omni_base.py:221] [AsyncOmni] Initializing with model /opt/tiger/models/minimax-h3-fl2va-pr10256-20261208/FL2VA
+(APIServer pid=2238316) INFO 12-10 10:21:10 [omni_engine_base.py:207] [OmniEngine] Initializing with model /opt/tiger/models/minimax-h3-fl2va-pr10256-20261208/FL2VA
+(APIServer pid=2238316) WARNING 12-10 10:21:10 [warnings.py:112] /opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/config/omni_config.py:1777: FutureWarning: Diffusion config field 'diffusion_attention_backend' is deprecated; use 'diffusion_attention_config'.
+(APIServer pid=2238316) INFO 12-10 10:21:10 [config_factory.py:722] Resolved generic diffusion final_output_type='video' for model_class_name='MiniMaxH3Pipeline'.
+(APIServer pid=2238316) INFO 12-10 10:21:10 [omni_engine_base.py:388] [OmniEngine] Launching Orchestrator thread with 1 stages
+(APIServer pid=2238316) INFO 12-10 10:21:10 [stage_utils.py:178] Stage 0 logical-to-physical device mapping: 0->0, 1->1, 2->2, 3->3, 4->4, 5->5, 6->6, 7->7
+(APIServer pid=2238316) WARNING 12-10 10:21:10 [ring_globals.py:92] FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+(APIServer pid=2238316) INFO 12-10 10:21:11 [multiproc_executor.py:352] Starting server...
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+2026-12-10 10:21:28,494 - 2239028 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0+empty: default 1
+2026-12-10 10:21:28,494 - 2239023 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0+empty: default 1
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:28 [diffusion_worker.py:1897] Worker 5 created result MessageQueue
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:28 [diffusion_worker.py:1897] Worker 0 created result MessageQueue
+2026-12-10 10:21:28,641 - 2239026 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0+empty: default 1
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:28 [diffusion_worker.py:1897] Worker 3 created result MessageQueue
+2026-12-10 10:21:28,786 - 2239025 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0+empty: default 1
+2026-12-10 10:21:28,800 - 2239027 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0+empty: default 1
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+2026-12-10 10:21:28,815 - 2239024 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0+empty: default 1
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+2026-12-10 10:21:28,836 - 2239029 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0+empty: default 1
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:28 [diffusion_worker.py:1897] Worker 2 created result MessageQueue
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:28 [diffusion_worker.py:1897] Worker 4 created result MessageQueue
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:28 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:28 [diffusion_worker.py:1897] Worker 1 created result MessageQueue
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:28 [diffusion_worker.py:1897] Worker 6 created result MessageQueue
+FlashInfer ring kernels are unavailable. Reason: No module named 'flashinfer'
+(DiffusionWorker pid=2239023) WARNING 12-10 10:21:29 [utils.py:672] Failed to register custom ops, all custom ops will be disabled. error=/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/libvllm_ascend_kernels.so: undefined symbol: rtFunctionGetMetaInfoSize. The custom ops library might not be installed or the environment is not configured correctly. Please check the custom ops installation and environment variables.
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:29 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:29 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239023) WARNING 12-10 10:21:29 [platform.py:775] Model config is missing. Skipping Ascend-specific config updates.
+(DiffusionWorker pid=2239028) WARNING 12-10 10:21:29 [utils.py:672] Failed to register custom ops, all custom ops will be disabled. error=/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/libvllm_ascend_kernels.so: undefined symbol: rtFunctionGetMetaInfoSize. The custom ops library might not be installed or the environment is not configured correctly. Please check the custom ops installation and environment variables.
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:29 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:29 [diffusion_worker.py:605] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:29 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:29 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239028) WARNING 12-10 10:21:29 [platform.py:775] Model config is missing. Skipping Ascend-specific config updates.
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:29 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:29 [diffusion_worker.py:605] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+2026-12-10 10:21:29,644 - 2239030 - ServiceProfiler - INFO - VLLM_USE_V1 not set, auto-detected via vLLM 0.34.0+empty: default 1
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:29 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.bigtensorloader.bigtensorloader.BigTensorLoader'>` with load format `bigtensorloader`
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:29 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.netloader.netloader.ModelNetLoaderElastic'>` with load format `netloader`
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:29 [__init__.py:113] Registered model loader `<class 'vllm_ascend.model_loader.rfork.rfork_loader.RForkModelLoader'>` with load format `rfork`
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:29 [diffusion_worker.py:1897] Worker 7 created result MessageQueue
+(DiffusionWorker pid=2239026) WARNING 12-10 10:21:29 [utils.py:672] Failed to register custom ops, all custom ops will be disabled. error=/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/libvllm_ascend_kernels.so: undefined symbol: rtFunctionGetMetaInfoSize. The custom ops library might not be installed or the environment is not configured correctly. Please check the custom ops installation and environment variables.
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:29 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:29 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239026) WARNING 12-10 10:21:29 [platform.py:775] Model config is missing. Skipping Ascend-specific config updates.
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:29 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:29 [diffusion_worker.py:605] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239025) WARNING 12-10 10:21:29 [utils.py:672] Failed to register custom ops, all custom ops will be disabled. error=/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/libvllm_ascend_kernels.so: undefined symbol: rtFunctionGetMetaInfoSize. The custom ops library might not be installed or the environment is not configured correctly. Please check the custom ops installation and environment variables.
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:29 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:29 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239025) WARNING 12-10 10:21:29 [platform.py:775] Model config is missing. Skipping Ascend-specific config updates.
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:29 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:29 [diffusion_worker.py:605] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239027) WARNING 12-10 10:21:29 [utils.py:672] Failed to register custom ops, all custom ops will be disabled. error=/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/libvllm_ascend_kernels.so: undefined symbol: rtFunctionGetMetaInfoSize. The custom ops library might not be installed or the environment is not configured correctly. Please check the custom ops installation and environment variables.
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:29 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:29 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239027) WARNING 12-10 10:21:29 [platform.py:775] Model config is missing. Skipping Ascend-specific config updates.
+(DiffusionWorker pid=2239029) WARNING 12-10 10:21:29 [utils.py:672] Failed to register custom ops, all custom ops will be disabled. error=/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/libvllm_ascend_kernels.so: undefined symbol: rtFunctionGetMetaInfoSize. The custom ops library might not be installed or the environment is not configured correctly. Please check the custom ops installation and environment variables.
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:29 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:29 [diffusion_worker.py:605] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:29 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:29 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239029) WARNING 12-10 10:21:29 [platform.py:775] Model config is missing. Skipping Ascend-specific config updates.
+(DiffusionWorker pid=2239024) WARNING 12-10 10:21:29 [utils.py:672] Failed to register custom ops, all custom ops will be disabled. error=/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/libvllm_ascend_kernels.so: undefined symbol: rtFunctionGetMetaInfoSize. The custom ops library might not be installed or the environment is not configured correctly. Please check the custom ops installation and environment variables.
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:29 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:29 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:29 [diffusion_worker.py:605] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:29 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239024) WARNING 12-10 10:21:29 [platform.py:775] Model config is missing. Skipping Ascend-specific config updates.
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:29 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:29 [diffusion_worker.py:605] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239030) WARNING 12-10 10:21:30 [utils.py:672] Failed to register custom ops, all custom ops will be disabled. error=/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/libvllm_ascend_kernels.so: undefined symbol: rtFunctionGetMetaInfoSize. The custom ops library might not be installed or the environment is not configured correctly. Please check the custom ops installation and environment variables.
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:30 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=2048.
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:30 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239030) WARNING 12-10 10:21:30 [platform.py:775] Model config is missing. Skipping Ascend-specific config updates.
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:30 [compilation.py:393] Enabled custom fusions: norm_quant, act_quant
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:30 [diffusion_worker.py:605] Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'])
+(DiffusionWorker pid=2239023) WARNING 12-10 10:21:30 [patch_triton.py:69] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+(DiffusionWorker pid=2239028) WARNING 12-10 10:21:30 [patch_triton.py:69] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+(DiffusionWorker pid=2239026) WARNING 12-10 10:21:31 [patch_triton.py:69] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+/opt/tiger/h3-vdn-restored/runtime-g3/fla-site/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+/opt/tiger/h3-vdn-restored/runtime-g3/fla-site/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+(DiffusionWorker pid=2239025) WARNING 12-10 10:21:31 [patch_triton.py:69] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+(DiffusionWorker pid=2239027) WARNING 12-10 10:21:31 [patch_triton.py:69] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+(DiffusionWorker pid=2239029) WARNING 12-10 10:21:31 [patch_triton.py:69] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+(DiffusionWorker pid=2239024) WARNING 12-10 10:21:31 [patch_triton.py:69] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+/opt/tiger/h3-vdn-restored/runtime-g3/fla-site/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+/opt/tiger/h3-vdn-restored/runtime-g3/fla-site/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+/opt/tiger/h3-vdn-restored/runtime-g3/fla-site/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+/opt/tiger/h3-vdn-restored/runtime-g3/fla-site/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+/opt/tiger/h3-vdn-restored/runtime-g3/fla-site/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:31 [ascend_config.py:863] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:31 [ascend_config.py:863] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:31 [ascend_config.py:863] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:32 [ascend_config.py:863] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:32 [ascend_config.py:863] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:32 [ascend_config.py:863] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:32 [ascend_config.py:863] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+(DiffusionWorker pid=2239030) WARNING 12-10 10:21:32 [patch_triton.py:69] NPU Triton causal_conv1d_update is unavailable (cannot import name 'causal_conv1d_update_npu' from 'vllm_ascend.ops.triton.mamba.causal_conv1d' (/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/vllm_ascend/ops/triton/mamba/causal_conv1d.py)); falling back to the PyTorch implementation, which syncs per request and therefore stalls ACL graph capture at decode-FULL.
+/opt/tiger/h3-vdn-restored/runtime-g3/fla-site/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+  _normalize_custom_opp_path(vendor_dirs)
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:33 [ascend_config.py:863] FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+[W1210 10:21:33.691542646 OptionsManager.cpp:270] Warning: HCCL_ASYNC_ERROR_HANDLING is deprecated, please use TORCH_HCCL_ASYNC_ERROR_HANDLING instead. (function operator())
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank [Gloo] Rank 76 is connected to  is connected to 77 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 77
+
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 6 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5[Gloo] Rank  is connected to 77 is connected to  peer ranks. 7Expected number of connected peer ranks is :  peer ranks. 7Expected number of connected peer ranks is : 
+7
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:33 [diffusion_worker.py:622] Worker 0: Initialized device and distributed environment.
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:33 [diffusion_worker.py:622] Worker 7: Initialized device and distributed environment.
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:33 [diffusion_worker.py:622] Worker 1: Initialized device and distributed environment.
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:33 [diffusion_worker.py:622] Worker 6: Initialized device and distributed environment.
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:33 [diffusion_worker.py:622] Worker 2: Initialized device and distributed environment.
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:33 [diffusion_worker.py:622] Worker 3: Initialized device and distributed environment.
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:33 [diffusion_worker.py:622] Worker 4: Initialized device and distributed environment.
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:33 [diffusion_worker.py:622] Worker 5: Initialized device and distributed environment.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank [Gloo] Rank 00 is connected to  is connected to 00 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 00
+
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:33 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=8, ulysses=8, ring=1, use_ulysses_low=True).
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:33 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=8, ulysses=8, ring=1, use_ulysses_low=True).
+(DiffusionWorker pid=2239024) INFO 12-10 10:21:33 [parallel_state.py:831] SP group details for rank 1: sp_group=[0, 1, 2, 3, 4, 5, 6, 7], ulysses_group=[0, 1, 2, 3, 4, 5, 6, 7], ring_group=[1]
+(DiffusionWorker pid=2239023) INFO 12-10 10:21:33 [parallel_state.py:831] SP group details for rank 0: sp_group=[0, 1, 2, 3, 4, 5, 6, 7], ulysses_group=[0, 1, 2, 3, 4, 5, 6, 7], ring_group=[0]
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:33 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=8, ulysses=8, ring=1, use_ulysses_low=True).
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:33 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=8, ulysses=8, ring=1, use_ulysses_low=True).
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:33 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=8, ulysses=8, ring=1, use_ulysses_low=True).
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:33 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=8, ulysses=8, ring=1, use_ulysses_low=True).
+(DiffusionWorker pid=2239027) INFO 12-10 10:21:33 [parallel_state.py:831] SP group details for rank 4: sp_group=[0, 1, 2, 3, 4, 5, 6, 7], ulysses_group=[0, 1, 2, 3, 4, 5, 6, 7], ring_group=[4]
+(DiffusionWorker pid=2239028) INFO 12-10 10:21:33 [parallel_state.py:831] SP group details for rank 5: sp_group=[0, 1, 2, 3, 4, 5, 6, 7], ulysses_group=[0, 1, 2, 3, 4, 5, 6, 7], ring_group=[5]
+(DiffusionWorker pid=2239029) INFO 12-10 10:21:33 [parallel_state.py:831] SP group details for rank 6: sp_group=[0, 1, 2, 3, 4, 5, 6, 7], ulysses_group=[0, 1, 2, 3, 4, 5, 6, 7], ring_group=[6]
+(DiffusionWorker pid=2239030) INFO 12-10 10:21:33 [parallel_state.py:831] SP group details for rank 7: sp_group=[0, 1, 2, 3, 4, 5, 6, 7], ulysses_group=[0, 1, 2, 3, 4, 5, 6, 7], ring_group=[7]
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:33 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=8, ulysses=8, ring=1, use_ulysses_low=True).
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:33 [parallel_state.py:789] Building SP subgroups from explicit sp_group_ranks (sp_size=8, ulysses=8, ring=1, use_ulysses_low=True).
+(DiffusionWorker pid=2239025) INFO 12-10 10:21:33 [parallel_state.py:831] SP group details for rank 2: sp_group=[0, 1, 2, 3, 4, 5, 6, 7], ulysses_group=[0, 1, 2, 3, 4, 5, 6, 7], ring_group=[2]
+(DiffusionWorker pid=2239026) INFO 12-10 10:21:33 [parallel_state.py:831] SP group details for rank 3: sp_group=[0, 1, 2, 3, 4, 5, 6, 7], ulysses_group=[0, 1, 2, 3, 4, 5, 6, 7], ring_group=[3]
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank [Gloo] Rank 67 is connected to  is connected to 77 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 77
+
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.token_refiner' (role_category='self') via attention_config.default
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:21:34 [ulysses_transport.py:167] Using 'nccl' Ulysses all-to-all for group '61' (auto: not NVIDIA CUDA)
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.dit' (role_category='self') via attention_config.default
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.token_refiner' (role_category='self') via attention_config.default
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:21:34 [ulysses_transport.py:167] Using 'nccl' Ulysses all-to-all for group '61' (auto: not NVIDIA CUDA)
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.dit' (role_category='self') via attention_config.default
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.token_refiner' (role_category='self') via attention_config.default
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:21:34 [ulysses_transport.py:167] Using 'nccl' Ulysses all-to-all for group '61' (auto: not NVIDIA CUDA)
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.token_refiner' (role_category='self') via attention_config.default
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:21:34 [ulysses_transport.py:167] Using 'nccl' Ulysses all-to-all for group '61' (auto: not NVIDIA CUDA)
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.token_refiner' (role_category='self') via attention_config.default
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:21:34 [ulysses_transport.py:167] Using 'nccl' Ulysses all-to-all for group '61' (auto: not NVIDIA CUDA)
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.dit' (role_category='self') via attention_config.default
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.token_refiner' (role_category='self') via attention_config.default
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.dit' (role_category='self') via attention_config.default
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:21:34 [ulysses_transport.py:167] Using 'nccl' Ulysses all-to-all for group '61' (auto: not NVIDIA CUDA)
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.dit' (role_category='self') via attention_config.default
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.dit' (role_category='self') via attention_config.default
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.token_refiner' (role_category='self') via attention_config.default
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:21:34 [ulysses_transport.py:167] Using 'nccl' Ulysses all-to-all for group '61' (auto: not NVIDIA CUDA)
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.dit' (role_category='self') via attention_config.default
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.token_refiner' (role_category='self') via attention_config.default
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:21:34 [ulysses_transport.py:167] Using 'nccl' Ulysses all-to-all for group '61' (auto: not NVIDIA CUDA)
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:21:34 [selector.py:84] Resolved diffusion attention backend 'SDPA' for role='minimax_h3.dit' (role_category='self') via attention_config.default
+[Gloo] Rank 1 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 0 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 2 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 3 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 4 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank 5 is connected to 7 peer ranks. Expected number of connected peer ranks is : 7
+[Gloo] Rank [Gloo] Rank 76 is connected to  is connected to 77 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 77
+
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:21:38 [encoder.py:1208] MiniMax H3 Qwen3-VL encoder: 50 retained decoder layers, text_encoder_tp_size=8, vision replicated
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:21:38 [encoder.py:1208] MiniMax H3 Qwen3-VL encoder: 50 retained decoder layers, text_encoder_tp_size=8, vision replicated
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:21:38 [encoder.py:1208] MiniMax H3 Qwen3-VL encoder: 50 retained decoder layers, text_encoder_tp_size=8, vision replicated
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:21:38 [encoder.py:1208] MiniMax H3 Qwen3-VL encoder: 50 retained decoder layers, text_encoder_tp_size=8, vision replicated
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:21:38 [encoder.py:1208] MiniMax H3 Qwen3-VL encoder: 50 retained decoder layers, text_encoder_tp_size=8, vision replicated
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:21:38 [encoder.py:1208] MiniMax H3 Qwen3-VL encoder: 50 retained decoder layers, text_encoder_tp_size=8, vision replicated
+The config attributes {'vae_ratio': 16, 'vae_ratio_t': 4} were passed to AutoencoderKLLegacy, but are not expected and will be ignored. Please verify your config.json configuration file.
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:21:38 [encoder.py:1208] MiniMax H3 Qwen3-VL encoder: 50 retained decoder layers, text_encoder_tp_size=8, vision replicated
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:21:38 [encoder.py:1208] MiniMax H3 Qwen3-VL encoder: 50 retained decoder layers, text_encoder_tp_size=8, vision replicated
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:22:08 [vae_temporal.py:280] MiniMax-H3 VAE encode_temporal tail-padding patch installed
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:22:08 [vae_temporal.py:289] MiniMax-H3 VAE streaming uint8 decode patch installed
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:22:08 [vae_temporal.py:280] MiniMax-H3 VAE encode_temporal tail-padding patch installed
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:22:08 [vae_temporal.py:289] MiniMax-H3 VAE streaming uint8 decode patch installed
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:22:08 [vae_temporal.py:280] MiniMax-H3 VAE encode_temporal tail-padding patch installed
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:22:08 [vae_temporal.py:289] MiniMax-H3 VAE streaming uint8 decode patch installed
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:22:08 [vae_temporal.py:280] MiniMax-H3 VAE encode_temporal tail-padding patch installed
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:22:08 [vae_temporal.py:289] MiniMax-H3 VAE streaming uint8 decode patch installed
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:22:08 [vae_temporal.py:280] MiniMax-H3 VAE encode_temporal tail-padding patch installed
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:22:08 [vae_temporal.py:289] MiniMax-H3 VAE streaming uint8 decode patch installed
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:22:08 [vae_temporal.py:280] MiniMax-H3 VAE encode_temporal tail-padding patch installed
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:22:08 [vae_temporal.py:289] MiniMax-H3 VAE streaming uint8 decode patch installed
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:22:08 [vae_temporal.py:280] MiniMax-H3 VAE encode_temporal tail-padding patch installed
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:22:08 [vae_temporal.py:289] MiniMax-H3 VAE streaming uint8 decode patch installed
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:22:08 [vae_temporal.py:280] MiniMax-H3 VAE encode_temporal tail-padding patch installed
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:22:08 [vae_temporal.py:289] MiniMax-H3 VAE streaming uint8 decode patch installed
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:22:25 [registry.py:785] Applying sequence parallelism to MiniMaxH3DiTModel (transformer) (sp_size=8, ulysses=8, ring=1, allgather=1)
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:22:25 [registry.py:785] Applying sequence parallelism to MiniMaxH3DiTModel (transformer) (sp_size=8, ulysses=8, ring=1, allgather=1)
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:22:25 [registry.py:785] Applying sequence parallelism to MiniMaxH3DiTModel (transformer) (sp_size=8, ulysses=8, ring=1, allgather=1)
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:22:25 [registry.py:785] Applying sequence parallelism to MiniMaxH3DiTModel (transformer) (sp_size=8, ulysses=8, ring=1, allgather=1)
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:22:25 [registry.py:785] Applying sequence parallelism to MiniMaxH3DiTModel (transformer) (sp_size=8, ulysses=8, ring=1, allgather=1)
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:22:25 [registry.py:785] Applying sequence parallelism to MiniMaxH3DiTModel (transformer) (sp_size=8, ulysses=8, ring=1, allgather=1)
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:22:25 [registry.py:785] Applying sequence parallelism to MiniMaxH3DiTModel (transformer) (sp_size=8, ulysses=8, ring=1, allgather=1)
+Multi-thread loading shards:   0% Completed | 0/13 [00:00<?, ?it/s]
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:22:25 [registry.py:785] Applying sequence parallelism to MiniMaxH3DiTModel (transformer) (sp_size=8, ulysses=8, ring=1, allgather=1)
+Multi-thread loading shards:   8% Completed | 1/13 [00:02<00:32,  2.68s/it]
+Multi-thread loading shards:  15% Completed | 2/13 [00:05<00:31,  2.88s/it]
+Multi-thread loading shards:  23% Completed | 3/13 [00:08<00:28,  2.87s/it]
+Multi-thread loading shards:  31% Completed | 4/13 [00:11<00:25,  2.87s/it]
+Multi-thread loading shards:  38% Completed | 5/13 [00:14<00:23,  2.88s/it]
+Multi-thread loading shards:  46% Completed | 6/13 [00:17<00:20,  2.86s/it]
+Multi-thread loading shards:  54% Completed | 7/13 [00:19<00:17,  2.84s/it]
+Multi-thread loading shards:  62% Completed | 8/13 [00:22<00:14,  2.83s/it]
+Multi-thread loading shards:  69% Completed | 9/13 [00:25<00:11,  2.83s/it]
+Multi-thread loading shards:  77% Completed | 10/13 [00:28<00:08,  2.81s/it]
+Multi-thread loading shards:  85% Completed | 11/13 [00:31<00:05,  2.80s/it]
+Multi-thread loading shards:  92% Completed | 12/13 [00:33<00:02,  2.80s/it]
+Multi-thread loading shards: 100% Completed | 13/13 [00:36<00:00,  2.70s/it]
+Multi-thread loading shards: 100% Completed | 13/13 [00:36<00:00,  2.80s/it]
+
+Multi-thread loading shards:   0% Completed | 0/14 [00:00<?, ?it/s]
+Multi-thread loading shards:   7% Completed | 1/14 [00:00<00:04,  2.72it/s]
+Multi-thread loading shards:  14% Completed | 2/14 [00:00<00:04,  2.90it/s]
+Multi-thread loading shards:  21% Completed | 3/14 [00:01<00:03,  2.98it/s]
+Multi-thread loading shards:  29% Completed | 4/14 [00:01<00:03,  3.03it/s]
+Multi-thread loading shards:  36% Completed | 5/14 [00:01<00:02,  3.04it/s]
+Multi-thread loading shards:  43% Completed | 6/14 [00:01<00:02,  3.04it/s]
+Multi-thread loading shards:  50% Completed | 7/14 [00:02<00:02,  3.00it/s]
+Multi-thread loading shards:  57% Completed | 8/14 [00:02<00:02,  2.99it/s]
+Multi-thread loading shards:  64% Completed | 9/14 [00:02<00:01,  3.02it/s]
+Multi-thread loading shards:  71% Completed | 10/14 [00:03<00:01,  3.76it/s]
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:05 [diffusion_model_runner.py:491] Model loading took 0.0000 GiB and 91.413233 seconds
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:05 [diffusion_model_runner.py:497] Model runner: Model loaded successfully.
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:05 [__init__.py:187] Enabling offloader backend: LayerWiseOffloadBackend
+Multi-thread loading shards:  86% Completed | 12/14 [00:03<00:00,  4.69it/s]
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:05 [diffusion_model_runner.py:491] Model loading took 0.0000 GiB and 91.473470 seconds
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:05 [diffusion_model_runner.py:497] Model runner: Model loaded successfully.
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:05 [__init__.py:187] Enabling offloader backend: LayerWiseOffloadBackend
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:05 [diffusion_model_runner.py:491] Model loading took 0.0000 GiB and 91.479820 seconds
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:05 [diffusion_model_runner.py:497] Model runner: Model loaded successfully.
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:05 [__init__.py:187] Enabling offloader backend: LayerWiseOffloadBackend
+Multi-thread loading shards: 100% Completed | 14/14 [00:03<00:00,  5.72it/s]
+Multi-thread loading shards: 100% Completed | 14/14 [00:03<00:00,  3.82it/s]
+
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:05 [diffusers_loader.py:1366] Loading weights took 40.08 seconds
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:05 [diffusion_model_runner.py:491] Model loading took 0.0000 GiB and 92.049509 seconds
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:05 [diffusion_model_runner.py:497] Model runner: Model loaded successfully.
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:05 [__init__.py:187] Enabling offloader backend: LayerWiseOffloadBackend
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:06 [diffusion_model_runner.py:491] Model loading took 0.0000 GiB and 92.432295 seconds
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:06 [diffusion_model_runner.py:497] Model runner: Model loaded successfully.
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:06 [__init__.py:187] Enabling offloader backend: LayerWiseOffloadBackend
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:07 [diffusion_model_runner.py:491] Model loading took 0.0000 GiB and 93.188463 seconds
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:07 [diffusion_model_runner.py:497] Model runner: Model loaded successfully.
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:07 [__init__.py:187] Enabling offloader backend: LayerWiseOffloadBackend
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:07 [diffusion_model_runner.py:491] Model loading took 0.0000 GiB and 93.594576 seconds
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:07 [diffusion_model_runner.py:497] Model runner: Model loaded successfully.
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:07 [__init__.py:187] Enabling offloader backend: LayerWiseOffloadBackend
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:08 [diffusion_model_runner.py:491] Model loading took 0.0000 GiB and 94.451430 seconds
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:08 [diffusion_model_runner.py:497] Model runner: Model loaded successfully.
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:08 [__init__.py:187] Enabling offloader backend: LayerWiseOffloadBackend
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:08 [layerwise_backend.py:363] Enabled rank-local layerwise offload for encoder text_encoder (77 blocks across 2 stacks)
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:08 [component_utils.py:156] Prepared text_encoder for pipeline-managed staged offload
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:08 [component_utils.py:156] Prepared video_vae for pipeline-managed staged offload
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:08 [component_utils.py:156] Prepared audio_vae for pipeline-managed staged offload
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:08 [layerwise_backend.py:454] Applying layer-wise offloading on ['transformer']
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:08 [component_utils.py:84] Applying hooks on transformer (MiniMaxH3DiTModel)
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:08 [layerwise_backend.py:363] Enabled rank-local layerwise offload for encoder text_encoder (77 blocks across 2 stacks)
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:08 [component_utils.py:156] Prepared text_encoder for pipeline-managed staged offload
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:08 [component_utils.py:156] Prepared video_vae for pipeline-managed staged offload
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:08 [component_utils.py:156] Prepared audio_vae for pipeline-managed staged offload
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:08 [layerwise_backend.py:454] Applying layer-wise offloading on ['transformer']
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:08 [component_utils.py:84] Applying hooks on transformer (MiniMaxH3DiTModel)
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:08 [layerwise_backend.py:363] Enabled rank-local layerwise offload for encoder text_encoder (77 blocks across 2 stacks)
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:08 [component_utils.py:156] Prepared text_encoder for pipeline-managed staged offload
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:08 [component_utils.py:156] Prepared video_vae for pipeline-managed staged offload
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:08 [component_utils.py:156] Prepared audio_vae for pipeline-managed staged offload
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:08 [layerwise_backend.py:454] Applying layer-wise offloading on ['transformer']
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:08 [component_utils.py:84] Applying hooks on transformer (MiniMaxH3DiTModel)
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:09 [layerwise_backend.py:363] Enabled rank-local layerwise offload for encoder text_encoder (77 blocks across 2 stacks)
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:09 [component_utils.py:156] Prepared text_encoder for pipeline-managed staged offload
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:09 [component_utils.py:156] Prepared video_vae for pipeline-managed staged offload
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:09 [component_utils.py:156] Prepared audio_vae for pipeline-managed staged offload
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:09 [layerwise_backend.py:454] Applying layer-wise offloading on ['transformer']
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:09 [component_utils.py:84] Applying hooks on transformer (MiniMaxH3DiTModel)
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:09 [layerwise_backend.py:363] Enabled rank-local layerwise offload for encoder text_encoder (77 blocks across 2 stacks)
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:09 [component_utils.py:156] Prepared text_encoder for pipeline-managed staged offload
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:09 [component_utils.py:156] Prepared video_vae for pipeline-managed staged offload
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:09 [component_utils.py:156] Prepared audio_vae for pipeline-managed staged offload
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:09 [layerwise_backend.py:454] Applying layer-wise offloading on ['transformer']
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:09 [component_utils.py:84] Applying hooks on transformer (MiniMaxH3DiTModel)
+[rank0]:[W1210 10:23:09.362415852 NPUCachingAllocator.cpp:204] Warning: The current CANN and HDK(driver) versions require processing for 32 padding size, with memory allocation. (function operator())
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:10 [layerwise_backend.py:363] Enabled rank-local layerwise offload for encoder text_encoder (77 blocks across 2 stacks)
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:10 [component_utils.py:156] Prepared text_encoder for pipeline-managed staged offload
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:10 [component_utils.py:156] Prepared video_vae for pipeline-managed staged offload
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:10 [component_utils.py:156] Prepared audio_vae for pipeline-managed staged offload
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:10 [layerwise_backend.py:454] Applying layer-wise offloading on ['transformer']
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:10 [component_utils.py:84] Applying hooks on transformer (MiniMaxH3DiTModel)
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:10 [layerwise_backend.py:363] Enabled rank-local layerwise offload for encoder text_encoder (77 blocks across 2 stacks)
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:10 [component_utils.py:156] Prepared text_encoder for pipeline-managed staged offload
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:10 [component_utils.py:156] Prepared video_vae for pipeline-managed staged offload
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:10 [component_utils.py:156] Prepared audio_vae for pipeline-managed staged offload
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:10 [layerwise_backend.py:454] Applying layer-wise offloading on ['transformer']
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:10 [component_utils.py:84] Applying hooks on transformer (MiniMaxH3DiTModel)
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:11 [layerwise_backend.py:363] Enabled rank-local layerwise offload for encoder text_encoder (77 blocks across 2 stacks)
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:11 [component_utils.py:156] Prepared text_encoder for pipeline-managed staged offload
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:11 [component_utils.py:156] Prepared video_vae for pipeline-managed staged offload
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:11 [component_utils.py:156] Prepared audio_vae for pipeline-managed staged offload
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:11 [layerwise_backend.py:454] Applying layer-wise offloading on ['transformer']
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:11 [component_utils.py:84] Applying hooks on transformer (MiniMaxH3DiTModel)
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:54 [layerwise_backend.py:479] Layer-wise offloading enabled on 50 layers (blocks)
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:54 [diffusion_model_runner.py:608] Model runner: Initialization complete.
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:54 [layerwise_backend.py:479] Layer-wise offloading enabled on 50 layers (blocks)
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:54 [diffusion_model_runner.py:608] Model runner: Initialization complete.
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:54 [layerwise_backend.py:479] Layer-wise offloading enabled on 50 layers (blocks)
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:54 [diffusion_model_runner.py:608] Model runner: Initialization complete.
+(DiffusionWorker_SP3 pid=2239026) WARNING 12-10 10:23:54 [gpu_memory_utils.py:88] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:54 [manager.py:233] Initializing LoRAManager: device=npu:3, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:54 [diffusion_worker.py:546] Worker 3: Initialization complete.
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:54 [diffusion_worker.py:2509] Worker 3: Scheduler loop started.
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:23:54 [diffusion_worker.py:2336] Worker 3 ready to receive requests via shared memory
+(DiffusionWorker_SP1 pid=2239024) WARNING 12-10 10:23:54 [gpu_memory_utils.py:88] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:54 [manager.py:233] Initializing LoRAManager: device=npu:1, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:54 [diffusion_worker.py:546] Worker 1: Initialization complete.
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:54 [diffusion_worker.py:2509] Worker 1: Scheduler loop started.
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:23:54 [diffusion_worker.py:2336] Worker 1 ready to receive requests via shared memory
+(DiffusionWorker_SP4 pid=2239027) WARNING 12-10 10:23:54 [gpu_memory_utils.py:88] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:54 [manager.py:233] Initializing LoRAManager: device=npu:4, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:54 [diffusion_worker.py:546] Worker 4: Initialization complete.
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:54 [diffusion_worker.py:2509] Worker 4: Scheduler loop started.
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:23:54 [diffusion_worker.py:2336] Worker 4 ready to receive requests via shared memory
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:54 [layerwise_backend.py:479] Layer-wise offloading enabled on 50 layers (blocks)
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:54 [diffusion_model_runner.py:608] Model runner: Initialization complete.
+(DiffusionWorker_SP5 pid=2239028) WARNING 12-10 10:23:55 [gpu_memory_utils.py:88] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:55 [manager.py:233] Initializing LoRAManager: device=npu:5, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:55 [diffusion_worker.py:546] Worker 5: Initialization complete.
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:55 [diffusion_worker.py:2509] Worker 5: Scheduler loop started.
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:23:55 [diffusion_worker.py:2336] Worker 5 ready to receive requests via shared memory
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:55 [layerwise_backend.py:479] Layer-wise offloading enabled on 50 layers (blocks)
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:55 [diffusion_model_runner.py:608] Model runner: Initialization complete.
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:55 [layerwise_backend.py:479] Layer-wise offloading enabled on 50 layers (blocks)
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:55 [diffusion_model_runner.py:608] Model runner: Initialization complete.
+(DiffusionWorker_SP0 pid=2239023) WARNING 12-10 10:23:55 [gpu_memory_utils.py:88] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:55 [manager.py:233] Initializing LoRAManager: device=npu:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:55 [diffusion_worker.py:546] Worker 0: Initialization complete.
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:55 [diffusion_worker.py:2509] Worker 0: Scheduler loop started.
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:23:55 [diffusion_worker.py:2336] Worker 0 ready to receive requests via shared memory
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:56 [layerwise_backend.py:479] Layer-wise offloading enabled on 50 layers (blocks)
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:56 [diffusion_model_runner.py:608] Model runner: Initialization complete.
+(DiffusionWorker_SP6 pid=2239029) WARNING 12-10 10:23:56 [gpu_memory_utils.py:88] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:56 [manager.py:233] Initializing LoRAManager: device=npu:6, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:56 [diffusion_worker.py:546] Worker 6: Initialization complete.
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:56 [diffusion_worker.py:2509] Worker 6: Scheduler loop started.
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:23:56 [diffusion_worker.py:2336] Worker 6 ready to receive requests via shared memory
+(DiffusionWorker_SP7 pid=2239030) WARNING 12-10 10:23:56 [gpu_memory_utils.py:88] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:56 [manager.py:233] Initializing LoRAManager: device=npu:7, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:56 [diffusion_worker.py:546] Worker 7: Initialization complete.
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:56 [diffusion_worker.py:2509] Worker 7: Scheduler loop started.
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:23:56 [diffusion_worker.py:2336] Worker 7 ready to receive requests via shared memory
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:57 [layerwise_backend.py:479] Layer-wise offloading enabled on 50 layers (blocks)
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:57 [diffusion_model_runner.py:608] Model runner: Initialization complete.
+(DiffusionWorker_SP2 pid=2239025) WARNING 12-10 10:23:57 [gpu_memory_utils.py:88] NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:57 [manager.py:233] Initializing LoRAManager: device=npu:2, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:57 [diffusion_worker.py:546] Worker 2: Initialization complete.
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:57 [diffusion_worker.py:2509] Worker 2: Scheduler loop started.
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:23:57 [diffusion_worker.py:2336] Worker 2 ready to receive requests via shared memory
+(APIServer pid=2238316) INFO 12-10 10:23:57 [multiproc_executor.py:921] Async result pump started for 8 worker queue(s)
+(APIServer pid=2238316) INFO 12-10 10:23:57 [diffusion_engine.py:535] [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+(APIServer pid=2238316) INFO 12-10 10:23:57 [diffusion_engine.py:2121] Skipping dummy warmup run (num_frames=0)
+(APIServer pid=2238316) INFO 12-10 10:23:57 [inline_stage_diffusion_client.py:83] [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+(APIServer pid=2238316) INFO 12-10 10:23:57 [stage_runtime.py:1510] [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+(APIServer pid=2238316) INFO 12-10 10:23:57 [orchestrator.py:663] [Orchestrator] Starting event loop
+(APIServer pid=2238316) INFO 12-10 10:23:57 [orchestrator.py:1832] [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+(APIServer pid=2238316) INFO 12-10 10:23:57 [omni_engine_base.py:421] [OmniEngine] Orchestrator ready with 1 stages
+(APIServer pid=2238316) INFO 12-10 10:23:57 [omni_base.py:242] [AsyncOmni] AsyncOmniEngine initialized in 167.31 seconds
+(APIServer pid=2238316) INFO 12-10 10:23:57 [omni_base.py:269] [AsyncOmni] Initialized with 1 stages for model /opt/tiger/models/minimax-h3-fl2va-pr10256-20261208/FL2VA
+(APIServer pid=2238316) INFO 12-10 10:23:58 [api_server.py:1118] Detected diffusion mode (1 diffusion stage(s))
+(APIServer pid=2238316) INFO 12-10 10:23:58 [api_server.py:1124] Supported tasks: {'x2v'}
+(APIServer pid=2238316) INFO 12-10 10:23:58 [serving_video.py:208] Video response frame conversion pool configured: workers=8
+(APIServer pid=2238316) INFO 12-10 10:23:58 [serving.py:114] Robot OpenPI serving disabled for model pr10256-t2va-main
+(APIServer pid=2238316) INFO 12-10 10:23:58 [api_server.py:1242] Pure diffusion API server initialized for model: pr10256-t2va-main
+(APIServer pid=2238316) INFO 12-10 10:23:58 [api_server.py:588] Starting vLLM API server without a frontend LLM configuration on http://127.0.0.1:31000
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:188] Available routes are:
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /docs, Methods: GET, HEAD
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /load, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /metrics, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /set_metrics_level, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /ping, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /ping, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /invocations, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/audio/speech, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/audio/speech/batch, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/audio/generate, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/audio/voices, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/audio/voices, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/audio/voices/{name}, Methods: DELETE
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/realtime/sessions, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /health, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/models, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/images/generations, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/images/edits, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/images/segmentations, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/videos/segmentations, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/videos/depth, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/videos/bodies, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/videos, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/videos/sync, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/videos, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/videos/{video_id}, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/videos/{video_id}, Methods: DELETE
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/videos/{video_id}/content, Methods: GET
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/omni/sleep, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/omni/wakeup, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:197] Route: /v1/run, Methods: POST
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:208] Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:208] Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:208] Route: /v1/realtime/video, Endpoint: streaming_video_output
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:208] Route: /v1/realtime, Endpoint: realtime_websocket
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:208] Route: /v1/duplex, Endpoint: duplex_websocket
+(APIServer pid=2238316) INFO 12-10 10:23:58 [launcher.py:208] Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+INFO:     Started server process [2238316]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:53584 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=2238316) INFO 12-10 10:23:59 [helpers.py:1273] Video generation handler: OmniOpenAIServingVideo
+(APIServer pid=2238316) INFO 12-10 10:23:59 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
+(APIServer pid=2238316) INFO 12-10 10:23:59 [serving_video.py:637] Applied extra_params: {'task': 't2va', 'duration': 12.25, 'aspect_ratio': '16:9', 'audio_flow_shift': 3.0, 'preencode_mp4': False, 'video_codec_options': {'preset': 'ultrafast', 'threads': '4'}}
+(APIServer pid=2238316) INFO 12-10 10:23:59 [serving_video.py:689] Video sampling params: steps=20 guidance=None guidance_2=None seed=1101
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 2.511737s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 2.511806s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 2.511748s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 2.511778s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 2.511682s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 2.511810s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 2.511729s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 2.511887s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002874s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002880s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002832s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002854s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002758s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002913s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002857s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:24:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002883s
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [00:04<01:19,  4.17s/it] 10%|█         | 2/20 [00:07<01:05,  3.62s/it] 15%|█▌        | 3/20 [00:10<00:58,  3.45s/it] 20%|██        | 4/20 [00:13<00:53,  3.37s/it] 25%|██▌       | 5/20 [00:17<00:49,  3.33s/it] 30%|███       | 6/20 [00:20<00:46,  3.30s/it] 35%|███▌      | 7/20 [00:23<00:42,  3.29s/it] 40%|████      | 8/20 [00:26<00:39,  3.28s/it] 45%|████▌     | 9/20 [00:30<00:36,  3.27s/it] 50%|█████     | 10/20 [00:33<00:32,  3.27s/it] 55%|█████▌    | 11/20 [00:36<00:29,  3.27s/it] 60%|██████    | 12/20 [00:39<00:26,  3.27s/it] 65%|██████▌   | 13/20 [00:43<00:22,  3.27s/it] 70%|███████   | 14/20 [00:46<00:19,  3.27s/it] 75%|███████▌  | 15/20 [00:49<00:16,  3.27s/it] 80%|████████  | 16/20 [00:53<00:13,  3.27s/it] 85%|████████▌ | 17/20 [00:56<00:09,  3.27s/it] 90%|█████████ | 18/20 [00:59<00:06,  3.27s/it] 95%|█████████▌| 19/20 [01:02<00:03,  3.27s/it]100%|██████████| 20/20 [01:06<00:00,  3.27s/it]100%|██████████| 20/20 [01:06<00:00,  3.31s/it]
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:25:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.257404s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:25:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.257382s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:25:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.257340s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:25:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.257470s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:25:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.257338s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:25:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.257458s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:25:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.257587s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:25:08 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.257553s
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:25:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 4.212559s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:25:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 4.219370s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:25:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 4.243834s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:25:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 4.238654s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:25:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 4.206358s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:25:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 4.213198s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:25:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 4.194339s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:25:13 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 4.238370s
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/liangbowen/session/2026-12-08-pr10256-functional-cleanup/upstream-main-ea294163/vllm_omni/__init__.py:22: RuntimeWarning: Failed to import version from _version.py: No module named 'vllm_omni._version'
+This typically happens in development mode before building.
+Using fallback version 'dev'.
+  from .version import __version__, __version_tuple__  # isort:skip # noqa: F401
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/transformers/loss/loss_for_object_detection.py:27: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  from scipy.optimize import linear_sum_assignment
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/python/site-packages/tbe/tvm/relay/analysis/sparse_dense.py:25: UserWarning: A NumPy version >=1.22.4 and <2.3.0 is required for this version of SciPy (detected version 2.3.5)
+  import scipy.sparse as sp
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:97: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+/usr/local/Ascend/cann-9.0.1/opp/built-in/op_impl/ai_core/tbe/impl/ops_legacy/dynamic/gelu_grad_v2.py:157: SyntaxWarning: invalid escape sequence '\h'
+  gelu_grad_erf = erfc(-\hat{x}) / 2 + (1 /sqrt(Pi)) * (\hat{x}) * exp(-\hat{x}^2)
+........(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:25:54 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 39.919847s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:25:54 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 46.012799s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:25:54 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 114.864319s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:25:54 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 40.072611s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:25:54 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 46.166769s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 115.017726s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 40.315547s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 46.413805s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 40.370533s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 40.421856s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 115.264680s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 46.500672s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 46.541230s
+(APIServer pid=2238316) INFO 12-10 10:25:55 [stats.py:1084] [OmniTiming] req=video_sync-ac07b1c7a8f22ec9-8da42281 total=115.56s engine=115.56s stages=[0:115.56s]
+(APIServer pid=2238316) INFO 12-10 10:25:55 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=294 frame_shape=(480, 864, 3) dtype=uint8 fps=24.0 audio_present=True effective_audio_sample_rate=32000 effective_frame_conversion_workers=8
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 115.354809s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 115.391756s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 40.651918s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 46.766270s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 115.617078s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 41.045260s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:25:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 47.159058s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 116.010155s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 41.270111s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 47.368612s
+(APIServer pid=2238316) INFO 12-10 10:25:56 [serving_video.py:862] Video response encoding (MP4 bytes): 856.11 ms
+INFO:     127.0.0.1:53592 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 116.223418s
+(APIServer pid=2238316) INFO 12-10 10:25:56 [helpers.py:1273] Video generation handler: OmniOpenAIServingVideo
+(APIServer pid=2238316) INFO 12-10 10:25:56 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
+(APIServer pid=2238316) INFO 12-10 10:25:56 [serving_video.py:637] Applied extra_params: {'task': 't2va', 'duration': 12.25, 'aspect_ratio': '16:9', 'audio_flow_shift': 3.0, 'preencode_mp4': False, 'video_codec_options': {'preset': 'ultrafast', 'threads': '4'}}
+(APIServer pid=2238316) INFO 12-10 10:25:56 [serving_video.py:689] Video sampling params: steps=20 guidance=None guidance_2=None seed=1101
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.350433s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.350391s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.350429s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.350502s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.350441s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.350383s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.350402s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.350395s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002426s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002461s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002520s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002545s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002434s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002530s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002513s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:25:56 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002419s
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [00:03<01:02,  3.27s/it] 10%|█         | 2/20 [00:06<00:58,  3.26s/it] 15%|█▌        | 3/20 [00:09<00:55,  3.26s/it] 20%|██        | 4/20 [00:13<00:52,  3.26s/it] 25%|██▌       | 5/20 [00:16<00:48,  3.26s/it] 30%|███       | 6/20 [00:19<00:45,  3.27s/it] 35%|███▌      | 7/20 [00:22<00:42,  3.27s/it] 40%|████      | 8/20 [00:26<00:39,  3.27s/it] 45%|████▌     | 9/20 [00:29<00:35,  3.27s/it] 50%|█████     | 10/20 [00:32<00:32,  3.27s/it] 55%|█████▌    | 11/20 [00:35<00:29,  3.27s/it] 60%|██████    | 12/20 [00:39<00:26,  3.27s/it] 65%|██████▌   | 13/20 [00:42<00:22,  3.27s/it] 70%|███████   | 14/20 [00:45<00:19,  3.27s/it] 75%|███████▌  | 15/20 [00:49<00:16,  3.28s/it] 80%|████████  | 16/20 [00:52<00:13,  3.29s/it] 85%|████████▌ | 17/20 [00:55<00:09,  3.29s/it] 90%|█████████ | 18/20 [00:58<00:06,  3.30s/it] 95%|█████████▌| 19/20 [01:02<00:03,  3.30s/it]100%|██████████| 20/20 [01:05<00:00,  3.30s/it]100%|██████████| 20/20 [01:05<00:00,  3.28s/it]
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:27:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 65.630296s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:27:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 65.630445s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:27:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 65.630355s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:27:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 65.630512s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:27:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 65.630512s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:27:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 65.630493s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:27:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 65.630707s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:27:02 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 65.630855s
+/opt/tiger/lijia/venv-vllm034/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:27:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.810593s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:27:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.758546s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:27:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.793994s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:27:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.789504s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:27:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.796098s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:27:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.799015s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:27:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.815120s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:27:06 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.819444s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.416141s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.414898s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.416314s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.416140s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415553s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415594s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415226s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.416895s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 8.133574s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 8.134969s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 8.135729s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 8.139170s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 8.139540s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 8.157753s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 8.158057s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 8.171957s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.177492s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.178855s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.182485s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.183268s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.183550s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.201481s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.201767s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:27:10 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.213761s
+(APIServer pid=2238316) INFO 12-10 10:27:10 [stats.py:1084] [OmniTiming] req=video_sync-ba1039d1ff42f45d-8e69ce6e total=74.57s engine=74.57s stages=[0:74.56s]
+(APIServer pid=2238316) INFO 12-10 10:27:10 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=294 frame_shape=(480, 864, 3) dtype=uint8 fps=24.0 audio_present=True effective_audio_sample_rate=32000 effective_frame_conversion_workers=8
+(APIServer pid=2238316) INFO 12-10 10:27:11 [serving_video.py:862] Video response encoding (MP4 bytes): 816.72 ms
+INFO:     127.0.0.1:41708 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+(APIServer pid=2238316) INFO 12-10 10:27:11 [helpers.py:1273] Video generation handler: OmniOpenAIServingVideo
+(APIServer pid=2238316) INFO 12-10 10:27:11 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
+(APIServer pid=2238316) INFO 12-10 10:27:11 [serving_video.py:637] Applied extra_params: {'task': 't2va', 'duration': 12.25, 'aspect_ratio': '16:9', 'audio_flow_shift': 3.0, 'preencode_mp4': False, 'video_codec_options': {'preset': 'ultrafast', 'threads': '4'}}
+(APIServer pid=2238316) INFO 12-10 10:27:11 [serving_video.py:689] Video sampling params: steps=20 guidance=None guidance_2=None seed=1101
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.346011s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.346063s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.346044s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.346070s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.346060s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.346084s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.346052s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.346127s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002523s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002461s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002503s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002557s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002658s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002647s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002653s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:27:12 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002662s
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [00:03<01:02,  3.27s/it] 10%|█         | 2/20 [00:06<00:58,  3.28s/it] 15%|█▌        | 3/20 [00:09<00:55,  3.28s/it] 20%|██        | 4/20 [00:13<00:52,  3.28s/it] 25%|██▌       | 5/20 [00:16<00:49,  3.29s/it] 30%|███       | 6/20 [00:19<00:46,  3.29s/it] 35%|███▌      | 7/20 [00:23<00:42,  3.29s/it] 40%|████      | 8/20 [00:26<00:39,  3.29s/it] 45%|████▌     | 9/20 [00:29<00:36,  3.29s/it] 50%|█████     | 10/20 [00:32<00:32,  3.30s/it] 55%|█████▌    | 11/20 [00:36<00:29,  3.30s/it] 60%|██████    | 12/20 [00:39<00:26,  3.30s/it] 65%|██████▌   | 13/20 [00:42<00:23,  3.30s/it] 70%|███████   | 14/20 [00:46<00:19,  3.30s/it] 75%|███████▌  | 15/20 [00:49<00:16,  3.31s/it] 80%|████████  | 16/20 [00:52<00:13,  3.31s/it] 85%|████████▌ | 17/20 [00:56<00:09,  3.32s/it] 90%|█████████ | 18/20 [00:59<00:06,  3.32s/it] 95%|█████████▌| 19/20 [01:02<00:03,  3.32s/it]100%|██████████| 20/20 [01:06<00:00,  3.32s/it]100%|██████████| 20/20 [01:06<00:00,  3.30s/it]
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:28:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.096286s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:28:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.096285s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:28:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.096320s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:28:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.096515s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:28:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.096461s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:28:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.096732s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:28:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.096693s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:28:18 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.096669s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:28:22 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.712249s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:28:22 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.708200s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:28:22 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.724730s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:28:22 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.734596s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:28:22 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.711254s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:28:22 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.664324s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:28:22 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.744678s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:28:22 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.746760s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.416131s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415842s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.416186s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415208s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415417s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415652s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.416008s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.433101s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.789300s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.792390s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:28:25 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.794587s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.796505s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.797580s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.798680s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.822733s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.294191s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.297738s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.299994s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.301872s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.304861s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.308241s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.861224s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.327804s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:28:26 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.364883s
+(APIServer pid=2238316) INFO 12-10 10:28:26 [stats.py:1084] [OmniTiming] req=video_sync-89e0c8bb8ba9795c-ab72e957 total=74.71s engine=74.71s stages=[0:74.71s]
+(APIServer pid=2238316) INFO 12-10 10:28:26 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=294 frame_shape=(480, 864, 3) dtype=uint8 fps=24.0 audio_present=True effective_audio_sample_rate=32000 effective_frame_conversion_workers=8
+(APIServer pid=2238316) INFO 12-10 10:28:27 [serving_video.py:862] Video response encoding (MP4 bytes): 886.09 ms
+INFO:     127.0.0.1:45604 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+(APIServer pid=2238316) INFO 12-10 10:28:27 [helpers.py:1273] Video generation handler: OmniOpenAIServingVideo
+(APIServer pid=2238316) INFO 12-10 10:28:27 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
+(APIServer pid=2238316) INFO 12-10 10:28:27 [serving_video.py:637] Applied extra_params: {'task': 't2va', 'duration': 12.25, 'aspect_ratio': '16:9', 'audio_flow_shift': 3.0, 'preencode_mp4': False, 'video_codec_options': {'preset': 'ultrafast', 'threads': '4'}}
+(APIServer pid=2238316) INFO 12-10 10:28:27 [serving_video.py:689] Video sampling params: steps=20 guidance=None guidance_2=None seed=1101
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.358105s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.358133s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.358091s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.358083s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.358114s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.358091s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.358114s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.358187s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002463s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002603s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002541s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002560s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002582s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002642s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002575s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:28:27 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002647s
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [00:03<01:02,  3.30s/it] 10%|█         | 2/20 [00:06<00:59,  3.31s/it] 15%|█▌        | 3/20 [00:09<00:56,  3.31s/it] 20%|██        | 4/20 [00:13<00:53,  3.32s/it] 25%|██▌       | 5/20 [00:16<00:49,  3.32s/it] 30%|███       | 6/20 [00:19<00:46,  3.32s/it] 35%|███▌      | 7/20 [00:23<00:43,  3.33s/it] 40%|████      | 8/20 [00:26<00:39,  3.32s/it] 45%|████▌     | 9/20 [00:29<00:36,  3.33s/it] 50%|█████     | 10/20 [00:33<00:33,  3.33s/it] 55%|█████▌    | 11/20 [00:36<00:29,  3.33s/it] 60%|██████    | 12/20 [00:39<00:26,  3.33s/it] 65%|██████▌   | 13/20 [00:43<00:23,  3.33s/it] 70%|███████   | 14/20 [00:46<00:19,  3.33s/it] 75%|███████▌  | 15/20 [00:49<00:16,  3.34s/it] 80%|████████  | 16/20 [00:53<00:13,  3.34s/it] 85%|████████▌ | 17/20 [00:56<00:10,  3.35s/it] 90%|█████████ | 18/20 [00:59<00:06,  3.35s/it] 95%|█████████▌| 19/20 [01:03<00:03,  3.36s/it]100%|██████████| 20/20 [01:06<00:00,  3.36s/it]100%|██████████| 20/20 [01:06<00:00,  3.33s/it]
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:29:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.736214s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:29:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.736406s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:29:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.736417s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:29:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.736426s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:29:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.736418s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:29:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.736595s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:29:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.736513s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:29:34 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 66.736659s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:29:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.720271s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:29:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.719195s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:29:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.667511s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:29:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.674127s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:29:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.668165s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:29:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.669575s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:29:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.718461s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:29:38 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.715141s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415333s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415898s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415563s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.416295s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415632s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.416160s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.417309s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415430s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.749916s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.750626s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.757248s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.762244s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.766977s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.769769s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.794609s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.804381s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.907477s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.909760s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.914024s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.919740s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.923701s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.926992s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.950482s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:29:42 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 74.961564s
+(APIServer pid=2238316) INFO 12-10 10:29:42 [stats.py:1084] [OmniTiming] req=video_sync-926b0070cf9540d9-9e961cea total=75.34s engine=75.34s stages=[0:75.34s]
+(APIServer pid=2238316) INFO 12-10 10:29:42 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=294 frame_shape=(480, 864, 3) dtype=uint8 fps=24.0 audio_present=True effective_audio_sample_rate=32000 effective_frame_conversion_workers=8
+(APIServer pid=2238316) INFO 12-10 10:29:43 [serving_video.py:862] Video response encoding (MP4 bytes): 813.56 ms
+INFO:     127.0.0.1:62336 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+(APIServer pid=2238316) INFO 12-10 10:29:43 [helpers.py:1273] Video generation handler: OmniOpenAIServingVideo
+(APIServer pid=2238316) INFO 12-10 10:29:43 [serving_video.py:595] Boundary ratio parse: request=None gen_params=None
+(APIServer pid=2238316) INFO 12-10 10:29:43 [serving_video.py:637] Applied extra_params: {'task': 't2va', 'duration': 12.25, 'aspect_ratio': '16:9', 'audio_flow_shift': 3.0, 'preencode_mp4': False, 'video_codec_options': {'preset': 'ultrafast', 'threads': '4'}}
+(APIServer pid=2238316) INFO 12-10 10:29:43 [serving_video.py:689] Video sampling params: steps=20 guidance=None guidance_2=None seed=1101
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.353095s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.353116s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.353088s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.353105s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.353086s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.353084s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.353175s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.encode_prompt took 0.353085s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002506s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002567s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002644s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002705s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002623s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002618s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002687s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:29:43 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline._encode_local_media took 0.002678s
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [00:03<01:03,  3.32s/it] 10%|█         | 2/20 [00:06<00:59,  3.33s/it] 15%|█▌        | 3/20 [00:09<00:56,  3.33s/it] 20%|██        | 4/20 [00:13<00:53,  3.33s/it] 25%|██▌       | 5/20 [00:16<00:50,  3.33s/it] 30%|███       | 6/20 [00:20<00:46,  3.34s/it] 35%|███▌      | 7/20 [00:23<00:43,  3.34s/it] 40%|████      | 8/20 [00:26<00:40,  3.34s/it] 45%|████▌     | 9/20 [00:30<00:36,  3.34s/it] 50%|█████     | 10/20 [00:33<00:33,  3.34s/it] 55%|█████▌    | 11/20 [00:36<00:30,  3.35s/it] 60%|██████    | 12/20 [00:40<00:26,  3.35s/it] 65%|██████▌   | 13/20 [00:43<00:23,  3.35s/it] 70%|███████   | 14/20 [00:46<00:20,  3.35s/it] 75%|███████▌  | 15/20 [00:50<00:16,  3.35s/it] 80%|████████  | 16/20 [00:53<00:13,  3.35s/it] 85%|████████▌ | 17/20 [00:56<00:10,  3.36s/it] 90%|█████████ | 18/20 [01:00<00:06,  3.36s/it] 95%|█████████▌| 19/20 [01:03<00:03,  3.36s/it]100%|██████████| 20/20 [01:06<00:00,  3.37s/it]100%|██████████| 20/20 [01:06<00:00,  3.35s/it]
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:30:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 67.028291s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:30:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 67.028357s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:30:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 67.028430s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:30:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 67.028485s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:30:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 67.028424s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:30:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 67.028455s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:30:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 67.028695s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:30:51 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.diffuse took 67.028922s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:30:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.689438s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:30:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.692139s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:30:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.692025s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:30:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.719283s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:30:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.693708s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:30:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.718977s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:30:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.713056s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:30:55 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.video_vae.decode_latent took 3.715573s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415929s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.414755s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415210s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415711s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.416628s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415143s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.417214s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.audio_vae.decode_latent took 2.415408s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.762382s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.764550s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.764516s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.766974s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.771605s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.775059s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.777549s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.decode took 7.779088s
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 75.207281s
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 75.209535s
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 75.209664s
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 75.211597s
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 75.216924s
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 75.219307s
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 75.221060s
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:30:58 [diffusion_pipeline_profiler.py:41] [DiffusionPipelineProfiler] MiniMaxH3Pipeline.forward took 75.223271s
+(APIServer pid=2238316) INFO 12-10 10:30:59 [stats.py:1084] [OmniTiming] req=video_sync-9cbc4ac65f60b620-bf3f28cf total=75.62s engine=75.62s stages=[0:75.61s]
+(APIServer pid=2238316) INFO 12-10 10:30:59 [video_api_utils.py:828] Video response encoding route selected: selected_path=direct_planar frames=294 frame_shape=(480, 864, 3) dtype=uint8 fps=24.0 audio_present=True effective_audio_sample_rate=32000 effective_frame_conversion_workers=8
+(APIServer pid=2238316) INFO 12-10 10:31:00 [serving_video.py:862] Video response encoding (MP4 bytes): 809.66 ms
+INFO:     127.0.0.1:50594 - "POST /v1/videos/sync HTTP/1.1" 200 OK
+(APIServer pid=2238316) INFO 12-10 10:31:00 [launcher.py:256] [shutdown] API server: shutdown triggered
+(APIServer pid=2238316) INFO 12-10 10:31:00 [launcher.py:269] [shutdown] API server: stopping engine client mode=drain timeout=45.0s
+(APIServer pid=2238316) INFO 12-10 10:31:00 [omni_base.py:811] [AsyncOmni] Shutting down
+(APIServer pid=2238316) INFO 12-10 10:31:00 [omni_engine_base.py:1010] [OmniEngine] Shutting down Orchestrator
+(APIServer pid=2238316) INFO 12-10 10:31:00 [orchestrator.py:860] [Orchestrator] Received shutdown signal
+(APIServer pid=2238316) INFO 12-10 10:31:00 [orchestrator.py:4318] [Orchestrator] Shutting down all 1 client(s)
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:31:00 [diffusion_worker.py:2425] Worker 0: Received shutdown message
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:31:00 [diffusion_worker.py:2425] Worker 2: Received shutdown message
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:31:00 [diffusion_worker.py:2425] Worker 5: Received shutdown message
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:31:00 [diffusion_worker.py:2425] Worker 3: Received shutdown message
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:31:00 [diffusion_worker.py:2425] Worker 1: Received shutdown message
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:31:00 [diffusion_worker.py:2425] Worker 6: Received shutdown message
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:31:00 [diffusion_worker.py:2449] event loop terminated.
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:31:00 [diffusion_worker.py:2425] Worker 7: Received shutdown message
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:31:00 [diffusion_worker.py:2425] Worker 4: Received shutdown message
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:31:00 [diffusion_worker.py:2449] event loop terminated.
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:31:00 [diffusion_worker.py:2449] event loop terminated.
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:31:00 [diffusion_worker.py:2449] event loop terminated.
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:31:00 [diffusion_worker.py:2449] event loop terminated.
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:31:00 [diffusion_worker.py:2449] event loop terminated.
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:31:00 [diffusion_worker.py:2449] event loop terminated.
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:31:00 [diffusion_worker.py:2449] event loop terminated.
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:31:00 [layerwise_backend.py:520] Layer-wise offloading disabled
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:31:00 [layerwise_backend.py:520] Layer-wise offloading disabled
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:31:00 [layerwise_backend.py:520] Layer-wise offloading disabled
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:31:00 [layerwise_backend.py:520] Layer-wise offloading disabled
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:31:00 [layerwise_backend.py:520] Layer-wise offloading disabled
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:31:00 [layerwise_backend.py:520] Layer-wise offloading disabled
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:31:00 [layerwise_backend.py:520] Layer-wise offloading disabled
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:31:00 [layerwise_backend.py:520] Layer-wise offloading disabled
+(DiffusionWorker_SP2 pid=2239025) INFO 12-10 10:31:03 [diffusion_worker.py:2532] Worker 2: Shutdown complete.
+(DiffusionWorker_SP0 pid=2239023) INFO 12-10 10:31:03 [diffusion_worker.py:2532] Worker 0: Shutdown complete.
+(DiffusionWorker_SP6 pid=2239029) INFO 12-10 10:31:04 [diffusion_worker.py:2532] Worker 6: Shutdown complete.
+(DiffusionWorker_SP7 pid=2239030) INFO 12-10 10:31:04 [diffusion_worker.py:2532] Worker 7: Shutdown complete.
+(DiffusionWorker_SP5 pid=2239028) INFO 12-10 10:31:04 [diffusion_worker.py:2532] Worker 5: Shutdown complete.
+(DiffusionWorker_SP1 pid=2239024) INFO 12-10 10:31:04 [diffusion_worker.py:2532] Worker 1: Shutdown complete.
+(DiffusionWorker_SP3 pid=2239026) INFO 12-10 10:31:04 [diffusion_worker.py:2532] Worker 3: Shutdown complete.
+(DiffusionWorker_SP4 pid=2239027) INFO 12-10 10:31:04 [diffusion_worker.py:2532] Worker 4: Shutdown complete.
+(APIServer pid=2238316) INFO 12-10 10:31:30 [multiproc_executor.py:122] Diffusion worker exit codes: [(2239023, 0), (2239024, 0), (2239025, 0), (2239026, 0), (2239027, 0), (2239028, 0), (2239029, 0), (2239030, 0)]
+(APIServer pid=2238316) INFO 12-10 10:31:30 [stage_pool.py:2398] [StagePool] Stage 0 replica 0 shut down
+(APIServer pid=2238316) INFO 12-10 10:31:30 [launcher.py:278] [shutdown] API server: engine client stopped
+(APIServer pid=2238316) INFO 12-10 10:31:30 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=2238316) INFO 12-10 10:31:30 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+(APIServer pid=2238316) INFO 12-10 10:31:30 [omni_base.py:811] [AsyncOmni] Shutting down

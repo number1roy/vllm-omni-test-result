@@ -1,0 +1,68 @@
+{
+  "job_id": "npuq-bc3e76a626d945a7badea496df210c7b",
+  "phases": [
+    {
+      "phase": "main.warmup1",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 606.1370954739978,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/main.warmup1"
+    },
+    {
+      "phase": "main.warmup2",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 610.2310835800017,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/main.warmup2"
+    },
+    {
+      "phase": "main.formal1",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 2025.2819645869895,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/main.formal1"
+    },
+    {
+      "phase": "native.warmup1",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 602.0409683100297,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/native.warmup1"
+    },
+    {
+      "phase": "native.warmup2",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 607.6130390220205,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/native.warmup2"
+    },
+    {
+      "phase": "native.formal1",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 2016.7776710789767,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/native.formal1"
+    },
+    {
+      "phase": "pr.warmup1",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 607.0839358409867,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/pr.warmup1"
+    },
+    {
+      "phase": "pr.warmup2",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 602.8954505050206,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/pr.warmup2"
+    },
+    {
+      "phase": "pr.formal1",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 2015.3447904640343,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/pr.formal1"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "warmup-1",
+  "status": 200,
+  "wall_s": 388.149035,
+  "bytes": 13959685,
+  "curl_rc": 0,
+  "stderr": "",
+  "sha256": "8e57e2e95c7f644296bcd5bab115476a2eb09b2333662e1deb5398938a2b57ea",
+  "md5": "bb4a1dcbdd6a125b3de14690af147531"
+}

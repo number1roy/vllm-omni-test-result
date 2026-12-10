@@ -1,0 +1,26 @@
+main.warmup1 ready
+main.warmup1 {'kind': 'warmup', 'status': 200, 'wall_s': 116.713791, 'bytes': 4085438, 'curl_rc': 0, 'stderr': '', 'sha256': '2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002', 'md5': 'c5f3d835238f8d13877097ec03255294'}
+main.warmup1: verified 1 complete T2VA files
+main.warmup2 ready
+main.warmup2 {'kind': 'warmup', 'status': 200, 'wall_s': 116.171874, 'bytes': 4085438, 'curl_rc': 0, 'stderr': '', 'sha256': '2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002', 'md5': 'c5f3d835238f8d13877097ec03255294'}
+main.warmup2: verified 1 complete T2VA files
+main.formal1 ready
+main.formal1 {'kind': 'warmup-1', 'status': 200, 'wall_s': 116.435221, 'bytes': 4085438, 'curl_rc': 0, 'stderr': '', 'sha256': '2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002', 'md5': 'c5f3d835238f8d13877097ec03255294'}
+main.formal1 {'kind': 'warmup-2', 'status': 200, 'wall_s': 75.39339, 'bytes': 4085438, 'curl_rc': 0, 'stderr': '', 'sha256': '2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002', 'md5': 'c5f3d835238f8d13877097ec03255294'}
+main.formal1 {'kind': 'formal-1', 'status': 200, 'wall_s': 75.604241, 'bytes': 4085438, 'curl_rc': 0, 'stderr': '', 'sha256': '2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002', 'md5': 'c5f3d835238f8d13877097ec03255294'}
+main.formal1 {'kind': 'formal-2', 'status': 200, 'wall_s': 76.163299, 'bytes': 4085438, 'curl_rc': 0, 'stderr': '', 'sha256': '2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002', 'md5': 'c5f3d835238f8d13877097ec03255294'}
+main.formal1 {'kind': 'formal-3', 'status': 200, 'wall_s': 76.435129, 'bytes': 4085438, 'curl_rc': 0, 'stderr': '', 'sha256': '2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002', 'md5': 'c5f3d835238f8d13877097ec03255294'}
+main.formal1: verified 5 complete T2VA files
+pr.warmup1 ready
+pr.warmup1 {'kind': 'warmup', 'status': 200, 'wall_s': 115.017144, 'bytes': 4098616, 'curl_rc': 0, 'stderr': '', 'sha256': 'a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92', 'md5': 'e074f24c85489016f3e3556e563d8c3e'}
+pr.warmup1: verified 1 complete T2VA files
+pr.warmup2 ready
+pr.warmup2 {'kind': 'warmup', 'status': 200, 'wall_s': 114.451815, 'bytes': 4098616, 'curl_rc': 0, 'stderr': '', 'sha256': 'a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92', 'md5': 'e074f24c85489016f3e3556e563d8c3e'}
+pr.warmup2: verified 1 complete T2VA files
+pr.formal1 ready
+pr.formal1 {'kind': 'warmup-1', 'status': 200, 'wall_s': 116.405481, 'bytes': 4098616, 'curl_rc': 0, 'stderr': '', 'sha256': 'a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92', 'md5': 'e074f24c85489016f3e3556e563d8c3e'}
+pr.formal1 {'kind': 'warmup-2', 'status': 200, 'wall_s': 73.978745, 'bytes': 4098616, 'curl_rc': 0, 'stderr': '', 'sha256': 'a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92', 'md5': 'e074f24c85489016f3e3556e563d8c3e'}
+pr.formal1 {'kind': 'formal-1', 'status': 200, 'wall_s': 74.254394, 'bytes': 4098616, 'curl_rc': 0, 'stderr': '', 'sha256': 'a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92', 'md5': 'e074f24c85489016f3e3556e563d8c3e'}
+pr.formal1 {'kind': 'formal-2', 'status': 200, 'wall_s': 74.752719, 'bytes': 4098616, 'curl_rc': 0, 'stderr': '', 'sha256': 'a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92', 'md5': 'e074f24c85489016f3e3556e563d8c3e'}
+pr.formal1 {'kind': 'formal-3', 'status': 200, 'wall_s': 75.000368, 'bytes': 4098616, 'curl_rc': 0, 'stderr': '', 'sha256': 'a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92', 'md5': 'e074f24c85489016f3e3556e563d8c3e'}
+pr.formal1: verified 5 complete T2VA files

@@ -1,0 +1,173 @@
+{
+  "head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "commit": "91fcc508d39c37157507ce6914207cd7f854a184",
+  "tag": "pr10256-7598c53f-raw-20261210",
+  "folder": "PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/raw-source-7598c53f-20261210",
+  "url": "https://github.com/number1roy/vllm-omni-test-result/blob/91fcc508d39c37157507ce6914207cd7f854a184/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/raw-source-7598c53f-20261210/README.md",
+  "release_url": "https://github.com/number1roy/vllm-omni-test-result/releases/tag/pr10256-7598c53f-raw-20261210",
+  "assets": [
+    {
+      "name": "pr10256-7598c53f-rgb-76b7b9c84be2.tar.gz",
+      "bytes": 204378186,
+      "sha256": "00933cad52b6eb3e6b95d96d1ff9c9db883b7a164f3772c0ecddbcea2bb92258",
+      "content_sha256": "76b7b9c84be2c284d6170561519a54eef4f10457ee8371f83ec7cf5058fb65ff",
+      "members": [
+        "correctness-command-default-k4-frames.rgb",
+        "correctness-command-main-default-frames.rgb",
+        "correctness-command-native-default-frames.rgb",
+        "decode-timing-default-packed-k4.formal1-frames.rgb",
+        "decode-timing-main-default.formal1-frames.rgb",
+        "decode-timing-native-default-after.formal1-frames.rgb",
+        "decode-timing-native-default-before.formal1-frames.rgb"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-rgb-76b7b9c84be2.tar.gz",
+      "asset_id": 858328679
+    },
+    {
+      "name": "pr10256-7598c53f-fp32-19bd41839975.tar.gz",
+      "bytes": 1159692973,
+      "sha256": "04cc0994556a90295c22d519219732f22b88c62ea7d9d8e103aca467a390357a",
+      "content_sha256": "19bd418399754521b379c26c2f980e0b5312d7ed175eb21b5cfdd705744b019a",
+      "members": [
+        "correctness-command-default-k4-stream-fp32.pt",
+        "correctness-command-main-default-stream-fp32.pt",
+        "correctness-command-native-default-stream-fp32.pt"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-fp32-19bd41839975.tar.gz",
+      "asset_id": 858329675
+    },
+    {
+      "name": "pr10256-7598c53f-rgb-05319b14bb70.tar.gz",
+      "bytes": 204641942,
+      "sha256": "d71e0fcf1f3dd61147c71f3c94e6e109ea47bc67540f38e52d3013de7f44872e",
+      "content_sha256": "05319b14bb709aea8778df6e258de13691f5a5f1c5274c8170ba1ffec640dd24",
+      "members": [
+        "correctness-command-json-k2-frames.rgb",
+        "correctness-command-json-k4-frames.rgb",
+        "correctness-command-native-overlap-frames.rgb",
+        "correctness-command-unstacked-k4-frames.rgb",
+        "correctness-command-unstacked-native-frames.rgb",
+        "decode-timing-native-overlap.formal1-frames.rgb",
+        "decode-timing-packed-k2.formal1-frames.rgb",
+        "decode-timing-packed-k4.formal1-frames.rgb"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-rgb-05319b14bb70.tar.gz",
+      "asset_id": 858333915
+    },
+    {
+      "name": "pr10256-7598c53f-fp32-c75a212a11b7.tar.gz",
+      "bytes": 934643955,
+      "sha256": "971d454b7a59482186a737bc990e0df78ae760304940bda471083a90d961939d",
+      "content_sha256": "c75a212a11b79fb3688b9a0490869e29927a0bfa67364f22989e9cfad1c54c4e",
+      "members": [
+        "correctness-command-json-k2-stream-fp32.pt",
+        "correctness-command-json-k4-stream-fp32.pt",
+        "correctness-command-native-overlap-stream-fp32.pt",
+        "correctness-command-unstacked-k4-stream-fp32.pt",
+        "correctness-command-unstacked-native-stream-fp32.pt"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-fp32-c75a212a11b7.tar.gz",
+      "asset_id": 858335000
+    },
+    {
+      "name": "pr10256-7598c53f-rgb-8db19e528ba2.tar.gz",
+      "bytes": 203271273,
+      "sha256": "fc57dac92cba1e83ced6a8c7ebfc9b1361b3d3c533bbbf718342145da7da350f",
+      "content_sha256": "8db19e528ba20d0b08e3bae45187e0bbe24169cd1509876f1855951ef0949a88",
+      "members": [
+        "topologies-command-p1-geometry-json-frames.rgb"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-rgb-8db19e528ba2.tar.gz",
+      "asset_id": 858340716
+    },
+    {
+      "name": "pr10256-7598c53f-fp32-1926126c4e63.tar.gz",
+      "bytes": 1040542962,
+      "sha256": "baaf33c60fe4e7cfafba1fdf192bc9d95e4e1a90273e50d9dfb8d0dc4d7fd42c",
+      "content_sha256": "1926126c4e634549126cb55e4219a0a9e0f71fde53ed659ebb245062e63a5746",
+      "members": [
+        "topologies-command-p1-geometry-json-stream-fp32.pt"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-fp32-1926126c4e63.tar.gz",
+      "asset_id": 858341767
+    },
+    {
+      "name": "pr10256-7598c53f-rgb-ce4fa37b4ab2.tar.gz",
+      "bytes": 204378836,
+      "sha256": "cbe99260e16995621a5aff98a020d4a96d5f12dc32039ad5aa4f13e52f16b9ab",
+      "content_sha256": "ce4fa37b4ab2fd70eca23fa7e42b8a2b0b874e7eaeb45956e9e6a4d1adc3f615",
+      "members": [
+        "topologies-command-p1-main-default-frames.rgb"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-rgb-ce4fa37b4ab2.tar.gz",
+      "asset_id": 858345975
+    },
+    {
+      "name": "pr10256-7598c53f-fp32-afbd9a80c9a0.tar.gz",
+      "bytes": 1159686681,
+      "sha256": "074354af747e5907e7aad9ce4abfc4be17eb5e6eed26ecbbebd78bfe2461ff8c",
+      "content_sha256": "afbd9a80c9a04b92a5cce83c3834690cebdb1b10aeabf31d2b0f69ede25bcdf2",
+      "members": [
+        "topologies-command-p1-main-default-stream-fp32.pt"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-fp32-afbd9a80c9a0.tar.gz",
+      "asset_id": 858347105
+    },
+    {
+      "name": "pr10256-7598c53f-rgb-2df0e28ca68f.tar.gz",
+      "bytes": 203271536,
+      "sha256": "52a55b194bf1210cde2e8cd26e614050015702544657dc3355cbaa4f02d03709",
+      "content_sha256": "2df0e28ca68fc1ae86ccaaad1eb2cab5145ae94398c708bfa9c02eeca458f45c",
+      "members": [
+        "topologies-command-p2-geometry-json-frames.rgb"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-rgb-2df0e28ca68f.tar.gz",
+      "asset_id": 858351394
+    },
+    {
+      "name": "pr10256-7598c53f-fp32-b6d314b8ee2d.tar.gz",
+      "bytes": 1040541677,
+      "sha256": "fa6719859a33a52499aa8e3fe20655acf7d0a53b2c950036e0acbfa63e4eb0f0",
+      "content_sha256": "b6d314b8ee2d84d6ea34f6b72c130e2b4191be852b29cd869c100a393498dbdf",
+      "members": [
+        "topologies-command-p2-geometry-json-stream-fp32.pt"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-fp32-b6d314b8ee2d.tar.gz",
+      "asset_id": 858352669
+    },
+    {
+      "name": "pr10256-7598c53f-rgb-5d58c83c22ee.tar.gz",
+      "bytes": 204377324,
+      "sha256": "a16c88e7bf77e69546c293ae3ec42e1427cb4ea5771ecfab4c55e71b6e296e3f",
+      "content_sha256": "5d58c83c22ee0478a08c1dc08f70ca95f27c455f1204a4f071ed907d7345f817",
+      "members": [
+        "topologies-command-p2-main-default-frames.rgb"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-rgb-5d58c83c22ee.tar.gz",
+      "asset_id": 858381240
+    },
+    {
+      "name": "pr10256-7598c53f-fp32-cbbf03ac89f3.tar.gz",
+      "bytes": 1159686747,
+      "sha256": "fd54c648a1ba9dd8aa295bfce34fb4dff3d9640e2a2ef3803627f2a19a752e10",
+      "content_sha256": "cbbf03ac89f35a45d138ef112badad4b9ae2bb84ca984d113e5198b0fd42ce3e",
+      "members": [
+        "topologies-command-p2-main-default-stream-fp32.pt"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-fp32-cbbf03ac89f3.tar.gz",
+      "asset_id": 858382208
+    },
+    {
+      "name": "pr10256-7598c53f-rgb-eb220396fcdd.tar.gz",
+      "bytes": 210350431,
+      "sha256": "26b4c98b130214d3bc52c3e5b4c3e92b203157d5504e976b8cd03193edbbd4c1",
+      "content_sha256": "eb220396fcdd2a1df59f263674a393750853b080644f9f1a2a60e1c1aeb4c0ad",
+      "members": [
+        "decode-timing-native-tile-size.formal1-frames.rgb"
+      ],
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-7598c53f-raw-20261210/pr10256-7598c53f-rgb-eb220396fcdd.tar.gz",
+      "asset_id": 858387229
+    }
+  ],
+  "complete": true
+}

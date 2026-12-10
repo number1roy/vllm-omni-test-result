@@ -1,0 +1,29 @@
+{
+  "vae_s": {
+    "reference_mean_s": 3.7287713333333334,
+    "candidate_mean_s": 2.1656016666666664,
+    "speedup": 1.7218177242506127,
+    "reduction_pct": 41.921843066447096,
+    "noise_floor_s": 0.027477000000000196,
+    "minimum_gain_s": 0.08243100000000059,
+    "stable_in_window": true
+  },
+  "wall_s": {
+    "reference_mean_s": 76.06755633333333,
+    "candidate_mean_s": 74.66916033333334,
+    "speedup": 1.0187278923957006,
+    "reduction_pct": 1.8383606196998394,
+    "noise_floor_s": 0.8308880000000016,
+    "minimum_gain_s": 2.492664000000005,
+    "stable_in_window": false
+  },
+  "server_inference_s": {
+    "reference_mean_s": 76.06066666666666,
+    "candidate_mean_s": 74.66266666666667,
+    "speedup": 1.0187242173687876,
+    "reduction_pct": 1.8380065035804702,
+    "noise_floor_s": 0.8310000000000031,
+    "minimum_gain_s": 2.493000000000009,
+    "stable_in_window": false
+  }
+}

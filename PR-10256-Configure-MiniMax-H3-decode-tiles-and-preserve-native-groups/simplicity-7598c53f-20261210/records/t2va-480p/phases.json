@@ -1,0 +1,47 @@
+{
+  "job_id": "npuq-790b279dd942425486a19c78b89ee9df",
+  "phases": [
+    {
+      "phase": "main.warmup1",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 340.6187813610304,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.warmup1"
+    },
+    {
+      "phase": "main.warmup2",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 337.26907888101414,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.warmup2"
+    },
+    {
+      "phase": "main.formal1",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 638.2906915819622,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.formal1"
+    },
+    {
+      "phase": "pr.warmup1",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 332.95104106899817,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.warmup1"
+    },
+    {
+      "phase": "pr.warmup2",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 332.4643652450177,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.warmup2"
+    },
+    {
+      "phase": "pr.formal1",
+      "command_exit": 0,
+      "validation_exit": 0,
+      "elapsed_seconds": 629.7948183670524,
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.formal1"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "npuq-790b279dd942425486a19c78b89ee9df",
+  "agent_id": "agent-c3c46725d460b76bbefb",
+  "state": "succeeded",
+  "kind": "performance",
+  "cards": 16,
+  "priority": "medium",
+  "cwd": "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f",
+  "allowed_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "task_id": "pr10256-simplicity-20261209",
+  "session_id": "01a21aed-b6be-7cc0-9cf2-acdea00e0fef",
+  "purpose": "PR10256 7598c53f T2VA main/pr after prompt provisioning",
+  "estimated_seconds": 1800,
+  "usage_metadata_complete": true,
+  "preempted_by": null,
+  "retry_job_id": null,
+  "retry_root_id": "npuq-790b279dd942425486a19c78b89ee9df",
+  "attempt": 1,
+  "recovery_ticket": null,
+  "created": 1796868573.3857272,
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df",
+  "simulation": false,
+  "queue_wait_seconds": 2.1550467014312744,
+  "max_run_seconds": 3600.0,
+  "alert": null,
+  "message": null,
+  "result": {
+    "job_id": "npuq-790b279dd942425486a19c78b89ee9df",
+    "marker": "5c9056cffc8b4d838f6b808f0a34f15d",
+    "worker_identity": {
+      "pid": 2095252,
+      "state": "R",
+      "start_ticks": 49158077,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "engine_identity": {
+      "pid": 2095253,
+      "state": "R",
+      "start_ticks": 49158083,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "fence_token": 323,
+    "simulation": false,
+    "phases": [
+      {
+        "phase": "main.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 340.6187813610304,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.warmup1"
+      },
+      {
+        "phase": "main.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 337.26907888101414,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.warmup2"
+      },
+      {
+        "phase": "main.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 638.2906915819622,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.formal1"
+      },
+      {
+        "phase": "pr.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 332.95104106899817,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.warmup1"
+      },
+      {
+        "phase": "pr.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 332.4643652450177,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.warmup2"
+      },
+      {
+        "phase": "pr.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 629.7948183670524,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.formal1"
+      }
+    ],
+    "success": true,
+    "drained": true,
+    "successful_complete_warmups": 4,
+    "successful_complete_warmups_by_stage": {
+      "main": 2,
+      "pr": 2
+    },
+    "engine_drained": true,
+    "completed_at": 1796871186.955323,
+    "guardian_drained": true
+  },
+  "started_at": 1796868575.5407736,
+  "elapsed_seconds": 2613.3273401260376,
+  "estimated_remaining_seconds": 0,
+  "estimate_overdue_seconds": 813.3273401260376,
+  "estimated_finish_at": null,
+  "teardown_timeouts_seconds": {
+    "plan": 120.0,
+    "stages": {
+      "main": 120.0,
+      "pr": 120.0
+    }
+  },
+  "requested_job_id": "npuq-790b279dd942425486a19c78b89ee9df"
+}

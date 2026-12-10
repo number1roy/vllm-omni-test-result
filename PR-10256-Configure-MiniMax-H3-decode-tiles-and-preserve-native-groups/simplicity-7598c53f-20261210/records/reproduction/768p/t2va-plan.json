@@ -1,0 +1,100 @@
+{
+  "stages": [
+    {
+      "name": "main",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/launch.sh",
+        "t2va",
+        "main",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/validate_t2va.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/launch.sh",
+        "t2va",
+        "main",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "native",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/launch.sh",
+        "t2va",
+        "native",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/validate_t2va.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/launch.sh",
+        "t2va",
+        "native",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "pr",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/launch.sh",
+        "t2va",
+        "pr",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/validate_t2va.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/launch.sh",
+        "t2va",
+        "pr",
+        "formal"
+      ],
+      "formal_runs": 1
+    }
+  ]
+}

@@ -1,0 +1,2918 @@
+{
+  "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "source_base": "ea2941630adf462f69211c8e1f440ef07421057f",
+  "source_job": "npuq-bc3e76a626d945a7badea496df210c7b",
+  "workload": {
+    "task": "t2va",
+    "width": 1344,
+    "height": 768,
+    "frames": 294,
+    "fps": 24,
+    "duration_s": 12.25,
+    "steps": 20,
+    "seed": 1101
+  },
+  "request": {
+    "prompt": "Two red balloons float up past a brick building at dawn.",
+    "width": 1344,
+    "height": 768,
+    "fps": 24,
+    "num_inference_steps": 20,
+    "flow_shift": 12.0,
+    "seed": 1101,
+    "extra_params": "{\"task\": \"t2va\", \"duration\": 12.25, \"aspect_ratio\": \"16:9\", \"audio_flow_shift\": 3.0, \"preencode_mp4\": false, \"video_codec_options\": {\"preset\": \"ultrafast\", \"threads\": \"4\"}}"
+  },
+  "arms": {
+    "main": {
+      "source_head": "ea2941630adf462f69211c8e1f440ef07421057f",
+      "options": {},
+      "formal_samples": [
+        {
+          "label": "formal-1",
+          "wall_s": 358.577906,
+          "vae_s": 7.347394,
+          "server_inference_s": 358.566,
+          "server_peak_memory_mb": 20872.0,
+          "stages": {
+            "MiniMaxH3Pipeline.encode_prompt": {
+              "max_s": 0.392786,
+              "rank_samples": {
+                "3": [
+                  0.392688,
+                  1142
+                ],
+                "6": [
+                  0.392733,
+                  1143
+                ],
+                "1": [
+                  0.392717,
+                  1144
+                ],
+                "5": [
+                  0.392674,
+                  1145
+                ],
+                "4": [
+                  0.392723,
+                  1146
+                ],
+                "2": [
+                  0.392733,
+                  1147
+                ],
+                "7": [
+                  0.39267,
+                  1148
+                ],
+                "0": [
+                  0.392786,
+                  1149
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline._encode_local_media": {
+              "max_s": 0.002551,
+              "rank_samples": {
+                "0": [
+                  0.002335,
+                  1150
+                ],
+                "4": [
+                  0.002443,
+                  1151
+                ],
+                "1": [
+                  0.002483,
+                  1152
+                ],
+                "5": [
+                  0.002475,
+                  1153
+                ],
+                "6": [
+                  0.002509,
+                  1154
+                ],
+                "3": [
+                  0.002551,
+                  1155
+                ],
+                "2": [
+                  0.002459,
+                  1156
+                ],
+                "7": [
+                  0.00247,
+                  1157
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.diffuse": {
+              "max_s": 344.193666,
+              "rank_samples": {
+                "1": [
+                  344.193055,
+                  1181
+                ],
+                "2": [
+                  344.193307,
+                  1182
+                ],
+                "7": [
+                  344.193499,
+                  1183
+                ],
+                "6": [
+                  344.193503,
+                  1184
+                ],
+                "5": [
+                  344.193507,
+                  1185
+                ],
+                "4": [
+                  344.193524,
+                  1186
+                ],
+                "3": [
+                  344.193533,
+                  1187
+                ],
+                "0": [
+                  344.193666,
+                  1188
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.video_vae.decode_latent": {
+              "max_s": 7.347394,
+              "rank_samples": {
+                "1": [
+                  7.271372,
+                  1189
+                ],
+                "4": [
+                  7.338056,
+                  1190
+                ],
+                "6": [
+                  7.347394,
+                  1191
+                ],
+                "0": [
+                  7.263446,
+                  1192
+                ],
+                "3": [
+                  7.254939,
+                  1193
+                ],
+                "2": [
+                  7.255146,
+                  1194
+                ],
+                "7": [
+                  7.330339,
+                  1195
+                ],
+                "5": [
+                  7.33867,
+                  1196
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.audio_vae.decode_latent": {
+              "max_s": 2.416351,
+              "rank_samples": {
+                "0": [
+                  2.415819,
+                  1197
+                ],
+                "1": [
+                  2.415284,
+                  1198
+                ],
+                "3": [
+                  2.416278,
+                  1199
+                ],
+                "2": [
+                  2.415839,
+                  1200
+                ],
+                "7": [
+                  2.416351,
+                  1201
+                ],
+                "4": [
+                  2.41566,
+                  1202
+                ],
+                "5": [
+                  2.415914,
+                  1203
+                ],
+                "6": [
+                  2.415894,
+                  1208
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.decode": {
+              "max_s": 11.688861,
+              "rank_samples": {
+                "0": [
+                  11.584171,
+                  1204
+                ],
+                "1": [
+                  11.587171,
+                  1205
+                ],
+                "3": [
+                  11.587341,
+                  1206
+                ],
+                "2": [
+                  11.601921,
+                  1207
+                ],
+                "7": [
+                  11.619693,
+                  1209
+                ],
+                "4": [
+                  11.621385,
+                  1210
+                ],
+                "5": [
+                  11.622847,
+                  1211
+                ],
+                "6": [
+                  11.688861,
+                  1212
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.forward": {
+              "max_s": 356.407758,
+              "rank_samples": {
+                "0": [
+                  356.295568,
+                  1213
+                ],
+                "3": [
+                  356.298934,
+                  1214
+                ],
+                "1": [
+                  356.309737,
+                  1215
+                ],
+                "2": [
+                  356.313523,
+                  1216
+                ],
+                "7": [
+                  356.332951,
+                  1217
+                ],
+                "4": [
+                  356.333131,
+                  1218
+                ],
+                "5": [
+                  356.342509,
+                  1219
+                ],
+                "6": [
+                  356.407758,
+                  1220
+                ]
+              }
+            }
+          },
+          "headers": {
+            "date": "Thu, 10 Dec 2026 03:28:53 GMT",
+            "server": "uvicorn",
+            "x-request-id": "video_sync-9419022f652d743d",
+            "x-model": "pr10256-t2va-768p-main",
+            "x-inference-time-s": "358.566",
+            "x-stage-durations": "{\"MiniMaxH3Pipeline.encode_prompt\":0.3927863510325551,\"MiniMaxH3Pipeline._encode_local_media\":0.0023352979915216565,\"MiniMaxH3Pipeline.diffuse\":344.1936664209934,\"MiniMaxH3Pipeline.video_vae.decode_latent\":7.263445811986458,\"MiniMaxH3Pipeline.audio_vae.decode_latent\":2.415819293993991,\"MiniMaxH3Pipeline.decode\":11.584171270951629,\"queue_wait_ms\":0.37325709126889706,\"stage_0_gen_ms\":357245.14318595175}",
+            "x-peak-memory-mb": "20872.000",
+            "content-length": "13959685",
+            "content-type": "video/mp4",
+            "vary": "Origin"
+          },
+          "mp4": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/main.formal1/formal-1.mp4",
+          "mp4_sha256": "8e57e2e95c7f644296bcd5bab115476a2eb09b2333662e1deb5398938a2b57ea",
+          "media_stream_duration_s": {
+            "video": 12.25,
+            "audio": 12.25
+          },
+          "media_stream_start_s": {
+            "video": 0.0,
+            "audio": 0.0
+          },
+          "av_duration_difference_s": 0.0,
+          "delivered_rgb": {
+            "sha256": "74dd127ddc7d428655947a2c3a932d21758058db92d44ae1bd23dff6ede7c572",
+            "bytes": 910393344
+          },
+          "decoded_pcm": {
+            "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+            "bytes": 3137536
+          }
+        },
+        {
+          "label": "formal-2",
+          "wall_s": 357.780086,
+          "vae_s": 7.276469,
+          "server_inference_s": 357.767,
+          "server_peak_memory_mb": 20872.0,
+          "stages": {
+            "MiniMaxH3Pipeline.encode_prompt": {
+              "max_s": 0.372753,
+              "rank_samples": {
+                "1": [
+                  0.37265,
+                  1229
+                ],
+                "6": [
+                  0.372654,
+                  1230
+                ],
+                "3": [
+                  0.372616,
+                  1231
+                ],
+                "2": [
+                  0.372691,
+                  1232
+                ],
+                "5": [
+                  0.372631,
+                  1233
+                ],
+                "4": [
+                  0.372695,
+                  1234
+                ],
+                "7": [
+                  0.37263,
+                  1235
+                ],
+                "0": [
+                  0.372753,
+                  1236
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline._encode_local_media": {
+              "max_s": 0.00269,
+              "rank_samples": {
+                "0": [
+                  0.002484,
+                  1237
+                ],
+                "2": [
+                  0.002586,
+                  1238
+                ],
+                "1": [
+                  0.002655,
+                  1239
+                ],
+                "4": [
+                  0.002569,
+                  1240
+                ],
+                "3": [
+                  0.00263,
+                  1241
+                ],
+                "6": [
+                  0.00269,
+                  1242
+                ],
+                "5": [
+                  0.00263,
+                  1243
+                ],
+                "7": [
+                  0.002604,
+                  1244
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.diffuse": {
+              "max_s": 343.516398,
+              "rank_samples": {
+                "0": [
+                  343.515982,
+                  1268
+                ],
+                "5": [
+                  343.515911,
+                  1269
+                ],
+                "3": [
+                  343.516035,
+                  1270
+                ],
+                "2": [
+                  343.51615,
+                  1271
+                ],
+                "7": [
+                  343.516297,
+                  1272
+                ],
+                "6": [
+                  343.516346,
+                  1273
+                ],
+                "4": [
+                  343.516398,
+                  1274
+                ],
+                "1": [
+                  343.516348,
+                  1275
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.video_vae.decode_latent": {
+              "max_s": 7.276469,
+              "rank_samples": {
+                "2": [
+                  7.192283,
+                  1276
+                ],
+                "0": [
+                  7.189411,
+                  1277
+                ],
+                "5": [
+                  7.276469,
+                  1278
+                ],
+                "3": [
+                  7.201157,
+                  1279
+                ],
+                "7": [
+                  7.26357,
+                  1280
+                ],
+                "1": [
+                  7.200593,
+                  1281
+                ],
+                "4": [
+                  7.274248,
+                  1282
+                ],
+                "6": [
+                  7.267323,
+                  1283
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.audio_vae.decode_latent": {
+              "max_s": 2.416426,
+              "rank_samples": {
+                "0": [
+                  2.415844,
+                  1284
+                ],
+                "2": [
+                  2.416077,
+                  1285
+                ],
+                "1": [
+                  2.415813,
+                  1286
+                ],
+                "3": [
+                  2.416241,
+                  1287
+                ],
+                "6": [
+                  2.415421,
+                  1288
+                ],
+                "7": [
+                  2.416028,
+                  1289
+                ],
+                "5": [
+                  2.416426,
+                  1290
+                ],
+                "4": [
+                  2.415816,
+                  1291
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.decode": {
+              "max_s": 11.574676,
+              "rank_samples": {
+                "0": [
+                  11.501761,
+                  1292
+                ],
+                "2": [
+                  11.511767,
+                  1293
+                ],
+                "1": [
+                  11.527003,
+                  1294
+                ],
+                "3": [
+                  11.528368,
+                  1295
+                ],
+                "6": [
+                  11.545241,
+                  1296
+                ],
+                "5": [
+                  11.559735,
+                  1297
+                ],
+                "4": [
+                  11.56882,
+                  1298
+                ],
+                "7": [
+                  11.574676,
+                  1299
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.forward": {
+              "max_s": 355.610892,
+              "rank_samples": {
+                "0": [
+                  355.528696,
+                  1300
+                ],
+                "2": [
+                  355.533915,
+                  1301
+                ],
+                "3": [
+                  355.544585,
+                  1302
+                ],
+                "1": [
+                  355.546051,
+                  1303
+                ],
+                "6": [
+                  355.567172,
+                  1304
+                ],
+                "5": [
+                  355.574656,
+                  1305
+                ],
+                "7": [
+                  355.589835,
+                  1306
+                ],
+                "4": [
+                  355.610892,
+                  1307
+                ]
+              }
+            }
+          },
+          "headers": {
+            "date": "Thu, 10 Dec 2026 03:34:52 GMT",
+            "server": "uvicorn",
+            "x-request-id": "video_sync-b1f7f1c03586da52",
+            "x-model": "pr10256-t2va-768p-main",
+            "x-inference-time-s": "357.767",
+            "x-stage-durations": "{\"MiniMaxH3Pipeline.encode_prompt\":0.37275262200273573,\"MiniMaxH3Pipeline._encode_local_media\":0.0024840309633873403,\"MiniMaxH3Pipeline.diffuse\":343.51598225097405,\"MiniMaxH3Pipeline.video_vae.decode_latent\":7.1894112980226055,\"MiniMaxH3Pipeline.audio_vae.decode_latent\":2.415843599010259,\"MiniMaxH3Pipeline.decode\":11.501761286053807,\"queue_wait_ms\":0.35890203434973955,\"stage_0_gen_ms\":356527.42786100134}",
+            "x-peak-memory-mb": "20872.000",
+            "content-length": "13959685",
+            "content-type": "video/mp4",
+            "vary": "Origin"
+          },
+          "mp4": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/main.formal1/formal-2.mp4",
+          "mp4_sha256": "8e57e2e95c7f644296bcd5bab115476a2eb09b2333662e1deb5398938a2b57ea",
+          "media_stream_duration_s": {
+            "video": 12.25,
+            "audio": 12.25
+          },
+          "media_stream_start_s": {
+            "video": 0.0,
+            "audio": 0.0
+          },
+          "av_duration_difference_s": 0.0,
+          "delivered_rgb": {
+            "sha256": "74dd127ddc7d428655947a2c3a932d21758058db92d44ae1bd23dff6ede7c572",
+            "bytes": 910393344
+          },
+          "decoded_pcm": {
+            "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+            "bytes": 3137536
+          }
+        },
+        {
+          "label": "formal-3",
+          "wall_s": 351.447545,
+          "vae_s": 7.332489,
+          "server_inference_s": 351.435,
+          "server_peak_memory_mb": 20872.0,
+          "stages": {
+            "MiniMaxH3Pipeline.encode_prompt": {
+              "max_s": 0.385392,
+              "rank_samples": {
+                "3": [
+                  0.385309,
+                  1316
+                ],
+                "5": [
+                  0.385238,
+                  1317
+                ],
+                "2": [
+                  0.385333,
+                  1318
+                ],
+                "6": [
+                  0.385316,
+                  1319
+                ],
+                "1": [
+                  0.385286,
+                  1320
+                ],
+                "4": [
+                  0.385328,
+                  1321
+                ],
+                "7": [
+                  0.385263,
+                  1322
+                ],
+                "0": [
+                  0.385392,
+                  1323
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline._encode_local_media": {
+              "max_s": 0.002676,
+              "rank_samples": {
+                "0": [
+                  0.002476,
+                  1324
+                ],
+                "2": [
+                  0.002608,
+                  1325
+                ],
+                "4": [
+                  0.002565,
+                  1326
+                ],
+                "6": [
+                  0.002603,
+                  1327
+                ],
+                "3": [
+                  0.002676,
+                  1328
+                ],
+                "5": [
+                  0.002662,
+                  1329
+                ],
+                "1": [
+                  0.002603,
+                  1330
+                ],
+                "7": [
+                  0.002615,
+                  1331
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.diffuse": {
+              "max_s": 337.050498,
+              "rank_samples": {
+                "6": [
+                  337.050107,
+                  1355
+                ],
+                "5": [
+                  337.050182,
+                  1356
+                ],
+                "1": [
+                  337.050167,
+                  1357
+                ],
+                "4": [
+                  337.05026,
+                  1358
+                ],
+                "0": [
+                  337.050421,
+                  1359
+                ],
+                "2": [
+                  337.050369,
+                  1360
+                ],
+                "3": [
+                  337.050381,
+                  1361
+                ],
+                "7": [
+                  337.050498,
+                  1362
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.video_vae.decode_latent": {
+              "max_s": 7.332489,
+              "rank_samples": {
+                "7": [
+                  7.321638,
+                  1363
+                ],
+                "4": [
+                  7.295407,
+                  1364
+                ],
+                "6": [
+                  7.322223,
+                  1365
+                ],
+                "1": [
+                  7.254561,
+                  1366
+                ],
+                "5": [
+                  7.332489,
+                  1367
+                ],
+                "2": [
+                  7.235561,
+                  1368
+                ],
+                "0": [
+                  7.243225,
+                  1369
+                ],
+                "3": [
+                  7.250374,
+                  1370
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.audio_vae.decode_latent": {
+              "max_s": 2.416485,
+              "rank_samples": {
+                "2": [
+                  2.415944,
+                  1371
+                ],
+                "0": [
+                  2.41563,
+                  1372
+                ],
+                "3": [
+                  2.416355,
+                  1373
+                ],
+                "1": [
+                  2.415355,
+                  1374
+                ],
+                "7": [
+                  2.415888,
+                  1375
+                ],
+                "6": [
+                  2.415501,
+                  1376
+                ],
+                "4": [
+                  2.415589,
+                  1377
+                ],
+                "5": [
+                  2.416485,
+                  1378
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.decode": {
+              "max_s": 11.607912,
+              "rank_samples": {
+                "2": [
+                  11.554697,
+                  1379
+                ],
+                "3": [
+                  11.571141,
+                  1380
+                ],
+                "0": [
+                  11.571465,
+                  1381
+                ],
+                "1": [
+                  11.573134,
+                  1382
+                ],
+                "7": [
+                  11.592415,
+                  1383
+                ],
+                "6": [
+                  11.59253,
+                  1384
+                ],
+                "4": [
+                  11.595624,
+                  1385
+                ],
+                "5": [
+                  11.607912,
+                  1386
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.forward": {
+              "max_s": 349.169135,
+              "rank_samples": {
+                "2": [
+                  349.121878,
+                  1387
+                ],
+                "3": [
+                  349.132108,
+                  1388
+                ],
+                "0": [
+                  349.143099,
+                  1389
+                ],
+                "1": [
+                  349.153326,
+                  1390
+                ],
+                "7": [
+                  349.154098,
+                  1391
+                ],
+                "6": [
+                  349.16049,
+                  1392
+                ],
+                "4": [
+                  349.162308,
+                  1393
+                ],
+                "5": [
+                  349.169135,
+                  1394
+                ]
+              }
+            }
+          },
+          "headers": {
+            "date": "Thu, 10 Dec 2026 03:40:48 GMT",
+            "server": "uvicorn",
+            "x-request-id": "video_sync-a87b6dda511885cb",
+            "x-model": "pr10256-t2va-768p-main",
+            "x-inference-time-s": "351.435",
+            "x-stage-durations": "{\"MiniMaxH3Pipeline.encode_prompt\":0.38539241097168997,\"MiniMaxH3Pipeline._encode_local_media\":0.002475892018992454,\"MiniMaxH3Pipeline.diffuse\":337.0504205780453,\"MiniMaxH3Pipeline.video_vae.decode_latent\":7.243224587000441,\"MiniMaxH3Pipeline.audio_vae.decode_latent\":2.4156299039605074,\"MiniMaxH3Pipeline.decode\":11.571465181943495,\"queue_wait_ms\":0.3756789956241846,\"stage_0_gen_ms\":350129.0103729698}",
+            "x-peak-memory-mb": "20872.000",
+            "content-length": "13959685",
+            "content-type": "video/mp4",
+            "vary": "Origin"
+          },
+          "mp4": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/main.formal1/formal-3.mp4",
+          "mp4_sha256": "8e57e2e95c7f644296bcd5bab115476a2eb09b2333662e1deb5398938a2b57ea",
+          "media_stream_duration_s": {
+            "video": 12.25,
+            "audio": 12.25
+          },
+          "media_stream_start_s": {
+            "video": 0.0,
+            "audio": 0.0
+          },
+          "av_duration_difference_s": 0.0,
+          "delivered_rgb": {
+            "sha256": "74dd127ddc7d428655947a2c3a932d21758058db92d44ae1bd23dff6ede7c572",
+            "bytes": 910393344
+          },
+          "decoded_pcm": {
+            "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+            "bytes": 3137536
+          }
+        }
+      ],
+      "server_peak_memory_mb": 20872.0,
+      "preview": "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/t2va-media/main-preview.mp4"
+    },
+    "native": {
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+      "options": {
+        "video_vae_decode": {
+          "tile_min_overlap": 16,
+          "tile_size": 288
+        }
+      },
+      "formal_samples": [
+        {
+          "label": "formal-1",
+          "wall_s": 355.526997,
+          "vae_s": 4.39804,
+          "server_inference_s": 355.514,
+          "server_peak_memory_mb": 20050.0,
+          "stages": {
+            "MiniMaxH3Pipeline.encode_prompt": {
+              "max_s": 0.372995,
+              "rank_samples": {
+                "5": [
+                  0.372919,
+                  1150
+                ],
+                "4": [
+                  0.372939,
+                  1151
+                ],
+                "1": [
+                  0.372903,
+                  1152
+                ],
+                "2": [
+                  0.372919,
+                  1153
+                ],
+                "3": [
+                  0.372776,
+                  1154
+                ],
+                "6": [
+                  0.372897,
+                  1155
+                ],
+                "0": [
+                  0.372995,
+                  1156
+                ],
+                "7": [
+                  0.372906,
+                  1157
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline._encode_local_media": {
+              "max_s": 0.002594,
+              "rank_samples": {
+                "0": [
+                  0.0024,
+                  1158
+                ],
+                "4": [
+                  0.00253,
+                  1159
+                ],
+                "1": [
+                  0.002522,
+                  1160
+                ],
+                "2": [
+                  0.002506,
+                  1161
+                ],
+                "3": [
+                  0.002511,
+                  1162
+                ],
+                "6": [
+                  0.0025,
+                  1163
+                ],
+                "7": [
+                  0.002486,
+                  1164
+                ],
+                "5": [
+                  0.002594,
+                  1165
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.diffuse": {
+              "max_s": 344.27353,
+              "rank_samples": {
+                "6": [
+                  344.273021,
+                  1189
+                ],
+                "3": [
+                  344.272985,
+                  1190
+                ],
+                "0": [
+                  344.27326,
+                  1191
+                ],
+                "4": [
+                  344.273108,
+                  1192
+                ],
+                "1": [
+                  344.273288,
+                  1193
+                ],
+                "2": [
+                  344.273317,
+                  1194
+                ],
+                "5": [
+                  344.273411,
+                  1195
+                ],
+                "7": [
+                  344.27353,
+                  1196
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.video_vae.decode_latent": {
+              "max_s": 4.39804,
+              "rank_samples": {
+                "6": [
+                  4.356071,
+                  1197
+                ],
+                "4": [
+                  4.39804,
+                  1198
+                ],
+                "1": [
+                  4.316747,
+                  1199
+                ],
+                "0": [
+                  4.303284,
+                  1200
+                ],
+                "3": [
+                  4.309702,
+                  1201
+                ],
+                "7": [
+                  4.387647,
+                  1202
+                ],
+                "2": [
+                  4.305511,
+                  1203
+                ],
+                "5": [
+                  4.395475,
+                  1204
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.audio_vae.decode_latent": {
+              "max_s": 2.417019,
+              "rank_samples": {
+                "0": [
+                  2.415654,
+                  1205
+                ],
+                "1": [
+                  2.415997,
+                  1206
+                ],
+                "7": [
+                  2.417019,
+                  1207
+                ],
+                "3": [
+                  2.415717,
+                  1208
+                ],
+                "5": [
+                  2.4159,
+                  1209
+                ],
+                "2": [
+                  2.415731,
+                  1210
+                ],
+                "6": [
+                  2.41518,
+                  1211
+                ],
+                "4": [
+                  2.415953,
+                  1212
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.decode": {
+              "max_s": 8.648571,
+              "rank_samples": {
+                "0": [
+                  8.603908,
+                  1213
+                ],
+                "1": [
+                  8.611568,
+                  1214
+                ],
+                "7": [
+                  8.611583,
+                  1215
+                ],
+                "3": [
+                  8.615462,
+                  1216
+                ],
+                "5": [
+                  8.624898,
+                  1217
+                ],
+                "2": [
+                  8.626947,
+                  1218
+                ],
+                "6": [
+                  8.641942,
+                  1219
+                ],
+                "4": [
+                  8.648571,
+                  1220
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.forward": {
+              "max_s": 353.418789,
+              "rank_samples": {
+                "0": [
+                  353.37505,
+                  1221
+                ],
+                "1": [
+                  353.383898,
+                  1222
+                ],
+                "7": [
+                  353.390942,
+                  1223
+                ],
+                "3": [
+                  353.396059,
+                  1224
+                ],
+                "5": [
+                  353.397505,
+                  1225
+                ],
+                "2": [
+                  353.398597,
+                  1226
+                ],
+                "6": [
+                  353.413074,
+                  1227
+                ],
+                "4": [
+                  353.418789,
+                  1228
+                ]
+              }
+            }
+          },
+          "headers": {
+            "date": "Thu, 10 Dec 2026 04:22:47 GMT",
+            "server": "uvicorn",
+            "x-request-id": "video_sync-89e1e4f59ac1d4fd",
+            "x-model": "pr10256-t2va-768p-native",
+            "x-inference-time-s": "355.514",
+            "x-stage-durations": "{\"MiniMaxH3Pipeline.encode_prompt\":0.3729949499829672,\"MiniMaxH3Pipeline._encode_local_media\":0.0023998519754968584,\"MiniMaxH3Pipeline.diffuse\":344.27325953997206,\"MiniMaxH3Pipeline.video_vae.decode_latent\":4.303284026973415,\"MiniMaxH3Pipeline.audio_vae.decode_latent\":2.4156542349956,\"MiniMaxH3Pipeline.decode\":8.60390801000176,\"queue_wait_ms\":0.47433003783226013,\"stage_0_gen_ms\":354273.093514028}",
+            "x-peak-memory-mb": "20050.000",
+            "content-length": "14394144",
+            "content-type": "video/mp4",
+            "vary": "Origin"
+          },
+          "mp4": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/native.formal1/formal-1.mp4",
+          "mp4_sha256": "dddd87fd575283c63700af5e4d7553014baca4c386bce5f40e5745ac593c2184",
+          "media_stream_duration_s": {
+            "video": 12.25,
+            "audio": 12.25
+          },
+          "media_stream_start_s": {
+            "video": 0.0,
+            "audio": 0.0
+          },
+          "av_duration_difference_s": 0.0,
+          "delivered_rgb": {
+            "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+            "bytes": 910393344
+          },
+          "decoded_pcm": {
+            "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+            "bytes": 3137536
+          }
+        },
+        {
+          "label": "formal-2",
+          "wall_s": 355.787801,
+          "vae_s": 4.371636,
+          "server_inference_s": 355.775,
+          "server_peak_memory_mb": 20050.0,
+          "stages": {
+            "MiniMaxH3Pipeline.encode_prompt": {
+              "max_s": 0.394481,
+              "rank_samples": {
+                "1": [
+                  0.394446,
+                  1237
+                ],
+                "3": [
+                  0.394347,
+                  1238
+                ],
+                "4": [
+                  0.394427,
+                  1239
+                ],
+                "0": [
+                  0.394481,
+                  1240
+                ],
+                "6": [
+                  0.394326,
+                  1241
+                ],
+                "2": [
+                  0.394396,
+                  1242
+                ],
+                "7": [
+                  0.394405,
+                  1243
+                ],
+                "5": [
+                  0.394416,
+                  1244
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline._encode_local_media": {
+              "max_s": 0.002651,
+              "rank_samples": {
+                "4": [
+                  0.00257,
+                  1245
+                ],
+                "0": [
+                  0.002536,
+                  1246
+                ],
+                "1": [
+                  0.002596,
+                  1247
+                ],
+                "5": [
+                  0.002523,
+                  1248
+                ],
+                "7": [
+                  0.002558,
+                  1249
+                ],
+                "6": [
+                  0.002592,
+                  1250
+                ],
+                "3": [
+                  0.002651,
+                  1251
+                ],
+                "2": [
+                  0.002607,
+                  1252
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.diffuse": {
+              "max_s": 344.502259,
+              "rank_samples": {
+                "7": [
+                  344.501904,
+                  1276
+                ],
+                "6": [
+                  344.501902,
+                  1277
+                ],
+                "3": [
+                  344.501954,
+                  1278
+                ],
+                "5": [
+                  344.502039,
+                  1279
+                ],
+                "2": [
+                  344.501997,
+                  1280
+                ],
+                "0": [
+                  344.502188,
+                  1281
+                ],
+                "4": [
+                  344.502259,
+                  1282
+                ],
+                "1": [
+                  344.502212,
+                  1283
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.video_vae.decode_latent": {
+              "max_s": 4.371636,
+              "rank_samples": {
+                "2": [
+                  4.294839,
+                  1284
+                ],
+                "7": [
+                  4.363237,
+                  1285
+                ],
+                "5": [
+                  4.370097,
+                  1286
+                ],
+                "3": [
+                  4.289736,
+                  1287
+                ],
+                "6": [
+                  4.371636,
+                  1288
+                ],
+                "1": [
+                  4.299873,
+                  1289
+                ],
+                "0": [
+                  4.289528,
+                  1290
+                ],
+                "4": [
+                  4.359781,
+                  1291
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.audio_vae.decode_latent": {
+              "max_s": 2.416677,
+              "rank_samples": {
+                "6": [
+                  2.415784,
+                  1292
+                ],
+                "5": [
+                  2.415685,
+                  1293
+                ],
+                "4": [
+                  2.416079,
+                  1294
+                ],
+                "7": [
+                  2.416677,
+                  1295
+                ],
+                "2": [
+                  2.415858,
+                  1296
+                ],
+                "3": [
+                  2.415798,
+                  1297
+                ],
+                "1": [
+                  2.416438,
+                  1298
+                ],
+                "0": [
+                  2.415722,
+                  1299
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.decode": {
+              "max_s": 8.617654,
+              "rank_samples": {
+                "5": [
+                  8.562753,
+                  1300
+                ],
+                "6": [
+                  8.563988,
+                  1301
+                ],
+                "4": [
+                  8.562586,
+                  1302
+                ],
+                "7": [
+                  8.583876,
+                  1303
+                ],
+                "2": [
+                  8.585477,
+                  1304
+                ],
+                "3": [
+                  8.578533,
+                  1305
+                ],
+                "1": [
+                  8.591492,
+                  1306
+                ],
+                "0": [
+                  8.617654,
+                  1307
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.forward": {
+              "max_s": 353.639288,
+              "rank_samples": {
+                "5": [
+                  353.585606,
+                  1308
+                ],
+                "6": [
+                  353.585757,
+                  1309
+                ],
+                "4": [
+                  353.592229,
+                  1310
+                ],
+                "7": [
+                  353.606309,
+                  1311
+                ],
+                "2": [
+                  353.607313,
+                  1312
+                ],
+                "3": [
+                  353.6075,
+                  1313
+                ],
+                "1": [
+                  353.613532,
+                  1314
+                ],
+                "0": [
+                  353.639288,
+                  1315
+                ]
+              }
+            }
+          },
+          "headers": {
+            "date": "Thu, 10 Dec 2026 04:28:42 GMT",
+            "server": "uvicorn",
+            "x-request-id": "video_sync-ae89c9b369849b1f",
+            "x-model": "pr10256-t2va-768p-native",
+            "x-inference-time-s": "355.775",
+            "x-stage-durations": "{\"MiniMaxH3Pipeline.encode_prompt\":0.3944809039821848,\"MiniMaxH3Pipeline._encode_local_media\":0.0025357079575769603,\"MiniMaxH3Pipeline.diffuse\":344.50218773196684,\"MiniMaxH3Pipeline.video_vae.decode_latent\":4.289527815009933,\"MiniMaxH3Pipeline.audio_vae.decode_latent\":2.415721867000684,\"MiniMaxH3Pipeline.decode\":8.617653900990263,\"queue_wait_ms\":0.43631199514493346,\"stage_0_gen_ms\":354535.2278529899}",
+            "x-peak-memory-mb": "20050.000",
+            "content-length": "14394144",
+            "content-type": "video/mp4",
+            "vary": "Origin"
+          },
+          "mp4": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/native.formal1/formal-2.mp4",
+          "mp4_sha256": "dddd87fd575283c63700af5e4d7553014baca4c386bce5f40e5745ac593c2184",
+          "media_stream_duration_s": {
+            "video": 12.25,
+            "audio": 12.25
+          },
+          "media_stream_start_s": {
+            "video": 0.0,
+            "audio": 0.0
+          },
+          "av_duration_difference_s": 0.0,
+          "delivered_rgb": {
+            "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+            "bytes": 910393344
+          },
+          "decoded_pcm": {
+            "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+            "bytes": 3137536
+          }
+        },
+        {
+          "label": "formal-3",
+          "wall_s": 348.887825,
+          "vae_s": 4.395831,
+          "server_inference_s": 348.875,
+          "server_peak_memory_mb": 20050.0,
+          "stages": {
+            "MiniMaxH3Pipeline.encode_prompt": {
+              "max_s": 0.387896,
+              "rank_samples": {
+                "2": [
+                  0.387836,
+                  1324
+                ],
+                "7": [
+                  0.387829,
+                  1325
+                ],
+                "5": [
+                  0.387827,
+                  1326
+                ],
+                "3": [
+                  0.387847,
+                  1327
+                ],
+                "6": [
+                  0.38782,
+                  1328
+                ],
+                "4": [
+                  0.387823,
+                  1329
+                ],
+                "1": [
+                  0.387843,
+                  1330
+                ],
+                "0": [
+                  0.387896,
+                  1331
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline._encode_local_media": {
+              "max_s": 0.002743,
+              "rank_samples": {
+                "0": [
+                  0.002545,
+                  1332
+                ],
+                "4": [
+                  0.002623,
+                  1333
+                ],
+                "2": [
+                  0.002733,
+                  1334
+                ],
+                "1": [
+                  0.002618,
+                  1335
+                ],
+                "3": [
+                  0.002694,
+                  1336
+                ],
+                "7": [
+                  0.002724,
+                  1337
+                ],
+                "5": [
+                  0.002741,
+                  1338
+                ],
+                "6": [
+                  0.002743,
+                  1339
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.diffuse": {
+              "max_s": 337.655318,
+              "rank_samples": {
+                "2": [
+                  337.654488,
+                  1363
+                ],
+                "6": [
+                  337.654558,
+                  1364
+                ],
+                "5": [
+                  337.654839,
+                  1365
+                ],
+                "7": [
+                  337.655074,
+                  1366
+                ],
+                "0": [
+                  337.655124,
+                  1367
+                ],
+                "4": [
+                  337.655076,
+                  1368
+                ],
+                "3": [
+                  337.655109,
+                  1369
+                ],
+                "1": [
+                  337.655318,
+                  1370
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.video_vae.decode_latent": {
+              "max_s": 4.395831,
+              "rank_samples": {
+                "5": [
+                  4.395831,
+                  1371
+                ],
+                "2": [
+                  4.329135,
+                  1372
+                ],
+                "6": [
+                  4.392621,
+                  1373
+                ],
+                "1": [
+                  4.331548,
+                  1374
+                ],
+                "0": [
+                  4.28232,
+                  1375
+                ],
+                "4": [
+                  4.38604,
+                  1376
+                ],
+                "7": [
+                  4.378665,
+                  1377
+                ],
+                "3": [
+                  4.288619,
+                  1378
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.audio_vae.decode_latent": {
+              "max_s": 2.416797,
+              "rank_samples": {
+                "5": [
+                  2.41565,
+                  1379
+                ],
+                "3": [
+                  2.41546,
+                  1380
+                ],
+                "4": [
+                  2.415677,
+                  1381
+                ],
+                "0": [
+                  2.415692,
+                  1382
+                ],
+                "1": [
+                  2.415986,
+                  1383
+                ],
+                "7": [
+                  2.416797,
+                  1384
+                ],
+                "2": [
+                  2.415529,
+                  1385
+                ],
+                "6": [
+                  2.415392,
+                  1386
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.decode": {
+              "max_s": 8.650578,
+              "rank_samples": {
+                "5": [
+                  8.568359,
+                  1387
+                ],
+                "3": [
+                  8.565923,
+                  1388
+                ],
+                "4": [
+                  8.56678,
+                  1389
+                ],
+                "7": [
+                  8.568446,
+                  1390
+                ],
+                "0": [
+                  8.577215,
+                  1391
+                ],
+                "1": [
+                  8.578128,
+                  1392
+                ],
+                "2": [
+                  8.597184,
+                  1393
+                ],
+                "6": [
+                  8.650578,
+                  1394
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.forward": {
+              "max_s": 346.818503,
+              "rank_samples": {
+                "5": [
+                  346.73697,
+                  1395
+                ],
+                "3": [
+                  346.742678,
+                  1396
+                ],
+                "4": [
+                  346.743819,
+                  1397
+                ],
+                "0": [
+                  346.745835,
+                  1398
+                ],
+                "1": [
+                  346.746563,
+                  1399
+                ],
+                "7": [
+                  346.747037,
+                  1400
+                ],
+                "2": [
+                  346.801091,
+                  1401
+                ],
+                "6": [
+                  346.818503,
+                  1402
+                ]
+              }
+            }
+          },
+          "headers": {
+            "date": "Thu, 10 Dec 2026 04:34:37 GMT",
+            "server": "uvicorn",
+            "x-request-id": "video_sync-8bd4a07803e63acf",
+            "x-model": "pr10256-t2va-768p-native",
+            "x-inference-time-s": "348.875",
+            "x-stage-durations": "{\"MiniMaxH3Pipeline.encode_prompt\":0.3878964890027419,\"MiniMaxH3Pipeline._encode_local_media\":0.0025453760172240436,\"MiniMaxH3Pipeline.diffuse\":337.6551241009729,\"MiniMaxH3Pipeline.video_vae.decode_latent\":4.2823198660044,\"MiniMaxH3Pipeline.audio_vae.decode_latent\":2.415692451992072,\"MiniMaxH3Pipeline.decode\":8.57721468701493,\"queue_wait_ms\":0.4104620311409235,\"stage_0_gen_ms\":347621.6982229962}",
+            "x-peak-memory-mb": "20050.000",
+            "content-length": "14394144",
+            "content-type": "video/mp4",
+            "vary": "Origin"
+          },
+          "mp4": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/native.formal1/formal-3.mp4",
+          "mp4_sha256": "dddd87fd575283c63700af5e4d7553014baca4c386bce5f40e5745ac593c2184",
+          "media_stream_duration_s": {
+            "video": 12.25,
+            "audio": 12.25
+          },
+          "media_stream_start_s": {
+            "video": 0.0,
+            "audio": 0.0
+          },
+          "av_duration_difference_s": 0.0,
+          "delivered_rgb": {
+            "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+            "bytes": 910393344
+          },
+          "decoded_pcm": {
+            "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+            "bytes": 3137536
+          }
+        }
+      ],
+      "server_peak_memory_mb": 20050.0,
+      "preview": "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/t2va-media/native-preview.mp4"
+    },
+    "pr": {
+      "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+      "options": {
+        "video_vae_decode": {
+          "tile_min_overlap": 16,
+          "tile_batch_size": 4,
+          "tile_size": 288
+        }
+      },
+      "formal_samples": [
+        {
+          "label": "formal-1",
+          "wall_s": 356.03126,
+          "vae_s": 4.325287,
+          "server_inference_s": 356.018,
+          "server_peak_memory_mb": 21250.0,
+          "stages": {
+            "MiniMaxH3Pipeline.encode_prompt": {
+              "max_s": 0.356287,
+              "rank_samples": {
+                "6": [
+                  0.356236,
+                  1166
+                ],
+                "7": [
+                  0.356191,
+                  1167
+                ],
+                "2": [
+                  0.356235,
+                  1168
+                ],
+                "3": [
+                  0.356181,
+                  1169
+                ],
+                "5": [
+                  0.356152,
+                  1170
+                ],
+                "1": [
+                  0.356172,
+                  1171
+                ],
+                "0": [
+                  0.356287,
+                  1172
+                ],
+                "4": [
+                  0.356235,
+                  1173
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline._encode_local_media": {
+              "max_s": 0.002662,
+              "rank_samples": {
+                "0": [
+                  0.002464,
+                  1174
+                ],
+                "4": [
+                  0.002481,
+                  1175
+                ],
+                "2": [
+                  0.002565,
+                  1176
+                ],
+                "6": [
+                  0.002604,
+                  1177
+                ],
+                "1": [
+                  0.002554,
+                  1178
+                ],
+                "5": [
+                  0.002596,
+                  1179
+                ],
+                "7": [
+                  0.002662,
+                  1180
+                ],
+                "3": [
+                  0.00266,
+                  1181
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.diffuse": {
+              "max_s": 344.743925,
+              "rank_samples": {
+                "3": [
+                  344.74279,
+                  1205
+                ],
+                "0": [
+                  344.743011,
+                  1206
+                ],
+                "2": [
+                  344.742969,
+                  1207
+                ],
+                "6": [
+                  344.74314,
+                  1208
+                ],
+                "1": [
+                  344.743164,
+                  1209
+                ],
+                "7": [
+                  344.743374,
+                  1210
+                ],
+                "5": [
+                  344.743908,
+                  1211
+                ],
+                "4": [
+                  344.743925,
+                  1212
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.video_vae.decode_latent": {
+              "max_s": 4.325287,
+              "rank_samples": {
+                "7": [
+                  4.317747,
+                  1221
+                ],
+                "5": [
+                  4.319158,
+                  1222
+                ],
+                "2": [
+                  4.325287,
+                  1223
+                ],
+                "6": [
+                  4.304626,
+                  1224
+                ],
+                "0": [
+                  4.269192,
+                  1225
+                ],
+                "3": [
+                  4.321102,
+                  1226
+                ],
+                "4": [
+                  4.318634,
+                  1227
+                ],
+                "1": [
+                  4.32462,
+                  1228
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.audio_vae.decode_latent": {
+              "max_s": 2.416806,
+              "rank_samples": {
+                "6": [
+                  2.415834,
+                  1229
+                ],
+                "3": [
+                  2.416301,
+                  1230
+                ],
+                "4": [
+                  2.415547,
+                  1231
+                ],
+                "5": [
+                  2.416356,
+                  1232
+                ],
+                "1": [
+                  2.415721,
+                  1233
+                ],
+                "7": [
+                  2.416806,
+                  1234
+                ],
+                "0": [
+                  2.415527,
+                  1235
+                ],
+                "2": [
+                  2.415649,
+                  1236
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.decode": {
+              "max_s": 8.674203,
+              "rank_samples": {
+                "3": [
+                  8.622333,
+                  1237
+                ],
+                "5": [
+                  8.624603,
+                  1238
+                ],
+                "1": [
+                  8.63002,
+                  1239
+                ],
+                "6": [
+                  8.633685,
+                  1240
+                ],
+                "4": [
+                  8.638206,
+                  1241
+                ],
+                "7": [
+                  8.653582,
+                  1242
+                ],
+                "0": [
+                  8.656021,
+                  1243
+                ],
+                "2": [
+                  8.674203,
+                  1244
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.forward": {
+              "max_s": 353.899508,
+              "rank_samples": {
+                "5": [
+                  353.850644,
+                  1245
+                ],
+                "1": [
+                  353.855824,
+                  1246
+                ],
+                "6": [
+                  353.860567,
+                  1247
+                ],
+                "4": [
+                  353.864455,
+                  1248
+                ],
+                "3": [
+                  353.86683,
+                  1249
+                ],
+                "7": [
+                  353.878227,
+                  1250
+                ],
+                "0": [
+                  353.880505,
+                  1251
+                ],
+                "2": [
+                  353.899508,
+                  1252
+                ]
+              }
+            }
+          },
+          "headers": {
+            "date": "Thu, 10 Dec 2026 05:16:31 GMT",
+            "server": "uvicorn",
+            "x-request-id": "video_sync-8380238dd1ad97ef",
+            "x-model": "pr10256-t2va-768p-pr",
+            "x-inference-time-s": "356.018",
+            "x-stage-durations": "{\"MiniMaxH3Pipeline.encode_prompt\":0.3562870410387404,\"MiniMaxH3Pipeline._encode_local_media\":0.002464034012518823,\"MiniMaxH3Pipeline.diffuse\":344.74301144701894,\"MiniMaxH3Pipeline.video_vae.decode_latent\":4.269192195031792,\"MiniMaxH3Pipeline.audio_vae.decode_latent\":2.4155274420045316,\"MiniMaxH3Pipeline.decode\":8.656020656984765,\"queue_wait_ms\":0.4889299743808806,\"stage_0_gen_ms\":354773.7618650426}",
+            "x-peak-memory-mb": "21250.000",
+            "content-length": "14394144",
+            "content-type": "video/mp4",
+            "vary": "Origin"
+          },
+          "mp4": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/pr.formal1/formal-1.mp4",
+          "mp4_sha256": "dddd87fd575283c63700af5e4d7553014baca4c386bce5f40e5745ac593c2184",
+          "media_stream_duration_s": {
+            "video": 12.25,
+            "audio": 12.25
+          },
+          "media_stream_start_s": {
+            "video": 0.0,
+            "audio": 0.0
+          },
+          "av_duration_difference_s": 0.0,
+          "delivered_rgb": {
+            "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+            "bytes": 910393344
+          },
+          "decoded_pcm": {
+            "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+            "bytes": 3137536
+          }
+        },
+        {
+          "label": "formal-2",
+          "wall_s": 354.743135,
+          "vae_s": 4.262679,
+          "server_inference_s": 354.73,
+          "server_peak_memory_mb": 21250.0,
+          "stages": {
+            "MiniMaxH3Pipeline.encode_prompt": {
+              "max_s": 0.360748,
+              "rank_samples": {
+                "3": [
+                  0.360636,
+                  1261
+                ],
+                "0": [
+                  0.360748,
+                  1262
+                ],
+                "5": [
+                  0.360641,
+                  1263
+                ],
+                "6": [
+                  0.36065,
+                  1264
+                ],
+                "2": [
+                  0.360666,
+                  1265
+                ],
+                "1": [
+                  0.360644,
+                  1266
+                ],
+                "7": [
+                  0.360623,
+                  1267
+                ],
+                "4": [
+                  0.360688,
+                  1268
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline._encode_local_media": {
+              "max_s": 0.002391,
+              "rank_samples": {
+                "0": [
+                  0.002286,
+                  1269
+                ],
+                "4": [
+                  0.00223,
+                  1270
+                ],
+                "6": [
+                  0.002308,
+                  1271
+                ],
+                "5": [
+                  0.002341,
+                  1272
+                ],
+                "1": [
+                  0.002297,
+                  1273
+                ],
+                "3": [
+                  0.002391,
+                  1274
+                ],
+                "2": [
+                  0.00233,
+                  1275
+                ],
+                "7": [
+                  0.002331,
+                  1276
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.diffuse": {
+              "max_s": 343.529229,
+              "rank_samples": {
+                "5": [
+                  343.528617,
+                  1300
+                ],
+                "3": [
+                  343.528605,
+                  1301
+                ],
+                "2": [
+                  343.528876,
+                  1302
+                ],
+                "0": [
+                  343.529088,
+                  1303
+                ],
+                "6": [
+                  343.529079,
+                  1304
+                ],
+                "7": [
+                  343.529127,
+                  1305
+                ],
+                "4": [
+                  343.529098,
+                  1306
+                ],
+                "1": [
+                  343.529229,
+                  1307
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.video_vae.decode_latent": {
+              "max_s": 4.262679,
+              "rank_samples": {
+                "4": [
+                  4.25683,
+                  1316
+                ],
+                "0": [
+                  4.25351,
+                  1317
+                ],
+                "6": [
+                  4.255063,
+                  1318
+                ],
+                "5": [
+                  4.262679,
+                  1319
+                ],
+                "2": [
+                  4.255768,
+                  1320
+                ],
+                "3": [
+                  4.24904,
+                  1321
+                ],
+                "1": [
+                  4.262624,
+                  1322
+                ],
+                "7": [
+                  4.256545,
+                  1323
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.audio_vae.decode_latent": {
+              "max_s": 2.428357,
+              "rank_samples": {
+                "0": [
+                  2.415873,
+                  1324
+                ],
+                "6": [
+                  2.415952,
+                  1325
+                ],
+                "7": [
+                  2.416869,
+                  1326
+                ],
+                "3": [
+                  2.416569,
+                  1327
+                ],
+                "2": [
+                  2.415704,
+                  1328
+                ],
+                "4": [
+                  2.41581,
+                  1329
+                ],
+                "1": [
+                  2.415983,
+                  1330
+                ],
+                "5": [
+                  2.428357,
+                  1331
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.decode": {
+              "max_s": 8.58075,
+              "rank_samples": {
+                "0": [
+                  8.545845,
+                  1332
+                ],
+                "7": [
+                  8.547085,
+                  1333
+                ],
+                "3": [
+                  8.540207,
+                  1334
+                ],
+                "2": [
+                  8.546038,
+                  1335
+                ],
+                "4": [
+                  8.562916,
+                  1336
+                ],
+                "6": [
+                  8.555971,
+                  1337
+                ],
+                "1": [
+                  8.580062,
+                  1338
+                ],
+                "5": [
+                  8.58075,
+                  1339
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.forward": {
+              "max_s": 352.600429,
+              "rank_samples": {
+                "0": [
+                  352.559921,
+                  1340
+                ],
+                "7": [
+                  352.561434,
+                  1341
+                ],
+                "3": [
+                  352.562094,
+                  1342
+                ],
+                "2": [
+                  352.567523,
+                  1343
+                ],
+                "4": [
+                  352.578635,
+                  1344
+                ],
+                "6": [
+                  352.588651,
+                  1345
+                ],
+                "5": [
+                  352.596192,
+                  1346
+                ],
+                "1": [
+                  352.600429,
+                  1347
+                ]
+              }
+            }
+          },
+          "headers": {
+            "date": "Thu, 10 Dec 2026 05:22:27 GMT",
+            "server": "uvicorn",
+            "x-request-id": "video_sync-b403677ecf3e95e9",
+            "x-model": "pr10256-t2va-768p-pr",
+            "x-inference-time-s": "354.730",
+            "x-stage-durations": "{\"MiniMaxH3Pipeline.encode_prompt\":0.36074764700606465,\"MiniMaxH3Pipeline._encode_local_media\":0.0022855480201542377,\"MiniMaxH3Pipeline.diffuse\":343.52908788301283,\"MiniMaxH3Pipeline.video_vae.decode_latent\":4.253509547968861,\"MiniMaxH3Pipeline.audio_vae.decode_latent\":2.4158726429450326,\"MiniMaxH3Pipeline.decode\":8.545845062006265,\"queue_wait_ms\":0.35021896474063396,\"stage_0_gen_ms\":353464.8165850085}",
+            "x-peak-memory-mb": "21250.000",
+            "content-length": "14394144",
+            "content-type": "video/mp4",
+            "vary": "Origin"
+          },
+          "mp4": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/pr.formal1/formal-2.mp4",
+          "mp4_sha256": "dddd87fd575283c63700af5e4d7553014baca4c386bce5f40e5745ac593c2184",
+          "media_stream_duration_s": {
+            "video": 12.25,
+            "audio": 12.25
+          },
+          "media_stream_start_s": {
+            "video": 0.0,
+            "audio": 0.0
+          },
+          "av_duration_difference_s": 0.0,
+          "delivered_rgb": {
+            "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+            "bytes": 910393344
+          },
+          "decoded_pcm": {
+            "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+            "bytes": 3137536
+          }
+        },
+        {
+          "label": "formal-3",
+          "wall_s": 349.211443,
+          "vae_s": 4.259351,
+          "server_inference_s": 349.198,
+          "server_peak_memory_mb": 21250.0,
+          "stages": {
+            "MiniMaxH3Pipeline.encode_prompt": {
+              "max_s": 0.357365,
+              "rank_samples": {
+                "5": [
+                  0.35726,
+                  1356
+                ],
+                "3": [
+                  0.357263,
+                  1357
+                ],
+                "2": [
+                  0.35731,
+                  1358
+                ],
+                "1": [
+                  0.357256,
+                  1359
+                ],
+                "0": [
+                  0.357365,
+                  1360
+                ],
+                "7": [
+                  0.357246,
+                  1361
+                ],
+                "6": [
+                  0.357285,
+                  1362
+                ],
+                "4": [
+                  0.3573,
+                  1363
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline._encode_local_media": {
+              "max_s": 0.002441,
+              "rank_samples": {
+                "0": [
+                  0.002307,
+                  1364
+                ],
+                "4": [
+                  0.002306,
+                  1365
+                ],
+                "3": [
+                  0.002441,
+                  1366
+                ],
+                "5": [
+                  0.002438,
+                  1367
+                ],
+                "2": [
+                  0.002418,
+                  1368
+                ],
+                "1": [
+                  0.002391,
+                  1369
+                ],
+                "6": [
+                  0.002369,
+                  1370
+                ],
+                "7": [
+                  0.002378,
+                  1371
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.diffuse": {
+              "max_s": 337.964091,
+              "rank_samples": {
+                "6": [
+                  337.96393,
+                  1395
+                ],
+                "0": [
+                  337.96403,
+                  1396
+                ],
+                "3": [
+                  337.963985,
+                  1397
+                ],
+                "7": [
+                  337.964091,
+                  1398
+                ],
+                "5": [
+                  337.964032,
+                  1399
+                ],
+                "1": [
+                  337.963967,
+                  1400
+                ],
+                "4": [
+                  337.96409,
+                  1401
+                ],
+                "2": [
+                  337.964078,
+                  1402
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.video_vae.decode_latent": {
+              "max_s": 4.259351,
+              "rank_samples": {
+                "7": [
+                  4.250467,
+                  1411
+                ],
+                "4": [
+                  4.25319,
+                  1412
+                ],
+                "1": [
+                  4.249377,
+                  1413
+                ],
+                "6": [
+                  4.24972,
+                  1414
+                ],
+                "0": [
+                  4.247725,
+                  1415
+                ],
+                "2": [
+                  4.253837,
+                  1416
+                ],
+                "3": [
+                  4.247768,
+                  1417
+                ],
+                "5": [
+                  4.259351,
+                  1418
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.audio_vae.decode_latent": {
+              "max_s": 2.416861,
+              "rank_samples": {
+                "7": [
+                  2.416861,
+                  1419
+                ],
+                "2": [
+                  2.415842,
+                  1420
+                ],
+                "0": [
+                  2.41622,
+                  1421
+                ],
+                "5": [
+                  2.416235,
+                  1422
+                ],
+                "6": [
+                  2.415989,
+                  1423
+                ],
+                "1": [
+                  2.415635,
+                  1424
+                ],
+                "4": [
+                  2.415575,
+                  1425
+                ],
+                "3": [
+                  2.416314,
+                  1426
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.decode": {
+              "max_s": 8.579033,
+              "rank_samples": {
+                "7": [
+                  8.551692,
+                  1427
+                ],
+                "2": [
+                  8.546338,
+                  1428
+                ],
+                "0": [
+                  8.559111,
+                  1429
+                ],
+                "5": [
+                  8.559043,
+                  1430
+                ],
+                "6": [
+                  8.559385,
+                  1431
+                ],
+                "1": [
+                  8.572799,
+                  1432
+                ],
+                "4": [
+                  8.578383,
+                  1433
+                ],
+                "3": [
+                  8.579033,
+                  1434
+                ]
+              }
+            },
+            "MiniMaxH3Pipeline.forward": {
+              "max_s": 347.034007,
+              "rank_samples": {
+                "7": [
+                  346.99962,
+                  1435
+                ],
+                "2": [
+                  347.001188,
+                  1436
+                ],
+                "0": [
+                  347.004587,
+                  1437
+                ],
+                "5": [
+                  347.006425,
+                  1438
+                ],
+                "6": [
+                  347.013667,
+                  1439
+                ],
+                "1": [
+                  347.019152,
+                  1440
+                ],
+                "4": [
+                  347.031772,
+                  1441
+                ],
+                "3": [
+                  347.034007,
+                  1442
+                ]
+              }
+            }
+          },
+          "headers": {
+            "date": "Thu, 10 Dec 2026 05:28:23 GMT",
+            "server": "uvicorn",
+            "x-request-id": "video_sync-8ce001032f15ebcd",
+            "x-model": "pr10256-t2va-768p-pr",
+            "x-inference-time-s": "349.198",
+            "x-stage-durations": "{\"MiniMaxH3Pipeline.encode_prompt\":0.3573653519852087,\"MiniMaxH3Pipeline._encode_local_media\":0.002307148010004312,\"MiniMaxH3Pipeline.diffuse\":337.9640297139995,\"MiniMaxH3Pipeline.video_vae.decode_latent\":4.247725106019061,\"MiniMaxH3Pipeline.audio_vae.decode_latent\":2.416220392973628,\"MiniMaxH3Pipeline.decode\":8.559111358015798,\"queue_wait_ms\":0.3796159871853888,\"stage_0_gen_ms\":347941.89183798153}",
+            "x-peak-memory-mb": "21250.000",
+            "content-length": "14394144",
+            "content-type": "video/mp4",
+            "vary": "Origin"
+          },
+          "mp4": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/pr.formal1/formal-3.mp4",
+          "mp4_sha256": "dddd87fd575283c63700af5e4d7553014baca4c386bce5f40e5745ac593c2184",
+          "media_stream_duration_s": {
+            "video": 12.25,
+            "audio": 12.25
+          },
+          "media_stream_start_s": {
+            "video": 0.0,
+            "audio": 0.0
+          },
+          "av_duration_difference_s": 0.0,
+          "delivered_rgb": {
+            "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+            "bytes": 910393344
+          },
+          "decoded_pcm": {
+            "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+            "bytes": 3137536
+          }
+        }
+      ],
+      "server_peak_memory_mb": 21250.0,
+      "preview": "/opt/tiger/liangbowen/benchmark/pr10256-768p-288-16-k4-7598c53f/t2va-media/pr-preview.mp4"
+    }
+  },
+  "comparisons": {
+    "main-vs-native": {
+      "formal_pairs": [
+        {
+          "pair": 1,
+          "psnr": 39.036143,
+          "ssim": 0.945749,
+          "delivered_rgb_identical": false,
+          "decoded_pcm_identical": true
+        },
+        {
+          "pair": 2,
+          "psnr": 39.036143,
+          "ssim": 0.945749,
+          "delivered_rgb_identical": false,
+          "decoded_pcm_identical": true
+        },
+        {
+          "pair": 3,
+          "psnr": 39.036143,
+          "ssim": 0.945749,
+          "delivered_rgb_identical": false,
+          "decoded_pcm_identical": true
+        }
+      ],
+      "timing": {
+        "vae_s": {
+          "reference_mean_s": 7.318784,
+          "candidate_mean_s": 4.388502333333333,
+          "speedup": 1.6677179238141,
+          "reduction_pct": 40.03782140129653,
+          "noise_floor_s": 0.07092500000000079,
+          "minimum_gain_s": 0.21277500000000238,
+          "stable_in_window": true
+        },
+        "wall_s": {
+          "reference_mean_s": 355.935179,
+          "candidate_mean_s": 353.4008743333333,
+          "speedup": 1.0071711895774098,
+          "reduction_pct": 0.7120129776963364,
+          "noise_floor_s": 7.1303609999999935,
+          "minimum_gain_s": 21.39108299999998,
+          "stable_in_window": false
+        },
+        "server_inference_s": {
+          "reference_mean_s": 355.92266666666666,
+          "candidate_mean_s": 353.388,
+          "speedup": 1.00717247520195,
+          "reduction_pct": 0.7121397157434988,
+          "noise_floor_s": 7.130999999999972,
+          "minimum_gain_s": 21.392999999999915,
+          "stable_in_window": false
+        }
+      }
+    },
+    "main-vs-pr": {
+      "formal_pairs": [
+        {
+          "pair": 1,
+          "psnr": 39.036143,
+          "ssim": 0.945749,
+          "delivered_rgb_identical": false,
+          "decoded_pcm_identical": true
+        },
+        {
+          "pair": 2,
+          "psnr": 39.036143,
+          "ssim": 0.945749,
+          "delivered_rgb_identical": false,
+          "decoded_pcm_identical": true
+        },
+        {
+          "pair": 3,
+          "psnr": 39.036143,
+          "ssim": 0.945749,
+          "delivered_rgb_identical": false,
+          "decoded_pcm_identical": true
+        }
+      ],
+      "timing": {
+        "vae_s": {
+          "reference_mean_s": 7.318784,
+          "candidate_mean_s": 4.282439,
+          "speedup": 1.7090223585204598,
+          "reduction_pct": 41.48701478278359,
+          "noise_floor_s": 0.07092500000000079,
+          "minimum_gain_s": 0.21277500000000238,
+          "stable_in_window": true
+        },
+        "wall_s": {
+          "reference_mean_s": 355.935179,
+          "candidate_mean_s": 353.32861266666663,
+          "speedup": 1.0073771730901184,
+          "reduction_pct": 0.7323148952729328,
+          "noise_floor_s": 7.1303609999999935,
+          "minimum_gain_s": 21.39108299999998,
+          "stable_in_window": false
+        },
+        "server_inference_s": {
+          "reference_mean_s": 355.92266666666666,
+          "candidate_mean_s": 353.31533333333334,
+          "speedup": 1.007379621225987,
+          "reduction_pct": 0.732556135789792,
+          "noise_floor_s": 7.130999999999972,
+          "minimum_gain_s": 21.392999999999915,
+          "stable_in_window": false
+        }
+      }
+    },
+    "native-vs-pr": {
+      "formal_pairs": [
+        {
+          "pair": 1,
+          "psnr": "inf",
+          "ssim": 1.0,
+          "delivered_rgb_identical": true,
+          "decoded_pcm_identical": true
+        },
+        {
+          "pair": 2,
+          "psnr": "inf",
+          "ssim": 1.0,
+          "delivered_rgb_identical": true,
+          "decoded_pcm_identical": true
+        },
+        {
+          "pair": 3,
+          "psnr": "inf",
+          "ssim": 1.0,
+          "delivered_rgb_identical": true,
+          "decoded_pcm_identical": true
+        }
+      ],
+      "timing": {
+        "vae_s": {
+          "reference_mean_s": 4.388502333333333,
+          "candidate_mean_s": 4.282439,
+          "speedup": 1.0247670389078123,
+          "reduction_pct": 2.416845777378718,
+          "noise_floor_s": 0.06593600000000066,
+          "minimum_gain_s": 0.19780800000000198,
+          "stable_in_window": false
+        },
+        "wall_s": {
+          "reference_mean_s": 353.4008743333333,
+          "candidate_mean_s": 353.32861266666663,
+          "speedup": 1.0002045168833662,
+          "reduction_pct": 0.020447506476323124,
+          "noise_floor_s": 6.899975999999981,
+          "minimum_gain_s": 20.699927999999943,
+          "stable_in_window": false
+        },
+        "server_inference_s": {
+          "reference_mean_s": 353.388,
+          "candidate_mean_s": 353.31533333333334,
+          "speedup": 1.0002056708549303,
+          "reduction_pct": 0.020562856312787838,
+          "noise_floor_s": 6.899999999999977,
+          "minimum_gain_s": 20.699999999999932,
+          "stable_in_window": false
+        }
+      }
+    }
+  },
+  "quality_scope": "All 294 frames decoded from original HTTP MP4s; previews excluded from metrics. Native/K4 RGB parity covers delivered video, not pre-encoding FP32 tensors."
+}

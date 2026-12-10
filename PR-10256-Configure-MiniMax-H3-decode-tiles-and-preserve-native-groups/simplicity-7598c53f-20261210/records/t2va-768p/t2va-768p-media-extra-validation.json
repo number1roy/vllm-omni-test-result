@@ -1,0 +1,238 @@
+{
+  "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "analysis_sha256": "77e4b42ed48c297e3e62c728e11c5fe5d80397f223895add27291d83e55d2296",
+  "arms": {
+    "main": [
+      {
+        "label": "formal-1",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/main.formal1/formal-1.mp4",
+        "decoded_pcm": {
+          "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "74dd127ddc7d428655947a2c3a932d21758058db92d44ae1bd23dff6ede7c572",
+          "bytes": 910393344
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      },
+      {
+        "label": "formal-2",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/main.formal1/formal-2.mp4",
+        "decoded_pcm": {
+          "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "74dd127ddc7d428655947a2c3a932d21758058db92d44ae1bd23dff6ede7c572",
+          "bytes": 910393344
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      },
+      {
+        "label": "formal-3",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/main.formal1/formal-3.mp4",
+        "decoded_pcm": {
+          "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "74dd127ddc7d428655947a2c3a932d21758058db92d44ae1bd23dff6ede7c572",
+          "bytes": 910393344
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      }
+    ],
+    "native": [
+      {
+        "label": "formal-1",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/native.formal1/formal-1.mp4",
+        "decoded_pcm": {
+          "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+          "bytes": 910393344
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      },
+      {
+        "label": "formal-2",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/native.formal1/formal-2.mp4",
+        "decoded_pcm": {
+          "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+          "bytes": 910393344
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      },
+      {
+        "label": "formal-3",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/native.formal1/formal-3.mp4",
+        "decoded_pcm": {
+          "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+          "bytes": 910393344
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      }
+    ],
+    "pr": [
+      {
+        "label": "formal-1",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/pr.formal1/formal-1.mp4",
+        "decoded_pcm": {
+          "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+          "bytes": 910393344
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      },
+      {
+        "label": "formal-2",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/pr.formal1/formal-2.mp4",
+        "decoded_pcm": {
+          "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+          "bytes": 910393344
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      },
+      {
+        "label": "formal-3",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/pr.formal1/formal-3.mp4",
+        "decoded_pcm": {
+          "sha256": "31d03bcfbaccefc972d47f77fcc36a4fbca90d6e895e87e674586fb5a8b21e9c",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "3deb8dbfb46b201c85009fd05d4210cdfc55ce60c609df968286debeb18b4193",
+          "bytes": 910393344
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      }
+    ]
+  },
+  "comparisons": {
+    "main-vs-native": [
+      {
+        "pair": 1,
+        "decoded_pcm_identical": true,
+        "delivered_rgb_identical": false
+      },
+      {
+        "pair": 2,
+        "decoded_pcm_identical": true,
+        "delivered_rgb_identical": false
+      },
+      {
+        "pair": 3,
+        "decoded_pcm_identical": true,
+        "delivered_rgb_identical": false
+      }
+    ],
+    "main-vs-pr": [
+      {
+        "pair": 1,
+        "decoded_pcm_identical": true,
+        "delivered_rgb_identical": false
+      },
+      {
+        "pair": 2,
+        "decoded_pcm_identical": true,
+        "delivered_rgb_identical": false
+      },
+      {
+        "pair": 3,
+        "decoded_pcm_identical": true,
+        "delivered_rgb_identical": false
+      }
+    ]
+  },
+  "scope": "Decoded original HTTP payloads; previews excluded. RGB equality is delivered-video equality."
+}

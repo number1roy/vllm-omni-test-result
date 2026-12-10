@@ -1,0 +1,34 @@
+{
+  "head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "base": "ea2941630adf462f69211c8e1f440ef07421057f",
+  "cpu": {
+    "passed": 678,
+    "skipped": 17,
+    "log": "/opt/tiger/liangbowen/session/2026-12-09-pr10256-simplicity-refactor/cpu-final-7598c53f.log"
+  },
+  "correctness": {
+    "job": "npuq-ddbdb686be784e0dba5e731ae54f6ac7",
+    "verdict": "pass",
+    "rank_records": 80
+  },
+  "topologies": {
+    "job": "npuq-75450a0432e74ea4afd8c0424d1fda93",
+    "rank_records": 15,
+    "parity": {
+      "p1": true,
+      "p2": true
+    }
+  },
+  "timing": {
+    "job": "npuq-090cf49460e949cda40657e632ad2775",
+    "completed_timing_phases": 24,
+    "rank_records": 192,
+    "campaign_state": "failed only after all timing stages when T2VA prompt was missing",
+    "subset_verified": true
+  },
+  "new_768p_job": "npuq-bc3e76a626d945a7badea496df210c7b",
+  "retained_failed_jobs": [
+    "npuq-0a7f0417092d48d8a2cd8e07c1d59842",
+    "npuq-090cf49460e949cda40657e632ad2775"
+  ]
+}

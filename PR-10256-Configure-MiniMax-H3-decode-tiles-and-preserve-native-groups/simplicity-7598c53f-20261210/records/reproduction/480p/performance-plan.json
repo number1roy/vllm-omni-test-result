@@ -1,0 +1,324 @@
+{
+  "stages": [
+    {
+      "name": "main-default",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "main-default",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/validate_timing.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "main-default",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "native-default-before",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "native-default-before",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/validate_timing.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "native-default-before",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "native-overlap",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "native-overlap",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/validate_timing.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "native-overlap",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "native-tile-size",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "native-tile-size",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/validate_timing.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "native-tile-size",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "packed-k2",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "packed-k2",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/validate_timing.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "packed-k2",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "packed-k4",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "packed-k4",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/validate_timing.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "packed-k4",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "default-packed-k4",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "default-packed-k4",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/validate_timing.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "default-packed-k4",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "native-default-after",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "native-default-after",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/validate_timing.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "timing",
+        "native-default-after",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "main",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "t2va",
+        "main",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/validate_t2va.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "t2va",
+        "main",
+        "formal"
+      ],
+      "formal_runs": 1
+    },
+    {
+      "name": "pr",
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "t2va",
+        "pr",
+        "warmup"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/validate_t2va.py"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/.agents/tools/npu-scheduler/stage_devices.py",
+        "--cards",
+        "8",
+        "--",
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-simplicity-7598c53f/launch.sh",
+        "t2va",
+        "pr",
+        "formal"
+      ],
+      "formal_runs": 1
+    }
+  ]
+}

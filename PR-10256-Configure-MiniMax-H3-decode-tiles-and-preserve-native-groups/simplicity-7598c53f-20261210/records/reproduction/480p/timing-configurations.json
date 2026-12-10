@@ -1,0 +1,66 @@
+{
+  "main-default": {
+    "tile_size": 256,
+    "tile_min_overlap": 64,
+    "video_vae_decode": {},
+    "active": false
+  },
+  "native-default-before": {
+    "tile_size": 256,
+    "tile_min_overlap": 64,
+    "video_vae_decode": {},
+    "active": false
+  },
+  "native-overlap": {
+    "tile_size": 256,
+    "tile_min_overlap": 16,
+    "video_vae_decode": {
+      "tile_size": 256,
+      "tile_min_overlap": 16
+    },
+    "active": false
+  },
+  "native-tile-size": {
+    "tile_size": 192,
+    "tile_min_overlap": 64,
+    "video_vae_decode": {
+      "tile_size": 192,
+      "tile_min_overlap": 64
+    },
+    "active": false
+  },
+  "packed-k2": {
+    "tile_size": 256,
+    "tile_min_overlap": 16,
+    "video_vae_decode": {
+      "tile_size": 256,
+      "tile_min_overlap": 16,
+      "tile_batch_size": 2
+    },
+    "active": true
+  },
+  "packed-k4": {
+    "tile_size": 256,
+    "tile_min_overlap": 16,
+    "video_vae_decode": {
+      "tile_size": 256,
+      "tile_min_overlap": 16,
+      "tile_batch_size": 4
+    },
+    "active": true
+  },
+  "default-packed-k4": {
+    "tile_size": 256,
+    "tile_min_overlap": 64,
+    "video_vae_decode": {
+      "tile_batch_size": 4
+    },
+    "active": true
+  },
+  "native-default-after": {
+    "tile_size": 256,
+    "tile_min_overlap": 64,
+    "video_vae_decode": {},
+    "active": false
+  }
+}

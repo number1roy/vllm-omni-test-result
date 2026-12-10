@@ -1,0 +1,28 @@
+{
+  "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "input_sha256": "ad2c2a9b3d78c4e7acbeb2738c9c348f2ec5d9dc11fc3490021b0fff7289c549",
+  "arm": "native-tile-size",
+  "phase": "warmup",
+  "config": {
+    "tile_size": 192,
+    "tile_min_overlap": 64,
+    "video_vae_decode": {
+      "tile_size": 192,
+      "tile_min_overlap": 64
+    },
+    "active": false
+  },
+  "rank": 3,
+  "world": 8,
+  "visible_devices": "0,1,2,3,4,5,6,7",
+  "samples": [
+    {
+      "kind": "warmup",
+      "seconds": 3.9249728929717094,
+      "peak_allocated_bytes": 15989857792,
+      "peak_reserved_bytes": 16936599552,
+      "schedule": {}
+    }
+  ],
+  "status": "complete"
+}

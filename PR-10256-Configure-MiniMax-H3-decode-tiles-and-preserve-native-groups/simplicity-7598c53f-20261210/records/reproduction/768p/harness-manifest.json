@@ -1,0 +1,12 @@
+{
+  "files": {
+    "analyze_t2va_campaign.py": "f40568bcec98c0fd1629f45eec62adb7c0a5882f9e46d7b9523b087f3a0d84aa",
+    "t2va_window.py": "5af7fc0aef9982ebc887c02ee5f72c0eb6a82b08de30da15172b1239071d0b7b",
+    "validate_t2va.py": "a6662e5a8b0718bf6f11d5e8821a5a6926550430b8521f4ed8195936018d1b34",
+    "launch.sh": "51990d0ec9f2d0f0f194fd16649682c0c5c8ffce9c37b8e7654c7a2a6c61502c",
+    "t2va-plan.json": "962e453fa11e100c5f4c229169ccffa102dca44a97180fc29cfaf5fe3693fcee",
+    "experiment-plan.json": "e7eee6a2f2279a01eafeb2e7c27912019e541eb4516e03106afc968072d10118",
+    "inputs/prompt": "ad2af8da559544d60be38557af4956aea4f446d92ae4b36c261accf77317bd4c"
+  },
+  "job_id": "npuq-bc3e76a626d945a7badea496df210c7b"
+}

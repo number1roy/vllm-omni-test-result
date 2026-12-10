@@ -1,0 +1,57 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/main.formal1/formal-1.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.102
+  Duration: 00:00:12.25, start: 0.000000, bitrate: 9116 kb/s
+  Stream #0:0(und): Video: h264 (Constrained Baseline) (avc1 / 0x31637661), yuv420p, 1344x768, 8983 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+  Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 32000 Hz, stereo, fltp, 127 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+Input #1, mov,mp4,m4a,3gp,3g2,mj2, from '/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bc3e76a626d945a7badea496df210c7b/native.formal1/formal-1.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.102
+  Duration: 00:00:12.25, start: 0.000000, bitrate: 9400 kb/s
+  Stream #1:0(und): Video: h264 (Constrained Baseline) (avc1 / 0x31637661), yuv420p, 1344x768, 9267 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+  Stream #1:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 32000 Hz, stereo, fltp, 127 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 (h264) -> format
+  Stream #1:0 (h264) -> format
+  psnr -> Stream #0:0 (wrapped_avframe)
+[swscaler @ 0x564f16a3a200] No accelerated colorspace conversion found from yuv420p to gbrp.
+[swscaler @ 0x564f16a73700] No accelerated colorspace conversion found from yuv420p to gbrp.
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf58.76.100
+  Stream #0:0: Video: wrapped_avframe, gbrp(pc, gbr/unknown/unknown, progressive), 1344x768, q=2-31, 200 kb/s, 24 fps, 24 tbn (default)
+    Metadata:
+      encoder         : Lavc58.134.100 wrapped_avframe
+frame=    1 fps=0.0 q=-0.0 size=N/A time=00:00:00.04 bitrate=N/A speed=   7x    
+frame=   37 fps=0.0 q=-0.0 size=N/A time=00:00:01.54 bitrate=N/A speed=3.01x    
+frame=   75 fps= 74 q=-0.0 size=N/A time=00:00:03.12 bitrate=N/A speed=3.08x    
+frame=  112 fps= 74 q=-0.0 size=N/A time=00:00:04.66 bitrate=N/A speed=3.08x    
+frame=  149 fps= 74 q=-0.0 size=N/A time=00:00:06.20 bitrate=N/A speed=3.07x    
+frame=  185 fps= 73 q=-0.0 size=N/A time=00:00:07.70 bitrate=N/A speed=3.05x    
+frame=  220 fps= 73 q=-0.0 size=N/A time=00:00:09.16 bitrate=N/A speed=3.03x    
+frame=  256 fps= 72 q=-0.0 size=N/A time=00:00:10.66 bitrate=N/A speed=3.02x    
+frame=  293 fps= 73 q=-0.0 size=N/A time=00:00:12.20 bitrate=N/A speed=3.02x    
+frame=  294 fps= 72 q=-0.0 Lsize=N/A time=00:00:12.25 bitrate=N/A speed=3.02x    
+video:154kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+[Parsed_psnr_2 @ 0x564f16410e80] PSNR r:38.218921 g:39.704467 b:39.325287 average:39.036143 min:38.008760 max:41.818679
