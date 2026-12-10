@@ -1,0 +1,12 @@
+{
+  "wall_s": {
+    "gain_s": 1.398395999999991,
+    "noise_floor_s": 0.8308880000000016,
+    "stable_in_window": false
+  },
+  "vae_s": {
+    "gain_s": 1.563169666666667,
+    "noise_floor_s": 0.027477000000000196,
+    "stable_in_window": true
+  }
+}

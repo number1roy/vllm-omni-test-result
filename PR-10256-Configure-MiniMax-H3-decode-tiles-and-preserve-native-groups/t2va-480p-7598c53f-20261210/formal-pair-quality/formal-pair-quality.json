@@ -1,0 +1,26 @@
+{
+  "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "pairs": [
+    {
+      "pair": 1,
+      "main": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.formal1/formal-1.mp4",
+      "pr": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.formal1/formal-1.mp4",
+      "psnr": 42.265893,
+      "ssim": 0.961122
+    },
+    {
+      "pair": 2,
+      "main": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.formal1/formal-2.mp4",
+      "pr": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.formal1/formal-2.mp4",
+      "psnr": 42.265893,
+      "ssim": 0.961122
+    },
+    {
+      "pair": 3,
+      "main": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.formal1/formal-3.mp4",
+      "pr": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.formal1/formal-3.mp4",
+      "psnr": 42.265893,
+      "ssim": 0.961122
+    }
+  ]
+}

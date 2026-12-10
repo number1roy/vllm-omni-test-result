@@ -1,0 +1,156 @@
+{
+  "source_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "analysis_sha256": "59a2b165c7e1eef2c6ee4ae3ae2cf026df020671d667417618a211f29c59aeec",
+  "arms": {
+    "main": [
+      {
+        "label": "formal-1",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.formal1/formal-1.mp4",
+        "decoded_pcm": {
+          "sha256": "0a3f33c6e17219c8d6af471bb25083e7e818a95d1c8e62132ba8d6e3598e89db",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "e82c22428908fc88b18736b741623a94b46a33e9a489b5cf9ee08cdfc6c5293b",
+          "bytes": 365783040
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      },
+      {
+        "label": "formal-2",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.formal1/formal-2.mp4",
+        "decoded_pcm": {
+          "sha256": "0a3f33c6e17219c8d6af471bb25083e7e818a95d1c8e62132ba8d6e3598e89db",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "e82c22428908fc88b18736b741623a94b46a33e9a489b5cf9ee08cdfc6c5293b",
+          "bytes": 365783040
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      },
+      {
+        "label": "formal-3",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/main.formal1/formal-3.mp4",
+        "decoded_pcm": {
+          "sha256": "0a3f33c6e17219c8d6af471bb25083e7e818a95d1c8e62132ba8d6e3598e89db",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "e82c22428908fc88b18736b741623a94b46a33e9a489b5cf9ee08cdfc6c5293b",
+          "bytes": 365783040
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      }
+    ],
+    "pr": [
+      {
+        "label": "formal-1",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.formal1/formal-1.mp4",
+        "decoded_pcm": {
+          "sha256": "0a3f33c6e17219c8d6af471bb25083e7e818a95d1c8e62132ba8d6e3598e89db",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "96a3ff33b5ed85cbd33a05eb5109172f76e4f6abd18ea9661cca00aebc8bd0c7",
+          "bytes": 365783040
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      },
+      {
+        "label": "formal-2",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.formal1/formal-2.mp4",
+        "decoded_pcm": {
+          "sha256": "0a3f33c6e17219c8d6af471bb25083e7e818a95d1c8e62132ba8d6e3598e89db",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "96a3ff33b5ed85cbd33a05eb5109172f76e4f6abd18ea9661cca00aebc8bd0c7",
+          "bytes": 365783040
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      },
+      {
+        "label": "formal-3",
+        "video": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-790b279dd942425486a19c78b89ee9df/pr.formal1/formal-3.mp4",
+        "decoded_pcm": {
+          "sha256": "0a3f33c6e17219c8d6af471bb25083e7e818a95d1c8e62132ba8d6e3598e89db",
+          "bytes": 3137536
+        },
+        "delivered_rgb": {
+          "sha256": "96a3ff33b5ed85cbd33a05eb5109172f76e4f6abd18ea9661cca00aebc8bd0c7",
+          "bytes": 365783040
+        },
+        "stream_duration_s": {
+          "video": 12.25,
+          "audio": 12.25
+        },
+        "stream_start_s": {
+          "video": 0.0,
+          "audio": 0.0
+        },
+        "av_duration_difference_s": 0.0
+      }
+    ]
+  },
+  "comparisons": {
+    "main-vs-pr": [
+      {
+        "pair": 1,
+        "decoded_pcm_identical": true,
+        "delivered_rgb_identical": false
+      },
+      {
+        "pair": 2,
+        "decoded_pcm_identical": true,
+        "delivered_rgb_identical": false
+      },
+      {
+        "pair": 3,
+        "decoded_pcm_identical": true,
+        "delivered_rgb_identical": false
+      }
+    ]
+  },
+  "scope": "Decoded original HTTP payloads; previews excluded. RGB equality is delivered-video equality."
+}
