@@ -1,0 +1,72 @@
+{
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "base": "6159c5029895cd22b531d0516909a7755d042ba5",
+  "scope": "Encoder-only same-head geometry comparison on 480x864 and true768x1376; fixed batch1, eight ranks, no DiT/decode.",
+  "archives": [
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/archives/pr11259-resolution-geometry-20261210-8c8cbaf6-numerical-evidence.zip",
+      "bytes": 508857115,
+      "sha256": "6f2242d81a814d604a927e2db858f574e4d5a7faf6c1d39af0958551cc651bab",
+      "member_count": 169,
+      "crc_validation": "passed",
+      "video_files": 0,
+      "download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11259-resolution-geometry-20261210-8c8cbaf6/pr11259-resolution-geometry-20261210-8c8cbaf6-numerical-evidence.zip"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/archives/pr11259-resolution-geometry-20261210-8c8cbaf6-frozen-rgb-inputs.zip",
+      "bytes": 566288479,
+      "sha256": "3be850f645fbe7d8fd9e9ef2b29d3dc156262b196bad593efc2adff012946ced",
+      "member_count": 4,
+      "crc_validation": "passed",
+      "video_files": 0,
+      "download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11259-resolution-geometry-20261210-8c8cbaf6/pr11259-resolution-geometry-20261210-8c8cbaf6-frozen-rgb-inputs.zip"
+    },
+    {
+      "path": "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/archives/pr11259-resolution-geometry-20261210-8c8cbaf6-frozen-source.zip",
+      "bytes": 67665408,
+      "sha256": "96348c3c8b8c116ec1f12e941381ff31bbccce9b72daa3618ad67be65fe9ffd2",
+      "member_count": 7142,
+      "crc_validation": "passed",
+      "video_files": 0,
+      "download_url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11259-resolution-geometry-20261210-8c8cbaf6/pr11259-resolution-geometry-20261210-8c8cbaf6-frozen-source.zip"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "480p22",
+      "shape": [
+        22,
+        864,
+        480,
+        3
+      ],
+      "file": "/opt/tiger/liangbowen/benchmark/pr11259-final-encode-20261210-d3cfa337-rmvqcucq/inputs/short22.rgb",
+      "sha256": "88d7c08fbc71db8a12bfe5be7b2d7df2a6045a7e6caca32f56a1d5d022611414"
+    },
+    {
+      "name": "768p294",
+      "shape": [
+        294,
+        1376,
+        768,
+        3
+      ],
+      "file": "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/inputs/768p294.rgb",
+      "sha256": "646cb84e7ffc1a10bea6db4e7a12bf409f3d34a367503e98583a078b94137f15"
+    },
+    {
+      "name": "reused720p-original294",
+      "shape": [
+        294,
+        1280,
+        704,
+        3
+      ],
+      "file": "/opt/tiger/liangbowen/benchmark/pr11259-final-encode-20261210-d3cfa337-rmvqcucq/inputs/original294.rgb",
+      "sha256": "dae213bd8d934a62beb5242410f1b2061f962925abbbf5aa8c5d8c723d4bddae"
+    }
+  ],
+  "reused720p_run": "/opt/tiger/liangbowen/benchmark/pr11259-final-encode-v4-20261210-8c8cbaf6-vawtmqa8",
+  "historical_evidence_preserved": true,
+  "remote_upload_performed": false
+}

@@ -1,0 +1,18 @@
+{
+  "python_syntax": "passed",
+  "launcher_matches_validated_campaign": true,
+  "production_source_edited": false,
+  "tests_edited": false,
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "file_hashes": {
+    "resident_worker.py": "19f8ce31de8179e0e35e8989d426aa1a0bd51c4a88d1a364ad0f398191b3b052",
+    "control.py": "913b35434b5bf68f2545ea401aa87846aa75dbe48f96a231690b4dd83f64a92d",
+    "prepare.py": "4ada501a4cf2338f403bc9b217968f33b097d9e2df51416c7e53684c07285905",
+    "analyze.py": "8bf5053bc2016fe2886ee1a35fc8cd4c34f33c54c1afff8dc7a16d04c9fdb214",
+    "report.py": "25a895e02d945b128bcd07dbd27e796e4ddd4435465f4923db26e22254961be7",
+    "archive.py": "3eeefae54d3dececf9fa3c112d60a7e3b7037fc0ca0c9fd858626625578fb101"
+  },
+  "input_preparation": "completed",
+  "expected_grids": "exact checkpoint method extracted with AST",
+  "supplemental_plan": "4arms;2cases;2validatedwarmups;3formal"
+}

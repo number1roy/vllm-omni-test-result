@@ -1,0 +1,140 @@
+{
+  "stages": [
+    {
+      "name": "native-before",
+      "setup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "start",
+        "native-before"
+      ],
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "request",
+        "native-before"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "request",
+        "native-before"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "validate",
+        "native-before"
+      ],
+      "formal_runs": 3,
+      "teardown": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "stop",
+        "native-before"
+      ]
+    },
+    {
+      "name": "tile256-16",
+      "setup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "start",
+        "tile256-16"
+      ],
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "request",
+        "tile256-16"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "request",
+        "tile256-16"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "validate",
+        "tile256-16"
+      ],
+      "formal_runs": 3,
+      "teardown": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "stop",
+        "tile256-16"
+      ]
+    },
+    {
+      "name": "tile288-16",
+      "setup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "start",
+        "tile288-16"
+      ],
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "request",
+        "tile288-16"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "request",
+        "tile288-16"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "validate",
+        "tile288-16"
+      ],
+      "formal_runs": 3,
+      "teardown": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "stop",
+        "tile288-16"
+      ]
+    },
+    {
+      "name": "native-after",
+      "setup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "start",
+        "native-after"
+      ],
+      "warmup": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "request",
+        "native-after"
+      ],
+      "formal": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "request",
+        "native-after"
+      ],
+      "validate": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "validate",
+        "native-after"
+      ],
+      "formal_runs": 3,
+      "teardown": [
+        "/usr/local/python3.12.13/bin/python3",
+        "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/control.py",
+        "stop",
+        "native-after"
+      ]
+    }
+  ]
+}

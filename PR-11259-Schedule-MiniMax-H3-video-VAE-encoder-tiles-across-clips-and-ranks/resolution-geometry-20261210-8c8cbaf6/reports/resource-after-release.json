@@ -1,0 +1,244 @@
+{
+  "queried_at": 1796881562.2859015,
+  "daemon_alive": true,
+  "simulation": false,
+  "resource_pool": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "holders": [
+    {
+      "id": "npuq-27c02ff567ac4e6aa60daf4a8ab56f1f",
+      "agent_id": "agent-7fe48cf3794587db8da3",
+      "state": "running",
+      "kind": "performance",
+      "cards": 8,
+      "priority": "medium",
+      "cwd": "/opt/tiger/liangbowen/benchmark/pr10253-unified-20261210-r1",
+      "allowed_devices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "task_id": "pr10253-unified-20261210",
+      "session_id": "01a21b7b-3bbd-7353-b63c-55869b258ae9",
+      "purpose": "PR10253 c5db07cb: native/PR8813/current/unified matched Audio VAE latency, ablation, and native-off controls",
+      "estimated_seconds": 900,
+      "usage_metadata_complete": true,
+      "preempted_by": null,
+      "retry_job_id": null,
+      "retry_root_id": "npuq-27c02ff567ac4e6aa60daf4a8ab56f1f",
+      "attempt": 1,
+      "recovery_ticket": null,
+      "created": 1796881034.681491,
+      "devices": [
+        0,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-27c02ff567ac4e6aa60daf4a8ab56f1f",
+      "simulation": false,
+      "queue_wait_seconds": 2.1806840896606445,
+      "max_run_seconds": 1800.0,
+      "alert": null,
+      "message": null,
+      "result": null,
+      "started_at": 1796881036.8621745,
+      "elapsed_seconds": 525.6597017300082,
+      "estimated_remaining_seconds": 374.34029826999176,
+      "estimate_overdue_seconds": 0,
+      "estimated_finish_at": 1796881936.6263793,
+      "teardown_timeouts_seconds": {
+        "plan": 120.0,
+        "stages": {
+          "native-before": 120.0,
+          "pr8813": 120.0,
+          "pr10253-before": 120.0,
+          "unified": 120.0,
+          "pr10253-after": 120.0,
+          "unified-fir": 120.0,
+          "unified-stage": 120.0,
+          "unified-off": 120.0,
+          "unified-disabled": 120.0,
+          "native-after": 120.0
+        }
+      }
+    }
+  ],
+  "queued": [],
+  "queue_order_basis": "projected_serial_after_current_leases_release",
+  "last_observation": {
+    "status": "ok",
+    "collected_at": "2026-12-10T05:43:01Z",
+    "devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "busy": {
+      "0": [
+        {
+          "kind": "process",
+          "pid": 3769843,
+          "name": "python"
+        }
+      ]
+    },
+    "busy_devices": [
+      0
+    ],
+    "free": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "free_devices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "active_pids": [
+      3769843
+    ],
+    "hbm": {
+      "0": {
+        "used_mb": 3586,
+        "total_mb": 65536
+      },
+      "1": {
+        "used_mb": 3451,
+        "total_mb": 65536
+      },
+      "2": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "3": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "4": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "5": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "6": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "7": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "8": {
+        "used_mb": 3453,
+        "total_mb": 65536
+      },
+      "9": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "10": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "11": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "12": {
+        "used_mb": 3423,
+        "total_mb": 65536
+      },
+      "13": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "14": {
+        "used_mb": 3424,
+        "total_mb": 65536
+      },
+      "15": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      }
+    },
+    "hbm_busy_threshold_mb": 4096,
+    "source_sha256": "6c738823845c55ccf1d8399af1db6ab40e55b4e3dbdb822565090f2077d495cf",
+    "parser_compatibility": "910B4-1 header label normalized for installed coordinator parser",
+    "at": 1796881381.1332846
+  },
+  "observation_recorded_at": 1796881381.1328018
+}

@@ -1,0 +1,427 @@
+{
+  "checkpoint_method": "/opt/tiger/liangbowen/benchmark/pr11259-final-encode-v4-20261210-8c8cbaf6-vawtmqa8/hf/pr-geometry/transformers_modules/video_vae/e7edf8d93de46b79/klvae.py",
+  "checkpoint_sha256": "d05a22b4918ad303f147d6b0d0ae9038bd1af1f810a5553b04f3542ab9bcff96",
+  "method": "Exact checkpoint split_tiles extracted with AST; counts are static expectations, not timing evidence",
+  "grids": [
+    {
+      "case": "480p22",
+      "height": 864,
+      "width": 480,
+      "tile_size": 256,
+      "minimum_overlap": 64,
+      "rows": 5,
+      "columns": 3,
+      "tile_count": 15,
+      "row_starts": [
+        0,
+        144,
+        288,
+        448,
+        608
+      ],
+      "column_starts": [
+        0,
+        112,
+        224
+      ],
+      "row_lengths": [
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "column_lengths": [
+        256,
+        256,
+        256
+      ],
+      "row_overlaps": [
+        112,
+        112,
+        96,
+        96
+      ],
+      "column_overlaps": [
+        144,
+        144
+      ],
+      "max_spatial_tiles_per_rank": 2
+    },
+    {
+      "case": "480p22",
+      "height": 864,
+      "width": 480,
+      "tile_size": 256,
+      "minimum_overlap": 16,
+      "rows": 4,
+      "columns": 2,
+      "tile_count": 8,
+      "row_starts": [
+        0,
+        192,
+        400,
+        608
+      ],
+      "column_starts": [
+        0,
+        224
+      ],
+      "row_lengths": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "column_lengths": [
+        256,
+        256
+      ],
+      "row_overlaps": [
+        64,
+        48,
+        48
+      ],
+      "column_overlaps": [
+        32
+      ],
+      "max_spatial_tiles_per_rank": 1
+    },
+    {
+      "case": "480p22",
+      "height": 864,
+      "width": 480,
+      "tile_size": 288,
+      "minimum_overlap": 16,
+      "rows": 4,
+      "columns": 2,
+      "tile_count": 8,
+      "row_starts": [
+        0,
+        192,
+        384,
+        576
+      ],
+      "column_starts": [
+        0,
+        192
+      ],
+      "row_lengths": [
+        288,
+        288,
+        288,
+        288
+      ],
+      "column_lengths": [
+        288,
+        288
+      ],
+      "row_overlaps": [
+        96,
+        96,
+        96
+      ],
+      "column_overlaps": [
+        96
+      ],
+      "max_spatial_tiles_per_rank": 1
+    },
+    {
+      "case": "original294-720p",
+      "height": 1280,
+      "width": 704,
+      "tile_size": 256,
+      "minimum_overlap": 64,
+      "rows": 7,
+      "columns": 4,
+      "tile_count": 28,
+      "row_starts": [
+        0,
+        160,
+        320,
+        496,
+        672,
+        848,
+        1024
+      ],
+      "column_starts": [
+        0,
+        144,
+        288,
+        448
+      ],
+      "row_lengths": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "column_lengths": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "row_overlaps": [
+        96,
+        96,
+        80,
+        80,
+        80,
+        80
+      ],
+      "column_overlaps": [
+        112,
+        112,
+        96
+      ],
+      "max_spatial_tiles_per_rank": 4
+    },
+    {
+      "case": "original294-720p",
+      "height": 1280,
+      "width": 704,
+      "tile_size": 256,
+      "minimum_overlap": 16,
+      "rows": 6,
+      "columns": 3,
+      "tile_count": 18,
+      "row_starts": [
+        0,
+        192,
+        400,
+        608,
+        816,
+        1024
+      ],
+      "column_starts": [
+        0,
+        224,
+        448
+      ],
+      "row_lengths": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "column_lengths": [
+        256,
+        256,
+        256
+      ],
+      "row_overlaps": [
+        64,
+        48,
+        48,
+        48,
+        48
+      ],
+      "column_overlaps": [
+        32,
+        32
+      ],
+      "max_spatial_tiles_per_rank": 3
+    },
+    {
+      "case": "original294-720p",
+      "height": 1280,
+      "width": 704,
+      "tile_size": 288,
+      "minimum_overlap": 16,
+      "rows": 5,
+      "columns": 3,
+      "tile_count": 15,
+      "row_starts": [
+        0,
+        240,
+        480,
+        736,
+        992
+      ],
+      "column_starts": [
+        0,
+        208,
+        416
+      ],
+      "row_lengths": [
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "column_lengths": [
+        288,
+        288,
+        288
+      ],
+      "row_overlaps": [
+        48,
+        48,
+        32,
+        32
+      ],
+      "column_overlaps": [
+        80,
+        80
+      ],
+      "max_spatial_tiles_per_rank": 2
+    },
+    {
+      "case": "768p294",
+      "height": 1376,
+      "width": 768,
+      "tile_size": 256,
+      "minimum_overlap": 64,
+      "rows": 7,
+      "columns": 4,
+      "tile_count": 28,
+      "row_starts": [
+        0,
+        176,
+        352,
+        544,
+        736,
+        928,
+        1120
+      ],
+      "column_starts": [
+        0,
+        160,
+        336,
+        512
+      ],
+      "row_lengths": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "column_lengths": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "row_overlaps": [
+        80,
+        80,
+        64,
+        64,
+        64,
+        64
+      ],
+      "column_overlaps": [
+        96,
+        80,
+        80
+      ],
+      "max_spatial_tiles_per_rank": 4
+    },
+    {
+      "case": "768p294",
+      "height": 1376,
+      "width": 768,
+      "tile_size": 256,
+      "minimum_overlap": 16,
+      "rows": 6,
+      "columns": 4,
+      "tile_count": 24,
+      "row_starts": [
+        0,
+        224,
+        448,
+        672,
+        896,
+        1120
+      ],
+      "column_starts": [
+        0,
+        160,
+        336,
+        512
+      ],
+      "row_lengths": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "column_lengths": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "row_overlaps": [
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "column_overlaps": [
+        96,
+        80,
+        80
+      ],
+      "max_spatial_tiles_per_rank": 3
+    },
+    {
+      "case": "768p294",
+      "height": 1376,
+      "width": 768,
+      "tile_size": 288,
+      "minimum_overlap": 16,
+      "rows": 5,
+      "columns": 3,
+      "tile_count": 15,
+      "row_starts": [
+        0,
+        272,
+        544,
+        816,
+        1088
+      ],
+      "column_starts": [
+        0,
+        240,
+        480
+      ],
+      "row_lengths": [
+        288,
+        288,
+        288,
+        288,
+        288
+      ],
+      "column_lengths": [
+        288,
+        288,
+        288
+      ],
+      "row_overlaps": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "column_overlaps": [
+        48,
+        48
+      ],
+      "max_spatial_tiles_per_rank": 2
+    }
+  ]
+}

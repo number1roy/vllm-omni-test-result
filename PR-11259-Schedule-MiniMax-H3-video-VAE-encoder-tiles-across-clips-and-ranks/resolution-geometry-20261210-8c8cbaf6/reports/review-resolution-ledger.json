@@ -1,0 +1,52 @@
+{
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "remote_review_head": "f0361aeefc0d3e93b2e13dbcf70340118c6f188d",
+  "threads": [
+    {
+      "thread_id": "PRRT_kwDOPtqWvc69Urob",
+      "path": "vllm_omni/diffusion/models/minimax_h3/vae_encode_tiling.py",
+      "state": "already_resolved_and_still_fixed",
+      "resolved": true,
+      "outdated": true,
+      "current_head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+      "verification": "MatchingGloo metadata andHCCL devicegather, all local moment/CLS layouts andcounts rejected together; fresh3Gloo tests pass andexistingeight-rank parity retained"
+    },
+    {
+      "thread_id": "PRRT_kwDOPtqWvc69Urog",
+      "path": "recipes/MiniMaxAI/MiniMax-H3-NPU.md",
+      "state": "already_resolved_and_still_fixed",
+      "resolved": true,
+      "outdated": true,
+      "current_head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+      "verification": "Recipe states spatial batch behavior; temporalCLS aggregate is gathered before unflatten andinactive incurrentcheckpoint inference"
+    },
+    {
+      "thread_id": "PRRT_kwDOPtqWvc69Uroi",
+      "path": "vllm_omni/diffusion/models/minimax_h3/vae_temporal.py",
+      "state": "already_resolved_and_still_fixed",
+      "resolved": true,
+      "outdated": false,
+      "current_head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+      "verification": "Recipe states spatial batch behavior; temporalCLS aggregate is gathered before unflatten andinactive incurrentcheckpoint inference"
+    },
+    {
+      "thread_id": "PRRT_kwDOPtqWvc6_IADZ",
+      "path": "vllm_omni/diffusion/models/minimax_h3/vae_encode_tiling.py",
+      "state": "already_resolved_and_still_fixed",
+      "resolved": true,
+      "outdated": true,
+      "current_head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+      "verification": "MatchingGloo metadata andHCCL devicegather, all local moment/CLS layouts andcounts rejected together; fresh3Gloo tests pass andexistingeight-rank parity retained"
+    }
+  ],
+  "unresolved_threads": 0,
+  "latest_reviews": [
+    "Dong1017 PASS on2026-12-09",
+    "amy-why-3459 no remaining blocker on2026-12-10"
+  ],
+  "performance_response_correction": "Historical1.550x isbatch1geometry256/64 to288/16. Currentnativegeometrybatch-onlysame-head1.195x;geometry-onlyoriginal1.560x. New480P256/16 1.950x;768P288/16 1.553x. Encoder-only scope; noE2E claim.",
+  "production_code_changes_required": false,
+  "tests_changed": false,
+  "protected_tests_unchanged": 9,
+  "source_findings": []
+}

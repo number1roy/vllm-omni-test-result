@@ -1,0 +1,11 @@
+{
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "passed": 3,
+  "scope": "ExistingCPU Gloo collective tests; registered Ascend allocator with managed1card lease",
+  "job_success": true,
+  "drained": true,
+  "job_elapsed_seconds": 80.80836567399092,
+  "source_changed": false,
+  "tests_changed": false,
+  "explanatory_comments": []
+}

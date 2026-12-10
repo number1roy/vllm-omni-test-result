@@ -1,0 +1,49 @@
+{
+  "backup_verified": true,
+  "remote_head": "f0361aeefc0d3e93b2e13dbcf70340118c6f188d",
+  "remote_branch": "feature/h3-video-vae-encode-tiles",
+  "remote_repo": "number1roy/vllm-omni",
+  "current_main": "52b317d9e92fb5aa4ff092d5188d88f36ace5c16",
+  "candidate_head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "bundle_restored_in_empty_repo": true,
+  "source_tar_blobs_verified": {
+    "remote-source-before.tar.gz": {
+      "source_sha": "f0361aeefc0d3e93b2e13dbcf70340118c6f188d",
+      "verified_blob_count": 6928
+    },
+    "local-source-before.tar.gz": {
+      "source_sha": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+      "verified_blob_count": 7111
+    }
+  },
+  "files": {
+    "remote-body-before.md": {
+      "bytes": 63655,
+      "sha256": "1bf3389d12818bf981cea2d194e1d722401a0e0d3c068f896333a283250c0553"
+    },
+    "local-body-before-publication.md": {
+      "bytes": 16766,
+      "sha256": "5ef0e47811e66c24297eb1d0dce5a0f35d0406c89cfe1dd7181172a36ba73ce3"
+    },
+    "code-before.bundle": {
+      "bytes": 138486025,
+      "sha256": "7f78dcc8d9810d346f6dd237b7a79868e9a33ccf882db2fea1402933fa6eec57"
+    },
+    "remote-source-before.tar.gz": {
+      "bytes": 57040784,
+      "sha256": "8730a12940771668e601adae46f3ef91081ca308f587e284011454c59e6121d5"
+    },
+    "local-source-before.tar.gz": {
+      "bytes": 58979876,
+      "sha256": "dbdae4db7a41020da460e28b1dc92dd34c5c001205decbb6ef3c250be854a528"
+    },
+    "pr-current.json": {
+      "bytes": 106195,
+      "sha256": "e315d866d7756267b5bbc2add4da43443f9f192094fd6a2f7195f110f82d0c1c"
+    },
+    "main-current.json": {
+      "bytes": 163330,
+      "sha256": "b5566a703d4114fac47bb43d9eb59428b6b4d019cde862a65dc4b244c4e01a76"
+    }
+  }
+}

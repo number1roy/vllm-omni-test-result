@@ -1,0 +1,52 @@
+{
+  "reference": "/opt/tiger/liangbowen/benchmark/pr9413-t2va-on-40steps-seed1101-20261128.wltLCP/t2va-pr-on-40steps-seed1101-720x1280.mp4",
+  "reference_sha256": "643433b39abffd6374839484b80a9548eadcda25d1ef6697d4af0f04b5dcb98c",
+  "new_input_command": [
+    "/usr/bin/ffmpeg",
+    "-v",
+    "error",
+    "-nostdin",
+    "-n",
+    "-threads",
+    "2",
+    "-i",
+    "/opt/tiger/liangbowen/benchmark/pr9413-t2va-on-40steps-seed1101-20261128.wltLCP/t2va-pr-on-40steps-seed1101-720x1280.mp4",
+    "-an",
+    "-vf",
+    "scale=768:1376:flags=bilinear",
+    "-frames:v",
+    "294",
+    "-pix_fmt",
+    "rgb24",
+    "-f",
+    "rawvideo",
+    "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/inputs/768p294.rgb"
+  ],
+  "new_input_interpretation": "All294 decoded reference frames resized to W768/H1376, matching the previously documented768P shape; fixed resulting RGB bytes for every arm",
+  "cases": [
+    {
+      "name": "480p22",
+      "shape": [
+        22,
+        864,
+        480,
+        3
+      ],
+      "file": "/opt/tiger/liangbowen/benchmark/pr11259-final-encode-20261210-d3cfa337-rmvqcucq/inputs/short22.rgb",
+      "sha256": "88d7c08fbc71db8a12bfe5be7b2d7df2a6045a7e6caca32f56a1d5d022611414"
+    },
+    {
+      "name": "768p294",
+      "shape": [
+        294,
+        1376,
+        768,
+        3
+      ],
+      "file": "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/inputs/768p294.rgb",
+      "sha256": "646cb84e7ffc1a10bea6db4e7a12bf409f3d34a367503e98583a078b94137f15"
+    }
+  ],
+  "reused720p_config": "/opt/tiger/liangbowen/benchmark/pr11259-final-encode-v4-20261210-8c8cbaf6-vawtmqa8/config.json",
+  "reused720p_summary_sha256": "8b3a296edf1e1d4b7cf44d2bbf934f1bfbd3409d101d6c07e32636bc7f5a0b5b"
+}

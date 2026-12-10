@@ -1,0 +1,66 @@
+{
+  "main": "6159c5029895cd22b531d0516909a7755d042ba5",
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "model": "/opt/tiger/models/minimax-h3-ref2va/Ref2VA/video_vae",
+  "reference": "/opt/tiger/liangbowen/benchmark/pr9413-t2va-on-40steps-seed1101-20261128.wltLCP/t2va-pr-on-40steps-seed1101-720x1280.mp4",
+  "cases": [
+    {
+      "name": "480p22",
+      "shape": [
+        22,
+        864,
+        480,
+        3
+      ],
+      "file": "/opt/tiger/liangbowen/benchmark/pr11259-final-encode-20261210-d3cfa337-rmvqcucq/inputs/short22.rgb",
+      "sha256": "88d7c08fbc71db8a12bfe5be7b2d7df2a6045a7e6caca32f56a1d5d022611414"
+    },
+    {
+      "name": "768p294",
+      "shape": [
+        294,
+        1376,
+        768,
+        3
+      ],
+      "file": "/opt/tiger/liangbowen/benchmark/pr11259-resolution-geometry-480-20261210-8c8cbaf6-rn4bstcw/inputs/768p294.rgb",
+      "sha256": "646cb84e7ffc1a10bea6db4e7a12bf409f3d34a367503e98583a078b94137f15"
+    }
+  ],
+  "arms": {
+    "native-before": {
+      "source": "pr",
+      "batch": 1,
+      "geometry": [
+        256,
+        64
+      ]
+    },
+    "tile256-16": {
+      "source": "pr",
+      "batch": 1,
+      "geometry": [
+        256,
+        16
+      ]
+    },
+    "tile288-16": {
+      "source": "pr",
+      "batch": 1,
+      "geometry": [
+        288,
+        16
+      ]
+    },
+    "native-after": {
+      "source": "pr",
+      "batch": 1,
+      "geometry": [
+        256,
+        64
+      ]
+    }
+  },
+  "world": 8,
+  "scope": "Encoder-only same-head geometry comparison on 480x864 and true768x1376; fixed batch1, eight ranks, no DiT/decode."
+}

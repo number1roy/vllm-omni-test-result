@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "all_rank_maxima_and_formal_means_match": true,
+  "table_ratios_match": true,
+  "five_table_rows_present": true,
+  "checkpoint_methods_match_all_four_arms": {
+    "hf/tile288-16/transformers_modules/video_vae/e7edf8d93de46b79/klvae.py": "d05a22b4918ad303f147d6b0d0ae9038bd1af1f810a5553b04f3542ab9bcff96",
+    "hf/native-before/transformers_modules/video_vae/e7edf8d93de46b79/klvae.py": "d05a22b4918ad303f147d6b0d0ae9038bd1af1f810a5553b04f3542ab9bcff96",
+    "hf/tile256-16/transformers_modules/video_vae/e7edf8d93de46b79/klvae.py": "d05a22b4918ad303f147d6b0d0ae9038bd1af1f810a5553b04f3542ab9bcff96",
+    "hf/native-after/transformers_modules/video_vae/e7edf8d93de46b79/klvae.py": "d05a22b4918ad303f147d6b0d0ae9038bd1af1f810a5553b04f3542ab9bcff96"
+  },
+  "native_repeat_bitwise": true,
+  "geometry_lossy_in_both_cases": true,
+  "source_head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "historical720p_reused": true
+}

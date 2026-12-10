@@ -1,0 +1,14 @@
+{
+  "candidate_head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "candidate_tree": "506e18def1c5c7e0dde4a0e7e2be5a3012e0d58e",
+  "frozen_baseline": "6159c5029895cd22b531d0516909a7755d042ba5",
+  "publication_time_main": "52b317d9e92fb5aa4ff092d5188d88f36ace5c16",
+  "runtime": "vLLM0.34.0,PyTorch2.10.0+cpu,torch_npu2.10.0.post7,Ascend910B4",
+  "source_unchanged": true,
+  "code_review_score": 90,
+  "all_review_threads_resolved": 4,
+  "fresh_collective_regressions": 3,
+  "old_protected_tests_unchanged": 9,
+  "current_main_synthetic_merge_passed": true,
+  "vllm035_runtime_unverified": true
+}

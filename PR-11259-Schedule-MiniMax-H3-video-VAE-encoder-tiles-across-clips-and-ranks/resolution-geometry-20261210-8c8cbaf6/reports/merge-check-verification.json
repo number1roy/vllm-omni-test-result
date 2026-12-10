@@ -1,0 +1,8 @@
+{
+  "candidate": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "main": "52b317d9e92fb5aa4ff092d5188d88f36ace5c16",
+  "merge_exit": 0,
+  "conflicts": [],
+  "success": true,
+  "scope": "Synthetic merge in isolated worktree, no changes to validated candidate"
+}

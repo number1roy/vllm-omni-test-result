@@ -1,0 +1,964 @@
+{
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "frozen_base": "6159c5029895cd22b531d0516909a7755d042ba5",
+  "world": 8,
+  "scope": "Encoder-only same-head geometry comparison on 480x864 and true768x1376; fixed batch1, eight ranks, no DiT/decode.",
+  "formal_runs_per_arm": 3,
+  "validated_warmups_per_arm": 2,
+  "noise_definition": "Range of six native-before/native-after formal rank-max latencies divided by their mean; descriptive within-window variation only",
+  "cases": [
+    {
+      "case": "480p22",
+      "shape": [
+        22,
+        864,
+        480,
+        3
+      ],
+      "input_sha256": "88d7c08fbc71db8a12bfe5be7b2d7df2a6045a7e6caca32f56a1d5d022611414",
+      "arms": {
+        "native-before": {
+          "seconds": [
+            0.8561085099936463,
+            0.8541691399877891,
+            0.8533855000277981
+          ],
+          "mean_seconds": 0.8545543833364112,
+          "range_seconds": [
+            0.8533855000277981,
+            0.8561085099936463
+          ],
+          "tile_layout": {
+            "height": 864,
+            "width": 480,
+            "rows": 5,
+            "columns": 3,
+            "tile_count": 15,
+            "tile_size": 256,
+            "minimum_overlap": 64,
+            "row_starts": [
+              0,
+              144,
+              288,
+              448,
+              608
+            ],
+            "column_starts": [
+              0,
+              112,
+              224
+            ],
+            "row_lengths": [
+              256,
+              256,
+              256,
+              256,
+              256
+            ],
+            "column_lengths": [
+              256,
+              256,
+              256
+            ],
+            "row_overlaps": [
+              112,
+              112,
+              96,
+              96
+            ],
+            "column_overlaps": [
+              144,
+              144
+            ],
+            "parallel_tiling": true
+          },
+          "max_peak_allocated_bytes": 4512625664
+        },
+        "tile256-16": {
+          "seconds": [
+            0.4385329080396332,
+            0.4403788089985028,
+            0.4357537850155495
+          ],
+          "mean_seconds": 0.43822183401789516,
+          "range_seconds": [
+            0.4357537850155495,
+            0.4403788089985028
+          ],
+          "tile_layout": {
+            "height": 864,
+            "width": 480,
+            "rows": 4,
+            "columns": 2,
+            "tile_count": 8,
+            "tile_size": 256,
+            "minimum_overlap": 16,
+            "row_starts": [
+              0,
+              192,
+              400,
+              608
+            ],
+            "column_starts": [
+              0,
+              224
+            ],
+            "row_lengths": [
+              256,
+              256,
+              256,
+              256
+            ],
+            "column_lengths": [
+              256,
+              256
+            ],
+            "row_overlaps": [
+              64,
+              48,
+              48
+            ],
+            "column_overlaps": [
+              32
+            ],
+            "parallel_tiling": true
+          },
+          "max_peak_allocated_bytes": 4512379392
+        },
+        "tile288-16": {
+          "seconds": [
+            0.5482777610304765,
+            0.5482295560068451,
+            0.548062005022075
+          ],
+          "mean_seconds": 0.5481897740197988,
+          "range_seconds": [
+            0.548062005022075,
+            0.5482777610304765
+          ],
+          "tile_layout": {
+            "height": 864,
+            "width": 480,
+            "rows": 4,
+            "columns": 2,
+            "tile_count": 8,
+            "tile_size": 288,
+            "minimum_overlap": 16,
+            "row_starts": [
+              0,
+              192,
+              384,
+              576
+            ],
+            "column_starts": [
+              0,
+              192
+            ],
+            "row_lengths": [
+              288,
+              288,
+              288,
+              288
+            ],
+            "column_lengths": [
+              288,
+              288
+            ],
+            "row_overlaps": [
+              96,
+              96,
+              96
+            ],
+            "column_overlaps": [
+              96
+            ],
+            "parallel_tiling": true
+          },
+          "max_peak_allocated_bytes": 5459636736
+        },
+        "native-after": {
+          "seconds": [
+            0.8560441849986091,
+            0.8517920600133948,
+            0.8563053630059585
+          ],
+          "mean_seconds": 0.8547138693393208,
+          "range_seconds": [
+            0.8517920600133948,
+            0.8563053630059585
+          ],
+          "tile_layout": {
+            "height": 864,
+            "width": 480,
+            "rows": 5,
+            "columns": 3,
+            "tile_count": 15,
+            "tile_size": 256,
+            "minimum_overlap": 64,
+            "row_starts": [
+              0,
+              144,
+              288,
+              448,
+              608
+            ],
+            "column_starts": [
+              0,
+              112,
+              224
+            ],
+            "row_lengths": [
+              256,
+              256,
+              256,
+              256,
+              256
+            ],
+            "column_lengths": [
+              256,
+              256,
+              256
+            ],
+            "row_overlaps": [
+              112,
+              112,
+              96,
+              96
+            ],
+            "column_overlaps": [
+              144,
+              144
+            ],
+            "parallel_tiling": true
+          },
+          "max_peak_allocated_bytes": 4512625664
+        }
+      },
+      "native_pooled_seconds": 0.854634126337866,
+      "native_noise_range_fraction": 0.0052809767986955304,
+      "native_drift_fraction": 0.00018663060657053698,
+      "geometry_speedups": {
+        "tile256-16": {
+          "native_speedup": 1.9502317319564826,
+          "latency_reduction_fraction": 0.4872404219385792,
+          "beyond_native_range": true,
+          "reduction_exceeds_native_range_fraction": true
+        },
+        "tile288-16": {
+          "native_speedup": 1.55901143516588,
+          "latency_reduction_fraction": 0.35856788639039117,
+          "beyond_native_range": true,
+          "reduction_exceeds_native_range_fraction": true
+        }
+      },
+      "raw_comparisons": {
+        "native-before": {
+          "moments": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          },
+          "sampled_latent": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          },
+          "conditioning": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          }
+        },
+        "tile256-16": {
+          "moments": {
+            "bitwise": false,
+            "max_abs_diff": 3.9820117950439453,
+            "rmse": 0.24594110250473022
+          },
+          "sampled_latent": {
+            "bitwise": false,
+            "max_abs_diff": 3.971719741821289,
+            "rmse": 0.33754685521125793
+          },
+          "conditioning": {
+            "bitwise": false,
+            "max_abs_diff": 2.475191116333008,
+            "rmse": 0.14889459311962128
+          }
+        },
+        "tile288-16": {
+          "moments": {
+            "bitwise": false,
+            "max_abs_diff": 4.132271766662598,
+            "rmse": 0.24529314041137695
+          },
+          "sampled_latent": {
+            "bitwise": false,
+            "max_abs_diff": 4.1208391189575195,
+            "rmse": 0.33523717522621155
+          },
+          "conditioning": {
+            "bitwise": false,
+            "max_abs_diff": 2.5250658988952637,
+            "rmse": 0.1459205597639084
+          }
+        },
+        "native-after": {
+          "moments": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          },
+          "sampled_latent": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          },
+          "conditioning": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          }
+        }
+      },
+      "tile256_vs_tile288_ratio": 1.2509412618573748
+    },
+    {
+      "case": "768p294",
+      "shape": [
+        294,
+        1376,
+        768,
+        3
+      ],
+      "input_sha256": "646cb84e7ffc1a10bea6db4e7a12bf409f3d34a367503e98583a078b94137f15",
+      "arms": {
+        "native-before": {
+          "seconds": [
+            15.481108712032437,
+            15.42936093598837,
+            15.434135115996469
+          ],
+          "mean_seconds": 15.448201588005759,
+          "range_seconds": [
+            15.42936093598837,
+            15.481108712032437
+          ],
+          "tile_layout": {
+            "height": 1376,
+            "width": 768,
+            "rows": 7,
+            "columns": 4,
+            "tile_count": 28,
+            "tile_size": 256,
+            "minimum_overlap": 64,
+            "row_starts": [
+              0,
+              176,
+              352,
+              544,
+              736,
+              928,
+              1120
+            ],
+            "column_starts": [
+              0,
+              160,
+              336,
+              512
+            ],
+            "row_lengths": [
+              256,
+              256,
+              256,
+              256,
+              256,
+              256,
+              256
+            ],
+            "column_lengths": [
+              256,
+              256,
+              256,
+              256
+            ],
+            "row_overlaps": [
+              80,
+              80,
+              64,
+              64,
+              64,
+              64
+            ],
+            "column_overlaps": [
+              96,
+              80,
+              80
+            ],
+            "parallel_tiling": true
+          },
+          "max_peak_allocated_bytes": 8328709632
+        },
+        "tile256-16": {
+          "seconds": [
+            11.838946505973581,
+            11.744214534992352,
+            11.769680675002746
+          ],
+          "mean_seconds": 11.78428057198956,
+          "range_seconds": [
+            11.744214534992352,
+            11.838946505973581
+          ],
+          "tile_layout": {
+            "height": 1376,
+            "width": 768,
+            "rows": 6,
+            "columns": 4,
+            "tile_count": 24,
+            "tile_size": 256,
+            "minimum_overlap": 16,
+            "row_starts": [
+              0,
+              224,
+              448,
+              672,
+              896,
+              1120
+            ],
+            "column_starts": [
+              0,
+              160,
+              336,
+              512
+            ],
+            "row_lengths": [
+              256,
+              256,
+              256,
+              256,
+              256,
+              256
+            ],
+            "column_lengths": [
+              256,
+              256,
+              256,
+              256
+            ],
+            "row_overlaps": [
+              32,
+              32,
+              32,
+              32,
+              32
+            ],
+            "column_overlaps": [
+              96,
+              80,
+              80
+            ],
+            "parallel_tiling": true
+          },
+          "max_peak_allocated_bytes": 8328463360
+        },
+        "tile288-16": {
+          "seconds": [
+            9.955307764990721,
+            9.950090027006809,
+            9.929466526024044
+          ],
+          "mean_seconds": 9.944954772673858,
+          "range_seconds": [
+            9.929466526024044,
+            9.955307764990721
+          ],
+          "tile_layout": {
+            "height": 1376,
+            "width": 768,
+            "rows": 5,
+            "columns": 3,
+            "tile_count": 15,
+            "tile_size": 288,
+            "minimum_overlap": 16,
+            "row_starts": [
+              0,
+              272,
+              544,
+              816,
+              1088
+            ],
+            "column_starts": [
+              0,
+              240,
+              480
+            ],
+            "row_lengths": [
+              288,
+              288,
+              288,
+              288,
+              288
+            ],
+            "column_lengths": [
+              288,
+              288,
+              288
+            ],
+            "row_overlaps": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "column_overlaps": [
+              48,
+              48
+            ],
+            "parallel_tiling": true
+          },
+          "max_peak_allocated_bytes": 9275539456
+        },
+        "native-after": {
+          "seconds": [
+            15.441250302013941,
+            15.432782063027844,
+            15.431479118997231
+          ],
+          "mean_seconds": 15.435170494679673,
+          "range_seconds": [
+            15.431479118997231,
+            15.441250302013941
+          ],
+          "tile_layout": {
+            "height": 1376,
+            "width": 768,
+            "rows": 7,
+            "columns": 4,
+            "tile_count": 28,
+            "tile_size": 256,
+            "minimum_overlap": 64,
+            "row_starts": [
+              0,
+              176,
+              352,
+              544,
+              736,
+              928,
+              1120
+            ],
+            "column_starts": [
+              0,
+              160,
+              336,
+              512
+            ],
+            "row_lengths": [
+              256,
+              256,
+              256,
+              256,
+              256,
+              256,
+              256
+            ],
+            "column_lengths": [
+              256,
+              256,
+              256,
+              256
+            ],
+            "row_overlaps": [
+              80,
+              80,
+              64,
+              64,
+              64,
+              64
+            ],
+            "column_overlaps": [
+              96,
+              80,
+              80
+            ],
+            "parallel_tiling": true
+          },
+          "max_peak_allocated_bytes": 8328709632
+        }
+      },
+      "native_pooled_seconds": 15.441686041342715,
+      "native_noise_range_fraction": 0.0033511739524764565,
+      "native_drift_fraction": -0.0008435346504154229,
+      "geometry_speedups": {
+        "tile256-16": {
+          "native_speedup": 1.3103630677333464,
+          "latency_reduction_fraction": 0.2368527283588735,
+          "beyond_native_range": true,
+          "reduction_exceeds_native_range_fraction": true
+        },
+        "tile288-16": {
+          "native_speedup": 1.552715562243927,
+          "latency_reduction_fraction": 0.35596703973595967,
+          "beyond_native_range": true,
+          "reduction_exceeds_native_range_fraction": true
+        }
+      },
+      "raw_comparisons": {
+        "native-before": {
+          "moments": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          },
+          "sampled_latent": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          },
+          "conditioning": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          }
+        },
+        "tile256-16": {
+          "moments": {
+            "bitwise": false,
+            "max_abs_diff": 6.696842193603516,
+            "rmse": 0.33547067642211914
+          },
+          "sampled_latent": {
+            "bitwise": false,
+            "max_abs_diff": 6.692930698394775,
+            "rmse": 0.46567273139953613
+          },
+          "conditioning": {
+            "bitwise": false,
+            "max_abs_diff": 2.6689109802246094,
+            "rmse": 0.19315551221370697
+          }
+        },
+        "tile288-16": {
+          "moments": {
+            "bitwise": false,
+            "max_abs_diff": 9.974723815917969,
+            "rmse": 0.3620360493659973
+          },
+          "sampled_latent": {
+            "bitwise": false,
+            "max_abs_diff": 10.020125389099121,
+            "rmse": 0.49766629934310913
+          },
+          "conditioning": {
+            "bitwise": false,
+            "max_abs_diff": 3.3830652236938477,
+            "rmse": 0.20784786343574524
+          }
+        },
+        "native-after": {
+          "moments": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          },
+          "sampled_latent": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          },
+          "conditioning": {
+            "bitwise": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0
+          }
+        }
+      },
+      "tile256_vs_tile288_ratio": 0.8439170055329762
+    }
+  ],
+  "reused720p": {
+    "status": "verified_reuse",
+    "original_run": "/opt/tiger/liangbowen/benchmark/pr11259-final-encode-v4-20261210-8c8cbaf6-vawtmqa8",
+    "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+    "runtime": "vLLM0.34.0, torch_npu2.10.0.post7",
+    "scope": "Encoder component only. Original reference720x1280; actual aligned encoder704x1280.",
+    "source_summary_sha256": "8b3a296edf1e1d4b7cf44d2bbf934f1bfbd3409d101d6c07e32636bc7f5a0b5b",
+    "case": {
+      "case": "original294",
+      "shape": [
+        294,
+        1280,
+        704,
+        3
+      ],
+      "input_sha256": "dae213bd8d934a62beb5242410f1b2061f962925abbbf5aa8c5d8c723d4bddae",
+      "arms": {
+        "main-before": {
+          "seconds": [
+            15.369577585021034,
+            15.349203420046251,
+            15.347349978983402
+          ],
+          "mean_seconds": 15.355376994683562,
+          "range_seconds": [
+            15.347349978983402,
+            15.369577585021034
+          ],
+          "max_peak_allocated_bytes": 7737908736
+        },
+        "pr-batch4": {
+          "seconds": [
+            12.888903825019952,
+            12.82687230600277,
+            12.824303486966528
+          ],
+          "mean_seconds": 12.846693205996417,
+          "range_seconds": [
+            12.824303486966528,
+            12.888903825019952
+          ],
+          "max_peak_allocated_bytes": 18534470656
+        },
+        "pr-batch1": {
+          "seconds": [
+            15.37477867497364,
+            15.354664798011072,
+            15.333499418979045
+          ],
+          "mean_seconds": 15.354314297321253,
+          "range_seconds": [
+            15.333499418979045,
+            15.37477867497364
+          ],
+          "max_peak_allocated_bytes": 7737908736
+        },
+        "pr-geometry": {
+          "seconds": [
+            9.84353537298739,
+            9.833863545965869,
+            9.843557112966664
+          ],
+          "mean_seconds": 9.840318677306641,
+          "range_seconds": [
+            9.833863545965869,
+            9.843557112966664
+          ],
+          "max_peak_allocated_bytes": 8684738560
+        },
+        "main-after": {
+          "seconds": [
+            15.338194664975163,
+            15.392595017969143,
+            15.433950922975782
+          ],
+          "mean_seconds": 15.38824686864003,
+          "range_seconds": [
+            15.338194664975163,
+            15.433950922975782
+          ],
+          "max_peak_allocated_bytes": 7737908736
+        }
+      },
+      "baseline_mean_seconds": 15.371811931661796,
+      "baseline_noise_floor_fraction": 0.0062293409798611695,
+      "baseline_drift_fraction": 0.0021406100265626282,
+      "speedups": {
+        "pr-batch1": {
+          "main_speedup": 1.0011395907366307,
+          "reduction_fraction": 0.0011382935478480016,
+          "beyond_baseline_range": false,
+          "reduction_exceeds_noise_floor": false
+        },
+        "pr-batch4": {
+          "main_speedup": 1.196557875647465,
+          "reduction_fraction": 0.16426942619980367,
+          "beyond_baseline_range": true,
+          "reduction_exceeds_noise_floor": true
+        },
+        "pr-geometry": {
+          "main_speedup": 1.5621254184695939,
+          "reduction_fraction": 0.3598465346145543,
+          "beyond_baseline_range": true,
+          "reduction_exceeds_noise_floor": true
+        }
+      },
+      "batch_only_speedup": 1.195195841537989,
+      "geometry_only_speedup": 1.5603472611848206,
+      "raw_comparisons": {
+        "main-before": {
+          "moments": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          },
+          "sampled_latent": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          },
+          "conditioning": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          }
+        },
+        "pr-batch4": {
+          "moments": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          },
+          "sampled_latent": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          },
+          "conditioning": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          }
+        },
+        "pr-batch1": {
+          "moments": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          },
+          "sampled_latent": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          },
+          "conditioning": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          }
+        },
+        "pr-geometry": {
+          "moments": {
+            "bitwise": false,
+            "max_abs_diff": 7.76092529296875
+          },
+          "sampled_latent": {
+            "bitwise": false,
+            "max_abs_diff": 7.7609076499938965
+          },
+          "conditioning": {
+            "bitwise": false,
+            "max_abs_diff": 2.5451443195343018
+          }
+        },
+        "main-after": {
+          "moments": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          },
+          "sampled_latent": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          },
+          "conditioning": {
+            "bitwise": true,
+            "max_abs_diff": 0.0
+          }
+        }
+      }
+    },
+    "tile_grids": [
+      {
+        "case": "original294-720p",
+        "height": 1280,
+        "width": 704,
+        "tile_size": 256,
+        "minimum_overlap": 64,
+        "rows": 7,
+        "columns": 4,
+        "tile_count": 28,
+        "row_starts": [
+          0,
+          160,
+          320,
+          496,
+          672,
+          848,
+          1024
+        ],
+        "column_starts": [
+          0,
+          144,
+          288,
+          448
+        ],
+        "row_lengths": [
+          256,
+          256,
+          256,
+          256,
+          256,
+          256,
+          256
+        ],
+        "column_lengths": [
+          256,
+          256,
+          256,
+          256
+        ],
+        "row_overlaps": [
+          96,
+          96,
+          80,
+          80,
+          80,
+          80
+        ],
+        "column_overlaps": [
+          112,
+          112,
+          96
+        ],
+        "max_spatial_tiles_per_rank": 4
+      },
+      {
+        "case": "original294-720p",
+        "height": 1280,
+        "width": 704,
+        "tile_size": 288,
+        "minimum_overlap": 16,
+        "rows": 5,
+        "columns": 3,
+        "tile_count": 15,
+        "row_starts": [
+          0,
+          240,
+          480,
+          736,
+          992
+        ],
+        "column_starts": [
+          0,
+          208,
+          416
+        ],
+        "row_lengths": [
+          288,
+          288,
+          288,
+          288,
+          288
+        ],
+        "column_lengths": [
+          288,
+          288,
+          288
+        ],
+        "row_overlaps": [
+          48,
+          48,
+          32,
+          32
+        ],
+        "column_overlaps": [
+          80,
+          80
+        ],
+        "max_spatial_tiles_per_rank": 2
+      }
+    ]
+  },
+  "scheduler_job_directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-bf6f6b7a2fbc43aca13e98122499f21e",
+  "scheduler_engine_sha256": "76334f1a5086d5aab978c513afdbb5a5e3220ac9c01e710969057edf65a72b32"
+}

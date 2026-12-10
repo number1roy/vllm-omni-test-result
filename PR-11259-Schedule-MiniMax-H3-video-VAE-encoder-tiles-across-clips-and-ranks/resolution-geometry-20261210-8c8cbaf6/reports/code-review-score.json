@@ -1,0 +1,35 @@
+{
+  "score": 90,
+  "type": "Host-led InferMatrixCopilotDirect code-only advisory score",
+  "base": "6159c5029895cd22b531d0516909a7755d042ba5",
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "scope": "Frozen0.34 candidate source; current0.35 integration andnew-headremoteCI remain unverified",
+  "applicable_weight": 70,
+  "ratings": {
+    "scope": 3,
+    "correctness": 3,
+    "validation": 2,
+    "simplicity": 3
+  },
+  "weights": {
+    "scope": 15,
+    "correctness": 25,
+    "validation": 20,
+    "simplicity": 10
+  },
+  "formula": "100*(15*3+25*3+20*2+10*3)/(3*70)=90.476... ->90",
+  "findings": [],
+  "evidence": [
+    "Currentsource andconsumer review",
+    "All4existingthreads remainresolved",
+    "Fresh3CPU Gloo collective regressionpasses",
+    "Existing1845CPU passes at identicalcandidate",
+    "Existing/current encoderNPU evidence atsamecandidate",
+    "No added explanatorycomments",
+    "Protected9tests unchanged"
+  ],
+  "limitations": [
+    "CurrentvLLM0.35runtimecompatibilityunverified",
+    "New-headremoteCI awaits publication"
+  ]
+}
