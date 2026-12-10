@@ -1,0 +1,46 @@
+{
+  "score": 83,
+  "code_only_score": 90,
+  "reviewer": "Host-led InferMatrixCopilot Direct rescoring",
+  "base": "6159c5029895cd22b531d0516909a7755d042ba5",
+  "head": "8c8cbaf63ee446a4aea88c3359789b2040136076",
+  "scope": "Frozen vLLM0.34 candidate and source-bound encoder evidence; not vLLM0.35 integration or merge acceptance",
+  "applicable_weights": {
+    "scope": 15,
+    "correctness": 25,
+    "validation": 20,
+    "claim_evidence": 30,
+    "simplicity": 10
+  },
+  "ratings": {
+    "scope": 3,
+    "correctness": 3,
+    "validation": 2,
+    "claim_evidence": 2,
+    "simplicity": 3
+  },
+  "denominator": 100,
+  "formula": "100*(45+75+40+60+30)/300=83.333... ->83",
+  "findings": [],
+  "unresolved_review_threads": 0,
+  "all_existing_threads_resolved": 4,
+  "fresh_collective_regressions": 3,
+  "protected_tests_unchanged": 9,
+  "existing_matching_head_cpu": "1845 passed,2 skipped,96 deselected",
+  "published_evidence_commit": "b321c364385206fcbd7d04245425a06968420eb2",
+  "published_archives": 3,
+  "server_archive_sha256_size_verified": true,
+  "raw_numeric_and_rgb_archive_anonymous_access": true,
+  "limitations": [
+    "Three upstream CI workflows are action_required and require repository approval; current account has no upstream push/maintain permission",
+    "ReadtheDocs is pending",
+    "CurrentvLLM0.35runtimecompatibility unverified",
+    "CurrentGitHub page/image/inlineplayer verification incomplete; prior exact-byte preview playback remains archived",
+    "Anonymous sourceZIP access could not be verified because of network/APIrate-limit failures; source is also published at8c8cbaf6",
+    "Direct structural review validation passed; local knowledge trace retains corrected path-call/assessment-recording errors"
+  ],
+  "local_body_matches_remote": true,
+  "body_sha256": "5835a39a57b7cce80a3cf0dbe0d664c898685a22bfef84095d8345bf09e7ff82",
+  "current_preview_download_playback": 4,
+  "preview_exact_hashes_verified": true
+}

@@ -1,0 +1,141 @@
+{
+  "current_preview_download_and_playback": [
+    {
+      "file": "preview-main-native.mp4",
+      "public_download_entry": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-main-native.mp4",
+      "download_verified": true,
+      "playback_verified": true,
+      "bytes": 421660,
+      "sha256": "f6c85018af61d5bf00350a78c47260c7f0ae3b52446b54db8d12a9518544e9bf",
+      "video": {
+        "currentTime": 1.48879,
+        "duration": 12.256,
+        "width": 368,
+        "height": 640,
+        "error": null
+      }
+    },
+    {
+      "file": "preview-main-vs-geometry.mp4",
+      "public_download_entry": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-main-vs-geometry.mp4",
+      "download_verified": true,
+      "playback_verified": true,
+      "bytes": 605703,
+      "sha256": "e70559427266f2db89aa65cbe6ce1eb6639958b9cfbc140f05e610ac4de93b22",
+      "video": {
+        "currentTime": 1.49798,
+        "duration": 12.256,
+        "width": 736,
+        "height": 640,
+        "error": null
+      }
+    },
+    {
+      "file": "preview-pr-batch4.mp4",
+      "public_download_entry": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-pr-batch4.mp4",
+      "download_verified": true,
+      "playback_verified": true,
+      "bytes": 421936,
+      "sha256": "46e41474a2c5e19858c5cf19dea07cefcefe8e7dc88b6e5701cdfe5ad6a5dca9",
+      "video": {
+        "currentTime": 1.486885,
+        "duration": 12.256,
+        "width": 368,
+        "height": 640,
+        "error": null
+      }
+    },
+    {
+      "file": "preview-pr-geometry.mp4",
+      "public_download_entry": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-pr-geometry.mp4",
+      "download_verified": true,
+      "playback_verified": true,
+      "bytes": 418653,
+      "sha256": "3c57b4d33bb6f8d2c3cd6d7c800cf7b91c3aff7ab866753397a6fa28fe98e079",
+      "video": {
+        "currentTime": 1.486976,
+        "duration": 12.256,
+        "width": 368,
+        "height": 640,
+        "error": null
+      }
+    }
+  ],
+  "actual_github_rendering": {
+    "pr": {
+      "verified": false,
+      "error": "Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://github.com/vllm-project/vllm-omni/pull/11259\", waiting until \"domcontentloaded\"\n"
+    },
+    "media": [
+      {
+        "file": "preview-main-native.mp4",
+        "direct_public_entry": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-main-native.mp4",
+        "played": false,
+        "error": "Page.goto: Download is starting\nCall log:\n  - navigating to \"https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-main-native.mp4\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "file": "preview-main-vs-geometry.mp4",
+        "direct_public_entry": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-main-vs-geometry.mp4",
+        "played": false,
+        "error": "Page.goto: Download is starting\nCall log:\n  - navigating to \"https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-main-vs-geometry.mp4\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "file": "preview-pr-batch4.mp4",
+        "direct_public_entry": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-pr-batch4.mp4",
+        "played": false,
+        "error": "Page.goto: Download is starting\nCall log:\n  - navigating to \"https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-pr-batch4.mp4\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "file": "preview-pr-geometry.mp4",
+        "direct_public_entry": "https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-pr-geometry.mp4",
+        "played": false,
+        "error": "Page.goto: Download is starting\nCall log:\n  - navigating to \"https://raw.githubusercontent.com/number1roy/vllm-omni-test-result/f82d137df61f2d59a0a277d1320152a6e815230f/PR-11259-Schedule-MiniMax-H3-video-VAE-encoder-tiles-across-clips-and-ranks/renewal-20261210-8c8cbaf6/media/preview-pr-geometry.mp4\", waiting until \"domcontentloaded\"\n"
+      }
+    ]
+  },
+  "archive_anonymous_access": [
+    {
+      "name": "pr11259-resolution-geometry-20261210-8c8cbaf6-numerical-evidence.zip",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11259-resolution-geometry-20261210-8c8cbaf6/pr11259-resolution-geometry-20261210-8c8cbaf6-numerical-evidence.zip",
+      "anonymous_access": true,
+      "http_status": 206,
+      "prefix_bytes": 1048576,
+      "content_type": "application/octet-stream",
+      "prefix_sha256": "b72bad1b0dfb04920f48f95092c64bdd0852dccc367e3e21ef12ffba237d0926",
+      "full_size": 508857115,
+      "full_sha256": "6f2242d81a814d604a927e2db858f574e4d5a7faf6c1d39af0958551cc651bab",
+      "full_digest_verified_from_server": true,
+      "method": "Anonymous HTTP GET range/prefix; full archive SHA256 and size verified against GitHub server digest, not a full anonymous download"
+    },
+    {
+      "name": "pr11259-resolution-geometry-20261210-8c8cbaf6-frozen-rgb-inputs.zip",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11259-resolution-geometry-20261210-8c8cbaf6/pr11259-resolution-geometry-20261210-8c8cbaf6-frozen-rgb-inputs.zip",
+      "anonymous_access": true,
+      "http_status": 206,
+      "prefix_bytes": 1048576,
+      "content_type": "application/octet-stream",
+      "prefix_sha256": "be2cb8d969b2e3bb2c1c5a2857259a92efd7243192d47d8c2c88f5ec7557118b",
+      "full_size": 566288479,
+      "full_sha256": "3be850f645fbe7d8fd9e9ef2b29d3dc156262b196bad593efc2adff012946ced",
+      "full_digest_verified_from_server": true,
+      "method": "Anonymous HTTP GET range/prefix; full archive SHA256 and size verified against GitHub server digest, not a full anonymous download"
+    },
+    {
+      "name": "pr11259-resolution-geometry-20261210-8c8cbaf6-frozen-source.zip",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11259-resolution-geometry-20261210-8c8cbaf6/pr11259-resolution-geometry-20261210-8c8cbaf6-frozen-source.zip",
+      "anonymous_access": false,
+      "error": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "full_digest_verified_from_server": true
+    }
+  ],
+  "source_archive_retry": [
+    {
+      "name": "pr11259-resolution-geometry-20261210-8c8cbaf6-frozen-source.zip",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr11259-resolution-geometry-20261210-8c8cbaf6/pr11259-resolution-geometry-20261210-8c8cbaf6-frozen-source.zip",
+      "anonymous_access": false,
+      "error": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "full_digest_verified_from_server": true
+    }
+  ],
+  "scope": "Allfourpublicpreviewexactdownloadsandbrowserplaybackpass. ActualGitHubpage/image/inlineplayer remainsunverified; noinlineplayer pass claimed."
+}
