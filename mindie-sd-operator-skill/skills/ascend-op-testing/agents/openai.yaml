@@ -1,0 +1,4 @@
+interface:
+  display_name: "MindIE-SD 算子专项层"
+  short_description: "仅用于 MindIE-SD 算子开发与测试，在此范围优先于通用代码协议"
+  default_prompt: "使用 $ascend-op-testing 处理 MindIE-SD 算子开发与测试；先核实范围，框架、通用代码或纯文档任务按各自规则处理。"

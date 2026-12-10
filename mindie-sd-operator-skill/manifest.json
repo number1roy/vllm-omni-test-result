@@ -1,0 +1,11 @@
+{
+  "name": "ascend-op-test-layer",
+  "version": "0.2.0",
+  "skill": "ascend-op-testing",
+  "description": "MindIE-SD-only operator development and testing layer; takes precedence within this scope; excludes other projects, framework/general code and documentation-only edits",
+  "upstream": {
+    "repository": "https://gitcode.com/yjy_ac/AscendC-ops-handbook",
+    "revision": "97fa08da5ffea82bc008891412207b943002976e",
+    "path": "06-开发工具/精度和性能测试/单算子测试规范指导"
+  }
+}
