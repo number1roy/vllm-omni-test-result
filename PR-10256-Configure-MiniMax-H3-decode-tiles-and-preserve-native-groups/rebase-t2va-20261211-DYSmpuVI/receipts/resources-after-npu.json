@@ -1,0 +1,158 @@
+{
+  "queried_at": 1796946093.5485687,
+  "daemon_alive": true,
+  "simulation": false,
+  "resource_pool": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "holders": [],
+  "queued": [],
+  "queue_order_basis": "projected_serial_after_current_leases_release",
+  "last_observation": {
+    "status": "ok",
+    "collected_at": "2026-12-10T23:40:05Z",
+    "devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "busy": {},
+    "busy_devices": [],
+    "free": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "free_devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "active_pids": [],
+    "hbm": {
+      "0": {
+        "used_mb": 3458,
+        "total_mb": 65536
+      },
+      "1": {
+        "used_mb": 3452,
+        "total_mb": 65536
+      },
+      "2": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "3": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "4": {
+        "used_mb": 3448,
+        "total_mb": 65536
+      },
+      "5": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "6": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "7": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "8": {
+        "used_mb": 3453,
+        "total_mb": 65536
+      },
+      "9": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "10": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "11": {
+        "used_mb": 3445,
+        "total_mb": 65536
+      },
+      "12": {
+        "used_mb": 3422,
+        "total_mb": 65536
+      },
+      "13": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "14": {
+        "used_mb": 3423,
+        "total_mb": 65536
+      },
+      "15": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      }
+    },
+    "hbm_busy_threshold_mb": 4096,
+    "source_sha256": "8ecffecd7e12e3363e40ecbf99cc314a7da7f0d73bbbc7a7d0e5ff718337f87c",
+    "parser_compatibility": "910B4-1 header label normalized for installed coordinator parser",
+    "at": 1796946005.6200602
+  },
+  "observation_recorded_at": 1796946005.6191578
+}

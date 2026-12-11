@@ -1,0 +1,22 @@
+[rawvideo @ 0x55ae75add400] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/analysis/fixed-latent-previews/p480-main-before.rgb':
+  Duration: 00:00:12.25, start: 0.000000, bitrate: 238878 kb/s
+  Stream #0:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 864x480, 238878 kb/s, 24 tbr, 24 tbn, 24 tbc
+[rawvideo @ 0x55ae75ae9e40] Estimating duration from bitrate, this may be inaccurate
+Input #1, rawvideo, from '/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/analysis/fixed-latent-previews/p480-overlap-k4.rgb':
+  Duration: 00:00:12.25, start: 0.000000, bitrate: 238878 kb/s
+  Stream #1:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 864x480, 238878 kb/s, 24 tbr, 24 tbn, 24 tbc
+Stream mapping:
+  Stream #0:0 (rawvideo) -> format
+  Stream #1:0 (rawvideo) -> format
+  ssim -> Stream #0:0 (wrapped_avframe)
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf58.76.100
+  Stream #0:0: Video: wrapped_avframe, gbrp(pc, gbr/unknown/unknown, progressive), 864x480, q=2-31, 200 kb/s, 24 fps, 24 tbn (default)
+    Metadata:
+      encoder         : Lavc58.134.100 wrapped_avframe
+frame=    1 fps=0.0 q=-0.0 size=N/A time=00:00:00.04 bitrate=N/A speed= 372x    
+frame=  294 fps=0.0 q=-0.0 Lsize=N/A time=00:00:12.25 bitrate=N/A speed=30.2x    
+video:154kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+[Parsed_ssim_2 @ 0x55ae75affb00] SSIM R:0.995257 (23.239201) G:0.994656 (22.721451) B:0.995274 (23.255492) All:0.995062 (23.064875)

@@ -1,0 +1,12 @@
+{
+  "case": "p480-default-k4",
+  "label": "formal1",
+  "head": "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8",
+  "status": 200,
+  "http_s": 77.118333,
+  "bytes": 4085438,
+  "curl_rc": 0,
+  "stderr": "",
+  "model": "pr10256-d2499d56-p480-default-k4",
+  "sha256": "2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002"
+}

@@ -1,0 +1,145 @@
+{
+  "stages": [
+    {
+      "name": "p768-main-before",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p768-main-before"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p768-main-before"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p768-main-before"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p768-main-before"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p768-main-before"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p768-288-native",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p768-288-native"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p768-288-native"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p768-288-native"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p768-288-native"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p768-288-native"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p768-288-k4",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p768-288-k4"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p768-288-k4"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p768-288-k4"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p768-288-k4"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p768-288-k4"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p768-main-after",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p768-main-after"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p768-main-after"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p768-main-after"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p768-main-after"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p768-main-after"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    }
+  ],
+  "teardown_timeout_seconds": 180
+}

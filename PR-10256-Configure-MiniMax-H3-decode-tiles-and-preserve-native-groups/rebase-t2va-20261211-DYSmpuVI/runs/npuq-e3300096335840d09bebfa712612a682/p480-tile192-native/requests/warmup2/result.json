@@ -1,0 +1,12 @@
+{
+  "case": "p480-tile192-native",
+  "label": "warmup2",
+  "head": "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8",
+  "status": 200,
+  "http_s": 90.030216,
+  "bytes": 4692590,
+  "curl_rc": 0,
+  "stderr": "",
+  "model": "pr10256-d2499d56-p480-tile192-native",
+  "sha256": "9a9f8a5eed0a1a4fba6109a2b22badcc75a9bf5282bbb3f89790fa87ee255163"
+}

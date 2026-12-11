@@ -1,0 +1,23 @@
+{
+  "runtime": {
+    "torch": "2.13.0+cpu",
+    "torch_npu": "2.13.0",
+    "vllm": "0.35.0",
+    "vllm_ascend_source": "d74134525104d95262a61d1970d44152cb2c281a",
+    "custom_ops": false
+  },
+  "paths": [
+    "/opt/tiger/liangbowen/session/operations/pr10256-rebase-t2va-20261211.DYSmpuVI/runtime213",
+    "/opt/tiger/liangbowen/session/operations/pr10256-rebase-t2va-20261211.DYSmpuVI/runtime035",
+    "/opt/tiger/liangbowen/session/operations/pr10256-rebase-t2va-20261211.DYSmpuVI/runtime-ascend"
+  ],
+  "wheels": {
+    "vllm-0.35.0-cp38-abi3-manylinux_2_28_x86_64.whl": "c1d271311e83a8272ef2b596f28f1145599dde26acdcc38046bb306fc762475b",
+    "torch-2.13.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl": "4ca4a9394b0c771238a4f73590fdbbc4debad85ed0fa63d026ae1b085da7d6e2",
+    "torch_npu-2.14.0-cp312-cp312-manylinux_2_28_x86_64.whl": "e920a8cdd1aec09baaacba428144aff38cef889e09746360a4fed00b5de9c077",
+    "torchaudio-2.11.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl": "2354248848d06a9ae1e7a12165f800f0dda7df60ecac9fca892322b722b922c0",
+    "torchvision-0.28.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl": "b545d46f4d2f9d30381281cf22874bfe1d32a8a7b0ee8396fccde89f30c6a9d9",
+    "torch_npu-2.13.0-cp312-cp312-manylinux_2_28_x86_64.whl": "f27cf44167b6e0a4b8cf82097c688d2bf532edf503d3e5d6a7ced80a7e759ea6"
+  },
+  "ascend_source_archive_sha256": "c8eb1e7af6f69b06a620ee945aea58194297185a029b81ce10b77dd7d3a8344b"
+}

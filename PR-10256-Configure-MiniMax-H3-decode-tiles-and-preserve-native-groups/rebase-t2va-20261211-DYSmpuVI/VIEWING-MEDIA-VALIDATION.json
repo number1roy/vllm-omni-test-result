@@ -1,0 +1,178 @@
+[
+  {
+    "path": "media/p480-default-k4.mp4",
+    "bytes": 4085438,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-main-after.mp4",
+    "bytes": 4085438,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-main-before.mp4",
+    "bytes": 4085438,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-native-default.mp4",
+    "bytes": 4085438,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-overlap-k1.mp4",
+    "bytes": 4098616,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-overlap-k2.mp4",
+    "bytes": 4098616,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-overlap-k4.mp4",
+    "bytes": 4098616,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-overlap-native.mp4",
+    "bytes": 4098616,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-tile192-native.mp4",
+    "bytes": 4692590,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-unstacked-k1.mp4",
+    "bytes": 4098616,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-unstacked-k4.mp4",
+    "bytes": 4098616,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p480-unstacked-native.mp4",
+    "bytes": 4098616,
+    "frames": 294,
+    "fps": 24,
+    "width": 864,
+    "height": 480,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p768-288-k4.mp4",
+    "bytes": 6363798,
+    "frames": 294,
+    "fps": 24,
+    "width": 1344,
+    "height": 768,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p768-288-native.mp4",
+    "bytes": 6361702,
+    "frames": 294,
+    "fps": 24,
+    "width": 1344,
+    "height": 768,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p768-main-after.mp4",
+    "bytes": 6349765,
+    "frames": 294,
+    "fps": 24,
+    "width": 1344,
+    "height": 768,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  },
+  {
+    "path": "media/p768-main-before.mp4",
+    "bytes": 6354902,
+    "frames": 294,
+    "fps": 24,
+    "width": 1344,
+    "height": 768,
+    "video_duration": "12.250000",
+    "audio_duration": "12.250000",
+    "full_decode": "passed"
+  }
+]

@@ -1,0 +1,425 @@
+{
+  "stages": [
+    {
+      "name": "p480-main-before",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-main-before"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-main-before"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-main-before"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-main-before"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-main-before"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-native-default",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-native-default"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-native-default"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-native-default"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-native-default"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-native-default"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-default-k4",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-default-k4"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-default-k4"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-default-k4"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-default-k4"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-default-k4"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-overlap-native",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-overlap-native"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-overlap-native"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-overlap-native"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-overlap-native"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-overlap-native"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-overlap-k1",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-overlap-k1"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-overlap-k1"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-overlap-k1"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-overlap-k1"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-overlap-k1"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-overlap-k2",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-overlap-k2"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-overlap-k2"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-overlap-k2"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-overlap-k2"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-overlap-k2"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-overlap-k4",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-overlap-k4"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-overlap-k4"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-overlap-k4"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-overlap-k4"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-overlap-k4"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-tile192-native",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-tile192-native"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-tile192-native"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-tile192-native"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-tile192-native"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-tile192-native"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-unstacked-native",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-unstacked-native"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-unstacked-native"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-unstacked-native"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-unstacked-native"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-unstacked-native"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-unstacked-k1",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-unstacked-k1"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-unstacked-k1"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-unstacked-k1"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-unstacked-k1"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-unstacked-k1"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-unstacked-k4",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-unstacked-k4"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-unstacked-k4"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-unstacked-k4"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-unstacked-k4"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-unstacked-k4"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    },
+    {
+      "name": "p480-main-after",
+      "setup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "setup",
+        "p480-main-after"
+      ],
+      "warmup": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-main-after"
+      ],
+      "formal": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "request",
+        "p480-main-after"
+      ],
+      "validate": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "validate",
+        "p480-main-after"
+      ],
+      "teardown": [
+        "/bin/bash",
+        "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/launch.sh",
+        "stop",
+        "p480-main-after"
+      ],
+      "formal_runs": 3,
+      "teardown_timeout_seconds": 180
+    }
+  ],
+  "teardown_timeout_seconds": 180
+}

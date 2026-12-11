@@ -1,0 +1,30 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "pr10256-da604a88-p480-main-before",
+      "object": "model",
+      "created": 1796929378,
+      "owned_by": "vllm",
+      "root": "/opt/tiger/models/minimax-h3-fl2va-pr10256-20261208/FL2VA",
+      "parent": null,
+      "max_model_len": null,
+      "permission": [
+        {
+          "id": "modelperm-88d8d788d7bf4197",
+          "object": "model_permission",
+          "created": 1796929378,
+          "allow_create_engine": false,
+          "allow_sampling": true,
+          "allow_logprobs": true,
+          "allow_search_indices": false,
+          "allow_view": true,
+          "allow_fine_tuning": false,
+          "organization": "*",
+          "group": null,
+          "is_blocking": false
+        }
+      ]
+    }
+  ]
+}

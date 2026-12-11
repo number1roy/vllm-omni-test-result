@@ -1,0 +1,6 @@
+{
+  "python": "3.12.13 (main, Jul  7 2026, 16:28:36) [GCC 11.4.0]",
+  "numpy": "1.26.4",
+  "pillow": "12.3.0",
+  "ffmpeg": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers"
+}

@@ -1,0 +1,226 @@
+{
+  "sources": {
+    "head": {
+      "path": "/opt/tiger/liangbowen/session/operations/pr10256-rebase-t2va-20261211.DYSmpuVI/source",
+      "head": "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8"
+    },
+    "main": {
+      "path": "/opt/tiger/liangbowen/session/operations/pr10256-rebase-t2va-20261211.DYSmpuVI/main",
+      "head": "da604a88d672aaa3694ebf9d9c0a221c5e32bc1a"
+    }
+  },
+  "model": "/opt/tiger/models/minimax-h3-fl2va-pr10256-20261208/FL2VA",
+  "fla_site": "/opt/tiger/h3-vdn-restored/runtime-g3/fla-site",
+  "prompt_sha256": "ad2af8da559544d60be38557af4956aea4f446d92ae4b36c261accf77317bd4c",
+  "task": "t2va",
+  "dit_steps": 20,
+  "cards": 8,
+  "cases": {
+    "p480-main-before": {
+      "source": "main",
+      "decode": {},
+      "width": 864,
+      "height": 480,
+      "stack": true,
+      "reference": "p480-main-before"
+    },
+    "p480-native-default": {
+      "source": "head",
+      "decode": {},
+      "width": 864,
+      "height": 480,
+      "stack": true,
+      "reference": "p480-main-before"
+    },
+    "p480-default-k4": {
+      "source": "head",
+      "decode": {
+        "tile_batch_size": 4
+      },
+      "width": 864,
+      "height": 480,
+      "stack": true,
+      "reference": "p480-main-before"
+    },
+    "p480-overlap-native": {
+      "source": "head",
+      "decode": {
+        "tile_size": 256,
+        "tile_min_overlap": 16
+      },
+      "width": 864,
+      "height": 480,
+      "stack": true,
+      "reference": "p480-main-before"
+    },
+    "p480-overlap-k1": {
+      "source": "head",
+      "decode": {
+        "tile_size": 256,
+        "tile_min_overlap": 16,
+        "tile_batch_size": 1
+      },
+      "width": 864,
+      "height": 480,
+      "stack": true,
+      "reference": "p480-main-before"
+    },
+    "p480-overlap-k2": {
+      "source": "head",
+      "decode": {
+        "tile_size": 256,
+        "tile_min_overlap": 16,
+        "tile_batch_size": 2
+      },
+      "width": 864,
+      "height": 480,
+      "stack": true,
+      "reference": "p480-main-before"
+    },
+    "p480-overlap-k4": {
+      "source": "head",
+      "decode": {
+        "tile_size": 256,
+        "tile_min_overlap": 16,
+        "tile_batch_size": 4
+      },
+      "width": 864,
+      "height": 480,
+      "stack": true,
+      "reference": "p480-main-before"
+    },
+    "p480-tile192-native": {
+      "source": "head",
+      "decode": {
+        "tile_size": 192,
+        "tile_min_overlap": 64
+      },
+      "width": 864,
+      "height": 480,
+      "stack": true,
+      "reference": "p480-main-before"
+    },
+    "p480-unstacked-native": {
+      "source": "head",
+      "decode": {
+        "tile_size": 256,
+        "tile_min_overlap": 16
+      },
+      "width": 864,
+      "height": 480,
+      "stack": false,
+      "reference": "p480-main-before"
+    },
+    "p480-unstacked-k1": {
+      "source": "head",
+      "decode": {
+        "tile_size": 256,
+        "tile_min_overlap": 16,
+        "tile_batch_size": 1
+      },
+      "width": 864,
+      "height": 480,
+      "stack": false,
+      "reference": "p480-main-before"
+    },
+    "p480-unstacked-k4": {
+      "source": "head",
+      "decode": {
+        "tile_size": 256,
+        "tile_min_overlap": 16,
+        "tile_batch_size": 4
+      },
+      "width": 864,
+      "height": 480,
+      "stack": false,
+      "reference": "p480-main-before"
+    },
+    "p480-main-after": {
+      "source": "main",
+      "decode": {},
+      "width": 864,
+      "height": 480,
+      "stack": true,
+      "reference": "p480-main-before"
+    },
+    "p768-main-before": {
+      "source": "main",
+      "decode": {},
+      "width": 1344,
+      "height": 768,
+      "stack": true,
+      "reference": "p768-main-before"
+    },
+    "p768-288-native": {
+      "source": "head",
+      "decode": {
+        "tile_size": 288,
+        "tile_min_overlap": 16
+      },
+      "width": 1344,
+      "height": 768,
+      "stack": true,
+      "reference": "p768-main-before"
+    },
+    "p768-288-k4": {
+      "source": "head",
+      "decode": {
+        "tile_size": 288,
+        "tile_min_overlap": 16,
+        "tile_batch_size": 4
+      },
+      "width": 1344,
+      "height": 768,
+      "stack": true,
+      "reference": "p768-main-before"
+    },
+    "p768-main-after": {
+      "source": "main",
+      "decode": {},
+      "width": 1344,
+      "height": 768,
+      "stack": true,
+      "reference": "p768-main-before"
+    }
+  },
+  "fixed": {
+    "fps": 24,
+    "frames": 294,
+    "duration_s": 12.25,
+    "seed": 1101,
+    "flow_shift": 12.0,
+    "audio_flow_shift": 3.0,
+    "attention_backend": "TORCH_SDPA",
+    "eager": true,
+    "layerwise_offload": true
+  },
+  "source_freeze": {
+    "head": "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8",
+    "base": "da604a88d672aaa3694ebf9d9c0a221c5e32bc1a",
+    "commits": [
+      "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8",
+      "62a96874665ab76ffdac686dc7065de601f43126"
+    ],
+    "files": {
+      "benchmarks/diffusion/minimax_h3_vae_precision.py": "a6bdee137b8feaaab8d8fba4f23a3c36b0bc11b0ab9ff9f723c4124167ec1f3f",
+      "docs/design/feature/vae_parallel.md": "4ee79cf9150f9efffc494feab428dff5fed5908176a04983d476adff0dbf43d7",
+      "recipes/MiniMaxAI/MiniMax-H3-NPU.md": "ed5bccc693f8da82547150c44655a9e90f96fa7758780075885920cd0cbee19b",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_offload.py": "3d352d5e95eff143e75c2f235e681a9ae19f606c84dfe096b1e28b167dc35d23",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_cross_chunk_tiling.py": "3089132ac0ba5fab551b2a1de69aaa4585dea93230e9c0113bea80657e40d1a1",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_entrypoints.py": "f266eaec4bffd58c90f80cacd4bca2ff307014e7c7dd725e860b294cb3c00380",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_tile_config.py": "ae3d48419b4b95688835343da3062a35cbe2b9cba7882a3412f49b71b0e89586",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_groups.py": "4f4b4931d602f50c9d3655432cceb801d0279fb62ea0b8f76c854a483e557b70",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_storage.py": "b49478cb96523b801a544b47b0bb911cca62edfa6ae7923d2e8b9f3b947f03bd",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py": "1cb6e775ce23f284e6549b5bfe14eb6749a6fa19e60aa79861b3bb8933ca73d2",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_v2.py": "14a632a3d702229c7b6d0a02263ef25097abfe3cfc5c73053bab40d0008b1ba0",
+      "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_split_residency.py": "175f6b71b8b902e62d37bd157a6883aac4273937bb6a0f60e62a5d97767ecc68",
+      "tests/diffusion/models/minimax_h3/vae_decode_helpers.py": "d6707464c1fc8dadc9e8a2e48eba865305d55a5add8e78da614c25d194a1aea3",
+      "vllm_omni/diffusion/models/minimax_h3/chunked_decode.py": "31c5daed7bda2f45059998d1fa4499df2f39c92651a559819d61e2d2da75cda3",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "ab73e54fcddc5b2817f66306188bfb1195600df152478b79e7879de158a314fa",
+      "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": "196db4db20f7a25b1cba901ab8952d44bc76394ce3f6ff91ddc5e1c43409857f",
+      "vllm_omni/diffusion/models/minimax_h3/vae.py": "1daf76581e1db2834501dd10e94564277695179d5994a7bb07785f771e8e9090",
+      "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py": "c5cef0424b623b0e95063ef6ff36e7e70e9ca6e045843c2952a5b9454704129f"
+    },
+    "recipe_report_url": "https://github.com/number1roy/vllm-omni-test-result/blob/pr10256-rebase-t2va-20261211-DYSmpuVI/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/rebase-t2va-20261211-DYSmpuVI/REPORT.md"
+  }
+}

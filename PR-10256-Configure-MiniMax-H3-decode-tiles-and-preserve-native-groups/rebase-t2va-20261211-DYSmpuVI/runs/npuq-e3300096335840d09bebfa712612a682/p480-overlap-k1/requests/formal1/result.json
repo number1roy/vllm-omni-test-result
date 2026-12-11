@@ -1,0 +1,12 @@
+{
+  "case": "p480-overlap-k1",
+  "label": "formal1",
+  "head": "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8",
+  "status": 200,
+  "http_s": 76.394206,
+  "bytes": 4098616,
+  "curl_rc": 0,
+  "stderr": "",
+  "model": "pr10256-d2499d56-p480-overlap-k1",
+  "sha256": "a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92"
+}

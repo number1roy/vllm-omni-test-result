@@ -1,0 +1,37 @@
+{
+  "geometry": [
+    256,
+    16
+  ],
+  "parallel_size": 8,
+  "stack_decode_tiles": false,
+  "latent_shape": [
+    1,
+    24,
+    87,
+    30,
+    54
+  ],
+  "result_shape": [
+    1,
+    3,
+    294,
+    480,
+    864
+  ],
+  "result_dtype": "torch.uint8",
+  "scheduler": {
+    "active": false,
+    "chunks": 17,
+    "tiles": 8,
+    "total_items": 136,
+    "max_tile_batch": 1,
+    "reference_ffn_batch_size": 1,
+    "wave_items": [],
+    "local_batch_sizes": [],
+    "original_latent_tokens": 87,
+    "native_pad_tokens": 0,
+    "status": "native-unstacked-no-gain",
+    "reason": "K1 has idle ranks or no tile-load gain"
+  }
+}

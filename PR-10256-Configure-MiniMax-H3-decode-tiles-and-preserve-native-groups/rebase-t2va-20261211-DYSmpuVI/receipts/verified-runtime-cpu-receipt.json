@@ -1,0 +1,85 @@
+{
+  "id": "npuq-e5a1e92bc0304bea80377eacc50ce407",
+  "agent_id": "agent-a27e996860e269e3c484",
+  "state": "succeeded",
+  "kind": "correctness",
+  "cards": 1,
+  "priority": "medium",
+  "cwd": "/opt/tiger/liangbowen/session/operations/pr10256-rebase-t2va-20261211.DYSmpuVI/source",
+  "allowed_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "task_id": "pr10256-rebase-t2va",
+  "session_id": "01a260dd-b774-71f2-844d-e961c367011a",
+  "purpose": "Final regression gate using the exact verified core, Ascend adapter and real relocated-class compatibility export",
+  "estimated_seconds": 160,
+  "usage_metadata_complete": true,
+  "preempted_by": null,
+  "retry_job_id": null,
+  "retry_root_id": "npuq-e5a1e92bc0304bea80377eacc50ce407",
+  "attempt": 1,
+  "recovery_ticket": null,
+  "created": 1796928180.2385378,
+  "devices": [
+    8
+  ],
+  "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e5a1e92bc0304bea80377eacc50ce407",
+  "simulation": false,
+  "queue_wait_seconds": 2.207611322402954,
+  "max_run_seconds": 600.0,
+  "alert": null,
+  "message": null,
+  "result": {
+    "job_id": "npuq-e5a1e92bc0304bea80377eacc50ce407",
+    "marker": "7d7c0c04941f43549372b653208318cf",
+    "worker_identity": {
+      "pid": 173715,
+      "state": "R",
+      "start_ticks": 55118767,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "engine_identity": {
+      "pid": 173716,
+      "state": "R",
+      "start_ticks": 55118773,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "fence_token": 364,
+    "simulation": false,
+    "phases": [
+      {
+        "phase": "command",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 113.087086095009,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e5a1e92bc0304bea80377eacc50ce407/command"
+      }
+    ],
+    "success": true,
+    "drained": true,
+    "engine_drained": true,
+    "completed_at": 1796928295.5754097,
+    "guardian_drained": true
+  },
+  "started_at": 1796928182.4461489,
+  "elapsed_seconds": 114.98686385154724,
+  "estimated_remaining_seconds": 0,
+  "estimate_overdue_seconds": 0,
+  "estimated_finish_at": null,
+  "requested_job_id": "npuq-e5a1e92bc0304bea80377eacc50ce407"
+}

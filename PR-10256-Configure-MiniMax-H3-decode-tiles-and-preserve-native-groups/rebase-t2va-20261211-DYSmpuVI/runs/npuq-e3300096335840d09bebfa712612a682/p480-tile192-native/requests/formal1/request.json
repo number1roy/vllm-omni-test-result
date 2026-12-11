@@ -1,0 +1,11 @@
+{
+  "model": "pr10256-d2499d56-p480-tile192-native",
+  "prompt": "Two red balloons float up past a brick building at dawn.",
+  "width": 864,
+  "height": 480,
+  "fps": 24,
+  "num_inference_steps": 20,
+  "flow_shift": 12.0,
+  "seed": 1101,
+  "extra_params": "{\"task\": \"t2va\", \"duration\": 12.25, \"aspect_ratio\": \"16:9\", \"audio_flow_shift\": 3.0, \"preencode_mp4\": false, \"video_codec_options\": {\"preset\": \"ultrafast\", \"threads\": \"4\"}}"
+}

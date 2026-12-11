@@ -1,0 +1,9 @@
+{
+  "output": "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/runs/npuq-e3300096335840d09bebfa712612a682/p480-main-before/requests/formal3",
+  "capture": false,
+  "head": "da604a88d672aaa3694ebf9d9c0a221c5e32bc1a",
+  "width": 864,
+  "height": 480,
+  "reference_latent": "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/runs/npuq-e3300096335840d09bebfa712612a682/p480-main-before/requests/warmup2/video-latent.pt",
+  "is_reference": true
+}

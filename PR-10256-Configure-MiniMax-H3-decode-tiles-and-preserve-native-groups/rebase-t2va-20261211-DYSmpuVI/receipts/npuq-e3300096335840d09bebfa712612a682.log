@@ -1,0 +1,192 @@
+p480-main-before ready da604a88d672aaa3694ebf9d9c0a221c5e32bc1a
+p480-main-before warmup1 complete video and audio validated
+p480-main-before warmup1 136.820822 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-main-before warmup1 complete video and audio validated
+p480-main-before warmup2 complete video and audio validated
+p480-main-before warmup2 88.399561 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-main-before warmup2 complete video and audio validated
+p480-main-before formal1 complete video and audio validated
+p480-main-before formal1 77.659048 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-main-before formal1 complete video and audio validated
+p480-main-before formal2 complete video and audio validated
+p480-main-before formal2 76.952968 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-main-before formal2 complete video and audio validated
+p480-main-before formal3 complete video and audio validated
+p480-main-before formal3 78.072623 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-main-before formal3 complete video and audio validated
+p480-native-default ready d2499d56cdfa9c3b72f62215a97ba2c97c9919c8
+p480-native-default warmup1 complete video and audio validated
+p480-native-default warmup1 135.068659 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-native-default warmup1 complete video and audio validated
+p480-native-default warmup2 complete video and audio validated
+p480-native-default warmup2 91.102488 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-native-default warmup2 complete video and audio validated
+p480-native-default formal1 complete video and audio validated
+p480-native-default formal1 76.350799 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-native-default formal1 complete video and audio validated
+p480-native-default formal2 complete video and audio validated
+p480-native-default formal2 76.535084 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-native-default formal2 complete video and audio validated
+p480-native-default formal3 complete video and audio validated
+p480-native-default formal3 76.241338 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-native-default formal3 complete video and audio validated
+p480-default-k4 ready d2499d56cdfa9c3b72f62215a97ba2c97c9919c8
+p480-default-k4 warmup1 complete video and audio validated
+p480-default-k4 warmup1 134.353839 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-default-k4 warmup1 complete video and audio validated
+p480-default-k4 warmup2 complete video and audio validated
+p480-default-k4 warmup2 90.821501 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-default-k4 warmup2 complete video and audio validated
+p480-default-k4 formal1 complete video and audio validated
+p480-default-k4 formal1 77.118333 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-default-k4 formal1 complete video and audio validated
+p480-default-k4 formal2 complete video and audio validated
+p480-default-k4 formal2 77.241584 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-default-k4 formal2 complete video and audio validated
+p480-default-k4 formal3 complete video and audio validated
+p480-default-k4 formal3 77.028483 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-default-k4 formal3 complete video and audio validated
+p480-overlap-native ready d2499d56cdfa9c3b72f62215a97ba2c97c9919c8
+p480-overlap-native warmup1 complete video and audio validated
+p480-overlap-native warmup1 131.096271 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-native warmup1 complete video and audio validated
+p480-overlap-native warmup2 complete video and audio validated
+p480-overlap-native warmup2 86.726967 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-native warmup2 complete video and audio validated
+p480-overlap-native formal1 complete video and audio validated
+p480-overlap-native formal1 75.93681 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-native formal1 complete video and audio validated
+p480-overlap-native formal2 complete video and audio validated
+p480-overlap-native formal2 75.671467 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-native formal2 complete video and audio validated
+p480-overlap-native formal3 complete video and audio validated
+p480-overlap-native formal3 75.356372 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-native formal3 complete video and audio validated
+p480-overlap-k1 ready d2499d56cdfa9c3b72f62215a97ba2c97c9919c8
+p480-overlap-k1 warmup1 complete video and audio validated
+p480-overlap-k1 warmup1 131.219913 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k1 warmup1 complete video and audio validated
+p480-overlap-k1 warmup2 complete video and audio validated
+p480-overlap-k1 warmup2 87.206619 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k1 warmup2 complete video and audio validated
+p480-overlap-k1 formal1 complete video and audio validated
+p480-overlap-k1 formal1 76.394206 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k1 formal1 complete video and audio validated
+p480-overlap-k1 formal2 complete video and audio validated
+p480-overlap-k1 formal2 76.578277 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k1 formal2 complete video and audio validated
+p480-overlap-k1 formal3 complete video and audio validated
+p480-overlap-k1 formal3 75.31069 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k1 formal3 complete video and audio validated
+p480-overlap-k2 ready d2499d56cdfa9c3b72f62215a97ba2c97c9919c8
+p480-overlap-k2 warmup1 complete video and audio validated
+p480-overlap-k2 warmup1 132.798846 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k2 warmup1 complete video and audio validated
+p480-overlap-k2 warmup2 complete video and audio validated
+p480-overlap-k2 warmup2 85.626363 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k2 warmup2 complete video and audio validated
+p480-overlap-k2 formal1 complete video and audio validated
+p480-overlap-k2 formal1 74.554897 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k2 formal1 complete video and audio validated
+p480-overlap-k2 formal2 complete video and audio validated
+p480-overlap-k2 formal2 75.396575 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k2 formal2 complete video and audio validated
+p480-overlap-k2 formal3 complete video and audio validated
+p480-overlap-k2 formal3 76.351938 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k2 formal3 complete video and audio validated
+p480-overlap-k4 ready d2499d56cdfa9c3b72f62215a97ba2c97c9919c8
+p480-overlap-k4 warmup1 complete video and audio validated
+p480-overlap-k4 warmup1 132.134991 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k4 warmup1 complete video and audio validated
+p480-overlap-k4 warmup2 complete video and audio validated
+p480-overlap-k4 warmup2 86.045123 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k4 warmup2 complete video and audio validated
+p480-overlap-k4 formal1 complete video and audio validated
+p480-overlap-k4 formal1 75.116081 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k4 formal1 complete video and audio validated
+p480-overlap-k4 formal2 complete video and audio validated
+p480-overlap-k4 formal2 75.70893 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k4 formal2 complete video and audio validated
+p480-overlap-k4 formal3 complete video and audio validated
+p480-overlap-k4 formal3 75.863389 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-overlap-k4 formal3 complete video and audio validated
+p480-tile192-native ready d2499d56cdfa9c3b72f62215a97ba2c97c9919c8
+p480-tile192-native warmup1 complete video and audio validated
+p480-tile192-native warmup1 131.491285 seconds 9a9f8a5eed0a1a4fba6109a2b22badcc75a9bf5282bbb3f89790fa87ee255163
+p480-tile192-native warmup1 complete video and audio validated
+p480-tile192-native warmup2 complete video and audio validated
+p480-tile192-native warmup2 90.030216 seconds 9a9f8a5eed0a1a4fba6109a2b22badcc75a9bf5282bbb3f89790fa87ee255163
+p480-tile192-native warmup2 complete video and audio validated
+p480-tile192-native formal1 complete video and audio validated
+p480-tile192-native formal1 76.408205 seconds 9a9f8a5eed0a1a4fba6109a2b22badcc75a9bf5282bbb3f89790fa87ee255163
+p480-tile192-native formal1 complete video and audio validated
+p480-tile192-native formal2 complete video and audio validated
+p480-tile192-native formal2 77.000809 seconds 9a9f8a5eed0a1a4fba6109a2b22badcc75a9bf5282bbb3f89790fa87ee255163
+p480-tile192-native formal2 complete video and audio validated
+p480-tile192-native formal3 complete video and audio validated
+p480-tile192-native formal3 77.338899 seconds 9a9f8a5eed0a1a4fba6109a2b22badcc75a9bf5282bbb3f89790fa87ee255163
+p480-tile192-native formal3 complete video and audio validated
+p480-unstacked-native ready d2499d56cdfa9c3b72f62215a97ba2c97c9919c8
+p480-unstacked-native warmup1 complete video and audio validated
+p480-unstacked-native warmup1 132.449254 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-native warmup1 complete video and audio validated
+p480-unstacked-native warmup2 complete video and audio validated
+p480-unstacked-native warmup2 86.65528 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-native warmup2 complete video and audio validated
+p480-unstacked-native formal1 complete video and audio validated
+p480-unstacked-native formal1 75.123043 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-native formal1 complete video and audio validated
+p480-unstacked-native formal2 complete video and audio validated
+p480-unstacked-native formal2 74.945096 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-native formal2 complete video and audio validated
+p480-unstacked-native formal3 complete video and audio validated
+p480-unstacked-native formal3 74.919133 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-native formal3 complete video and audio validated
+p480-unstacked-k1 ready d2499d56cdfa9c3b72f62215a97ba2c97c9919c8
+p480-unstacked-k1 warmup1 complete video and audio validated
+p480-unstacked-k1 warmup1 132.462316 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-k1 warmup1 complete video and audio validated
+p480-unstacked-k1 warmup2 complete video and audio validated
+p480-unstacked-k1 warmup2 86.724336 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-k1 warmup2 complete video and audio validated
+p480-unstacked-k1 formal1 complete video and audio validated
+p480-unstacked-k1 formal1 75.346211 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-k1 formal1 complete video and audio validated
+p480-unstacked-k1 formal2 complete video and audio validated
+p480-unstacked-k1 formal2 75.781357 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-k1 formal2 complete video and audio validated
+p480-unstacked-k1 formal3 complete video and audio validated
+p480-unstacked-k1 formal3 74.525358 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-k1 formal3 complete video and audio validated
+p480-unstacked-k4 ready d2499d56cdfa9c3b72f62215a97ba2c97c9919c8
+p480-unstacked-k4 warmup1 complete video and audio validated
+p480-unstacked-k4 warmup1 130.865205 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-k4 warmup1 complete video and audio validated
+p480-unstacked-k4 warmup2 complete video and audio validated
+p480-unstacked-k4 warmup2 86.530443 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-k4 warmup2 complete video and audio validated
+p480-unstacked-k4 formal1 complete video and audio validated
+p480-unstacked-k4 formal1 75.705205 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-k4 formal1 complete video and audio validated
+p480-unstacked-k4 formal2 complete video and audio validated
+p480-unstacked-k4 formal2 76.375985 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-k4 formal2 complete video and audio validated
+p480-unstacked-k4 formal3 complete video and audio validated
+p480-unstacked-k4 formal3 76.602106 seconds a6e2cc6c7f7fca51b09d5618e68140a54f4c7c44461f5cac84524af64bb5ee92
+p480-unstacked-k4 formal3 complete video and audio validated
+p480-main-after ready da604a88d672aaa3694ebf9d9c0a221c5e32bc1a
+p480-main-after warmup1 complete video and audio validated
+p480-main-after warmup1 137.975088 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-main-after warmup1 complete video and audio validated
+p480-main-after warmup2 complete video and audio validated
+p480-main-after warmup2 91.897024 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-main-after warmup2 complete video and audio validated
+p480-main-after formal1 complete video and audio validated
+p480-main-after formal1 77.377744 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-main-after formal1 complete video and audio validated
+p480-main-after formal2 complete video and audio validated
+p480-main-after formal2 77.506428 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-main-after formal2 complete video and audio validated
+p480-main-after formal3 complete video and audio validated
+p480-main-after formal3 77.649381 seconds 2a063fa1fc95784c7881fa92010da4b872f4796ec6c0134530224e50d629c002
+p480-main-after formal3 complete video and audio validated

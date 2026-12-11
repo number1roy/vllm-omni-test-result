@@ -1,0 +1,209 @@
+{
+  "head": "da604a88d672aaa3694ebf9d9c0a221c5e32bc1a",
+  "shape": [
+    1,
+    3,
+    294,
+    768,
+    1344
+  ],
+  "native_dtype": "uint8",
+  "native_sha256": "c899859b754f6b47972ff081698269d328c6dd4bf3d0befefb6afc0a093d0661",
+  "float_dtype": "float32",
+  "float_sha256": "5ade477706b35ea16e3a4eaf75cb7e1dd5767d9c78fa029476afe7134b3a7375",
+  "latent_dtype": "torch.float32",
+  "latent_shape": [
+    1,
+    24,
+    87,
+    48,
+    84
+  ],
+  "latent_sha256": "f7c1c554ce95e6db44cc0938308f933637ad205a30a55291aeab6bbbc5447f69",
+  "reference_latent": "/opt/tiger/liangbowen/benchmark/pr10256-rebase-t2va-20261211-DYSmpuVI/runs/npuq-bc3e4147c08747749ca0ad5a855729e7/p768-main-before/requests/warmup2/video-latent.pt",
+  "fixed_latent_value_sha256": "6bf1744351348fc29b56319e041870b2a7d45a34eb504da4bd3e9d614af1ae5b",
+  "delivered_native_sha256": "c899859b754f6b47972ff081698269d328c6dd4bf3d0befefb6afc0a093d0661",
+  "chunks": [
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "80deaeb46f60b08afa6bf86a6549c6067bf47810bff8fb4b5bc176a9681ebee8"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "a9f16450185cacc8218150016454ea343db556b0c6fd168d50c2d0002b039c05"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "9ebf189587e3e76a54ee88a936b45dc204bd242138b09bb07e529babd3e17b6b"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "9bf63bd959c9eda81f829957d5fce79e737aafe2a27f7d437bdcecf5e9571ab1"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "4c8a336fcf21b489ad422d43e74f56544a1a3b5de8524b66cf2b2acab5127332"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "9b4ff3f56b48faf418d661da374979e273e75e758164dcda2519140fa50189ef"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "558a9b4fedda928fedcc98c9587529a189ee7f4c0ab408782bdfc4da75b1cea8"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "03dc47eea12d0ef6ae6603d53e7f5ce83162ce6ef670601c065dd19efb15f8b9"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "6717cfd9b68e56404edf6c04fae14c46eb5f3f1815fc4242c61109d8ef15cf3c"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "69886c1ff5490d0b45df16a5364bc9f7764b069a5bbaf78bf6ea51134ee38c1f"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "2ad901d7de2bc71b0f32471993a40ae18805778efdae80a793a81a561e52e6b8"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "45441c4a365016d655e5a9317f35f57f19bfe879eedcf3ef16c0a73a956243e5"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "3776092b0b9544443229a25bef089296554cee381092d76fa94703477603b5fa"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "67f30216b22398ba905b90d409ed42cf06ff8f9ff159ba07e6f3226e1f366e8d"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "b449141f0f934b3b8fc99dc99aee6c0fa9a7afe9c5ae9a5f4e3a6d8d571f7afb"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "f6ea8ecbd951f4f115657b36e6f13f6da9986ed107c4f583f3fd14c208acdf72"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        17,
+        768,
+        1344
+      ],
+      "sha256": "fb5c1b170696d187e4f6e7276e24077d5baafa708162bd4d6a973072bd16f1a7"
+    },
+    {
+      "shape": [
+        1,
+        3,
+        5,
+        768,
+        1344
+      ],
+      "sha256": "fc1e670c610aceba4656eeb0f4ed7cea75ec27c896df3ac831866cc4900751b1"
+    }
+  ],
+  "scope": "Original T2VA output is unchanged; warmup2 additionally decodes the canonical T2VA latent through complete and FP32 chunk entry points"
+}

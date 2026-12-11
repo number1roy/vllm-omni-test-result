@@ -1,0 +1,8 @@
+{
+  "original_patch_url": "https://github.com/number1roy/vllm-omni-test-result/blob/main/patch/pr-10256-decode-local.patch",
+  "original_patch_sha256": "36ce4464f11e815a903dddee4cb0b74cf58f7ca2b77a9dd29434a9c6982f81fe",
+  "original_head": "7598c53ff0317f0d2311a8afd5af66bf57b6169d",
+  "frozen_main": "da604a88d672aaa3694ebf9d9c0a221c5e32bc1a",
+  "final_head": "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8",
+  "source_commits": 2
+}

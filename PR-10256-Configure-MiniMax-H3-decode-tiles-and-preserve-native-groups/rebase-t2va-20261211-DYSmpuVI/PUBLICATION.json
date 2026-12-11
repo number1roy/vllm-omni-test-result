@@ -1,0 +1,8 @@
+{
+  "source_head": "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8",
+  "source_commit_count": 2,
+  "evidence_tag": "pr10256-rebase-t2va-20261211-DYSmpuVI",
+  "git_files": 2229,
+  "raw_files_in_release": 80,
+  "snapshot_state": "Source review and experiment receipts were saved before publication. This version publishes their frozen content; historical 'not yet published' notes describe that earlier review point."
+}

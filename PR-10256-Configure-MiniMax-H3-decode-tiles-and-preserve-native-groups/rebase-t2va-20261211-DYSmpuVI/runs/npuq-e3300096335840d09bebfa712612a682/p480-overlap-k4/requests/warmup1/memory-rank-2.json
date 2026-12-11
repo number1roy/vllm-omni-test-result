@@ -1,0 +1,14 @@
+{
+  "head": "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8",
+  "rank": 2,
+  "peak_allocated_bytes": 17839662592,
+  "peak_reserved_bytes": 18360565760,
+  "stages": {
+    "MiniMaxH3Pipeline.encode_prompt": 2.352726064971648,
+    "MiniMaxH3Pipeline._encode_local_media": 0.0025100670754909515,
+    "MiniMaxH3Pipeline.diffuse": 67.50083966297098,
+    "MiniMaxH3Pipeline.video_vae.decode_latent": 2.499458509031683,
+    "MiniMaxH3Pipeline.audio_vae.decode_latent": 56.67561358900275,
+    "MiniMaxH3Pipeline.decode": 61.05009560997132
+  }
+}

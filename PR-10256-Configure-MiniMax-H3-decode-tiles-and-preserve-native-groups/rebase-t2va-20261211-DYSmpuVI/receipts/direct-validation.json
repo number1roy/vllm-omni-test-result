@@ -1,0 +1,8 @@
+[
+  {
+    "type": "text",
+    "text": "{\n  \"status\": \"complete\",\n  \"publish_ready\": true,\n  \"final_comment_count\": 1,\n  \"evidence_head_sha\": \"d2499d56cdfa9c3b72f62215a97ba2c97c9919c8\",\n  \"subtraction_signal\": \"triggered\",\n  \"subtraction_required\": true,\n  \"subtraction_items\": 0,\n  \"minimality_proof\": true,\n  \"existing_feedback_status\": \"not_applicable\",\n  \"finding_dispositions\": 0,\n  \"duplicate_findings_suppressed\": 0,\n  \"resolved_or_outdated_still_affected\": 0,\n  \"missing\": [],\n  \"next_action\": \"Return the single consolidated review comment with duplicate findings suppressed.\",\n  \"knowledge_trace\": {\n    \"trace_id\": \"kt-be0d7c05338e4ce4b33079e7f9ef6a0d\",\n    \"status\": \"partial\",\n    \"session_status\": \"complete\",\n    \"counts\": {\n      \"events\": 24,\n      \"retrievals\": 4,\n      \"exposures\": 12,\n      \"provided_rules\": 15,\n      \"assessments\": 2,\n      \"unassessed_rules\": 15,\n      \"evidence\": 3,\n      \"gaps\": 1\n    }\n  },\n  \"diagnostics\": {\n    \"timing_ms\": {\n      \"validate_direct_review\": 188\n    }\n  }\n}",
+    "annotations": null,
+    "meta": null
+  }
+]

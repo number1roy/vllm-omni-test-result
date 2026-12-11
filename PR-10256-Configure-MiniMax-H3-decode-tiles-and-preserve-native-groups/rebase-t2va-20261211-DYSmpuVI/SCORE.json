@@ -1,0 +1,44 @@
+{
+  "head": "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8",
+  "base": "da604a88d672aaa3694ebf9d9c0a221c5e32bc1a",
+  "method": "Host-owned advisory scoring following InferMatrixCopilot Direct; not an automated Strict grade",
+  "code_applicable_weight": 70,
+  "code_score": 100,
+  "code_and_evidence_applicable_weight": 100,
+  "code_and_evidence_score": 100,
+  "ratings": {
+    "scope": {
+      "weight": 15,
+      "rating": 3,
+      "evidence": "Explicit rebase/amend scope, two source commits and fixed-head T2VA campaign"
+    },
+    "correctness": {
+      "weight": 25,
+      "rating": 3,
+      "evidence": "Production consumers, native grouping, projection shapes, callback propagation and nested restoration verified"
+    },
+    "validation": {
+      "weight": 20,
+      "rating": 3,
+      "evidence": "608 CPU/platform regressions plus all 16 real NPU arms within the accepted T2VA envelope"
+    },
+    "claim_evidence": {
+      "weight": 30,
+      "rating": 3,
+      "evidence": "Complete raw files, 48 formal timings/media, memory, parity, all-frame PSNR/SSIM, audio, drift and negative outcomes"
+    },
+    "simplicity": {
+      "weight": 10,
+      "rating": 3,
+      "evidence": "Shared ingress helper, necessary scheduling modes and restoration; inherited moved comments receive no penalty"
+    }
+  },
+  "source_findings": [],
+  "limitations": [
+    "Scores cover the frozen source and local paired-runtime T2VA envelope; they do not certify universal workloads or GitHub CI/publication",
+    "No stable HTTP speedup established",
+    "Geometry is lossy; no user-provided visual acceptance threshold",
+    "The exact-class compatibility export is required for the inherited core import mismatch",
+    "Evidence tag, source branch and PR-body publication have not been performed"
+  ]
+}

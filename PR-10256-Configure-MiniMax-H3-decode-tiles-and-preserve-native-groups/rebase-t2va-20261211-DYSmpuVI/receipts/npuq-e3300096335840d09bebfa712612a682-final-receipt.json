@@ -1,0 +1,930 @@
+{
+  "id": "npuq-e3300096335840d09bebfa712612a682",
+  "agent_id": "agent-a27e996860e269e3c484",
+  "state": "succeeded",
+  "kind": "performance",
+  "cards": 8,
+  "priority": "medium",
+  "cwd": "/opt/tiger/liangbowen/session/operations/pr10256-rebase-t2va-20261211.DYSmpuVI/source",
+  "allowed_devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "task_id": "pr10256-rebase-t2va",
+  "session_id": "01a260dd-b774-71f2-844d-e961c367011a",
+  "purpose": "Frozen-head 480P full 12-arm T2VA campaign with complete eight-rank metadata synchronization, 20 steps, two warmups and three formal requests per arm",
+  "estimated_seconds": 8000,
+  "usage_metadata_complete": true,
+  "preempted_by": null,
+  "retry_job_id": null,
+  "retry_root_id": "npuq-e3300096335840d09bebfa712612a682",
+  "attempt": 1,
+  "recovery_ticket": null,
+  "created": 1796929189.856867,
+  "devices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682",
+  "simulation": false,
+  "queue_wait_seconds": 2.1869418621063232,
+  "max_run_seconds": 11500.0,
+  "alert": null,
+  "message": null,
+  "result": {
+    "job_id": "npuq-e3300096335840d09bebfa712612a682",
+    "marker": "c5b3315f877d4adfb6cef4d790aa8f0a",
+    "worker_identity": {
+      "pid": 318518,
+      "state": "R",
+      "start_ticks": 55219725,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "engine_identity": {
+      "pid": 318526,
+      "state": "R",
+      "start_ticks": 55219731,
+      "boot_id": "59693827-5fb6-4218-b326-18cf417b2b89"
+    },
+    "fence_token": 367,
+    "simulation": false,
+    "phases": [
+      {
+        "phase": "p480-main-before.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 186.38147831801325,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-before.setup"
+      },
+      {
+        "phase": "p480-main-before.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 137.88088995497674,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-before.warmup1"
+      },
+      {
+        "phase": "p480-main-before.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 89.43946568493266,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-before.warmup2"
+      },
+      {
+        "phase": "p480-main-before.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 78.7036254069535,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-before.formal1"
+      },
+      {
+        "phase": "p480-main-before.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 78.00006219907664,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-before.formal2"
+      },
+      {
+        "phase": "p480-main-before.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 79.14594051905442,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-before.formal3"
+      },
+      {
+        "phase": "p480-main-before.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 35.33204643300269,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-before.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-native-default.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 180.35922449198551,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-native-default.setup"
+      },
+      {
+        "phase": "p480-native-default.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 136.13112897705287,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-native-default.warmup1"
+      },
+      {
+        "phase": "p480-native-default.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 92.14861912897322,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-native-default.warmup2"
+      },
+      {
+        "phase": "p480-native-default.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 77.40166404203046,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-native-default.formal1"
+      },
+      {
+        "phase": "p480-native-default.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 77.57581985904835,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-native-default.formal2"
+      },
+      {
+        "phase": "p480-native-default.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 77.27399888890795,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-native-default.formal3"
+      },
+      {
+        "phase": "p480-native-default.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 35.30075139598921,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-native-default.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-default-k4.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 180.36590033001266,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-default-k4.setup"
+      },
+      {
+        "phase": "p480-default-k4.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 135.40004898398183,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-default-k4.warmup1"
+      },
+      {
+        "phase": "p480-default-k4.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 91.89040403603576,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-default-k4.warmup2"
+      },
+      {
+        "phase": "p480-default-k4.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 78.18850128992926,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-default-k4.formal1"
+      },
+      {
+        "phase": "p480-default-k4.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 78.30533827398904,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-default-k4.formal2"
+      },
+      {
+        "phase": "p480-default-k4.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 78.08737438207027,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-default-k4.formal3"
+      },
+      {
+        "phase": "p480-default-k4.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 35.29285447590519,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-default-k4.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-overlap-native.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 180.37343350297306,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-native.setup"
+      },
+      {
+        "phase": "p480-overlap-native.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 132.16237781802192,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-native.warmup1"
+      },
+      {
+        "phase": "p480-overlap-native.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 87.7648269670317,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-native.warmup2"
+      },
+      {
+        "phase": "p480-overlap-native.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.99184280901682,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-native.formal1"
+      },
+      {
+        "phase": "p480-overlap-native.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.7223550400231,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-native.formal2"
+      },
+      {
+        "phase": "p480-overlap-native.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.40366646798793,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-native.formal3"
+      },
+      {
+        "phase": "p480-overlap-native.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 34.315842476906255,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-native.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-overlap-k1.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 177.3645645219367,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k1.setup"
+      },
+      {
+        "phase": "p480-overlap-k1.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 132.2744119440904,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k1.warmup1"
+      },
+      {
+        "phase": "p480-overlap-k1.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 88.25620711490046,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k1.warmup2"
+      },
+      {
+        "phase": "p480-overlap-k1.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 77.47302369598765,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k1.formal1"
+      },
+      {
+        "phase": "p480-overlap-k1.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 77.6704757430125,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k1.formal2"
+      },
+      {
+        "phase": "p480-overlap-k1.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.37250057398342,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k1.formal3"
+      },
+      {
+        "phase": "p480-overlap-k1.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 35.296362068038434,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k1.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-overlap-k2.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 180.38882406207267,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k2.setup"
+      },
+      {
+        "phase": "p480-overlap-k2.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 133.87945907004178,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k2.warmup1"
+      },
+      {
+        "phase": "p480-overlap-k2.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 86.65905411704443,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k2.warmup2"
+      },
+      {
+        "phase": "p480-overlap-k2.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 75.63304675498512,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k2.formal1"
+      },
+      {
+        "phase": "p480-overlap-k2.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.47053695493378,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k2.formal2"
+      },
+      {
+        "phase": "p480-overlap-k2.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 77.40618005895521,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k2.formal3"
+      },
+      {
+        "phase": "p480-overlap-k2.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 36.307845234056,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k2.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-overlap-k4.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 177.37286419805605,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k4.setup"
+      },
+      {
+        "phase": "p480-overlap-k4.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 133.18029497400858,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k4.warmup1"
+      },
+      {
+        "phase": "p480-overlap-k4.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 87.09632822393905,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k4.warmup2"
+      },
+      {
+        "phase": "p480-overlap-k4.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.15573892195243,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k4.formal1"
+      },
+      {
+        "phase": "p480-overlap-k4.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.75669158494566,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k4.formal2"
+      },
+      {
+        "phase": "p480-overlap-k4.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.91369268402923,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k4.formal3"
+      },
+      {
+        "phase": "p480-overlap-k4.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 34.297674012952484,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-overlap-k4.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-tile192-native.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 180.35490799997933,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-tile192-native.setup"
+      },
+      {
+        "phase": "p480-tile192-native.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 133.67166450503282,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-tile192-native.warmup1"
+      },
+      {
+        "phase": "p480-tile192-native.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 91.07898845197633,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-tile192-native.warmup2"
+      },
+      {
+        "phase": "p480-tile192-native.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 77.46348338702228,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-tile192-native.formal1"
+      },
+      {
+        "phase": "p480-tile192-native.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 78.07491948199458,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-tile192-native.formal2"
+      },
+      {
+        "phase": "p480-tile192-native.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 78.38388054608367,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-tile192-native.formal3"
+      },
+      {
+        "phase": "p480-tile192-native.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 35.31243699102197,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-tile192-native.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-unstacked-native.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 177.35676009196322,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-native.setup"
+      },
+      {
+        "phase": "p480-unstacked-native.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 133.52429707697593,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-native.warmup1"
+      },
+      {
+        "phase": "p480-unstacked-native.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 87.69532584794797,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-native.warmup2"
+      },
+      {
+        "phase": "p480-unstacked-native.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.19201747199986,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-native.formal1"
+      },
+      {
+        "phase": "p480-unstacked-native.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 75.99267035105731,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-native.formal2"
+      },
+      {
+        "phase": "p480-unstacked-native.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 75.97094144998118,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-native.formal3"
+      },
+      {
+        "phase": "p480-unstacked-native.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 35.32353707798757,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-native.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-unstacked-k1.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 180.4223008439876,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k1.setup"
+      },
+      {
+        "phase": "p480-unstacked-k1.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 133.53869706601836,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k1.warmup1"
+      },
+      {
+        "phase": "p480-unstacked-k1.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 87.77285742200911,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k1.warmup2"
+      },
+      {
+        "phase": "p480-unstacked-k1.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.41483126406092,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k1.formal1"
+      },
+      {
+        "phase": "p480-unstacked-k1.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.86172252800316,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k1.formal2"
+      },
+      {
+        "phase": "p480-unstacked-k1.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 75.5777493949281,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k1.formal3"
+      },
+      {
+        "phase": "p480-unstacked-k1.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 36.288456555921584,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k1.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-unstacked-k4.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 180.36112027498893,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k4.setup"
+      },
+      {
+        "phase": "p480-unstacked-k4.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 131.95003913599066,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k4.warmup1"
+      },
+      {
+        "phase": "p480-unstacked-k4.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 87.65722891199403,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k4.warmup2"
+      },
+      {
+        "phase": "p480-unstacked-k4.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 76.7894616209669,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k4.formal1"
+      },
+      {
+        "phase": "p480-unstacked-k4.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 77.46403129200917,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k4.formal2"
+      },
+      {
+        "phase": "p480-unstacked-k4.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 77.70794210699387,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k4.formal3"
+      },
+      {
+        "phase": "p480-unstacked-k4.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 35.29677887598518,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-unstacked-k4.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      },
+      {
+        "phase": "p480-main-after.setup",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 180.37928766896948,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-after.setup"
+      },
+      {
+        "phase": "p480-main-after.warmup1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 139.1192341611022,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-after.warmup1"
+      },
+      {
+        "phase": "p480-main-after.warmup2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 92.98995013197418,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-after.warmup2"
+      },
+      {
+        "phase": "p480-main-after.formal1",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 78.41953012999147,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-after.formal1"
+      },
+      {
+        "phase": "p480-main-after.formal2",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 78.58272204897366,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-after.formal2"
+      },
+      {
+        "phase": "p480-main-after.formal3",
+        "command_exit": 0,
+        "validation_exit": 0,
+        "elapsed_seconds": 78.68636050494388,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-after.formal3"
+      },
+      {
+        "phase": "p480-main-after.teardown",
+        "command_exit": 0,
+        "validation_exit": null,
+        "elapsed_seconds": 35.283185102045536,
+        "directory": "/home/tiger/.local/state/npu-scheduler/jobs/jobs/npuq-e3300096335840d09bebfa712612a682/p480-main-after.teardown",
+        "teardown_timeout_seconds": 180.0,
+        "teardown_mode": "normal",
+        "effective_budget_seconds": 180.0
+      }
+    ],
+    "success": true,
+    "drained": true,
+    "successful_complete_warmups": 24,
+    "successful_complete_warmups_by_stage": {
+      "p480-main-before": 2,
+      "p480-native-default": 2,
+      "p480-default-k4": 2,
+      "p480-overlap-native": 2,
+      "p480-overlap-k1": 2,
+      "p480-overlap-k2": 2,
+      "p480-overlap-k4": 2,
+      "p480-tile192-native": 2,
+      "p480-unstacked-native": 2,
+      "p480-unstacked-k1": 2,
+      "p480-unstacked-k4": 2,
+      "p480-main-after": 2
+    },
+    "engine_drained": true,
+    "completed_at": 1796937242.6610649,
+    "guardian_drained": true
+  },
+  "started_at": 1796929192.0438087,
+  "elapsed_seconds": 8052.963020086288,
+  "estimated_remaining_seconds": 0,
+  "estimate_overdue_seconds": 52.96302008628845,
+  "estimated_finish_at": null,
+  "teardown_timeouts_seconds": {
+    "plan": 180.0,
+    "stages": {
+      "p480-main-before": 180.0,
+      "p480-native-default": 180.0,
+      "p480-default-k4": 180.0,
+      "p480-overlap-native": 180.0,
+      "p480-overlap-k1": 180.0,
+      "p480-overlap-k2": 180.0,
+      "p480-overlap-k4": 180.0,
+      "p480-tile192-native": 180.0,
+      "p480-unstacked-native": 180.0,
+      "p480-unstacked-k1": 180.0,
+      "p480-unstacked-k4": 180.0,
+      "p480-main-after": 180.0
+    }
+  },
+  "last_observation": {
+    "status": "ok",
+    "collected_at": "2026-12-10T21:14:06Z",
+    "devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "busy": {
+      "0": [
+        {
+          "kind": "process",
+          "pid": 1196342,
+          "name": "vLLM-OmniDiff"
+        }
+      ],
+      "1": [
+        {
+          "kind": "process",
+          "pid": 1196343,
+          "name": "vLLM-OmniDiff"
+        }
+      ],
+      "2": [
+        {
+          "kind": "process",
+          "pid": 1196345,
+          "name": "vLLM-OmniDiff"
+        }
+      ],
+      "3": [
+        {
+          "kind": "process",
+          "pid": 1196346,
+          "name": "vLLM-OmniDiff"
+        }
+      ],
+      "4": [
+        {
+          "kind": "process",
+          "pid": 1196347,
+          "name": "vLLM-OmniDiff"
+        }
+      ],
+      "5": [
+        {
+          "kind": "process",
+          "pid": 1196348,
+          "name": "vLLM-OmniDiff"
+        }
+      ],
+      "6": [
+        {
+          "kind": "process",
+          "pid": 1196349,
+          "name": "vLLM-OmniDiff"
+        }
+      ],
+      "7": [
+        {
+          "kind": "process",
+          "pid": 1196350,
+          "name": "vLLM-OmniDiff"
+        }
+      ]
+    },
+    "busy_devices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "free": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "free_devices": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "active_pids": [
+      1196342,
+      1196343,
+      1196345,
+      1196346,
+      1196347,
+      1196348,
+      1196349,
+      1196350
+    ],
+    "hbm": {
+      "0": {
+        "used_mb": 10726,
+        "total_mb": 65536
+      },
+      "1": {
+        "used_mb": 9880,
+        "total_mb": 65536
+      },
+      "2": {
+        "used_mb": 9875,
+        "total_mb": 65536
+      },
+      "3": {
+        "used_mb": 9875,
+        "total_mb": 65536
+      },
+      "4": {
+        "used_mb": 9876,
+        "total_mb": 65536
+      },
+      "5": {
+        "used_mb": 9876,
+        "total_mb": 65536
+      },
+      "6": {
+        "used_mb": 9876,
+        "total_mb": 65536
+      },
+      "7": {
+        "used_mb": 9876,
+        "total_mb": 65536
+      },
+      "8": {
+        "used_mb": 3453,
+        "total_mb": 65536
+      },
+      "9": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      },
+      "10": {
+        "used_mb": 3447,
+        "total_mb": 65536
+      },
+      "11": {
+        "used_mb": 3445,
+        "total_mb": 65536
+      },
+      "12": {
+        "used_mb": 3423,
+        "total_mb": 65536
+      },
+      "13": {
+        "used_mb": 3445,
+        "total_mb": 65536
+      },
+      "14": {
+        "used_mb": 3423,
+        "total_mb": 65536
+      },
+      "15": {
+        "used_mb": 3446,
+        "total_mb": 65536
+      }
+    },
+    "hbm_busy_threshold_mb": 4096,
+    "source_sha256": "7d6dda9fe325c5dda4deb32e29718e74d2a2dd801e82bf6fce57c07a8f9467ae",
+    "parser_compatibility": "910B4-1 header label normalized for installed coordinator parser",
+    "at": 1796937246.9476311
+  }
+}

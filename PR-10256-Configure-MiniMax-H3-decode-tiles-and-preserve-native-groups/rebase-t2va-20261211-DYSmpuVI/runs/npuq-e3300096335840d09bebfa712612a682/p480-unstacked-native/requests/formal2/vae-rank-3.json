@@ -1,0 +1,24 @@
+{
+  "geometry": [
+    256,
+    16
+  ],
+  "parallel_size": 8,
+  "stack_decode_tiles": false,
+  "latent_shape": [
+    1,
+    24,
+    87,
+    30,
+    54
+  ],
+  "result_shape": [
+    1,
+    3,
+    294,
+    480,
+    864
+  ],
+  "result_dtype": "torch.uint8",
+  "scheduler": null
+}

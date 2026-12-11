@@ -1,0 +1,12 @@
+{
+  "case": "p768-288-k4",
+  "label": "formal3",
+  "head": "d2499d56cdfa9c3b72f62215a97ba2c97c9919c8",
+  "status": 200,
+  "http_s": 342.834602,
+  "bytes": 14394144,
+  "curl_rc": 0,
+  "stderr": "",
+  "model": "pr10256-d2499d56-p768-288-k4",
+  "sha256": "dddd87fd575283c63700af5e4d7553014baca4c386bce5f40e5745ac593c2184"
+}
