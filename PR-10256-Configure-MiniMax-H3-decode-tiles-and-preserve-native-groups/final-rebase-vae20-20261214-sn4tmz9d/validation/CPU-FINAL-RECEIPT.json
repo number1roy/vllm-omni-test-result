@@ -1,0 +1,14 @@
+{
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "result": "2480 passed,156 deselected,18 warnings",
+  "seconds": 565.49,
+  "scheduler_job": "npuq-7aa3ba4bc14849db8f21ccdcfb984f4e",
+  "scheduler_drained": true,
+  "task_ended": true,
+  "log": "/opt/tiger/liangbowen/benchmark/pr10256-final-rebase-vae20-sn4tmz9d/cpu-regression-attempt11/pytest.log",
+  "log_sha256": "c6c2d89ff1628b50ed28e6507858c0476ac5f3b77650a7aeac4801201b735367",
+  "selection": "Original -m cpu full MiniMax-H3 directory + environment variables + fused QK/RoPE tests",
+  "environment": "Inherited Torch213/Ascend dependency environment; optional MindIE removed for CPU tests; HF_HUB_OFFLINE=0",
+  "source_and_tests_changed": false,
+  "source_clean": true
+}

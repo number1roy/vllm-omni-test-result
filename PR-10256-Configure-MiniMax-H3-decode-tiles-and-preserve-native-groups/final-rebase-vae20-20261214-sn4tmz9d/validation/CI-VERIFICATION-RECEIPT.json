@@ -1,0 +1,93 @@
+{
+  "audit": "independent bounded local CI evidence verification",
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "base": "e4e622cce2afa3e0821f7b794f62ee14575198f1",
+  "local_ci_results_substantiated": true,
+  "evidence_mismatches": [],
+  "applicable_local_failures": [],
+  "source_tracked_clean": true,
+  "isolated_source_tracked_clean": true,
+  "source_config_bytes_identical": true,
+  "cpu": {
+    "passed": 2480,
+    "deselected": 156,
+    "warnings": 18,
+    "test_seconds": 565.49,
+    "scope": "Original -m cpu MiniMax-H3 directory + environment variable + fused QK/RoPE tests",
+    "log_hash_matches": true,
+    "job": "npuq-7aa3ba4bc14849db8f21ccdcfb984f4e",
+    "job_state": "succeeded",
+    "command_exit": 0,
+    "drained": true,
+    "exit_source": "Independent read-only scheduler status"
+  },
+  "precommit": {
+    "exit": 0,
+    "scope": "Original PR from-ref/to-ref stage",
+    "all_applicable_passed": true,
+    "no_file_skips_retained": true,
+    "manual_stages_claimed_passed": false,
+    "config_sha256": "cd69e4f232af4338aa884a7cb54cf7b3f6d49c586a413e1c97bd759cf500f1bf",
+    "five_official_mirror_commit_and_tree_checks": true,
+    "eof_original_rb_plus_requirement_verified": true,
+    "eof_preflight_19_hashes_match": true
+  },
+  "wheels": {
+    "python": [
+      "3.11.18",
+      "3.12.13"
+    ],
+    "resources_each": 210,
+    "success_sentinels_verified": true,
+    "all_four_wheel_artifact_hashes_match": true,
+    "source_archives_pax_head_match": true,
+    "all_19_source_payloads_match": true,
+    "all_six_changed_runtime_modules_in_each_wheel_match": true
+  },
+  "codeql": {
+    "version": "2.27.6",
+    "languages": [
+      "actions",
+      "javascript-typescript",
+      "python"
+    ],
+    "analysis_exits": [
+      0,
+      0,
+      0
+    ],
+    "extraction_completion_verified": true,
+    "coverage": {
+      "actions": 4,
+      "javascript_typescript": 22,
+      "python": 5843
+    },
+    "alerts": {
+      "actions": 1,
+      "javascript_typescript": 0,
+      "python": 43
+    },
+    "alert_locations_in_changed_files": [],
+    "three_sarif_hashes_match": true,
+    "python_extracted_17_changed_files_match_head": true,
+    "repository_zero_alerts": false
+  },
+  "recording_gaps": [
+    "Wheel receipts do not separately retain numeric exits of each subprocess",
+    "CodeQL receipt retains analysis exit 0 but not a separate numeric extraction exit"
+  ],
+  "upstream": {
+    "observation_source": "parent-provided current remote/browser observations; not independently refreshed",
+    "actions": "three action_required",
+    "fork_actions": "disabled",
+    "buildkite": "old db33 build14283 only",
+    "h_a3_image_pdd": "maintainer-triggered run pending"
+  },
+  "npu_80_request_data_used": false,
+  "old_d249_data_used_as_current": false,
+  "final_rubric_score_issued": false,
+  "checks_rerun_by_auditor": false,
+  "npu_leased_by_auditor": false,
+  "source_test_doc_branch_pr_changes": false,
+  "external_writes": false
+}

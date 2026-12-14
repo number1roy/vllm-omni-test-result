@@ -1,0 +1,11 @@
+{
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "exit": 0,
+  "files": [
+    ".buildkite/npu/bootstrap-upload-steps.yml",
+    ".buildkite/npu/pipeline-npu-a3.yml",
+    ".buildkite/npu/pipeline-npu.yml",
+    ".buildkite/npu/test-npu-nightly.yml",
+    ".buildkite/npu/test-npu-ready.yml"
+  ]
+}

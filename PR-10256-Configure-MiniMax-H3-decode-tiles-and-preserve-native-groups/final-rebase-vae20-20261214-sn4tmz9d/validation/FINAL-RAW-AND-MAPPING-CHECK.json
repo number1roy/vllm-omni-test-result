@@ -1,0 +1,286 @@
+{
+  "all_16_raw_analysis_pairs_match": [
+    {
+      "reference": "p480-main-before",
+      "candidate": "p480-native-default",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-main-before",
+      "candidate": "p480-overlap-k4",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-native-default",
+      "candidate": "p480-default-k4",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-native-default",
+      "candidate": "p480-overlap-native",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-native-default",
+      "candidate": "p480-tile192-native",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-overlap-native",
+      "candidate": "p480-overlap-k1",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-overlap-native",
+      "candidate": "p480-overlap-k2",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-overlap-native",
+      "candidate": "p480-overlap-k4",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-unstacked-native",
+      "candidate": "p480-unstacked-k1",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-unstacked-native",
+      "candidate": "p480-unstacked-k4",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-overlap-native",
+      "candidate": "p480-unstacked-native",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p480-main-before",
+      "candidate": "p480-main-after",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p768-main-before",
+      "candidate": "p768-288-native",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p768-288-native",
+      "candidate": "p768-288-k4",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p768-main-before",
+      "candidate": "p768-288-k4",
+      "raw_matches_independent_proof": true
+    },
+    {
+      "reference": "p768-main-before",
+      "candidate": "p768-main-after",
+      "raw_matches_independent_proof": true
+    }
+  ],
+  "manifest_completed_arms": 16,
+  "raw_references": 48,
+  "mp4_references": 80,
+  "unique_raw_payloads": 10,
+  "unique_mp4_payloads": 5,
+  "capture_metadata_matches_actual_source_shape_dtype": true,
+  "capture_metadata_sample": {
+    "source_head": "e4e622cce2afa3e0821f7b794f62ee14575198f1",
+    "shape": [
+      1,
+      3,
+      294,
+      768,
+      1344
+    ],
+    "dtype": "float32",
+    "layout": "B,C,frames,H,W contiguous; FP32 callbacks populate temporal slices",
+    "chunks": [
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "5e72cf681cd19fe3ca6766d1209975f5a5bc92dfa4749d4f1c38535e30448292"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "9ea2ef69bf32a2ac3fdbf953203f18cdd98cd0be10f3fba5fcfcc58f1b4ad99a"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "a36fbee3ef21ba08c970c5f8277c138453976036722ccf84b662f3621623ac84"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "c40fb867fc250e1abe040625a9c0be14470c7e01c8817b8f8f58164eb4718607"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "a025ed6ab04d368ade55deb443124d54e7c506006bad99310f70a562886b653f"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "b7f07a8fec474f5170d690901dbfd0eda7d92dacf7b199c1c360a085a11152e3"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "ef22a305fca55ed77a7f2f124d27c9cbad6cac3301f631f30500e561dc2acef5"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "4e33e48a8ebe6dc259ab078e59f09ab007b7b7b18accda107b29d4883950a973"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "b367765510e63e9a522768b82306684e9ff87cab51c1972896b00945a4214b29"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "136b43c752eed9faa475ccf62e1b3568d33a715621c71ddebd3ea95f9ad351c4"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "9d1c17675e1b4c66eb2a19dc1adf678936b16e9d1a1f79099213bc89fd3ab3f4"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "e8130a4680f14e7eefc6166be54338901ea418676631e8175b818a8985ae421c"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "8fe6ac15ff781ceeb30f34c563f1c4d448ee53f92e261250cd83322549bde7ea"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "a38479cbe635ddf5b74d27a6807ece233f4897a6c49dedafbd7407f9c35da22a"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "63a2c002f5f74a33fc3dc9ae0c77112a0b8727017e2c0df773de731cc34c7a4f"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "9c5430ad2193ead358cfd5ab83f8d7875aa4a321d97bc62b39328454aedaae11"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          17,
+          768,
+          1344
+        ],
+        "sha256": "06a949c8fade579e19e1708158f39b1d2fe2ce944302e6d6b0a012e83e6fdc94"
+      },
+      {
+        "shape": [
+          1,
+          3,
+          5,
+          768,
+          1344
+        ],
+        "sha256": "0b283bcc58ecd6411db92acb6e2caf01a830ecd976f7ed808afcefbb45c40aea"
+      }
+    ],
+    "canonical_latent_value_sha256": "58bca96b061cd2b1b61cb04a7861f0412138d058811692f45791878e3584da15"
+  },
+  "archive_member_checks_pending": true
+}

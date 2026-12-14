@@ -1,0 +1,41 @@
+{
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "controls": [
+    {
+      "resolution": "p480",
+      "timings": {
+        "video_vae_s": {
+          "absolute_drift_s": 0.029470316367223415,
+          "threshold_s": 0.09573261626064777,
+          "below_original_gate": true
+        },
+        "http_s": {
+          "absolute_drift_s": 0.27035866666665953,
+          "threshold_s": 0.522750000000002,
+          "below_original_gate": true
+        }
+      },
+      "native_bit_exact": true,
+      "fp32_bit_exact": true,
+      "all_MP4_exact": true
+    },
+    {
+      "resolution": "p768",
+      "timings": {
+        "video_vae_s": {
+          "absolute_drift_s": 0.017535942955873907,
+          "threshold_s": 0.08342298888601363,
+          "below_original_gate": true
+        },
+        "http_s": {
+          "absolute_drift_s": 0.6116253333333077,
+          "threshold_s": 10.664639999999906,
+          "below_original_gate": true
+        }
+      },
+      "native_bit_exact": true,
+      "fp32_bit_exact": true,
+      "all_MP4_exact": true
+    }
+  ]
+}

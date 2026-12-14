@@ -1,0 +1,38 @@
+{
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "base": "e4e622cce2afa3e0821f7b794f62ee14575198f1",
+  "advisory_score": 90,
+  "ratings": {
+    "scope": 3,
+    "correctness": 3,
+    "validation": 2,
+    "claim_evidence": 3,
+    "simplicity": 2
+  },
+  "weights": {
+    "scope": 15,
+    "correctness": 25,
+    "validation": 20,
+    "claim_evidence": 30,
+    "simplicity": 10
+  },
+  "scope_basis": "User-approved two-commit VAE plus CI repair; maintainer scope acceptance not implied",
+  "runtime_code_blockers": [],
+  "deferred_nonblocking": [
+    "existing chunk-decoder type boundary/docstring deletion"
+  ],
+  "external_old_review": {
+    "reviewer": "FayeSpica",
+    "head": "db33bae7",
+    "score": 75,
+    "mechanically_applied": false
+  },
+  "unresolved_scope_thread": "discussion_r4909149131",
+  "local_npu_matrix_complete": true,
+  "all_upstream_ci_passed": false,
+  "new_h_a3_image_pdd_passed": false,
+  "final_zip_and_publication_verified": false,
+  "overall_acceptance_complete": false,
+  "previous_reports_preserved": true,
+  "external_review_event_submitted": false
+}

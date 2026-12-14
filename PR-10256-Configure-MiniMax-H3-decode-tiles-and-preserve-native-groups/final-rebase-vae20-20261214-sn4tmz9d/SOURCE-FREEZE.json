@@ -1,0 +1,36 @@
+{
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "base": "e4e622cce2afa3e0821f7b794f62ee14575198f1",
+  "tree": "dcb5654fc229dc6d49bece625e31fca980a03bd0",
+  "commits": [
+    "a6bcad99c6d4f2cb3d5124e9c92c061ec664f074",
+    "ad3db26b3126ab39a12d513bfe148711a87a70ae"
+  ],
+  "identity": "liangbowen <liangbowen.roy@gmail.com>",
+  "files": {
+    "benchmarks/diffusion/minimax_h3_vae_precision.py": "a6bdee137b8feaaab8d8fba4f23a3c36b0bc11b0ab9ff9f723c4124167ec1f3f",
+    "docs/design/feature/vae_parallel.md": "4ee79cf9150f9efffc494feab428dff5fed5908176a04983d476adff0dbf43d7",
+    "recipes/MiniMaxAI/MiniMax-H3-NPU.md": "e6c497749beb91a4ea6e5356ac00781c0d10cee8209a6c6c40ac28c8b8463966",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_offload.py": "5d019f68b9bc5d0b1303b5b76895404d5f2fe9f5ce2504bbb24428933d6c47fb",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_cross_chunk_tiling.py": "3089132ac0ba5fab551b2a1de69aaa4585dea93230e9c0113bea80657e40d1a1",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_entrypoints.py": "f266eaec4bffd58c90f80cacd4bca2ff307014e7c7dd725e860b294cb3c00380",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_decode_tile_config.py": "ae3d48419b4b95688835343da3062a35cbe2b9cba7882a3412f49b71b0e89586",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_groups.py": "4f4b4931d602f50c9d3655432cceb801d0279fb62ea0b8f76c854a483e557b70",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_native_storage.py": "b49478cb96523b801a544b47b0bb911cca62edfa6ae7923d2e8b9f3b947f03bd",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_regressions.py": "1cb6e775ce23f284e6549b5bfe14eb6749a6fa19e60aa79861b3bb8933ca73d2",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_review_v2.py": "14a632a3d702229c7b6d0a02263ef25097abfe3cfc5c73053bab40d0008b1ba0",
+    "tests/diffusion/models/minimax_h3/test_minimax_h3_vae_split_residency.py": "175f6b71b8b902e62d37bd157a6883aac4273937bb6a0f60e62a5d97767ecc68",
+    "tests/diffusion/models/minimax_h3/vae_decode_helpers.py": "d6707464c1fc8dadc9e8a2e48eba865305d55a5add8e78da614c25d194a1aea3",
+    "vllm_omni/diffusion/layers/fused_qk_norm_rope.py": "c939fd72ddfe9fa07ef4db7629dee49c42c29d95c4dfc54e2432a2a3f60a12a8",
+    "vllm_omni/diffusion/models/minimax_h3/chunked_decode.py": "31c5daed7bda2f45059998d1fa4499df2f39c92651a559819d61e2d2da75cda3",
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "7e118743b5a71f1ad500ac0504c2c967daa6664d69cedb29ba62dce784ca3c4b",
+    "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3_decoder.py": "a0b0e9c6b5f1ccdc947ab4e1a3d02440998e3a36f0a0cf413501f2096569ca0a",
+    "vllm_omni/diffusion/models/minimax_h3/vae.py": "4e091e897a0a2f51d166e0a8a55bba90eb68a37e9ab9428fb3b26d3c0ca00448",
+    "vllm_omni/diffusion/models/minimax_h3/vae_reshape.py": "c5cef0424b623b0e95063ef6ff36e7e70e9ca6e045843c2952a5b9454704129f"
+  },
+  "source": "/opt/tiger/liangbowen/session/operations/pr10256-final-rebase-vae20-sn4tmz9d/source",
+  "benchmark": "/opt/tiger/liangbowen/benchmark/pr10256-final-rebase-vae20-sn4tmz9d",
+  "status": "frozen for final CPU/NPU/CI validation",
+  "static_checks": "Ruff,format,diff,SPDX,imports,APIs,style,marks,test policy,mypy3.10 passed",
+  "code_review": "93/100 code-only scope; one nonblocking type-boundary suggestion deferred within approved scope; full evidence review pending"
+}

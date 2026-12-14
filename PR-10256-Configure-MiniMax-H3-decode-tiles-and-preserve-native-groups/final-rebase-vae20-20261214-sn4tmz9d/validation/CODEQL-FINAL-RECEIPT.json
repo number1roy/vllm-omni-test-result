@@ -1,0 +1,90 @@
+{
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "baseline": "e4e622cce2afa3e0821f7b794f62ee14575198f1",
+  "cli_version": "2.27.6",
+  "official_bundle_sha256": "89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d",
+  "same_workflow_languages": [
+    "actions",
+    "javascript-typescript",
+    "python"
+  ],
+  "source_files_scanned": {
+    "actions": 4,
+    "javascript_typescript": 22,
+    "python": 5843
+  },
+  "languages": {
+    "actions": {
+      "default_analysis_exit": 0,
+      "alerts": 1,
+      "locations_sample": [
+        {
+          "rule_id": "actions/missing-workflow-permissions",
+          "level": null,
+          "paths": [
+            ".github/workflows/build_wheel.yml"
+          ]
+        }
+      ],
+      "sarif_sha256": "ed909173167254f6a16946c9ac8bd9e6b4019c47dd8b4b3b666cbca878f16659",
+      "sarif_bytes": 2623671,
+      "source_identity": "ad3db26b3126ab39a12d513bfe148711a87a70ae"
+    },
+    "javascript": {
+      "default_analysis_exit": 0,
+      "alerts": 0,
+      "locations_sample": [],
+      "sarif_sha256": "e91cce22f65f111efcee5935e10251360bc5d7242ff3e2fc47273c3a73495fb6",
+      "sarif_bytes": 2695981,
+      "source_identity": "ad3db26b3126ab39a12d513bfe148711a87a70ae"
+    },
+    "python": {
+      "default_analysis_exit": 0,
+      "alerts": 43,
+      "locations_sample": [
+        {
+          "rule_id": "py/stack-trace-exposure",
+          "level": null,
+          "paths": [
+            "vllm_omni/entrypoints/serve/weight_transfer_api.py"
+          ]
+        },
+        {
+          "rule_id": "py/stack-trace-exposure",
+          "level": null,
+          "paths": [
+            "vllm_omni/entrypoints/serve/weight_transfer_api.py"
+          ]
+        },
+        {
+          "rule_id": "py/stack-trace-exposure",
+          "level": null,
+          "paths": [
+            "vllm_omni/entrypoints/serve/weight_transfer_api.py"
+          ]
+        },
+        {
+          "rule_id": "py/stack-trace-exposure",
+          "level": null,
+          "paths": [
+            "vllm_omni/entrypoints/serve/weight_transfer_api.py"
+          ]
+        },
+        {
+          "rule_id": "py/stack-trace-exposure",
+          "level": null,
+          "paths": [
+            "examples/online_serving/text_to_speech/qwen3_tts/gradio_demo.py"
+          ]
+        }
+      ],
+      "sarif_sha256": "5a914d128b71316caa90559275e5d4f4ef900aab95e9902ffb7fe6f13523f947",
+      "sarif_bytes": 4800169,
+      "source_identity": "ad3db26b3126ab39a12d513bfe148711a87a70ae"
+    }
+  },
+  "alerts_in_changed_files": [],
+  "tracked_source_unchanged": true,
+  "query_execution_success": true,
+  "does_not_claim_no_repository_alerts": true
+}

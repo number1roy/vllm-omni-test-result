@@ -1,0 +1,114 @@
+{
+  "audit": "independent read-only complete 480P NPU evidence verification",
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "baseline": "e4e622cce2afa3e0821f7b794f62ee14575198f1",
+  "source_and_baseline_unchanged": true,
+  "job": "npuq-ba58b7d621474bc78d5b81703337fb1f",
+  "arms": 12,
+  "requests": 60,
+  "warmups": 24,
+  "formal": 36,
+  "phases": 84,
+  "all_command_exits_zero": true,
+  "all_request_validation_exits_zero": true,
+  "job_drained": true,
+  "task_end_source": "parent-provided completion statement",
+  "actual_media_full_decodes": 60,
+  "actual_frames_each": 294,
+  "fps": 24,
+  "canvas": [
+    864,
+    480
+  ],
+  "audio_channels": 2,
+  "audio_sample_rate": 32000,
+  "max_av_duration_gap_s": 0,
+  "max_av_start_gap_s": 0,
+  "actual_all_pcm_bitwise_baseline": true,
+  "pcm_bytes": 3137536,
+  "pcm_samples_per_channel": 392192,
+  "actual_per_rank_geometry_records_checked": 480,
+  "actual_latent_storage_byte_comparisons": 12,
+  "native_raw_bytes_each": 365783040,
+  "fp32_stream_bytes_each": 1463132160,
+  "complete_raw_comparisons": 12,
+  "bit_exact_comparisons": 9,
+  "geometry_loss_comparisons": 3,
+  "packing_comparisons_bit_exact": 6,
+  "fp32_callback_chunks": 18,
+  "fp32_callback_frames": 294,
+  "preview_full_decodes": 12,
+  "rgb_native_actual_frame_equality": true,
+  "all_five_mp4s_per_arm_actual_byte_equal": true,
+  "metric_comparison_instances": 48,
+  "complete_metric_frame_logs": 96,
+  "frames_per_metric_log": 294,
+  "fresh_metric_runs": 8,
+  "fresh_metric_exits_zero": true,
+  "fresh_values_match": true,
+  "performance": {
+    "main_to_256_16_k4": {
+      "vae_speedup": 1.985115144444959,
+      "vae_reduction_pct": 49.62508835830773,
+      "http_reduction_pct": 3.5946031816503767
+    },
+    "native_256_16_to_k4": {
+      "vae_speedup": 1.160248368427942,
+      "vae_reduction_pct": 13.811557317255085,
+      "http_reduction_pct": -1.8214369961579555
+    },
+    "unstacked_k4": {
+      "vae_reduction_pct": 3.323237397298539,
+      "vae_stable": false,
+      "http_reduction_pct": -3.6541639146669462
+    }
+  },
+  "quality": {
+    "default_to_256_16": {
+      "precodec_psnr": 47.188001,
+      "precodec_ssim": 0.993749,
+      "delivered_psnr": 41.678231,
+      "delivered_ssim": 0.962941
+    },
+    "default_to_192_64": {
+      "precodec_psnr": 38.949643,
+      "precodec_ssim": 0.971554,
+      "delivered_psnr": 37.644656,
+      "delivered_ssim": 0.9442
+    }
+  },
+  "baseline_drift": {
+    "vae_gain_s": -0.029470316367223415,
+    "vae_noise_threshold_s": 0.09573261626064777,
+    "http_gain_s": 0.27035866666665953,
+    "http_noise_threshold_s": 0.522750000000002,
+    "below_original_thresholds": true,
+    "outputs_byte_identical": true
+  },
+  "common_dit": {
+    "requested_steps": 20,
+    "actual_completion20_logs_all_arms": true,
+    "online_int8_loading_logs_all_arms": true,
+    "all_layers_int8_claimed": false,
+    "rf_sparsity": 0.8,
+    "requested_window": {
+      "start_step": 12,
+      "end_step": 0
+    },
+    "actual_target_video_sparse_activation_logs_all_arms": true,
+    "mindie_sparse_precision": "bf16",
+    "per_layer_sparse_call_count_captured": false,
+    "dit_quality_evaluated": false
+  },
+  "negative_results_retained": true,
+  "mismatches": [],
+  "npu_rerun_by_auditor": false,
+  "source_tests_experiment_data_modified": false,
+  "remaining": [
+    "768P four-arm/20-request matrix",
+    "Actual maintainer-triggered A3 H3-Image/PDD",
+    "Full-matrix and final rubric assessment"
+  ],
+  "final_full_rubric_score_issued": false,
+  "old_d249_used_as_h_measurement": false
+}

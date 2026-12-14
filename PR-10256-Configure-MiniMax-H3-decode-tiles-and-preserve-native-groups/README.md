@@ -1,6 +1,6 @@
 # PR #10256 — Configure MiniMax-H3 decode tiles and preserve native groups
 
-> Current parameter claims and produced-media precision evidence: [complete T2VA20 report](https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/report.md). The historical content below retains its original revision/window; current full-input reruns and replacement status are in the [replacement index](https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/parameter-claims-20261201/history-replacement-index.json). Older partial/cropped/two-step material is superseded for current media claims.
+> Latest frozen-head validation: [complete T2VA20 report](https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/final-rebase-vae20-20261214-sn4tmz9d/REPORT.md), source `ad3db26b3126ab39a12d513bfe148711a87a70ae`. The report isolates VAE geometry and native-group packing with a common DiT background; upstream Actions approval and real A3 Image/PDD CI remain pending. [Previous parameter-claims report](parameter-claims-20261201/report.md) and [replacement index](parameter-claims-20261201/history-replacement-index.json) remain available. All historical material below retains its original revision/window.
 
 [Source PR](https://github.com/vllm-project/vllm-omni/pull/10256) · code head `a9b8738a6f80f33faf135cc25b1e2ea4e757cfe7` · experiments dated 2026-11-28.
 
@@ -25,3 +25,8 @@ The lossless RGB master comparison is **PSNR48.053870 dB / SSIM0.995148**. Minim
 The ZIP contains 233 files, passed CRC and every manifest SHA-256 check, and excludes MP4/MOV/WEBM/AVI/GIF and raw RGB/YUV frames. Its `.pt` file is the frozen latent tuple, not model weights or encoded video. The included patch was applied to main `0480acbacd55ce1659ee3b024608acf9663810e6`, and all 13 resulting files matched the frozen NPU candidate hashes. Model weights and the runtime image are external dependencies.
 
 The internal README records reproduction requirements, metadata path normalization and the archive's explicit scope. Earlier one/two-rank checks are functional configuration/output validation and do not establish cross-chunk speedup. Historical native-group campaign results remain in the source PR.
+
+
+## Validation version history
+
+- 2026-12-14: [frozen `ad3db26b` T2VA20 report](https://github.com/number1roy/vllm-omni-test-result/blob/main/PR-10256-Configure-MiniMax-H3-decode-tiles-and-preserve-native-groups/final-rebase-vae20-20261214-sn4tmz9d/REPORT.md) and [immutable assets](https://github.com/number1roy/vllm-omni-test-result/releases/tag/pr10256-final-rebase-vae20-20261214-sn4tmz9d); 16 arms / 80 complete requests, full CPU and local CI verification. Upstream CI gates are qualified in the report. The existing historical reports and assets remain unchanged.
