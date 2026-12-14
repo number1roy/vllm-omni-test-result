@@ -1,0 +1,29 @@
+{
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "release_tag": "pr10256-final-rebase-vae20-20261214-sn4tmz9d",
+  "assets": 22,
+  "asset_bytes": 10459987150,
+  "raw_streams": 10,
+  "raw_decompressed_bytes": 14590679040,
+  "raw_original_path_references": 48,
+  "metadata_entries": 2517,
+  "metadata_manifest_members": 2516,
+  "metadata_crc_and_all_member_hash_verified": true,
+  "all_raw_streams_complete_decompression_size_and_SHA_verified": true,
+  "all_public_assets_full_download_size_and_SHA_verified": true,
+  "no_local_canonical_missing_byte_fill": true,
+  "final_downloader_exited": true,
+  "identity": {
+    "pid": 3174098,
+    "uid": 1000,
+    "start_ticks": "88859626",
+    "argv": [
+      "python3",
+      "-u",
+      "verify_release_resume_attempt11.py"
+    ]
+  },
+  "proof_path": "/opt/tiger/liangbowen/session/operations/pr10256-final-rebase-vae20-sn4tmz9d/PUBLIC-REDOWNLOAD-VERIFICATION.json",
+  "proof_sha256": "4dce64aff2c8546cee6becbbb7a81154e34877c642e33eea6bed1caf4508ea4d",
+  "verified_at_unix": 1797266721.3480554
+}

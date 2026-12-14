@@ -1,0 +1,350 @@
+{
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "release_tag": "pr10256-final-rebase-vae20-20261214-sn4tmz9d",
+  "assets": [
+    {
+      "name": "baseline-source.tar.gz",
+      "bytes": 59566731,
+      "sha256": "669b77d2f0db5078f328c121b9aada4e480c22d8b1d42b280403e33e50108dc8",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/baseline-source.tar.gz",
+      "public_access": true,
+      "download_sha256": "669b77d2f0db5078f328c121b9aada4e480c22d8b1d42b280403e33e50108dc8",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "candidate-source.tar.gz",
+      "bytes": 59586564,
+      "sha256": "db5132e859519f7b8f1761f8ebe2d15f1dcf7e1bc6ad26d094c04227dfcec45b",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/candidate-source.tar.gz",
+      "public_access": true,
+      "download_sha256": "db5132e859519f7b8f1761f8ebe2d15f1dcf7e1bc6ad26d094c04227dfcec45b",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "original-675c0b6a93967897a63b52f1653e81664e958a7287f7f8bdf401bde638f170a2.mp4",
+      "bytes": 5394451,
+      "sha256": "675c0b6a93967897a63b52f1653e81664e958a7287f7f8bdf401bde638f170a2",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/original-675c0b6a93967897a63b52f1653e81664e958a7287f7f8bdf401bde638f170a2.mp4",
+      "public_access": true,
+      "download_sha256": "675c0b6a93967897a63b52f1653e81664e958a7287f7f8bdf401bde638f170a2",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "original-7db1636e481312c4d969ca13e868ce5c671e031a76c4562404201c913b96e09d.mp4",
+      "bytes": 15333076,
+      "sha256": "7db1636e481312c4d969ca13e868ce5c671e031a76c4562404201c913b96e09d",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/original-7db1636e481312c4d969ca13e868ce5c671e031a76c4562404201c913b96e09d.mp4",
+      "public_access": true,
+      "download_sha256": "7db1636e481312c4d969ca13e868ce5c671e031a76c4562404201c913b96e09d",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "original-7efec9707dfb7886f32b25453fa13a4022486deeca42f73373e0c1b0771f361c.mp4",
+      "bytes": 14686185,
+      "sha256": "7efec9707dfb7886f32b25453fa13a4022486deeca42f73373e0c1b0771f361c",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/original-7efec9707dfb7886f32b25453fa13a4022486deeca42f73373e0c1b0771f361c.mp4",
+      "public_access": true,
+      "download_sha256": "7efec9707dfb7886f32b25453fa13a4022486deeca42f73373e0c1b0771f361c",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "original-a62d8247210692aa0e2ecff442075c53f7107cc87b89a72d67a6df07df2ce583.mp4",
+      "bytes": 4838914,
+      "sha256": "a62d8247210692aa0e2ecff442075c53f7107cc87b89a72d67a6df07df2ce583",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/original-a62d8247210692aa0e2ecff442075c53f7107cc87b89a72d67a6df07df2ce583.mp4",
+      "public_access": true,
+      "download_sha256": "a62d8247210692aa0e2ecff442075c53f7107cc87b89a72d67a6df07df2ce583",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "original-b3bfe757060713e144a02ec9ae3c76409fef626b4a7c0290ae0a65d423e16634.mp4",
+      "bytes": 4840046,
+      "sha256": "b3bfe757060713e144a02ec9ae3c76409fef626b4a7c0290ae0a65d423e16634",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/original-b3bfe757060713e144a02ec9ae3c76409fef626b4a7c0290ae0a65d423e16634.mp4",
+      "public_access": true,
+      "download_sha256": "b3bfe757060713e144a02ec9ae3c76409fef626b4a7c0290ae0a65d423e16634",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "pr10256-ad3db26b-evidence.zip",
+      "bytes": 339502905,
+      "sha256": "622a316229df1ef845e1cad68708fddcd650bad9f6a7143a122ebecc71fe3366",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/pr10256-ad3db26b-evidence.zip",
+      "public_access": true,
+      "download_sha256": "622a316229df1ef845e1cad68708fddcd650bad9f6a7143a122ebecc71fe3366",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-093e23101e1f094bc160dfcc203567b3f2407e70de43785fa14ba4c85b97d429.gz.part001",
+      "bytes": 1610612736,
+      "sha256": "c32321740426c7547fd4310db42805ea9c282d5d52d57841eb2c61112bf28cd3",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-093e23101e1f094bc160dfcc203567b3f2407e70de43785fa14ba4c85b97d429.gz.part001",
+      "public_access": true,
+      "download_sha256": "c32321740426c7547fd4310db42805ea9c282d5d52d57841eb2c61112bf28cd3",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-093e23101e1f094bc160dfcc203567b3f2407e70de43785fa14ba4c85b97d429.gz.part002",
+      "bytes": 1020803089,
+      "sha256": "57e64eb02119786aec0fc39feeee143d24895f5f7bf4eb7f45bb7ff9730b7328",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-093e23101e1f094bc160dfcc203567b3f2407e70de43785fa14ba4c85b97d429.gz.part002",
+      "public_access": true,
+      "download_sha256": "57e64eb02119786aec0fc39feeee143d24895f5f7bf4eb7f45bb7ff9730b7328",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-0d2ed0ff833a08f46cb3220193c3c4a0ab3097b595ac466b37c88e413dd317f9.gz",
+      "bytes": 1206109987,
+      "sha256": "176ddf4afe1635ca5499a2499c457df21f216d889de1f60cd6180e1f12048165",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-0d2ed0ff833a08f46cb3220193c3c4a0ab3097b595ac466b37c88e413dd317f9.gz",
+      "public_access": true,
+      "download_sha256": "176ddf4afe1635ca5499a2499c457df21f216d889de1f60cd6180e1f12048165",
+      "resumed_exact_public_ranges": true
+    },
+    {
+      "name": "raw-36fc12209c3caf457b2f0fee1eab663cfc64078b46731894d283bc2cb1541669.gz.part001",
+      "bytes": 1610612736,
+      "sha256": "9ac5dad671d8bba9023a5d50f1ed90e2ab6b2ce090d3902446808c4b31b60d6d",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-36fc12209c3caf457b2f0fee1eab663cfc64078b46731894d283bc2cb1541669.gz.part001",
+      "public_access": true,
+      "download_sha256": "9ac5dad671d8bba9023a5d50f1ed90e2ab6b2ce090d3902446808c4b31b60d6d",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-36fc12209c3caf457b2f0fee1eab663cfc64078b46731894d283bc2cb1541669.gz.part002",
+      "bytes": 503195944,
+      "sha256": "e84d26a006ec34edb64103b367893fb60066a4dd14a6ab0fbfd2f6663c787e83",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-36fc12209c3caf457b2f0fee1eab663cfc64078b46731894d283bc2cb1541669.gz.part002",
+      "public_access": true,
+      "download_sha256": "e84d26a006ec34edb64103b367893fb60066a4dd14a6ab0fbfd2f6663c787e83",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-44aca1a8b0855759b8dd36a55ee33cca7d4b83b4f2ef06d98c612bdb0a699528.gz",
+      "bytes": 192779606,
+      "sha256": "c899b41e9d96b64f316d87bfb1c51cf478f6e68de038f56e777725e6e0a93ff1",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-44aca1a8b0855759b8dd36a55ee33cca7d4b83b4f2ef06d98c612bdb0a699528.gz",
+      "public_access": true,
+      "download_sha256": "c899b41e9d96b64f316d87bfb1c51cf478f6e68de038f56e777725e6e0a93ff1",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-497af9377e3a470ef1e6b9b37f72791fe9760296233336ec25fa767ef356df17.gz",
+      "bytes": 969005857,
+      "sha256": "489b9bf7f4984e081ab2d238b344f6c481dbd060d75d9b1dccab4ad9e431c3b5",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-497af9377e3a470ef1e6b9b37f72791fe9760296233336ec25fa767ef356df17.gz",
+      "public_access": true,
+      "download_sha256": "489b9bf7f4984e081ab2d238b344f6c481dbd060d75d9b1dccab4ad9e431c3b5",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-a9877bd0231efa14139b2b2a7a9f6363133b3d81216a6447fd796f822ca8703b.gz",
+      "bytes": 1174655470,
+      "sha256": "eb00155ee38d754d57102d76469332198e1724b70baff72e951f36b5f06ee249",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-a9877bd0231efa14139b2b2a7a9f6363133b3d81216a6447fd796f822ca8703b.gz",
+      "public_access": true,
+      "download_sha256": "eb00155ee38d754d57102d76469332198e1724b70baff72e951f36b5f06ee249",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-bc53d92b8b1987ca2f387066de69b1b590f9df84f6af87c90e94dea1cc6ef527.gz",
+      "bytes": 514608993,
+      "sha256": "aaf7216f01e07c93fa8cd3e6fc27a81ff94f7f915139e737b924d4feb5e5fb93",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-bc53d92b8b1987ca2f387066de69b1b590f9df84f6af87c90e94dea1cc6ef527.gz",
+      "public_access": true,
+      "download_sha256": "aaf7216f01e07c93fa8cd3e6fc27a81ff94f7f915139e737b924d4feb5e5fb93",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-ca38db74b5f34da2ff4e5409e6d3974733cc3a92f5d5f5e98f61a550df5ef093.gz",
+      "bytes": 192722144,
+      "sha256": "ddd29d8a5cd87fe3ac2903f0e88e0369de61183aa56fba7c9d5eb3f5d42b6f4d",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-ca38db74b5f34da2ff4e5409e6d3974733cc3a92f5d5f5e98f61a550df5ef093.gz",
+      "public_access": true,
+      "download_sha256": "ddd29d8a5cd87fe3ac2903f0e88e0369de61183aa56fba7c9d5eb3f5d42b6f4d",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-caab6d81ff7cc243024151d14010648dca7ce68e0fc2bdb7c59353d67cf9a50e.gz",
+      "bytes": 515134199,
+      "sha256": "4f0eb9cc8173b399e245891448fbf1b8cd06d3c39aa9abee65daafb26bfd2f01",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-caab6d81ff7cc243024151d14010648dca7ce68e0fc2bdb7c59353d67cf9a50e.gz",
+      "public_access": true,
+      "download_sha256": "4f0eb9cc8173b399e245891448fbf1b8cd06d3c39aa9abee65daafb26bfd2f01",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "raw-f3269420a2d3316543ad9b64a785010a44864f47d8db0fba4aed024afecc126d.gz",
+      "bytes": 198115315,
+      "sha256": "b72d12d5525ed9402a254e90359679341b572fc6ffe55fe3abf821b7c1e0560d",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/raw-f3269420a2d3316543ad9b64a785010a44864f47d8db0fba4aed024afecc126d.gz",
+      "public_access": true,
+      "download_sha256": "b72d12d5525ed9402a254e90359679341b572fc6ffe55fe3abf821b7c1e0560d",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "runtime-mindie-torch213-abi1.tar.gz",
+      "bytes": 120690448,
+      "sha256": "6914b8b9513497f20a565f65edbc9420a5fd90f2c6aa6a769dbe40dc5f846404",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/runtime-mindie-torch213-abi1.tar.gz",
+      "public_access": true,
+      "download_sha256": "6914b8b9513497f20a565f65edbc9420a5fd90f2c6aa6a769dbe40dc5f846404",
+      "reused_current_complete_public_file": true
+    },
+    {
+      "name": "source-git-metadata.tar.gz",
+      "bytes": 127191754,
+      "sha256": "ebb8a42c00ed6954403d872cf2ab965a2ebb82f60e477c08212214692178b5e2",
+      "url": "https://github.com/number1roy/vllm-omni-test-result/releases/download/pr10256-final-rebase-vae20-20261214-sn4tmz9d/source-git-metadata.tar.gz",
+      "public_access": true,
+      "download_sha256": "ebb8a42c00ed6954403d872cf2ab965a2ebb82f60e477c08212214692178b5e2",
+      "reused_current_complete_public_file": true
+    }
+  ],
+  "raw_streams": [
+    {
+      "raw_sha256": "093e23101e1f094bc160dfcc203567b3f2407e70de43785fa14ba4c85b97d429",
+      "bytes": 3641573376,
+      "compressed_stream_sha256": "fa3644100a2f27f56830ec31f7530c26bea19ead7e22e98e3b7346658968885f",
+      "parts": 2,
+      "all_original_paths": [
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-main-after/requests/warmup2/video-float.raw",
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-main-before/requests/warmup2/video-float.raw"
+      ],
+      "complete_decompression_verified": true
+    },
+    {
+      "raw_sha256": "0d2ed0ff833a08f46cb3220193c3c4a0ab3097b595ac466b37c88e413dd317f9",
+      "bytes": 1463132160,
+      "compressed_stream_sha256": "176ddf4afe1635ca5499a2499c457df21f216d889de1f60cd6180e1f12048165",
+      "parts": 1,
+      "all_original_paths": [
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-tile192-native/requests/warmup2/video-float.raw"
+      ],
+      "complete_decompression_verified": true
+    },
+    {
+      "raw_sha256": "36fc12209c3caf457b2f0fee1eab663cfc64078b46731894d283bc2cb1541669",
+      "bytes": 3641573376,
+      "compressed_stream_sha256": "69175cc7b6c7c65848657b71fe089aecbdcd7d1fe2ccbde2ae69052e12dfd6db",
+      "parts": 2,
+      "all_original_paths": [
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-288-k4/requests/warmup2/video-float.raw",
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-288-native/requests/warmup2/video-float.raw"
+      ],
+      "complete_decompression_verified": true
+    },
+    {
+      "raw_sha256": "44aca1a8b0855759b8dd36a55ee33cca7d4b83b4f2ef06d98c612bdb0a699528",
+      "bytes": 365783040,
+      "compressed_stream_sha256": "c899b41e9d96b64f316d87bfb1c51cf478f6e68de038f56e777725e6e0a93ff1",
+      "parts": 1,
+      "all_original_paths": [
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-default-k4/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-default-k4/requests/warmup2/video-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-main-after/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-main-after/requests/warmup2/video-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-main-before/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-main-before/requests/warmup2/video-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-native-default/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-native-default/requests/warmup2/video-native.raw"
+      ],
+      "complete_decompression_verified": true
+    },
+    {
+      "raw_sha256": "497af9377e3a470ef1e6b9b37f72791fe9760296233336ec25fa767ef356df17",
+      "bytes": 1463132160,
+      "compressed_stream_sha256": "489b9bf7f4984e081ab2d238b344f6c481dbd060d75d9b1dccab4ad9e431c3b5",
+      "parts": 1,
+      "all_original_paths": [
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-k1/requests/warmup2/video-float.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-k2/requests/warmup2/video-float.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-k4/requests/warmup2/video-float.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-native/requests/warmup2/video-float.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-unstacked-k1/requests/warmup2/video-float.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-unstacked-k4/requests/warmup2/video-float.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-unstacked-native/requests/warmup2/video-float.raw"
+      ],
+      "complete_decompression_verified": true
+    },
+    {
+      "raw_sha256": "a9877bd0231efa14139b2b2a7a9f6363133b3d81216a6447fd796f822ca8703b",
+      "bytes": 1463132160,
+      "compressed_stream_sha256": "eb00155ee38d754d57102d76469332198e1724b70baff72e951f36b5f06ee249",
+      "parts": 1,
+      "all_original_paths": [
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-default-k4/requests/warmup2/video-float.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-main-after/requests/warmup2/video-float.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-main-before/requests/warmup2/video-float.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-native-default/requests/warmup2/video-float.raw"
+      ],
+      "complete_decompression_verified": true
+    },
+    {
+      "raw_sha256": "bc53d92b8b1987ca2f387066de69b1b590f9df84f6af87c90e94dea1cc6ef527",
+      "bytes": 910393344,
+      "compressed_stream_sha256": "aaf7216f01e07c93fa8cd3e6fc27a81ff94f7f915139e737b924d4feb5e5fb93",
+      "parts": 1,
+      "all_original_paths": [
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-288-k4/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-288-k4/requests/warmup2/video-native.raw",
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-288-native/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-288-native/requests/warmup2/video-native.raw"
+      ],
+      "complete_decompression_verified": true
+    },
+    {
+      "raw_sha256": "ca38db74b5f34da2ff4e5409e6d3974733cc3a92f5d5f5e98f61a550df5ef093",
+      "bytes": 365783040,
+      "compressed_stream_sha256": "ddd29d8a5cd87fe3ac2903f0e88e0369de61183aa56fba7c9d5eb3f5d42b6f4d",
+      "parts": 1,
+      "all_original_paths": [
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-k1/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-k1/requests/warmup2/video-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-k2/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-k2/requests/warmup2/video-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-k4/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-k4/requests/warmup2/video-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-native/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-overlap-native/requests/warmup2/video-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-unstacked-k1/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-unstacked-k1/requests/warmup2/video-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-unstacked-k4/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-unstacked-k4/requests/warmup2/video-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-unstacked-native/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-unstacked-native/requests/warmup2/video-native.raw"
+      ],
+      "complete_decompression_verified": true
+    },
+    {
+      "raw_sha256": "caab6d81ff7cc243024151d14010648dca7ce68e0fc2bdb7c59353d67cf9a50e",
+      "bytes": 910393344,
+      "compressed_stream_sha256": "4f0eb9cc8173b399e245891448fbf1b8cd06d3c39aa9abee65daafb26bfd2f01",
+      "parts": 1,
+      "all_original_paths": [
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-main-after/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-main-after/requests/warmup2/video-native.raw",
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-main-before/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-6d5c059d63c24b2785aa4d214b80a218/p768-main-before/requests/warmup2/video-native.raw"
+      ],
+      "complete_decompression_verified": true
+    },
+    {
+      "raw_sha256": "f3269420a2d3316543ad9b64a785010a44864f47d8db0fba4aed024afecc126d",
+      "bytes": 365783040,
+      "compressed_stream_sha256": "b72d12d5525ed9402a254e90359679341b572fc6ffe55fe3abf821b7c1e0560d",
+      "parts": 1,
+      "all_original_paths": [
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-tile192-native/requests/warmup2/video-delivered-native.raw",
+        "runs/npuq-ba58b7d621474bc78d5b81703337fb1f/p480-tile192-native/requests/warmup2/video-native.raw"
+      ],
+      "complete_decompression_verified": true
+    }
+  ],
+  "all_public_downloads_hash_verified": true,
+  "all_unique_original_MP4s_fully_decoded": true,
+  "MP4_decode_evidence": "Existing five complete public files retain prior verified full decode; newly downloaded MP4s decoded here",
+  "metadata_crc_and_every_member_hash_verified": true,
+  "original_attempt5_progress_preserved": true,
+  "no_missing_bytes_filled_from_local_assets": true
+}

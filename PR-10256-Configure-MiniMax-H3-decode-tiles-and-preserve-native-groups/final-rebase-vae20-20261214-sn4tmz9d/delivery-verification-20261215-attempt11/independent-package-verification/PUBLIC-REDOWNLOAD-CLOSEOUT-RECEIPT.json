@@ -1,0 +1,22 @@
+{
+  "verified_at": "2026-12-15T00:45:21+08:00",
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "release_tag": "pr10256-final-rebase-vae20-20261214-sn4tmz9d",
+  "all_required_public_package_checks_passed": true,
+  "public_assets": 22,
+  "public_asset_bytes": 10459987150,
+  "metadata_entries": 2517,
+  "metadata_manifest_members": 2516,
+  "raw_streams": 10,
+  "raw_decompressed_bytes": 14590679040,
+  "proof_path": "/opt/tiger/liangbowen/session/operations/pr10256-final-rebase-vae20-sn4tmz9d/PUBLIC-REDOWNLOAD-VERIFICATION.json",
+  "proof_sha256": "4dce64aff2c8546cee6becbbb7a81154e34877c642e33eea6bed1caf4508ea4d",
+  "report_path": "/opt/tiger/liangbowen/session/operations/pr10256-final-rebase-vae20-sn4tmz9d/independent-package-verification/PUBLIC-REDOWNLOAD-CLOSEOUT-20261215-ATTEMPT11.md",
+  "report_sha256": "9bf022a4acd74614e1abdf6d26bdc4ecb407214c39619f7e32fefeddc38df440",
+  "reconciliation_path": "/opt/tiger/liangbowen/session/operations/pr10256-final-rebase-vae20-sn4tmz9d/independent-package-verification/PUBLIC-REDOWNLOAD-FINAL-RECONCILIATION.json",
+  "reconciliation_sha256": "f937cc70263218b833c60997eff213afa9551baf45fbe2eb1661778593b9102c",
+  "final_downloader_exit_code": 0,
+  "frozen_source_unchanged": true,
+  "pr_text_edited": false,
+  "NPU_CPU_regression_rerun": false
+}
