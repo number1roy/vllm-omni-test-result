@@ -1,0 +1,22 @@
+{
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "baseline": "e4e622cce2afa3e0821f7b794f62ee14575198f1",
+  "restored_head_tree": "dcb5654fc229dc6d49bece625e31fca980a03bd0",
+  "head_and_baseline_clean": true,
+  "commits_above_baseline": 2,
+  "original_source_unchanged": true,
+  "included": [
+    "objects",
+    "shallow",
+    "index",
+    "detached HEAD",
+    "empty refs",
+    "generated core/user config"
+  ],
+  "original_config_hooks_logs_excluded": true,
+  "asset": "source-git-metadata.tar.gz",
+  "sha256": "ebb8a42c00ed6954403d872cf2ab965a2ebb82f60e477c08212214692178b5e2",
+  "bytes": 127191754,
+  "verification_directory": "/opt/tiger/liangbowen/benchmark/pr10256-final-rebase-vae20-sn4tmz9d/publication/reproduction-git-check",
+  "does_not_require_removing_any_source_identity_gate": true
+}

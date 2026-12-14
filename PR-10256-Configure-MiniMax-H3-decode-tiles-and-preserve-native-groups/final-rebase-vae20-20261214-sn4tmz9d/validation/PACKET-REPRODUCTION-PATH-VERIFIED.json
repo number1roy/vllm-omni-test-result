@@ -1,0 +1,7 @@
+{
+  "head": "ad3db26b3126ab39a12d513bfe148711a87a70ae",
+  "copy_scripts_to_packet_root_resolves_original_ROOT_contract": true,
+  "original_analyze_bytes_unchanged": true,
+  "import_and_16_case_config_preflight_passed": true,
+  "no_threshold_or_test_gate_changes": true
+}
