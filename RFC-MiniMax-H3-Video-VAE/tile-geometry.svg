@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="675" viewBox="0 0 1320 675" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">Tile size 与最小 overlap 如何改变分块</title>
+<desc id="desc">三组设置在同一 864×480 画布上分别形成 3×5、2×4、4×7 的 tile 网格。下方剖面展示每个横向 tile 的起点与实际 overlap。</desc>
+<style>text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#132b44}.title{font-size:34px;font-weight:700}.sub{font-size:18px;fill:#425d75}.section{font-size:23px;font-weight:700}.label{font-size:18px}.small{font-size:16px}.axis{font-size:14px;fill:#425d75}.white{fill:#fff}.mono{font-family:"Cascadia Mono","Microsoft YaHei",monospace;font-size:17px}.strong{font-weight:700}.caption{font-size:16px;fill:#425d75}</style>
+<rect x="0" y="0" width="1320" height="675" fill="#f4f8fc"/>
+<text x="26" y="51" class="title" >Tile size 与最小 overlap 如何改变分块</text>
+<text x="28" y="83" class="sub" >同一 864 × 480 像素画布 · VAE 空间倍率 16 · 叠色越深，覆盖该位置的 tile 越多</text>
+<g id="geometry-256-64" data-tile="256" data-min-overlap="64" data-columns="5" data-rows="3">
+<rect x="24" y="112" width="412" height="534" rx="13" fill="#fff" stroke="#ccdae8"/>
+<rect x="48" y="134" width="148" height="37" rx="8" fill="#245e94"/>
+<text x="122" y="160" class="label white strong" text-anchor="middle">256 / 64 px</text>
+<text x="212" y="159" class="label" >基准几何</text>
+<text x="48" y="188" class="axis" >0</text>
+<text x="414" y="188" class="axis" text-anchor="end">864 px</text>
+<rect x="48" y="198" width="366" height="203.33333333333334" fill="#f8fbff" stroke="#9fb3c9"/>
+<rect x="48" y="198" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="0" data-col="0" data-x="0" data-y="0" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="109" y="198" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="0" data-col="1" data-x="144" data-y="0" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="170" y="198" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="0" data-col="2" data-x="288" data-y="0" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="237.77777777777777" y="198" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="0" data-col="3" data-x="448" data-y="0" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="305.55555555555554" y="198" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="0" data-col="4" data-x="608" data-y="0" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="48" y="245.44444444444446" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="1" data-col="0" data-x="0" data-y="112" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="109" y="245.44444444444446" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="1" data-col="1" data-x="144" data-y="112" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="170" y="245.44444444444446" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="1" data-col="2" data-x="288" data-y="112" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="237.77777777777777" y="245.44444444444446" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="1" data-col="3" data-x="448" data-y="112" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="305.55555555555554" y="245.44444444444446" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="1" data-col="4" data-x="608" data-y="112" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="48" y="292.8888888888889" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="2" data-col="0" data-x="0" data-y="224" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="109" y="292.8888888888889" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="2" data-col="1" data-x="144" data-y="224" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="170" y="292.8888888888889" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="2" data-col="2" data-x="288" data-y="224" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="237.77777777777777" y="292.8888888888889" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="2" data-col="3" data-x="448" data-y="224" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<rect x="305.55555555555554" y="292.8888888888889" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="2" data-col="4" data-x="608" data-y="224" data-size="256" fill="#468ed2" fill-opacity=".18" stroke="#245e94" stroke-width="1.2"/>
+<text x="423" y="401.33333333333337" class="axis" >480</text>
+<text x="48" y="433" class="label strong" >3 行 × 5 列 = 15 tiles</text>
+<text x="48" y="461" class="small" >横向剖面 · 数字为 tile 起点（px）</text>
+<line x1="48" y1="473" x2="414" y2="473" stroke="#afc1d2" stroke-dasharray="3 4"/>
+<rect x="48" y="482" width="108.44444444444444" height="13" rx="3" fill="#e5f0fb" stroke="#245e94"/>
+<rect x="109" y="482" width="47.44444444444444" height="13" fill="#468ed2" fill-opacity=".5"/>
+<text x="52" y="493" class="axis strong" >0</text>
+<rect x="109" y="499" width="108.44444444444444" height="13" rx="3" fill="#e5f0fb" stroke="#245e94"/>
+<rect x="170" y="499" width="47.44444444444444" height="13" fill="#468ed2" fill-opacity=".5"/>
+<text x="113" y="510" class="axis strong" >144</text>
+<rect x="170" y="516" width="108.44444444444444" height="13" rx="3" fill="#e5f0fb" stroke="#245e94"/>
+<rect x="237.77777777777777" y="516" width="40.666666666666664" height="13" fill="#468ed2" fill-opacity=".5"/>
+<text x="174" y="527" class="axis strong" >288</text>
+<rect x="237.77777777777777" y="533" width="108.44444444444444" height="13" rx="3" fill="#e5f0fb" stroke="#245e94"/>
+<rect x="305.55555555555554" y="533" width="40.666666666666664" height="13" fill="#468ed2" fill-opacity=".5"/>
+<text x="241.77777777777777" y="544" class="axis strong" >448</text>
+<rect x="305.55555555555554" y="550" width="108.44444444444444" height="13" rx="3" fill="#e5f0fb" stroke="#245e94"/>
+<text x="309.55555555555554" y="561" class="axis strong" >608</text>
+<text x="48" y="624" class="small strong" >实际 overlap · 横 112 / 112 / 96 / 96  |  纵 144 / 144 px</text>
+</g>
+<g id="geometry-256-16" data-tile="256" data-min-overlap="16" data-columns="4" data-rows="2">
+<rect x="454" y="112" width="412" height="534" rx="13" fill="#fff" stroke="#ccdae8"/>
+<rect x="478" y="134" width="148" height="37" rx="8" fill="#037970"/>
+<text x="552" y="160" class="label white strong" text-anchor="middle">256 / 16 px</text>
+<text x="642" y="159" class="label" >减小最小 overlap</text>
+<text x="478" y="188" class="axis" >0</text>
+<text x="844" y="188" class="axis" text-anchor="end">864 px</text>
+<rect x="478" y="198" width="366" height="203.33333333333334" fill="#f8fbff" stroke="#9fb3c9"/>
+<rect x="478" y="198" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="0" data-col="0" data-x="0" data-y="0" data-size="256" fill="#31a89d" fill-opacity=".18" stroke="#037970" stroke-width="1.2"/>
+<rect x="559.3333333333334" y="198" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="0" data-col="1" data-x="192" data-y="0" data-size="256" fill="#31a89d" fill-opacity=".18" stroke="#037970" stroke-width="1.2"/>
+<rect x="647.4444444444445" y="198" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="0" data-col="2" data-x="400" data-y="0" data-size="256" fill="#31a89d" fill-opacity=".18" stroke="#037970" stroke-width="1.2"/>
+<rect x="735.5555555555555" y="198" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="0" data-col="3" data-x="608" data-y="0" data-size="256" fill="#31a89d" fill-opacity=".18" stroke="#037970" stroke-width="1.2"/>
+<rect x="478" y="292.8888888888889" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="1" data-col="0" data-x="0" data-y="224" data-size="256" fill="#31a89d" fill-opacity=".18" stroke="#037970" stroke-width="1.2"/>
+<rect x="559.3333333333334" y="292.8888888888889" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="1" data-col="1" data-x="192" data-y="224" data-size="256" fill="#31a89d" fill-opacity=".18" stroke="#037970" stroke-width="1.2"/>
+<rect x="647.4444444444445" y="292.8888888888889" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="1" data-col="2" data-x="400" data-y="224" data-size="256" fill="#31a89d" fill-opacity=".18" stroke="#037970" stroke-width="1.2"/>
+<rect x="735.5555555555555" y="292.8888888888889" width="108.44444444444444" height="108.44444444444444" class="tile" data-row="1" data-col="3" data-x="608" data-y="224" data-size="256" fill="#31a89d" fill-opacity=".18" stroke="#037970" stroke-width="1.2"/>
+<text x="853" y="401.33333333333337" class="axis" >480</text>
+<text x="478" y="433" class="label strong" >2 行 × 4 列 = 8 tiles</text>
+<text x="478" y="461" class="small" >横向剖面 · 数字为 tile 起点（px）</text>
+<line x1="478" y1="473" x2="844" y2="473" stroke="#afc1d2" stroke-dasharray="3 4"/>
+<rect x="478" y="482" width="108.44444444444444" height="13" rx="3" fill="#dff4ef" stroke="#037970"/>
+<rect x="559.3333333333334" y="482" width="27.11111111111111" height="13" fill="#31a89d" fill-opacity=".5"/>
+<text x="482" y="493" class="axis strong" >0</text>
+<rect x="559.3333333333334" y="499" width="108.44444444444444" height="13" rx="3" fill="#dff4ef" stroke="#037970"/>
+<rect x="647.4444444444445" y="499" width="20.333333333333332" height="13" fill="#31a89d" fill-opacity=".5"/>
+<text x="563.3333333333334" y="510" class="axis strong" >192</text>
+<rect x="647.4444444444445" y="516" width="108.44444444444444" height="13" rx="3" fill="#dff4ef" stroke="#037970"/>
+<rect x="735.5555555555555" y="516" width="20.333333333333332" height="13" fill="#31a89d" fill-opacity=".5"/>
+<text x="651.4444444444445" y="527" class="axis strong" >400</text>
+<rect x="735.5555555555555" y="533" width="108.44444444444444" height="13" rx="3" fill="#dff4ef" stroke="#037970"/>
+<text x="739.5555555555555" y="544" class="axis strong" >608</text>
+<text x="478" y="624" class="small strong" >实际 overlap · 横 64 / 48 / 48  |  纵 32 px</text>
+</g>
+<g id="geometry-192-64" data-tile="192" data-min-overlap="64" data-columns="7" data-rows="4">
+<rect x="884" y="112" width="412" height="534" rx="13" fill="#fff" stroke="#ccdae8"/>
+<rect x="908" y="134" width="148" height="37" rx="8" fill="#69469b"/>
+<text x="982" y="160" class="label white strong" text-anchor="middle">192 / 64 px</text>
+<text x="1072" y="159" class="label" >缩小 tile size</text>
+<text x="908" y="188" class="axis" >0</text>
+<text x="1274" y="188" class="axis" text-anchor="end">864 px</text>
+<rect x="908" y="198" width="366" height="203.33333333333334" fill="#f8fbff" stroke="#9fb3c9"/>
+<rect x="908" y="198" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="0" data-col="0" data-x="0" data-y="0" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="955.4444444444445" y="198" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="0" data-col="1" data-x="112" data-y="0" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1002.8888888888889" y="198" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="0" data-col="2" data-x="224" data-y="0" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1050.3333333333333" y="198" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="0" data-col="3" data-x="336" data-y="0" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1097.7777777777778" y="198" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="0" data-col="4" data-x="448" data-y="0" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1145.2222222222222" y="198" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="0" data-col="5" data-x="560" data-y="0" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1192.6666666666667" y="198" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="0" data-col="6" data-x="672" data-y="0" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="908" y="238.66666666666666" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="1" data-col="0" data-x="0" data-y="96" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="955.4444444444445" y="238.66666666666666" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="1" data-col="1" data-x="112" data-y="96" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1002.8888888888889" y="238.66666666666666" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="1" data-col="2" data-x="224" data-y="96" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1050.3333333333333" y="238.66666666666666" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="1" data-col="3" data-x="336" data-y="96" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1097.7777777777778" y="238.66666666666666" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="1" data-col="4" data-x="448" data-y="96" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1145.2222222222222" y="238.66666666666666" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="1" data-col="5" data-x="560" data-y="96" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1192.6666666666667" y="238.66666666666666" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="1" data-col="6" data-x="672" data-y="96" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="908" y="279.3333333333333" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="2" data-col="0" data-x="0" data-y="192" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="955.4444444444445" y="279.3333333333333" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="2" data-col="1" data-x="112" data-y="192" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1002.8888888888889" y="279.3333333333333" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="2" data-col="2" data-x="224" data-y="192" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1050.3333333333333" y="279.3333333333333" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="2" data-col="3" data-x="336" data-y="192" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1097.7777777777778" y="279.3333333333333" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="2" data-col="4" data-x="448" data-y="192" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1145.2222222222222" y="279.3333333333333" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="2" data-col="5" data-x="560" data-y="192" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1192.6666666666667" y="279.3333333333333" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="2" data-col="6" data-x="672" data-y="192" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="908" y="320" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="3" data-col="0" data-x="0" data-y="288" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="955.4444444444445" y="320" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="3" data-col="1" data-x="112" data-y="288" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1002.8888888888889" y="320" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="3" data-col="2" data-x="224" data-y="288" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1050.3333333333333" y="320" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="3" data-col="3" data-x="336" data-y="288" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1097.7777777777778" y="320" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="3" data-col="4" data-x="448" data-y="288" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1145.2222222222222" y="320" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="3" data-col="5" data-x="560" data-y="288" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<rect x="1192.6666666666667" y="320" width="81.33333333333333" height="81.33333333333333" class="tile" data-row="3" data-col="6" data-x="672" data-y="288" data-size="192" fill="#9470c6" fill-opacity=".18" stroke="#69469b" stroke-width="1.2"/>
+<text x="1283" y="401.33333333333337" class="axis" >480</text>
+<text x="908" y="433" class="label strong" >4 行 × 7 列 = 28 tiles</text>
+<text x="908" y="461" class="small" >横向剖面 · 数字为 tile 起点（px）</text>
+<line x1="908" y1="473" x2="1274" y2="473" stroke="#afc1d2" stroke-dasharray="3 4"/>
+<rect x="908" y="482" width="81.33333333333333" height="13" rx="3" fill="#f0e9fb" stroke="#69469b"/>
+<rect x="955.4444444444445" y="482" width="33.888888888888886" height="13" fill="#9470c6" fill-opacity=".5"/>
+<text x="912" y="493" class="axis strong" >0</text>
+<rect x="955.4444444444445" y="499" width="81.33333333333333" height="13" rx="3" fill="#f0e9fb" stroke="#69469b"/>
+<rect x="1002.8888888888889" y="499" width="33.888888888888886" height="13" fill="#9470c6" fill-opacity=".5"/>
+<text x="959.4444444444445" y="510" class="axis strong" >112</text>
+<rect x="1002.8888888888889" y="516" width="81.33333333333333" height="13" rx="3" fill="#f0e9fb" stroke="#69469b"/>
+<rect x="1050.3333333333333" y="516" width="33.888888888888886" height="13" fill="#9470c6" fill-opacity=".5"/>
+<text x="1006.8888888888889" y="527" class="axis strong" >224</text>
+<rect x="1050.3333333333333" y="533" width="81.33333333333333" height="13" rx="3" fill="#f0e9fb" stroke="#69469b"/>
+<rect x="1097.7777777777778" y="533" width="33.888888888888886" height="13" fill="#9470c6" fill-opacity=".5"/>
+<text x="1054.3333333333333" y="544" class="axis strong" >336</text>
+<rect x="1097.7777777777778" y="550" width="81.33333333333333" height="13" rx="3" fill="#f0e9fb" stroke="#69469b"/>
+<rect x="1145.2222222222222" y="550" width="33.888888888888886" height="13" fill="#9470c6" fill-opacity=".5"/>
+<text x="1101.7777777777778" y="561" class="axis strong" >448</text>
+<rect x="1145.2222222222222" y="567" width="81.33333333333333" height="13" rx="3" fill="#f0e9fb" stroke="#69469b"/>
+<rect x="1192.6666666666667" y="567" width="33.888888888888886" height="13" fill="#9470c6" fill-opacity=".5"/>
+<text x="1149.2222222222222" y="578" class="axis strong" >560</text>
+<rect x="1192.6666666666667" y="584" width="81.33333333333333" height="13" rx="3" fill="#f0e9fb" stroke="#69469b"/>
+<text x="1196.6666666666667" y="595" class="axis strong" >672</text>
+<text x="908" y="624" class="small strong" >实际 overlap · 横 80 × 6  |  纵 96 × 3 px</text>
+</g>
+</svg>

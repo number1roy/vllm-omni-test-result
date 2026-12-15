@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="481" viewBox="0 0 1120 481" role="img" aria-labelledby="title desc">
+<title id="title">拆分部署的完整 conditioning 与显式零音频长度</title>
+<desc id="desc">stage 0 全量 prefill，由 leader 组装 conditioning。阶段间传输张量和布局。stage 1 保留 ref audio t 为零，构造正确的 packed 布局。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0 0 L8 4 L0 8 Z" fill="#6083a6"/>
+</marker>
+</defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1120" height="481" rx="16" fill="#f3f7fc" stroke="none" stroke-width="1" />
+<text x="26" y="44" font-size="27" fill="#152a42" font-weight="700" text-anchor="start">拆分部署怎样交付完整 conditioning</text>
+<text x="27" y="73" font-size="16" fill="#46617c" font-weight="400" text-anchor="start">PR #11259  ·  VAE 的 clip 合批发生在 Stage 0 内，跨阶段仍传完整请求的数据。</text>
+<rect x="24" y="99" width="340" height="204" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="131" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">Stage 0  ·  Encoder</text>
+<text x="44" y="155" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">整次请求准备完整 conditioning。</text>
+<text x="44" y="185" font-size="16" fill="#152a42" font-weight="700" text-anchor="start">① 全量 prefill</text>
+<text x="44" y="209" font-size="14" fill="#46617c" font-weight="400" text-anchor="start">关闭 prefix caching 与 chunked prefill。</text>
+<text x="44" y="247" font-size="16" fill="#152a42" font-weight="700" text-anchor="start">② 媒体编码与组装</text>
+<text x="44" y="271" font-size="14" fill="#46617c" font-weight="400" text-anchor="start">各 VAE rank 计算，组件 leader 写出结果。</text>
+<path d="M364 202 H382" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="388" y="99" width="344" height="204" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="408" y="131" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">阶段间传输</text>
+<text x="408" y="155" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">文本与媒体张量和布局元数据配对。</text>
+<text x="408" y="185" font-size="16" fill="#152a42" font-weight="700" text-anchor="start">例如 SharedMemoryConnector</text>
+<text x="408" y="211" font-size="14" fill="#46617c" font-weight="400" text-anchor="start">接收端用配置中的 stage_id 初始化。</text>
+<text x="408" y="247" font-size="16" fill="#152a42" font-weight="700" text-anchor="start">wire 上每个 ref block 有 5 列</text>
+<text x="408" y="271" font-size="14" fill="#46617c" font-weight="400" text-anchor="start">kind、音频时间长度、视频 latent T/H/W</text>
+<path d="M732 202 H750" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="756" y="99" width="340" height="204" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="776" y="131" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">Stage 1  ·  Diffusion</text>
+<text x="776" y="155" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">反序列化 conditioning，构造 packed 布局。</text>
+<text x="776" y="185" font-size="16" fill="#152a42" font-weight="700" text-anchor="start">保留非 image 块的 ref_audio_t=0</text>
+<text x="776" y="211" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">参考视频可以占用视觉位置，</text>
+<text x="776" y="236" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">同时占用零个参考音频位置。</text>
+<path d="M562 303 V320" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="324" width="1072" height="138" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="356" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">示例 · 有画面的参考视频，参考音频长度是 0</text>
+<text x="44" y="380" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">教学用 latent 网格 [4,4,4]。五列在 wire 上是一行；接收后长度 0 仍是显式字段。</text>
+<rect x="44" y="401" width="341" height="42" rx="9" fill="#d7ebff" stroke="#c7d7e7" stroke-width="1" />
+<text x="214.5" y="430" font-size="16" fill="#125a9c" font-weight="700" text-anchor="middle">[kind_code, 0, 4, 4, 4]</text>
+<path d="M385 422 H420" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="426" y="401" width="362" height="42" rx="9" fill="#d7f3e9" stroke="#c7d7e7" stroke-width="1" />
+<text x="607" y="430" font-size="16" fill="#106956" font-weight="700" text-anchor="middle">kind=video    ref_audio_t=0</text>
+<path d="M788 422 H823" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="829" y="401" width="244" height="42" rx="9" fill="#d7f3e9" stroke="#c7d7e7" stroke-width="1" />
+<text x="951" y="430" font-size="16" fill="#106956" font-weight="700" text-anchor="middle">参考音频占用 0 个位置</text>
+</g>
+</svg>

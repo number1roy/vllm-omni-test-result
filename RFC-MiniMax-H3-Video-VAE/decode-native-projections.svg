@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="613" viewBox="0 0 1120 613" role="img" aria-labelledby="title desc">
+<title id="title">Decoder 大 forward 内的原生 GEMM 分组</title>
+<desc id="desc">两个 rank、三个 chunk、每 chunk 三个 tile、样本数为二。大 forward 的 rank 1 接收 tile 6、8、1、4，切分成 4、2、2 样本行执行敏感投影。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0 0 L8 4 L0 8 Z" fill="#6083a6"/>
+</marker>
+</defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1120" height="613" rx="16" fill="#f3f7fc" stroke="none" stroke-width="1" />
+<text x="26" y="44" font-size="27" fill="#152a42" font-weight="700" text-anchor="start">Decoder 大 batch 内怎样复现原生投影</text>
+<text x="27" y="73" font-size="16" fill="#46617c" font-weight="400" text-anchor="start">PR #10256  ·  B=2，P=2，N=3，三个 chunk；L 为投影处的序列长度，D 和 D′ 为通道数</text>
+<rect x="24" y="98" width="1072" height="170" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="130" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">① 看原生调度中的三个组</text>
+<text x="44" y="154" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">同色 tile 来自同一个 chunk。编号为 u = chunk × 3 + tile。这里只标出下方要追踪的三个组。</text>
+<text x="45" y="187" font-size="16" fill="#89511d" font-weight="700" text-anchor="start">Chunk 2 · 原 rank 0</text>
+<rect x="45" y="201" width="322" height="46" rx="8" fill="#f3f7fc" stroke="#819fbd" stroke-width="1.5" />
+<rect x="54" y="209" width="72" height="30" rx="7" fill="#fce8cd" stroke="#fce8cd" stroke-width="1" />
+<text x="90" y="229" font-size="15" fill="#89511d" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">tile 6</text>
+<rect x="135" y="209" width="72" height="30" rx="7" fill="#fce8cd" stroke="#fce8cd" stroke-width="1" />
+<text x="171" y="229" font-size="15" fill="#89511d" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">tile 8</text>
+<text x="355" y="229" font-size="15" fill="#46617c" font-weight="400" text-anchor="end">4 样本行</text>
+<text x="395" y="187" font-size="16" fill="#215d99" font-weight="700" text-anchor="start">Chunk 0 · 原 rank 1</text>
+<rect x="395" y="201" width="322" height="46" rx="8" fill="#f3f7fc" stroke="#819fbd" stroke-width="1.5" />
+<rect x="404" y="209" width="72" height="30" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="440" y="229" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">tile 1</text>
+<text x="705" y="229" font-size="15" fill="#46617c" font-weight="400" text-anchor="end">2 样本行</text>
+<text x="745" y="187" font-size="16" fill="#126855" font-weight="700" text-anchor="start">Chunk 1 · 原 rank 1</text>
+<rect x="745" y="201" width="322" height="46" rx="8" fill="#f3f7fc" stroke="#819fbd" stroke-width="1.5" />
+<rect x="754" y="209" width="72" height="30" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="790" y="229" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">tile 4</text>
+<text x="1055" y="229" font-size="15" fill="#46617c" font-weight="400" text-anchor="end">2 样本行</text>
+<path d="M560 269 V285" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="289" width="1072" height="136" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="321" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">② K=4 时，Wave 1 的执行 rank 1 用一个大 forward</text>
+<text x="44" y="345" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">三个原生组都装得下。每个 tile 含 2 个样本，前导轴共有 8 行。</text>
+<rect x="45" y="358" width="1028" height="46" rx="9" fill="#f8fbff" stroke="#5b86b2" stroke-width="2" />
+<rect x="55" y="366" width="244" height="30" rx="7" fill="#fce8cd" stroke="#fce8cd" stroke-width="1" />
+<text x="177" y="386" font-size="15" fill="#89511d" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">tile 6  ·  b0  b1</text>
+<rect x="309" y="366" width="244" height="30" rx="7" fill="#fce8cd" stroke="#fce8cd" stroke-width="1" />
+<text x="431" y="386" font-size="15" fill="#89511d" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">tile 8  ·  b0  b1</text>
+<rect x="563" y="366" width="244" height="30" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="685" y="386" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">tile 1  ·  b0  b1</text>
+<rect x="817" y="366" width="244" height="30" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="939" y="386" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">tile 4  ·  b0  b1</text>
+<path d="M304 405 V457" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M685 405 V457" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M939 405 V457" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="55" y="463" width="498" height="67" rx="9" fill="#fce8cd" stroke="#89511d" stroke-width="1" />
+<text x="304" y="489" font-size="16" fill="#89511d" font-weight="700" text-anchor="middle">原生组 6, 8   ·   4L 行</text>
+<text x="304" y="510" font-size="14" fill="#89511d" font-weight="400" text-anchor="middle">[4, L, D] → [4·L, D] → [4, L, D′]</text>
+<rect x="563" y="463" width="244" height="67" rx="9" fill="#d7ebff" stroke="#215d99" stroke-width="1" />
+<text x="685" y="489" font-size="16" fill="#215d99" font-weight="700" text-anchor="middle">原生组 1   ·   2L 行</text>
+<text x="685" y="510" font-size="14" fill="#215d99" font-weight="400" text-anchor="middle">[2, L, D] → [2·L, D] → [2, L, D′]</text>
+<rect x="817" y="463" width="244" height="67" rx="9" fill="#d7f3e9" stroke="#126855" stroke-width="1" />
+<text x="939" y="489" font-size="16" fill="#126855" font-weight="700" text-anchor="middle">原生组 4   ·   2L 行</text>
+<text x="939" y="510" font-size="14" fill="#126855" font-weight="400" text-anchor="middle">[2, L, D] → [2·L, D] → [2, L, D′]</text>
+<rect x="24" y="549" width="1072" height="43" rx="8" fill="#e8f1fc" stroke="#d8e7f7" stroke-width="1" />
+<text x="42" y="576" font-size="15" fill="#125a9c" font-weight="700" text-anchor="start">③ 敏感投影用 [4, 2, 2] 切分并回写，输出仍为 [8, L, D′]，继续原 forward。</text>
+</g>
+</svg>

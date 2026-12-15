@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="925" viewBox="0 0 1280 925" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+<title id="title">两张卡在 K=1 与 K=4 时如何恢复同一 Decoder 布局</title>
+<desc id="desc">蓝、绿、紫、橙标记四个 chunk，每段两个 tile。K=1 分四轮，K=4 每张卡一次 forward。ID 1 从 K=1 的 rank 1 移到 K=4 的 rank 0 slot 1，按原生组做投影，并通过全局 ID 放回 chunk 0 的 tile 1。两个路径融合前均得到同样的四个 chunk。</desc>
+<style>
+text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;fill:#132a43}.title{font-size:34px;font-weight:700}.section{font-size:23px;font-weight:700}.label,.mono{font-size:17px}.mono,.number{font-family:"Cascadia Mono","Microsoft YaHei",monospace}.small{font-size:15px;fill:#435e76}.mini{font-size:14px;fill:#435e76}.number{font-size:18px;font-weight:700}.strong{font-weight:700}.badge{font-family:"Cascadia Mono",monospace;font-size:17px;font-weight:700;fill:#fff}.shape{font-family:"Cascadia Mono","Microsoft YaHei",monospace;font-size:17px;font-weight:700}.batch{fill:none;stroke:#173958;stroke-width:2.4}.arrow{fill:none;stroke:#64819a;stroke-width:1.8}
+</style>
+<defs><marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#64819a"/></marker></defs>
+<rect x="0" y="0" width="1280" height="925" fill="#f2f6fb"/>
+<text x="30" y="52" class="title" >多卡跨 chunk 合批与布局恢复</text>
+<text x="32" y="82" class="label" >双 rank 教学例子 · 4 个时间 chunk · 每段 2 个空间 tile · 样本数 B=1 · K 为每 rank 的 tile 合批上限</text>
+<rect x="32" y="105" width="110" height="29" rx="6" fill="#d9edff" stroke="#3978aa"/>
+<text x="87" y="125" class="small" text-anchor="middle">chunk 0</text>
+<rect x="153" y="105" width="110" height="29" rx="6" fill="#d9f3eb" stroke="#388978"/>
+<text x="208" y="125" class="small" text-anchor="middle">chunk 1</text>
+<rect x="274" y="105" width="110" height="29" rx="6" fill="#ece2fc" stroke="#8160ac"/>
+<text x="329" y="125" class="small" text-anchor="middle">chunk 2</text>
+<rect x="395" y="105" width="110" height="29" rx="6" fill="#f9e9cf" stroke="#a77a42"/>
+<text x="450" y="125" class="small" text-anchor="middle">chunk 3</text>
+<text x="536" y="125" class="small" >粗框 = 一次 decoder forward   ·   内格 = 1 个 tile   ·   双线追踪 ID 1</text>
+<rect x="27" y="154" width="582" height="681" fill="#fff" stroke="#c8d8e8" rx="17"/>
+<rect x="47" y="174" width="83" height="36" fill="#365976" rx="8"/>
+<text x="88.5" y="199" class="badge" text-anchor="middle">K = 1</text>
+<text x="142" y="201" class="section" >原生调度 · 4 轮</text>
+<text x="47" y="233" class="small" >逐 chunk 分发，每轮两张卡各解一个 tile。</text>
+<rect x="671" y="154" width="582" height="681" fill="#fff" stroke="#c8d8e8" rx="17"/>
+<rect x="691" y="174" width="83" height="36" fill="#1b4878" rx="8"/>
+<text x="732.5" y="199" class="badge" text-anchor="middle">K = 4</text>
+<text x="786" y="201" class="section" >跨 chunk 合批 · 1 轮</text>
+<text x="691" y="233" class="small" >按原生组装箱，这一轮每张卡各解 4 个 tile。</text>
+<text x="280.5" y="272" class="mono strong" text-anchor="middle">rank 0</text>
+<text x="454.5" y="272" class="mono strong" text-anchor="middle">rank 1</text>
+<text x="52" y="305" class="small" >第 1 轮 · chunk 0</text>
+<g id="k1-chunk-0-rank-0" data-rank="0" data-slot="0">
+<g class="tile" data-id="0" data-chunk="0" data-tile="0">
+<rect x="223" y="284" width="115" height="31" fill="#d9edff" stroke="#3978aa" stroke-width="1" rx="4"/>
+<text x="280.5" y="305.5" class="mono" text-anchor="middle">ID 0 · t0</text>
+</g>
+<rect x="223" y="284" width="115" height="31" rx="4" class="batch"/>
+</g>
+<g id="k1-chunk-0-rank-1" data-rank="1" data-slot="0">
+<g class="tile" data-id="1" data-chunk="0" data-tile="1">
+<rect x="397" y="284" width="115" height="31" fill="#d9edff" stroke="#3978aa" stroke-width="1" rx="4"/>
+<rect x="401" y="288" width="107" height="23" fill="none" stroke="#225986" stroke-width="2.3" rx="3"/>
+<text x="454.5" y="305.5" class="mono" text-anchor="middle">ID 1 · t1</text>
+</g>
+<rect x="397" y="284" width="115" height="31" rx="4" class="batch"/>
+</g>
+<text x="52" y="348" class="small" >第 2 轮 · chunk 1</text>
+<g id="k1-chunk-1-rank-0" data-rank="0" data-slot="0">
+<g class="tile" data-id="2" data-chunk="1" data-tile="0">
+<rect x="223" y="327" width="115" height="31" fill="#d9f3eb" stroke="#388978" stroke-width="1" rx="4"/>
+<text x="280.5" y="348.5" class="mono" text-anchor="middle">ID 2 · t0</text>
+</g>
+<rect x="223" y="327" width="115" height="31" rx="4" class="batch"/>
+</g>
+<g id="k1-chunk-1-rank-1" data-rank="1" data-slot="0">
+<g class="tile" data-id="3" data-chunk="1" data-tile="1">
+<rect x="397" y="327" width="115" height="31" fill="#d9f3eb" stroke="#388978" stroke-width="1" rx="4"/>
+<text x="454.5" y="348.5" class="mono" text-anchor="middle">ID 3 · t1</text>
+</g>
+<rect x="397" y="327" width="115" height="31" rx="4" class="batch"/>
+</g>
+<text x="52" y="391" class="small" >第 3 轮 · chunk 2</text>
+<g id="k1-chunk-2-rank-0" data-rank="0" data-slot="0">
+<g class="tile" data-id="4" data-chunk="2" data-tile="0">
+<rect x="223" y="370" width="115" height="31" fill="#ece2fc" stroke="#8160ac" stroke-width="1" rx="4"/>
+<text x="280.5" y="391.5" class="mono" text-anchor="middle">ID 4 · t0</text>
+</g>
+<rect x="223" y="370" width="115" height="31" rx="4" class="batch"/>
+</g>
+<g id="k1-chunk-2-rank-1" data-rank="1" data-slot="0">
+<g class="tile" data-id="5" data-chunk="2" data-tile="1">
+<rect x="397" y="370" width="115" height="31" fill="#ece2fc" stroke="#8160ac" stroke-width="1" rx="4"/>
+<text x="454.5" y="391.5" class="mono" text-anchor="middle">ID 5 · t1</text>
+</g>
+<rect x="397" y="370" width="115" height="31" rx="4" class="batch"/>
+</g>
+<text x="52" y="434" class="small" >第 4 轮 · chunk 3</text>
+<g id="k1-chunk-3-rank-0" data-rank="0" data-slot="0">
+<g class="tile" data-id="6" data-chunk="3" data-tile="0">
+<rect x="223" y="413" width="115" height="31" fill="#f9e9cf" stroke="#a77a42" stroke-width="1" rx="4"/>
+<text x="280.5" y="434.5" class="mono" text-anchor="middle">ID 6 · t0</text>
+</g>
+<rect x="223" y="413" width="115" height="31" rx="4" class="batch"/>
+</g>
+<g id="k1-chunk-3-rank-1" data-rank="1" data-slot="0">
+<g class="tile" data-id="7" data-chunk="3" data-tile="1">
+<rect x="397" y="413" width="115" height="31" fill="#f9e9cf" stroke="#a77a42" stroke-width="1" rx="4"/>
+<text x="454.5" y="434.5" class="mono" text-anchor="middle">ID 7 · t1</text>
+</g>
+<rect x="397" y="413" width="115" height="31" rx="4" class="batch"/>
+</g>
+<text x="840.5" y="272" class="mono" text-anchor="middle">slot 0</text>
+<text x="943.5" y="272" class="mono" text-anchor="middle">slot 1</text>
+<text x="1046.5" y="272" class="mono" text-anchor="middle">slot 2</text>
+<text x="1149.5" y="272" class="mono" text-anchor="middle">slot 3</text>
+<text x="693" y="324" class="mono strong" >rank 0</text>
+<g id="k4-rank-0" data-rank="0">
+<g class="tile" data-id="0" data-chunk="0" data-tile="0">
+<rect x="789" y="288" width="103" height="61" fill="#d9edff" stroke="#3978aa" stroke-width="1" rx="0"/>
+<text x="840.5" y="312" class="mono strong" text-anchor="middle">ID 0</text>
+<text x="840.5" y="334" class="small" text-anchor="middle">tile 0</text>
+</g>
+<g class="tile" data-id="1" data-chunk="0" data-tile="1">
+<rect x="892" y="288" width="103" height="61" fill="#d9edff" stroke="#3978aa" stroke-width="1" rx="0"/>
+<rect x="896" y="292" width="95" height="53" fill="none" stroke="#225986" stroke-width="2.3" rx="3"/>
+<text x="943.5" y="312" class="mono strong" text-anchor="middle">ID 1</text>
+<text x="943.5" y="334" class="small" text-anchor="middle">tile 1</text>
+</g>
+<g class="tile" data-id="2" data-chunk="1" data-tile="0">
+<rect x="995" y="288" width="103" height="61" fill="#d9f3eb" stroke="#388978" stroke-width="1" rx="0"/>
+<text x="1046.5" y="312" class="mono strong" text-anchor="middle">ID 2</text>
+<text x="1046.5" y="334" class="small" text-anchor="middle">tile 0</text>
+</g>
+<g class="tile" data-id="3" data-chunk="1" data-tile="1">
+<rect x="1098" y="288" width="103" height="61" fill="#d9f3eb" stroke="#388978" stroke-width="1" rx="0"/>
+<text x="1149.5" y="312" class="mono strong" text-anchor="middle">ID 3</text>
+<text x="1149.5" y="334" class="small" text-anchor="middle">tile 1</text>
+</g>
+<rect x="789" y="288" width="412" height="61" rx="2" class="batch"/>
+</g>
+<text x="693" y="407" class="mono strong" >rank 1</text>
+<g id="k4-rank-1" data-rank="1">
+<g class="tile" data-id="4" data-chunk="2" data-tile="0">
+<rect x="789" y="371" width="103" height="61" fill="#ece2fc" stroke="#8160ac" stroke-width="1" rx="0"/>
+<text x="840.5" y="395" class="mono strong" text-anchor="middle">ID 4</text>
+<text x="840.5" y="417" class="small" text-anchor="middle">tile 0</text>
+</g>
+<g class="tile" data-id="5" data-chunk="2" data-tile="1">
+<rect x="892" y="371" width="103" height="61" fill="#ece2fc" stroke="#8160ac" stroke-width="1" rx="0"/>
+<text x="943.5" y="395" class="mono strong" text-anchor="middle">ID 5</text>
+<text x="943.5" y="417" class="small" text-anchor="middle">tile 1</text>
+</g>
+<g class="tile" data-id="6" data-chunk="3" data-tile="0">
+<rect x="995" y="371" width="103" height="61" fill="#f9e9cf" stroke="#a77a42" stroke-width="1" rx="0"/>
+<text x="1046.5" y="395" class="mono strong" text-anchor="middle">ID 6</text>
+<text x="1046.5" y="417" class="small" text-anchor="middle">tile 0</text>
+</g>
+<g class="tile" data-id="7" data-chunk="3" data-tile="1">
+<rect x="1098" y="371" width="103" height="61" fill="#f9e9cf" stroke="#a77a42" stroke-width="1" rx="0"/>
+<text x="1149.5" y="395" class="mono strong" text-anchor="middle">ID 7</text>
+<text x="1149.5" y="417" class="small" text-anchor="middle">tile 1</text>
+</g>
+<rect x="789" y="371" width="412" height="61" rx="2" class="batch"/>
+</g>
+<path d="M318 448 V470" class="arrow" marker-end="url(#arrow)"/>
+<rect x="47" y="470" width="542" height="72" fill="#eaf2fb" stroke="#c2d4e7" rx="9"/>
+<text x="62" y="495" class="small strong" >敏感投影</text>
+<text x="62" y="522" class="shape" >每个原生组的投影输入  [1, L, D]</text>
+<path d="M318 542 V560" class="arrow" marker-end="url(#arrow)"/>
+<rect x="47" y="560" width="542" height="104" fill="#fff" stroke="#c2d4e7" rx="9"/>
+<text x="62" y="585" class="small strong" >跨卡收集与回填</text>
+<text x="62" y="611" class="label" >每轮 gather 还原当前 chunk 的 tile 顺序</text>
+<rect x="62" y="623" width="512" height="27" fill="#edf6ff" rx="5"/>
+<text x="71" y="642" class="small" >ID 1 来自 rank 1 / slot 0 → chunk 0 的 tile 1</text>
+<path d="M318 664 V689" class="arrow" marker-end="url(#arrow)"/>
+<text x="47" y="713" class="label strong" >交给原生空间融合的 tile 顺序</text>
+<g id="ordered-k1-0" data-chunk="0">
+<text x="105" y="746" class="small" text-anchor="middle">chunk 0</text>
+<g class="tile" data-id="0" data-chunk="0" data-tile="0">
+<rect x="49" y="757" width="56" height="39" fill="#d9edff" stroke="#3978aa" stroke-width="1" rx="4"/>
+<text x="77" y="782.5" class="number" text-anchor="middle">0</text>
+</g>
+<g class="tile" data-id="1" data-chunk="0" data-tile="1">
+<rect x="105" y="757" width="56" height="39" fill="#d9edff" stroke="#3978aa" stroke-width="1" rx="4"/>
+<rect x="109" y="761" width="48" height="31" fill="none" stroke="#225986" stroke-width="2.3" rx="3"/>
+<text x="133" y="782.5" class="number" text-anchor="middle">1</text>
+</g>
+<rect x="49" y="757" width="112" height="39" fill="none" stroke="#3978aa" stroke-width="1.5" rx="4"/>
+</g>
+<g id="ordered-k1-1" data-chunk="1">
+<text x="241" y="746" class="small" text-anchor="middle">chunk 1</text>
+<g class="tile" data-id="2" data-chunk="1" data-tile="0">
+<rect x="185" y="757" width="56" height="39" fill="#d9f3eb" stroke="#388978" stroke-width="1" rx="4"/>
+<text x="213" y="782.5" class="number" text-anchor="middle">2</text>
+</g>
+<g class="tile" data-id="3" data-chunk="1" data-tile="1">
+<rect x="241" y="757" width="56" height="39" fill="#d9f3eb" stroke="#388978" stroke-width="1" rx="4"/>
+<text x="269" y="782.5" class="number" text-anchor="middle">3</text>
+</g>
+<rect x="185" y="757" width="112" height="39" fill="none" stroke="#388978" stroke-width="1.5" rx="4"/>
+</g>
+<g id="ordered-k1-2" data-chunk="2">
+<text x="377" y="746" class="small" text-anchor="middle">chunk 2</text>
+<g class="tile" data-id="4" data-chunk="2" data-tile="0">
+<rect x="321" y="757" width="56" height="39" fill="#ece2fc" stroke="#8160ac" stroke-width="1" rx="4"/>
+<text x="349" y="782.5" class="number" text-anchor="middle">4</text>
+</g>
+<g class="tile" data-id="5" data-chunk="2" data-tile="1">
+<rect x="377" y="757" width="56" height="39" fill="#ece2fc" stroke="#8160ac" stroke-width="1" rx="4"/>
+<text x="405" y="782.5" class="number" text-anchor="middle">5</text>
+</g>
+<rect x="321" y="757" width="112" height="39" fill="none" stroke="#8160ac" stroke-width="1.5" rx="4"/>
+</g>
+<g id="ordered-k1-3" data-chunk="3">
+<text x="513" y="746" class="small" text-anchor="middle">chunk 3</text>
+<g class="tile" data-id="6" data-chunk="3" data-tile="0">
+<rect x="457" y="757" width="56" height="39" fill="#f9e9cf" stroke="#a77a42" stroke-width="1" rx="4"/>
+<text x="485" y="782.5" class="number" text-anchor="middle">6</text>
+</g>
+<g class="tile" data-id="7" data-chunk="3" data-tile="1">
+<rect x="513" y="757" width="56" height="39" fill="#f9e9cf" stroke="#a77a42" stroke-width="1" rx="4"/>
+<text x="541" y="782.5" class="number" text-anchor="middle">7</text>
+</g>
+<rect x="457" y="757" width="112" height="39" fill="none" stroke="#a77a42" stroke-width="1.5" rx="4"/>
+</g>
+<path d="M962 448 V470" class="arrow" marker-end="url(#arrow)"/>
+<rect x="691" y="470" width="542" height="72" fill="#eaf2fb" stroke="#c2d4e7" rx="9"/>
+<text x="706" y="495" class="small strong" >敏感投影</text>
+<text x="706" y="522" class="shape" >[4, L, D]  沿 dim 0 拆成  4 × [1, L, D]</text>
+<path d="M962 542 V560" class="arrow" marker-end="url(#arrow)"/>
+<rect x="691" y="560" width="542" height="104" fill="#fff" stroke="#c2d4e7" rx="9"/>
+<text x="706" y="585" class="small strong" >跨卡收集与回填</text>
+<text x="706" y="611" class="label" >整轮 gather 得到 [2 rank, 4 slot, *S_d]</text>
+<rect x="706" y="623" width="512" height="27" fill="#edf6ff" rx="5"/>
+<text x="715" y="642" class="small" >ID 1 来自 rank 0 / slot 1 → pending[1]</text>
+<path d="M962 664 V689" class="arrow" marker-end="url(#arrow)"/>
+<text x="691" y="713" class="label strong" >交给原生空间融合的 tile 顺序</text>
+<g id="ordered-k4-0" data-chunk="0">
+<text x="749" y="746" class="small" text-anchor="middle">chunk 0</text>
+<g class="tile" data-id="0" data-chunk="0" data-tile="0">
+<rect x="693" y="757" width="56" height="39" fill="#d9edff" stroke="#3978aa" stroke-width="1" rx="4"/>
+<text x="721" y="782.5" class="number" text-anchor="middle">0</text>
+</g>
+<g class="tile" data-id="1" data-chunk="0" data-tile="1">
+<rect x="749" y="757" width="56" height="39" fill="#d9edff" stroke="#3978aa" stroke-width="1" rx="4"/>
+<rect x="753" y="761" width="48" height="31" fill="none" stroke="#225986" stroke-width="2.3" rx="3"/>
+<text x="777" y="782.5" class="number" text-anchor="middle">1</text>
+</g>
+<rect x="693" y="757" width="112" height="39" fill="none" stroke="#3978aa" stroke-width="1.5" rx="4"/>
+</g>
+<g id="ordered-k4-1" data-chunk="1">
+<text x="885" y="746" class="small" text-anchor="middle">chunk 1</text>
+<g class="tile" data-id="2" data-chunk="1" data-tile="0">
+<rect x="829" y="757" width="56" height="39" fill="#d9f3eb" stroke="#388978" stroke-width="1" rx="4"/>
+<text x="857" y="782.5" class="number" text-anchor="middle">2</text>
+</g>
+<g class="tile" data-id="3" data-chunk="1" data-tile="1">
+<rect x="885" y="757" width="56" height="39" fill="#d9f3eb" stroke="#388978" stroke-width="1" rx="4"/>
+<text x="913" y="782.5" class="number" text-anchor="middle">3</text>
+</g>
+<rect x="829" y="757" width="112" height="39" fill="none" stroke="#388978" stroke-width="1.5" rx="4"/>
+</g>
+<g id="ordered-k4-2" data-chunk="2">
+<text x="1021" y="746" class="small" text-anchor="middle">chunk 2</text>
+<g class="tile" data-id="4" data-chunk="2" data-tile="0">
+<rect x="965" y="757" width="56" height="39" fill="#ece2fc" stroke="#8160ac" stroke-width="1" rx="4"/>
+<text x="993" y="782.5" class="number" text-anchor="middle">4</text>
+</g>
+<g class="tile" data-id="5" data-chunk="2" data-tile="1">
+<rect x="1021" y="757" width="56" height="39" fill="#ece2fc" stroke="#8160ac" stroke-width="1" rx="4"/>
+<text x="1049" y="782.5" class="number" text-anchor="middle">5</text>
+</g>
+<rect x="965" y="757" width="112" height="39" fill="none" stroke="#8160ac" stroke-width="1.5" rx="4"/>
+</g>
+<g id="ordered-k4-3" data-chunk="3">
+<text x="1157" y="746" class="small" text-anchor="middle">chunk 3</text>
+<g class="tile" data-id="6" data-chunk="3" data-tile="0">
+<rect x="1101" y="757" width="56" height="39" fill="#f9e9cf" stroke="#a77a42" stroke-width="1" rx="4"/>
+<text x="1129" y="782.5" class="number" text-anchor="middle">6</text>
+</g>
+<g class="tile" data-id="7" data-chunk="3" data-tile="1">
+<rect x="1157" y="757" width="56" height="39" fill="#f9e9cf" stroke="#a77a42" stroke-width="1" rx="4"/>
+<text x="1185" y="782.5" class="number" text-anchor="middle">7</text>
+</g>
+<rect x="1101" y="757" width="112" height="39" fill="none" stroke="#a77a42" stroke-width="1.5" rx="4"/>
+</g>
+<circle cx="640" cy="776" r="23" fill="#1f496f"/>
+<text x="640" y="783" class="badge" text-anchor="middle">=</text>
+<rect x="27" y="850" width="1226" height="49" rx="10" fill="#dce8f5"/>
+<text x="46" y="881" class="label strong" >两条路径向原生空间和时间融合交付相同布局。K=4 的敏感投影仍逐原生组计算。</text>
+</svg>

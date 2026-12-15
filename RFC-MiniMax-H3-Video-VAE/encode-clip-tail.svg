@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="565" viewBox="0 0 1120 565" role="img" aria-labelledby="title desc">
+<title id="title">Encoder 完整 clip 与尾段</title>
+<desc id="desc">14 帧分成三个完整 clip 与两个实帧的尾段。完整 clip 同组前向，尾段只复制末帧并独立前向，最后时间拼接。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0 0 L8 4 L0 8 Z" fill="#6083a6"/>
+</marker>
+</defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1120" height="565" rx="16" fill="#f3f7fc" stroke="none" stroke-width="1" />
+<text x="26" y="44" font-size="27" fill="#152a42" font-weight="700" text-anchor="start">Encoder 如何合完整 clip、单独补齐尾段</text>
+<text x="27" y="73" font-size="16" fill="#46617c" font-weight="400" text-anchor="start">PR #11259  ·  教学例子 B=1，Kₑ=4，F_c=4，无孤立关键帧，起始偏移为 0</text>
+<rect x="24" y="97" width="1072" height="141" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="129" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">输入帧按原生 clip 长度切分</text>
+<text x="44" y="153" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">14 帧切出 3 个完整 clip，以及只有 2 帧的尾段。</text>
+<text x="45" y="177" font-size="15" fill="#215d99" font-weight="700" text-anchor="start">clip 0</text>
+<rect x="45" y="188" width="49" height="31" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="69.5" y="208.5" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f0</text>
+<rect x="102" y="188" width="49" height="31" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="126.5" y="208.5" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f1</text>
+<rect x="159" y="188" width="49" height="31" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="183.5" y="208.5" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f2</text>
+<rect x="216" y="188" width="49" height="31" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="240.5" y="208.5" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f3</text>
+<text x="309" y="177" font-size="15" fill="#126855" font-weight="700" text-anchor="start">clip 1</text>
+<rect x="309" y="188" width="49" height="31" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="333.5" y="208.5" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f4</text>
+<rect x="366" y="188" width="49" height="31" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="390.5" y="208.5" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f5</text>
+<rect x="423" y="188" width="49" height="31" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="447.5" y="208.5" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f6</text>
+<rect x="480" y="188" width="49" height="31" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="504.5" y="208.5" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f7</text>
+<text x="573" y="177" font-size="15" fill="#89511d" font-weight="700" text-anchor="start">clip 2</text>
+<rect x="573" y="188" width="49" height="31" rx="7" fill="#fce8cd" stroke="#fce8cd" stroke-width="1" />
+<text x="597.5" y="208.5" font-size="15" fill="#89511d" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f8</text>
+<rect x="630" y="188" width="49" height="31" rx="7" fill="#fce8cd" stroke="#fce8cd" stroke-width="1" />
+<text x="654.5" y="208.5" font-size="15" fill="#89511d" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f9</text>
+<rect x="687" y="188" width="49" height="31" rx="7" fill="#fce8cd" stroke="#fce8cd" stroke-width="1" />
+<text x="711.5" y="208.5" font-size="15" fill="#89511d" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f10</text>
+<rect x="744" y="188" width="49" height="31" rx="7" fill="#fce8cd" stroke="#fce8cd" stroke-width="1" />
+<text x="768.5" y="208.5" font-size="15" fill="#89511d" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f11</text>
+<text x="837" y="177" font-size="15" fill="#6748a6" font-weight="700" text-anchor="start">clip 3  ·  不完整</text>
+<rect x="837" y="188" width="49" height="31" rx="7" fill="#eae1fb" stroke="#eae1fb" stroke-width="1" />
+<text x="861.5" y="208.5" font-size="15" fill="#6748a6" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f12</text>
+<rect x="894" y="188" width="49" height="31" rx="7" fill="#eae1fb" stroke="#eae1fb" stroke-width="1" />
+<text x="918.5" y="208.5" font-size="15" fill="#6748a6" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f13</text>
+<path d="M432 238 V260" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M916 238 V260" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="264" width="687" height="199" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="296" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">完整段一起进入 encode_clip_group</text>
+<text x="44" y="320" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">clip 0–2 沿样本轴堆叠，形状为 [3, 3, 4, H, W]。</text>
+<rect x="45" y="339" width="645" height="55" rx="9" fill="#f8fbff" stroke="#5b86b2" stroke-width="2" />
+<rect x="58" y="351" width="198" height="30" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="157" y="371" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle">clip 0  ·  4 帧</text>
+<rect x="266" y="351" width="198" height="30" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="365" y="371" font-size="15" fill="#126855" font-weight="700" text-anchor="middle">clip 1  ·  4 帧</text>
+<rect x="474" y="351" width="198" height="30" rx="7" fill="#fce8cd" stroke="#fce8cd" stroke-width="1" />
+<text x="573" y="371" font-size="15" fill="#89511d" font-weight="700" text-anchor="middle">clip 2  ·  4 帧</text>
+<text x="45" y="422" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">预算可容纳 4 个完整 clip，本例只有 3 个。空间 tile 继续由后续调度处理。</text>
+<rect x="733" y="264" width="363" height="199" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="753" y="296" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">尾段单独进入 _adaptive_encode</text>
+<text x="753" y="320" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">只对尾段补帧，输入仍是 4 帧。</text>
+<rect x="753" y="339" width="322" height="55" rx="9" fill="#faf8ff" stroke="#8f77bb" stroke-width="2" />
+<rect x="769" y="351" width="63" height="30" rx="7" fill="#eae1fb" stroke="#eae1fb" stroke-width="1" />
+<text x="800.5" y="371" font-size="15" fill="#6748a6" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f12</text>
+<rect x="843" y="351" width="63" height="30" rx="7" fill="#eae1fb" stroke="#eae1fb" stroke-width="1" />
+<text x="874.5" y="371" font-size="15" fill="#6748a6" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f13</text>
+<rect x="917" y="351" width="63" height="30" rx="7" fill="#eae1fb" stroke="#6748a6" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="948.5" y="371" font-size="15" fill="#6748a6" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f13</text>
+<rect x="991" y="351" width="63" height="30" rx="7" fill="#eae1fb" stroke="#6748a6" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="1022.5" y="371" font-size="15" fill="#6748a6" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">f13</text>
+<text x="753" y="422" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">虚框是复制的末帧。段内仍可做空间合批。</text>
+<path d="M367 463 V482 H552 V499" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M915 463 V482 H570 V499" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="500" width="1072" height="43" rx="8" fill="#e8f1fc" stroke="#d8e7f7" stroke-width="1" />
+<text x="42" y="527" font-size="15" fill="#125a9c" font-weight="700" text-anchor="start">按时间轴拼接编码结果，再按原生 token_drop 等边界规则处理。</text>
+</g>
+</svg>

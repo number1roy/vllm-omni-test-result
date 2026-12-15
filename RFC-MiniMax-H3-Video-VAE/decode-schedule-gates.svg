@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660" role="img" aria-labelledby="title desc">
+<title id="title">Decoder stacked 调度启用条件与返回点</title>
+<desc id="desc">先按空间 tile 数选择多卡或 rank-local。依次检查显式配置、模型和网格兼容性、计划收益以及原生 padding，才能执行跨 chunk wave。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0 0 L8 4 L0 8 Z" fill="#6083a6"/>
+</marker>
+</defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1120" height="660" rx="16" fill="#f3f7fc" stroke="none" stroke-width="1" />
+<text x="26" y="44" font-size="27" fill="#152a42" font-weight="700" text-anchor="start">Decoder 什么时候实际启用跨 chunk 合批</text>
+<text x="27" y="73" font-size="16" fill="#46617c" font-weight="400" text-anchor="start">PR #10256  ·  Stacked 路径。显式 tile_batch_size 的跨 chunk 调度在 NPU 安装。</text>
+<rect x="24" y="98" width="1072" height="105" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="130" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">① 先选本次请求的空间执行方式</text>
+<text x="44" y="154" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">若空间 tile 数 N &lt; 并行 rank 数 P，各 rank 一致切到 rank-local。两种方式都继续检查合批条件。</text>
+<path d="M290 203 V220" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="224" width="535" height="96" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="256" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">② 合批入口</text>
+<text x="44" y="280" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">已安装显式 K，网格均匀，模型边界及投影受支持。</text>
+<rect x="626" y="224" width="470" height="96" rx="12" fill="#fff6eb" stroke="#e9d0ac" stroke-width="1" />
+<text x="646" y="256" font-size="18" fill="#8e4e12" font-weight="700" text-anchor="start">沿用当前 tiling scope 下的原生解码</text>
+<text x="646" y="282" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">缺省 K，网格不均匀，边界或替换投影不支持。</text>
+<path d="M559 272 H620" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M290 320 V336" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="341" width="535" height="109" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="373" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">③ Stacked 计划</text>
+<text x="44" y="397" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">K&gt;1，最大原生组 ≤ 有效 K，并且计划改善至少一项。</text>
+<text x="44" y="421" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">比较 wave 数和各轮最忙 rank 的 tile 数总和。</text>
+<rect x="626" y="341" width="470" height="109" rx="12" fill="#fff6eb" stroke="#e9d0ac" stroke-width="1" />
+<text x="646" y="373" font-size="18" fill="#8e4e12" font-weight="700" text-anchor="start">沿用原生组调度</text>
+<text x="646" y="399" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">K=1、原生组装不下，或两项负载指标均未改善。</text>
+<path d="M559 395.5 H620" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M290 450 V466" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="471" width="535" height="96" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="503" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">④ 原生时间输入</text>
+<text x="44" y="527" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">需要 padding 时，调度器须取得 checkpoint 准备的 latent。</text>
+<rect x="626" y="471" width="470" height="96" rx="12" fill="#fff6eb" stroke="#e9d0ac" stroke-width="1" />
+<text x="646" y="503" font-size="18" fill="#8e4e12" font-weight="700" text-anchor="start">逐 chunk 调用原生 tiled_decode</text>
+<text x="646" y="529" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">需要 padding，但未捕获到已准备的 latent。</text>
+<path d="M559 519 H620" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<path d="M290 567 V585" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="590" width="535" height="49" rx="8" fill="#e2f4ed" stroke="#b6dccd" stroke-width="1" />
+<text x="291" y="620" font-size="18" fill="#106956" font-weight="700" text-anchor="middle">按完整原生组运行跨 chunk wave</text>
+<text x="628" y="617" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">橙色分支给出原生路径的返回点。</text>
+</g>
+</svg>

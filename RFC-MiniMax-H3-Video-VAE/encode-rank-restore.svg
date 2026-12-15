@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="724" viewBox="0 0 1120 724" role="img" aria-labelledby="title desc">
+<title id="title">Encoder 任务分发与布局恢复</title>
+<desc id="desc">两张卡执行六个 clip 和 tile 任务，Gloo 校验后 HCCL 收集。固定 tile t1 按 clip 找回两个任务并恢复样本优先顺序。</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+<path d="M0 0 L8 4 L0 8 Z" fill="#6083a6"/>
+</marker>
+</defs>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1120" height="724" rx="16" fill="#f3f7fc" stroke="none" stroke-width="1" />
+<text x="26" y="44" font-size="27" fill="#152a42" font-weight="700" text-anchor="start">Encoder 跨卡怎样恢复每个 tile 的样本顺序</text>
+<text x="27" y="73" font-size="16" fill="#46617c" font-weight="400" text-anchor="start">PR #11259  ·  B=2 个样本，q=2 个完整 clip，N=3 个空间 tile，P=2 张卡，Kₑ=4</text>
+<rect x="24" y="98" width="1072" height="122" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="130" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">① 每个 tile 的前导轴先按样本排列</text>
+<text x="44" y="154" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">b 是样本，c 是 clip，t 是空间 tile。示例跟踪 t1，三个 tile 均按同一规则切出任务。</text>
+<rect x="44" y="174" width="102" height="31" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="95" y="194.5" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">b0c0</text>
+<rect x="156" y="174" width="102" height="31" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="207" y="194.5" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">b0c1</text>
+<rect x="268" y="174" width="102" height="31" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="319" y="194.5" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">b1c0</text>
+<rect x="380" y="174" width="102" height="31" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="431" y="194.5" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">b1c1</text>
+<text x="517" y="195" font-size="16" fill="#46617c" font-weight="400" text-anchor="start">[B·q, 3, F_c, h, w]   →   每个 (c,t) 中保留 [b0, b1]</text>
+<path d="M560 220 V237" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="241" width="1072" height="188" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="273" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">② 把任务交给两张卡</text>
+<text x="44" y="297" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">u = c×3 + t，rank = u mod 2。每个彩色格是一项任务，包含两个样本。</text>
+<text x="44" y="347" font-size="16" fill="#152a42" font-weight="700" text-anchor="start">Rank 0</text>
+<rect x="129" y="319" width="354" height="42" rx="8" fill="#f8fbff" stroke="#5b86b2" stroke-width="2" />
+<rect x="505" y="319" width="181" height="42" rx="8" fill="#f8fbff" stroke="#5b86b2" stroke-width="2" />
+<rect x="139" y="325" width="158" height="30" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="218" y="345" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">u0  ·  c0 t0</text>
+<rect x="314" y="325" width="158" height="30" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="393" y="345" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">u2  ·  c0 t2</text>
+<rect x="517" y="325" width="158" height="30" rx="7" fill="#d7f3e9" stroke="#126855" stroke-width="2" />
+<text x="596" y="345" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">u4  ·  c1 t1</text>
+<text x="726" y="345" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">前向 1 · 4 样本    →    前向 2 · 2 样本</text>
+<text x="44" y="401" font-size="16" fill="#152a42" font-weight="700" text-anchor="start">Rank 1</text>
+<rect x="129" y="373" width="354" height="42" rx="8" fill="#f8fbff" stroke="#5b86b2" stroke-width="2" />
+<rect x="505" y="373" width="181" height="42" rx="8" fill="#f8fbff" stroke="#5b86b2" stroke-width="2" />
+<rect x="139" y="379" width="158" height="30" rx="7" fill="#d7ebff" stroke="#215d99" stroke-width="2" />
+<text x="218" y="399" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">u1  ·  c0 t1</text>
+<rect x="314" y="379" width="158" height="30" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="393" y="399" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">u3  ·  c1 t0</text>
+<rect x="517" y="379" width="158" height="30" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="596" y="399" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">u5  ·  c1 t2</text>
+<text x="726" y="399" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">前向 1 · 4 样本    →    前向 2 · 2 样本</text>
+<path d="M560 429 V447" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="451" width="510" height="72" rx="12" fill="#fff5e8" stroke="#e9cda9" stroke-width="1" />
+<text x="43" y="478" font-size="18" fill="#8e4e12" font-weight="700" text-anchor="start">③ Gloo · shape / dtype 与校验共识</text>
+<text x="43" y="503" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">所有 rank 校验通过后，才交换 device tensor。</text>
+<path d="M534 487 H564" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="570" y="451" width="526" height="72" rx="12" fill="#e7f6f1" stroke="#b9dbcf" stroke-width="1" />
+<text x="589" y="478" font-size="18" fill="#106956" font-weight="700" text-anchor="start">④ HCCL · gather moments 与可选 CLS</text>
+<text x="589" y="503" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">[3, *S] → [2, 3, *S]，S 为单任务输出形状。</text>
+<path d="M833 523 V540" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="24" y="544" width="1072" height="159" rx="12" fill="#ffffff" stroke="#c7d7e7" stroke-width="1" />
+<text x="44" y="576" font-size="21" fill="#152a42" font-weight="700" text-anchor="start">⑤ 用 (rank, slot) 找回 t1，再恢复样本优先布局</text>
+<text x="44" y="600" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">先按 clip 顺序取 u1 和 u4。stack(dim=1) 得到 [B, q, …]，再展平前两轴。</text>
+<rect x="44" y="614" width="185" height="35" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="136.5" y="636.5" font-size="14" fill="#215d99" font-weight="700" text-anchor="middle">u1 → (rank 1, slot 0)</text>
+<rect x="242" y="614" width="185" height="35" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="334.5" y="636.5" font-size="14" fill="#126855" font-weight="700" text-anchor="middle">u4 → (rank 0, slot 2)</text>
+<path d="M441 632 H482" fill="none" stroke="#6083a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+<rect x="494" y="614" width="102" height="35" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="545" y="636.5" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">b0c0</text>
+<rect x="606" y="614" width="102" height="35" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="657" y="636.5" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">b0c1</text>
+<rect x="718" y="614" width="102" height="35" rx="7" fill="#d7ebff" stroke="#d7ebff" stroke-width="1" />
+<text x="769" y="636.5" font-size="15" fill="#215d99" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">b1c0</text>
+<rect x="830" y="614" width="102" height="35" rx="7" fill="#d7f3e9" stroke="#d7f3e9" stroke-width="1" />
+<text x="881" y="636.5" font-size="15" fill="#126855" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">b1c1</text>
+<text x="44" y="676" font-size="15" fill="#46617c" font-weight="400" text-anchor="start">每个 tile 恢复成 [B·q, …] 后再做原生空间融合，随后把 q 段接回时间轴。</text>
+</g>
+</svg>
