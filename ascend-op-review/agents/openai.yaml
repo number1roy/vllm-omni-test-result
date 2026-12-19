@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ascend Operator Review"
+  short_description: "Review operator changes against their hardware contracts"
+  default_prompt: "Use $ascend-op-review to review the changed operator implementation and verify each finding against its target and callers."

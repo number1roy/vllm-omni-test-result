@@ -1,0 +1,4 @@
+interface:
+  display_name: "InferMatrix Review v2"
+  short_description: "Review changes and challenge each proposed fix"
+  default_prompt: "Use $imreview-v2 to review my changes and verify each finding against the intended snapshot."
